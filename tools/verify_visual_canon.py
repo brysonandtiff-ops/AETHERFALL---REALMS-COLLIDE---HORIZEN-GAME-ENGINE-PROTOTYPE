@@ -52,7 +52,7 @@ PINNED = {
         "path": "art/concepts/characters/CHR_KRAIT/KRAIT_The_Sovereign_Guardian_CANONICAL_v1.webp",
         "sha256": "129597d1fc89bbbe35a306295ad8239d6ffc05eb39dcb52264355717329fe944",
         "format": "WEBP", "width": 1536, "height": 1384, "bytes": 191796,
-        "name": "K.R.A.I.T", "title": "The Sovereign Guardian", "role": "tank",
+        "name": "K.R.A.I.T.O.R", "title": "The Sovereign Guardian", "role": "tank",
         "focus": "Rift Knuckles", "actives": [], "passive": None,
         "traits": ("horn", "cyan", "dragon-shaped", "gauntlets", "reactor", "ascension"),
     },
@@ -186,6 +186,67 @@ KRAIT_VISUAL_CONTRACT = {
     ],
     "approval_scope": "Exact owner-selected visual screenshot and replacement identity only; full gameplay kit/ascension mechanics pending."
 }
+# Current owner name/appearance revision; historical concept and replacement pins stay intact.
+KRAITOR_IDENTITY_REVISION = {
+    "record_id": "AF-CHR-KRAITOR-IDENTITY-20261129",
+    "display_name": "K.R.A.I.T.O.R",
+    "asset_id": "CHR_KRAIT",
+    "previous_display_names": [
+        "K.R.A.I.T",
+        "K.R.A.I.T."
+    ],
+    "owner_approval_date": "2026-11-29",
+    "scope": "OWNER_APPROVED_DISPLAY_NAME_AND_LATEST_MODEL_APPEARANCE",
+    "primary_reference": "41513.jpg",
+    "reference_state": "ORIGINAL_SCREENSHOT_BYTES_INSPECTED_HASHED_NOT_GIT_ARCHIVED",
+    "references": [
+        {
+            "filename": "41513.jpg",
+            "bytes": 90448,
+            "sha256": "d1df2d31341813ac4c68b6cad0e6f63ed6be87bd12f27897a1721e7170685287",
+            "format": "WEBP",
+            "width": 1384,
+            "height": 1536
+        },
+        {
+            "filename": "41511.jpg",
+            "bytes": 49474,
+            "sha256": "a889004338023da1995a78ea7357d3d7fe4d60160747422270555c6f6432a2da",
+            "format": "WEBP",
+            "width": 1384,
+            "height": 1536
+        },
+        {
+            "filename": "41509.jpg",
+            "bytes": 56490,
+            "sha256": "f7ec475ae00a14e569309cc098e30df40abf38559cb635772a01e0fc05080271",
+            "format": "WEBP",
+            "width": 1384,
+            "height": 1536
+        },
+        {
+            "filename": "41507.jpg",
+            "bytes": 43210,
+            "sha256": "9f4de87b84ec14288e251cf380d83dd51ccf5e5bc23f0da44b463848d3f96198",
+            "format": "WEBP",
+            "width": 1384,
+            "height": 1536
+        },
+        {
+            "filename": "41505.jpg",
+            "bytes": 67962,
+            "sha256": "9849f266408ac6b7bec4ec2a94f3bc13591e3d490259d8297f884074853b3933",
+            "format": "WEBP",
+            "width": 1384,
+            "height": 1536
+        }
+    ],
+    "historical_concept_path": "art/concepts/characters/CHR_KRAIT/KRAIT_The_Sovereign_Guardian_CANONICAL_v1.webp",
+    "historical_concept_sha256": "129597d1fc89bbbe35a306295ad8239d6ffc05eb39dcb52264355717329fe944",
+    "appearance_precedence": "Latest owner-selected model screenshots govern current appearance. Older concept sheet is retained for historical visual and gameplay reference; no change to ability or ascension decisions.",
+    "production_state": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS_ONLY; RAW_MESH_AND_NATIVE_PROOF_PENDING"
+}
+
 KRAIT_REPLACEMENT = {
     "previous_name": "Bryskar",
     "previous_proposed_id": "CHR_Bryskar",
@@ -468,6 +529,10 @@ def check(root=ROOT):
             if source.get("media_type") != "image/png" or source.get("uploaded_filename") != "AETHERFALL_Korvex_The_Hollow_Titan_Review.png":
                 errors.append("Korvex original source provenance drift")
         if identifier == "CHR_KRAIT":
+            if (lock.get("current_identity_revision") != KRAITOR_IDENTITY_REVISION
+                    or plan.get("current_identity_revision") != KRAITOR_IDENTITY_REVISION
+                    or plan.get("display_name") != pinned["name"]):
+                errors.append("K.R.A.I.T.O.R current owner identity revision drift")
             actual_visual = {
                 "visual_lock": lock.get("visual_lock"),
                 "forbidden_drift": lock.get("forbidden_drift"),

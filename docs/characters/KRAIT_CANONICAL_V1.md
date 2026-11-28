@@ -23,3 +23,8 @@ The visible labels Rift Knuckles, Vault Drive and partly obscured Guardian Inter
 Owner visual identity approved; full-resolution uncropped source is not supplied, screenshot has an overlay and cutoff sections, and no full comparison/technical package has been established. Preserve the exact approved portrait; require owner clarification for missing details or inconsistent angles before creating any canonical model. Full roster uniqueness, asset archive, model, rig, engine, gameplay and device stages remain pending. No separate active Bryskar is permitted.
 
 Machine source of truth: [CANON_LOCKS.json](CANON_LOCKS.json), [character plan](plans/CHR_KRAIT.json), and [owner approval evidence](../../evidence/characters/CHR_KRAIT/OWNER_CANON_APPROVAL_2026-11-27.md).
+
+
+## Superseding presentation revision
+
+29 November 2026: this is the historical concept record. Current display name and owner-selected model appearance are defined by [K.R.A.I.T.O.R V2](KRAITOR_CANONICAL_V2.md). Stable ID, original source and gameplay history preserved.

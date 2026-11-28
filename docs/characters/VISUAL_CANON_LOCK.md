@@ -42,3 +42,8 @@ Any FAIL or missing/not-tested critical identity/prop/kit evidence blocks canoni
 ## Evidence state
 
 Concept references approved; original binaries remain external to GitHub. No native Blender character render, in-game Godot visual or real device verification has been established. Plans and CI cannot turn an unverified candidate into a completed model.
+
+
+## Current owner revision — 29 November 2026
+
+**K.R.A.I.T.O.R** is the current public name for `CHR_KRAIT`, with the latest owner-approved model appearance defined in [KRAITOR_CANONICAL_V2.md](KRAITOR_CANONICAL_V2.md). The preceding K.R.A.I.T record and source are historical; the new model-reference pin governs current presentation. Korvex remains historically approved but is excluded from the official active tank lineup. Do not alter the game AI's name, historical kit or asset IDs.

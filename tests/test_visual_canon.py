@@ -156,6 +156,16 @@ class VisualCanonTests(unittest.TestCase):
                     lambda d: d["locked_characters"]["CHR_Dreadhull"]["source"].update(media_type="image/png"))
         self.rejected("Dreadhull original source provenance drift")
 
+    def test_kraitor_current_name_cannot_drift(self):
+        self.change("docs/characters/plans/CHR_KRAIT.json",
+                    lambda d: d.update(display_name="K.R.A.I.T"))
+        self.rejected("K.R.A.I.T.O.R current owner identity revision drift")
+
+    def test_kraitor_latest_reference_cannot_drift(self):
+        self.change("docs/characters/CANON_LOCKS.json",
+                    lambda d: d["locked_characters"]["CHR_KRAIT"]["current_identity_revision"]["references"][0].update(sha256="a"*64))
+        self.rejected("K.R.A.I.T.O.R current owner identity revision drift")
+
     def test_krait_master_fingerprint_cannot_drift(self):
         self.change("docs/characters/CANON_LOCKS.json",
                     lambda d: d["locked_characters"]["CHR_KRAIT"]["source"].update(sha256="a"*64))

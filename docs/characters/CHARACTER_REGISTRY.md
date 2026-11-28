@@ -13,3 +13,6 @@ Ten historical character concepts reflect older owner roster selections; the new
 For every registered character, review `docs/characters/plans/<ID>.json` and `CHARACTER_WORKFLOW.md` before concept, Blender or gameplay work. The Vellaris, ThornDell, Dreadhull, K.R.A.I.T and Korvex master references are supplied in conversation but not committed; all source/model/engine/gameplay gates remain pending. Additional proposed heroes go through `CHARACTER_INTAKE.md` and an explicit unique ID approval first.
 
 **Owner replacement, 2026-11-27:** `CHR_KRAIT` is K.R.A.I.T — The Sovereign Guardian, the approved successor to the unregistered `CHR_Bryskar` proposal. Do not register Bryskar as a separate active hero. See [K.R.A.I.T canonical lock](KRAIT_CANONICAL_V1.md).
+
+
+**29 November owner rename:** `CHR_KRAIT` now displays **K.R.A.I.T.O.R**. The earlier names are historical aliases. See [KRAITOR_CANONICAL_V2.md](KRAITOR_CANONICAL_V2.md). Korvex is outside the owner-selected active ten-tank roster; preserve its asset record and history. Roster authority is in PR #40.
