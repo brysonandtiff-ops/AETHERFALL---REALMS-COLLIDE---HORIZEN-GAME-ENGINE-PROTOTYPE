@@ -38,3 +38,8 @@ Kit status: OWNER_DIRECTED_CORE_MECHANICS_BOARD_VALUES_PROVISIONAL. No new kit o
 Blue toad, cream belly, purple mushrooms, moss and harness. Separate jaw/throat, passenger sockets and mist VFX; safe ejection, interrupt and exit paths. Vertex count partially obscured; do not invent exact value.
 
 Original asset, Blender, rig, Godot gameplay and device acceptance remain separate gates. See [dossier index](../TANK_MODEL_DOSSIERS.md) and [official roster](../OFFICIAL_TANK_ROSTER.md).
+
+
+## Phone recheck — exact-count STL candidate
+
+Located `/sdcard/Meshy art/export_Meshy_AI_2026-11-28_c18e7d.stl`: 389,150,484 bytes, 7,783,008 triangles, exact match to owner Meshy receipt. Binary header and size equation verified; header says `Meshy glb-to-stl binary export`. This is an STL geometry candidate, not proof of textured model, GLB, rig or gameplay. Preserve original; obtain matching GLB/Blend with textures and compare visually before game-ready promotion. No changes to existing design, mechanics or canonical roster.

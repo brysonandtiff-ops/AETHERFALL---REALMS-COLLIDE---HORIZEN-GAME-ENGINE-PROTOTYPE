@@ -3,19 +3,20 @@
   "record_id": "AF-MESHY-PHONE-AUDIT-20261129",
   "source": "Read-only Android Termux session via existing Remote Desktop Commander connection",
   "folder": "/sdcard/Meshy art",
-  "scope": "Direct directory listing, file sizes and GLB v2 header/JSON/accessor counts. Not full geometry-buffer validation, mesh render, checksum of full high-poly file or gameplay evidence. Top-level Downloads checked; not exhaustive recursive search.",
-  "files": 111,
-  "export_groups": 28,
-  "bytes": 27020772837,
+  "scope": "Direct directory listing, file sizes and GLB v2 header/JSON/accessor counts. Not full geometry-buffer validation, mesh render, checksum of full high-poly file or gameplay evidence. Top-level Downloads checked; not exhaustive recursive search. Recheck also validates Kumbralo candidate binary STL triangle count and expected file length; no full mesh buffer or visual validation.",
+  "files": 112,
+  "export_groups": 29,
+  "bytes": 27409923321,
   "formats": {
     "glb": 28,
     "blend": 28,
     "fbx": 27,
     "obj": 27,
-    "3mf": 1
+    "3mf": 1,
+    "stl": 1
   },
-  "candidate_count": 9,
-  "exact_screenshot_triangle_matches": 7,
+  "candidate_count": 10,
+  "exact_screenshot_triangle_matches": 8,
   "characters": [
     {
       "asset_id": "CHR_KRAIT",
@@ -152,12 +153,12 @@
     },
     {
       "asset_id": "CHR_Kumbralo",
-      "export_id": null,
-      "filename": null,
-      "bytes": null,
-      "triangles": null,
-      "match": "EXACT_HIGH_POLY_EXPORT_NOT_LOCATED",
-      "notes": "Meshy screenshot reports 7,783,008 triangles; no exact count in inspected directory. Do not guess.",
+      "export_id": "c18e7d",
+      "filename": "export_Meshy_AI_2026-11-28_c18e7d.stl",
+      "bytes": 389150484,
+      "triangles": 7783008,
+      "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
+      "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending.",
       "glb_header_valid": null,
       "meshes": null,
       "materials": null,
@@ -167,7 +168,10 @@
       "raw_sha256": null,
       "high_poly_archived_in_git": false,
       "visual_match_final": false,
-      "game_ready": false
+      "game_ready": false,
+      "format": "binary_stl",
+      "binary_stl_header_length_valid": true,
+      "embedded_textures": false
     },
     {
       "asset_id": "CHR_Jesterlock",
@@ -236,5 +240,41 @@
     "skins": 0,
     "animations": 0
   },
-  "no_changes_to_phone_files": true
+  "no_changes_to_phone_files": true,
+  "candidate_formats": {
+    "glb": 9,
+    "stl": 1
+  },
+  "recheck": {
+    "record_id": "AF-MESHY-PHONE-RECHECK-20261129",
+    "prior": {
+      "files": 111,
+      "bytes": 27020772837,
+      "export_groups": 28,
+      "candidate_count": 9,
+      "exact_screenshot_triangle_matches": 7,
+      "kumbralo": {
+        "asset_id": "CHR_Kumbralo",
+        "export_id": null,
+        "filename": null,
+        "bytes": null,
+        "triangles": null,
+        "match": "EXACT_HIGH_POLY_EXPORT_NOT_LOCATED",
+        "notes": "Meshy screenshot reports 7,783,008 triangles; no exact count in inspected directory. Do not guess.",
+        "glb_header_valid": null,
+        "meshes": null,
+        "materials": null,
+        "images": null,
+        "skins": null,
+        "animations": null,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    "scope": "Direct Meshy art directory fully enumerated; GLB headers and JSON triangle counts re-read; new STL header and total length checked. Bounded Downloads traversal stopped at 250 directories; not exhaustive. No newly identified winged K.R.A.I.T.O.R export. No file mutations or native rendering.",
+    "stl_header": "Meshy glb-to-stl binary export",
+    "stl_expected_bytes": 389150484
+  }
 }

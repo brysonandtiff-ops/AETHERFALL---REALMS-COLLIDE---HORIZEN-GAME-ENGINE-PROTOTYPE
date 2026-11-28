@@ -37,7 +37,7 @@ For ThornDell, the archived GLB candidate contains 26,156 indexed triangles, sum
 Full [evidence manifest](../../evidence/roster/2026-11-29/EVIDENCE_MANIFEST.json) and [machine dossiers](TANK_MODEL_DOSSIERS.json). Viewer videos for Nyxara and Zul’Kari are indexed but not archived in Git. Missing source masters, actual rig, full kit approvals and native tests remain separate gates.
 
 
-## Current phone Meshy export discovery (29 November 2026)
+## Initial phone Meshy export discovery (29 November 2026)
 
 Read-only scan of `/sdcard/Meshy art`: 111 files, 28 export groups, 27,020,772,837 bytes; 28 GLB, 28 Blend, 27 FBX, 27 OBJ and one 3MF. Nine high-poly candidates identified; seven exact triangle-count matches to screenshot receipts, not final visual matches. These are header/accessor-level observations, not native geometry or gameplay certification. All nine matching/candidate GLBs have zero skins and zero animations. No high-poly files transferred or changed.
 
@@ -54,4 +54,9 @@ Read-only scan of `/sdcard/Meshy art`: 111 files, 28 export groups, 27,020,772,8
 | Jesterlock | 42ac70 | 4,415,920 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
 | Zul’Kari | 9c32e6 | 2,260,712 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
 
-[Complete phone audit](../../evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json). New ThornDell original viewer and format-menu screenshots are archived in his character evidence directory. Existing 26,156-triangle candidate remains separate from the 4,282,582-triangle phone candidate. Earlier evidence status remains historical. Do not infer winged K.R.A.I.T.O.R source, Kumbralo file identity, rig or gameplay readiness.
+[Complete phone audit](../../evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json). New ThornDell original viewer and format-menu screenshots are archived in his character evidence directory. Existing 26,156-triangle candidate remains separate from the 4,282,582-triangle phone candidate. Earlier evidence status remains historical. At this initial scan, do not infer winged K.R.A.I.T.O.R source, Kumbralo file identity, rig or gameplay readiness.
+
+
+## Latest recheck — Kumbralo STL located
+
+112 files across 29 export groups, 27,409,923,321 bytes. All ten tanks now have identifiable high-poly geometry candidates: nine GLB and one STL. Eight match Meshy screenshot triangle counts exactly. Kumbralo's `export_Meshy_AI_2026-11-28_c18e7d.stl` is 389,150,484 bytes with 7,783,008 triangles and valid binary STL header/length (84 + 50 × 7,783,008). Only STL found for this export ID; no textured GLB/Blend counterpart identified. Full visual comparison, high-poly archival, rigging and gameplay remain pending. The winged K.R.A.I.T.O.R source export remains unidentified. No phone file changes. See [updated audit](../../evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json).

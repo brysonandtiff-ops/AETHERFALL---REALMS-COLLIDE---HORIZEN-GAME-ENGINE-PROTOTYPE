@@ -703,12 +703,12 @@
       ],
       "phone_meshy_candidate": {
         "asset_id": "CHR_Kumbralo",
-        "export_id": null,
-        "filename": null,
-        "bytes": null,
-        "triangles": null,
-        "match": "EXACT_HIGH_POLY_EXPORT_NOT_LOCATED",
-        "notes": "Meshy screenshot reports 7,783,008 triangles; no exact count in inspected directory. Do not guess.",
+        "export_id": "c18e7d",
+        "filename": "export_Meshy_AI_2026-11-28_c18e7d.stl",
+        "bytes": 389150484,
+        "triangles": 7783008,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
+        "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending.",
         "glb_header_valid": null,
         "meshes": null,
         "materials": null,
@@ -718,7 +718,10 @@
         "raw_sha256": null,
         "high_poly_archived_in_git": false,
         "visual_match_final": false,
-        "game_ready": false
+        "game_ready": false,
+        "format": "binary_stl",
+        "binary_stl_header_length_valid": true,
+        "embedded_textures": false
       }
     },
     {
