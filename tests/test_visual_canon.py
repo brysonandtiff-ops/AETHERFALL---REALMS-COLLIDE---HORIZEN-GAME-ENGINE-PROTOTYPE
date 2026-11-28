@@ -24,6 +24,7 @@ class VisualCanonTests(unittest.TestCase):
             "docs/characters/plans/CHR_KRAIT.json",
             "docs/characters/plans/CHR_Korvex.json",
             "art/asset_registry.json",
+            "evidence/characters/CHR_KRAIT/originals/42158.webp",
         ]
         for rel in paths:
             dst = self.root / rel
@@ -155,6 +156,15 @@ class VisualCanonTests(unittest.TestCase):
         self.change("docs/characters/CANON_LOCKS.json",
                     lambda d: d["locked_characters"]["CHR_Dreadhull"]["source"].update(media_type="image/png"))
         self.rejected("Dreadhull original source provenance drift")
+
+    def test_kraitor_winged_source_drift(self):
+        (self.root / "evidence/characters/CHR_KRAIT/originals/42158.webp").write_bytes(b"tampered")
+        self.rejected("K.R.A.I.T.O.R winged visual original missing or changed")
+
+    def test_kraitor_winged_metadata_drift(self):
+        self.change("docs/characters/plans/CHR_KRAIT.json",
+                    lambda d: d["winged_visual_revision"].update(role="damage"))
+        self.rejected("K.R.A.I.T.O.R winged visual metadata drift")
 
     def test_kraitor_current_name_cannot_drift(self):
         self.change("docs/characters/plans/CHR_KRAIT.json",

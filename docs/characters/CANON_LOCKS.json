@@ -250,6 +250,37 @@
         "historical_concept_sha256": "129597d1fc89bbbe35a306295ad8239d6ffc05eb39dcb52264355717329fe944",
         "appearance_precedence": "Latest owner-selected model screenshots govern current appearance. Older concept sheet is retained for historical visual and gameplay reference; no change to ability or ascension decisions.",
         "production_state": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS_ONLY; RAW_MESH_AND_NATIVE_PROOF_PENDING"
+      },
+      "winged_visual_revision": {
+        "record_id": "AF-CHR-KRAITOR-WINGED-20261129",
+        "owner_approval_date": "2026-11-29",
+        "asset_id": "CHR_KRAIT",
+        "display_name": "K.R.A.I.T.O.R",
+        "role": "tank",
+        "approval_scope": "OWNER_APPROVED_WINGED_VISUAL_REFERENCE",
+        "source": {
+          "upload": "42158.jpg",
+          "format": "WEBP",
+          "width": 1384,
+          "height": 1536,
+          "bytes": 252812,
+          "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+          "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+          "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+        },
+        "design_anchors": [
+          "Articulated black and silver graphite dragon armour with crimson plates",
+          "Swept horned helmet and cyan Y-shaped visor",
+          "Paired dragon-head shoulders, luminous cyan chest and joint cores",
+          "Large mechanically segmented wings with alternating cyan and crimson energy blades",
+          "Clawed gauntlets, cyan forearm jets and torn crimson cape"
+        ],
+        "previous_sources_preserved": true,
+        "base_or_ascension_stage": "UNSPECIFIED_PENDING_OWNER_STAGE_DECISION",
+        "raw_mesh_verified": false,
+        "rig_verified": false,
+        "gameplay_verified": false
       }
     },
     "CHR_Korvex": {
@@ -325,5 +356,36 @@
       "historical_kit_path": "docs/characters/BRYSKAR_OWNER_SELECTED_KIT.md",
       "scope": "Owner approved K.R.A.I.T visual design and replacement identity; complete inherited gameplay kit and ascension rules require separate confirmation."
     }
+  },
+  "kraitor_winged_visual_revision": {
+    "record_id": "AF-CHR-KRAITOR-WINGED-20261129",
+    "owner_approval_date": "2026-11-29",
+    "asset_id": "CHR_KRAIT",
+    "display_name": "K.R.A.I.T.O.R",
+    "role": "tank",
+    "approval_scope": "OWNER_APPROVED_WINGED_VISUAL_REFERENCE",
+    "source": {
+      "upload": "42158.jpg",
+      "format": "WEBP",
+      "width": 1384,
+      "height": 1536,
+      "bytes": 252812,
+      "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+      "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+      "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+    },
+    "design_anchors": [
+      "Articulated black and silver graphite dragon armour with crimson plates",
+      "Swept horned helmet and cyan Y-shaped visor",
+      "Paired dragon-head shoulders, luminous cyan chest and joint cores",
+      "Large mechanically segmented wings with alternating cyan and crimson energy blades",
+      "Clawed gauntlets, cyan forearm jets and torn crimson cape"
+    ],
+    "previous_sources_preserved": true,
+    "base_or_ascension_stage": "UNSPECIFIED_PENDING_OWNER_STAGE_DECISION",
+    "raw_mesh_verified": false,
+    "rig_verified": false,
+    "gameplay_verified": false
   }
 }

@@ -23,3 +23,8 @@ One K.R.A.I.T.O.R at official whiteboard slot 5. No active Korvex or duplicate o
 ## Evidence boundary
 
 The five original screenshots were inspected and hashed. They show a textured external model viewer, not an exported mesh or native gameplay. Binary transfer to GitHub is pending; no GLB, rig, animation, source-archive or runtime gate promoted. The old pinned concept source, prior approvals and existing gameplay fields are preserved. The new name and current appearance are authoritative for new presentation; future production must compare the real source geometry against these exact images. No merge, deployment or spending. Rollback by reverting the review commit.
+
+
+## Later owner-approved amendments
+
+The current official ten-tank roster in PR #40 supersedes the old whiteboard slot numbers and reserve instructions above: K.R.A.I.T.O.R occupies slot 3 in the displayed roster, Jesterlock is official, Vellaris is Damage, and Korvex is excluded. The new [winged V3 visual reference](KRAITOR_WINGED_CANON_V3.md) is explicitly owner-approved and archived. Preserve V2 model views and V1 artwork. No base/ascension stage, new ability or actual 3D mesh is inferred.

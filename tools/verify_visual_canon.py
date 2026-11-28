@@ -187,6 +187,38 @@ KRAIT_VISUAL_CONTRACT = {
     "approval_scope": "Exact owner-selected visual screenshot and replacement identity only; full gameplay kit/ascension mechanics pending."
 }
 # Current owner name/appearance revision; historical concept and replacement pins stay intact.
+KRAITOR_WINGED_REVISION = {
+    "record_id": "AF-CHR-KRAITOR-WINGED-20261129",
+    "owner_approval_date": "2026-11-29",
+    "asset_id": "CHR_KRAIT",
+    "display_name": "K.R.A.I.T.O.R",
+    "role": "tank",
+    "approval_scope": "OWNER_APPROVED_WINGED_VISUAL_REFERENCE",
+    "source": {
+        "upload": "42158.jpg",
+        "format": "WEBP",
+        "width": 1384,
+        "height": 1536,
+        "bytes": 252812,
+        "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+        "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+        "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+        "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+    },
+    "design_anchors": [
+        "Articulated black and silver graphite dragon armour with crimson plates",
+        "Swept horned helmet and cyan Y-shaped visor",
+        "Paired dragon-head shoulders, luminous cyan chest and joint cores",
+        "Large mechanically segmented wings with alternating cyan and crimson energy blades",
+        "Clawed gauntlets, cyan forearm jets and torn crimson cape"
+    ],
+    "previous_sources_preserved": True,
+    "base_or_ascension_stage": "UNSPECIFIED_PENDING_OWNER_STAGE_DECISION",
+    "raw_mesh_verified": False,
+    "rig_verified": False,
+    "gameplay_verified": False
+}
+
 KRAITOR_IDENTITY_REVISION = {
     "record_id": "AF-CHR-KRAITOR-IDENTITY-20261129",
     "display_name": "K.R.A.I.T.O.R",
@@ -529,6 +561,16 @@ def check(root=ROOT):
             if source.get("media_type") != "image/png" or source.get("uploaded_filename") != "AETHERFALL_Korvex_The_Hollow_Titan_Review.png":
                 errors.append("Korvex original source provenance drift")
         if identifier == "CHR_KRAIT":
+            if (manifest.get("kraitor_winged_visual_revision") != KRAITOR_WINGED_REVISION
+                    or lock.get("winged_visual_revision") != KRAITOR_WINGED_REVISION
+                    or plan.get("winged_visual_revision") != KRAITOR_WINGED_REVISION):
+                errors.append("K.R.A.I.T.O.R winged visual metadata drift")
+            wing_source = KRAITOR_WINGED_REVISION["source"]
+            wing_path = _safe(root, wing_source["repo_path"])
+            if (wing_path is None or not wing_path.is_file() or wing_path.is_symlink()
+                    or len(wing_path.read_bytes()) != wing_source["bytes"]
+                    or hashlib.sha256(wing_path.read_bytes()).hexdigest() != wing_source["sha256"]):
+                errors.append("K.R.A.I.T.O.R winged visual original missing or changed")
             if (lock.get("current_identity_revision") != KRAITOR_IDENTITY_REVISION
                     or plan.get("current_identity_revision") != KRAITOR_IDENTITY_REVISION
                     or plan.get("display_name") != pinned["name"]):
