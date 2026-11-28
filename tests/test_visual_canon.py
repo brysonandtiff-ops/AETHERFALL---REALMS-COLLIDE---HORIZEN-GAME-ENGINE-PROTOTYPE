@@ -101,7 +101,7 @@ class VisualCanonTests(unittest.TestCase):
 
     def test_changed_vellaris_ability_is_rejected(self):
         self.change("docs/characters/plans/CHR_Vellaris_Bloodshield.json",
-                    lambda d: d["design"]["active_abilities"][0].update(name="New random spell"))
+                    lambda d: d["design"]["active_abilities"].append({"slot": "1", "name": "New random spell", "summary": "Not owner approved"}))
         self.rejected("Approved character active kit drift")
 
     def test_dreadhull_reference_is_immutable(self):

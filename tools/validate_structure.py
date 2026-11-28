@@ -251,7 +251,7 @@ def validate_character_plans(root, errors):
             errors.append("Character identity missing: " + identifier)
             identity = {}
         role = asset.get("role", "")
-        expected_class = "tank" if "tank" in role else "support" if "support" in role else None
+        expected_class = "tank" if "tank" in role else "support" if "support" in role else "damage" if "damage" in role else None
         if (identity.get("role_class") not in ("tank", "support", "damage", "enemy", "boss", "npc", "unconfirmed")
                 or (expected_class and identity.get("role_class") != expected_class)):
             errors.append("Character role class mismatch: " + identifier)

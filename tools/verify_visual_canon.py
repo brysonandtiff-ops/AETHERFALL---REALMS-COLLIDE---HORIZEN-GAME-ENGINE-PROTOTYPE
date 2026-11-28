@@ -23,10 +23,10 @@ PINNED = {
         "path": "art/concepts/characters/CHR_Vellaris_Bloodshield/Vellaris_Bloodshield_concept_v1.webp",
         "sha256": "4d100d50cf0769da47cbe1b782deeb842d15a11c1c46a08f8bd5bd090fa34939",
         "format": "WEBP", "width": 1536, "height": 1152, "bytes": 340668,
-        "name": "Vellaris", "title": "The Bloodshield", "role": "tank",
-        "focus": "bloodshield",
-        "actives": ["Blood Barrier", "Crimson Riposte", "Sanguine Pact", "Hemorrhage Veil"],
-        "passive": "Royal Ichor",
+        "name": "Vellaris", "title": "The Bloodshield", "role": "damage",
+        "focus": "blood manipulation",
+        "actives": [],
+        "passive": None,
         "traits": ("vampiric", "hair", "red eyes", "pauldrons", "cape", "gold", "bloodshield"),
     },
     "CHR_ThornDell": {
@@ -327,6 +327,8 @@ def check(root=ROOT):
                 or pi.get("role_class") != pinned["role"]
                 or pinned["focus"].casefold() not in str(design.get("signature_prop", "")).casefold()):
             errors.append("Approved character design/prop changed in plan: " + identifier)
+        if identifier == "CHR_Vellaris_Bloodshield" and (design.get("kit_status") != "pending" or design.get("active_abilities") != [] or design.get("passive") is not None):
+            errors.append("Approved character active kit drift: " + identifier + " (damage kit pending owner review)")
         if pinned["actives"] and [a.get("name") for a in design.get("active_abilities", []) if isinstance(a, dict)] != pinned["actives"]:
             errors.append("Approved character active kit drift: " + identifier)
         if pinned["passive"] is not None and (not isinstance(design.get("passive"), dict)

@@ -45,15 +45,10 @@
       "identity": {
         "display_name": "Vellaris",
         "epithet": "The Bloodshield",
-        "role_class": "tank",
-        "signature_focus": "regal gold and crimson bloodshield",
-        "active_ability_names": [
-          "Blood Barrier",
-          "Crimson Riposte",
-          "Sanguine Pact",
-          "Hemorrhage Veil"
-        ],
-        "passive_ability_name": "Royal Ichor"
+        "role_class": "damage",
+        "signature_focus": "Offensive blood manipulation; final offensive focus and kit pending owner approval.",
+        "active_ability_names": [],
+        "passive_ability_name": null
       },
       "visual_lock": [
         "Same distinct regal vampiric-elven female face, pointed ears and red eyes",
@@ -67,9 +62,16 @@
         "Generic male knight, hood, face or hairstyle replacement",
         "Removal of bloodshield, crimson spikes, crimson cape or regal motif",
         "Red-black-purple-gold palette arbitrarily swapped",
-        "Named ability kit or frontline tank/protection/sustain identity changed",
+        "Do not restore the historic tank role or tank kit. The current owner-approved role is Damage with offensive blood manipulation; the new kit and any design changes require separate owner approval.",
         "Replacement reference or generated variation silently approved"
-      ]
+      ],
+      "current_owner_role_revision": {
+        "record_id": "AF-VELLARIS-DAMAGE-20261129",
+        "role_class": "damage",
+        "owner_approved_direction": "Bends blood to hurt enemies; blood-bending inspired gameplay with original execution. Detailed kit and any redesign pending owner approval.",
+        "historical_role_record": "docs/characters/history/VELLARIS_TANK_DESIGN_V1.json",
+        "original_art_unchanged": true
+      }
     },
     "CHR_ThornDell": {
       "approval": "owner_approved_aetherfall_concept",
@@ -170,5 +172,43 @@
     "new_id": "CHR_Corvex",
     "existing_id": "CHR_Korvex",
     "state": "requires_explicit_owner_identity_resolution"
+  },
+  "tank_roster_lock": {
+    "record_id": "AF-TANK-CANON-002",
+    "owner_authorization_required": true,
+    "count": 10,
+    "roster_path": "docs/characters/OFFICIAL_TANK_ROSTER.json",
+    "source_path": "evidence/roster/2026-11-29/originals/42142.webp",
+    "source_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+    "active_ids": [
+      "CHR_ThornDell",
+      "CHR_Dreadhull",
+      "CHR_KRAIT",
+      "CHR_Nyxara",
+      "CHR_ZulKari",
+      "CHR_Murkfin",
+      "CHR_Kumbralo",
+      "CHR_Mawbriar",
+      "CHR_Tidebreaker",
+      "CHR_Jesterlock"
+    ],
+    "display_names": [
+      "ThornDell",
+      "Dreadhull",
+      "K.R.A.I.T.O.R",
+      "Nyxara",
+      "Zul’Kari",
+      "Murkfin",
+      "Kumbralo",
+      "MAWBROOD",
+      "Tidebreaker",
+      "Jesterlock"
+    ],
+    "role_overrides": {
+      "Vellaris": "damage",
+      "Maximus": "support",
+      "Korvex": "excluded"
+    },
+    "visual_scope": "EXACT_POSTER_AND_MEMBERSHIP_NOT_NATIVE_PROOF"
   }
 }
