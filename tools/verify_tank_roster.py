@@ -143,6 +143,38 @@ def check(root=ROOT):
             errors.append("Exact owner poster bytes do not match")
     except (OSError, ValueError):
         errors.append("Original owner poster missing or unsafe")
+    # Keep the active roster and other canonical documents in agreement.
+    def load(rel):
+        try:
+            path = root / rel
+            if path.is_symlink() or not path.resolve().is_relative_to(root):
+                raise ValueError("unsafe path")
+            value = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(value, dict):
+                raise ValueError("not an object")
+            return value
+        except (OSError, ValueError, UnicodeError):
+            errors.append("Missing, unsafe or malformed canon document: " + rel)
+            return {}
+    c = load("docs/characters/CANON_LOCKS.json")
+    a = load("art/asset_registry.json")
+    p = load("docs/characters/plans/CHR_Vellaris_Bloodshield.json")
+    lc = c.get("tank_roster_lock") or {}
+    ids = [x[1] for x in EXPECTED]
+    if lc.get("record_id") != LOCK_ID or lc.get("active_ids") != ids or lc.get("display_names") != names or lc.get("count") != 10 or lc.get("source_sha256") != SHA or lc.get("source_path") != SOURCE or lc.get("roster_path") != ROSTER or lc.get("owner_authorization_required") is not True or lc.get("role_overrides") != ROLES:
+        errors.append("Canonical lock disagrees with exact roster")
+    assets = a.get("assets", [])
+    if not isinstance(assets, list):
+        assets = []
+        errors.append("Invalid asset registry")
+    for asset in assets:
+        if isinstance(asset, dict) and asset.get("type") == "character" and asset.get("active_tank_roster") is not (asset.get("id") in ids):
+            errors.append("Asset registry membership drift: " + str(asset.get("id")))
+    v = next((x for x in assets if isinstance(x, dict) and x.get("id") == "CHR_Vellaris_Bloodshield"), {})
+    vd = p.get("design") or {}
+    vi = (c.get("locked_characters") or {}).get("CHR_Vellaris_Bloodshield", {}).get("identity", {})
+    if v.get("role") != "hero_damage_blood_manipulation" or p.get("registry_role") != v.get("role") or (p.get("identity") or {}).get("role_class") != "damage" or vi.get("role_class") != "damage" or vd.get("kit_status") != "pending" or vd.get("active_abilities") != [] or vd.get("passive") is not None or vi.get("active_ability_names") != [] or vi.get("passive_ability_name") is not None:
+        errors.append("Vellaris current DPS role or unapproved kit drift")
     return errors
 
 if __name__ == "__main__":

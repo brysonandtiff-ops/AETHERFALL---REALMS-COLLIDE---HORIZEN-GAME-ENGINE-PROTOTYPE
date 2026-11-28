@@ -15,14 +15,14 @@ class TestOfficialTankRoster(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        for rel in (guard.ROSTER, guard.SOURCE):
+        for rel in (guard.ROSTER, guard.SOURCE, 'docs/characters/CANON_LOCKS.json', 'art/asset_registry.json', 'docs/characters/plans/CHR_Vellaris_Bloodshield.json'):
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dst)
     def tearDown(self):
         self.tmp.cleanup()
-    def mutate(self, fn):
-        f = self.root / guard.ROSTER
+    def mutate(self, fn, path=guard.ROSTER):
+        f = self.root / path
         d = json.loads(f.read_text(encoding="utf-8"))
         fn(d)
         f.write_text(json.dumps(d), encoding="utf-8")
@@ -72,6 +72,19 @@ class TestOfficialTankRoster(unittest.TestCase):
     def test_metadata_tampering(self):
         self.mutate(lambda d: d["source"].update(sha256="0"*64))
         self.reject("poster metadata drift")
+
+    def test_other_canon_drift(self):
+        self.mutate(lambda d: d["tank_roster_lock"].update(count=11), "docs/characters/CANON_LOCKS.json")
+        self.reject("Canonical lock disagrees")
+    def test_registry_drift(self):
+        self.mutate(lambda d: next(x for x in d["assets"] if x["id"]=="CHR_Korvex").update(active_tank_roster=True), "art/asset_registry.json")
+        self.reject("Asset registry membership drift")
+    def test_vellaris_current_role_drift(self):
+        self.mutate(lambda d: d["identity"].update(role_class="tank"), "docs/characters/plans/CHR_Vellaris_Bloodshield.json")
+        self.reject("Vellaris current DPS role")
+    def test_vellaris_unapproved_kit(self):
+        self.mutate(lambda d: d["design"]["active_abilities"].append({"name":"Unapproved attack"}), "docs/characters/plans/CHR_Vellaris_Bloodshield.json")
+        self.reject("unapproved kit drift")
 
 if __name__ == "__main__":
     unittest.main()

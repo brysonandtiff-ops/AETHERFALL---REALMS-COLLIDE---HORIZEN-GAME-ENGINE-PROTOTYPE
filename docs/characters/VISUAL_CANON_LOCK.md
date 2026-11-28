@@ -7,7 +7,7 @@
 1. For ANY owner-approved character, obtain and inspect its exact original approved source image. If the actual image cannot be supplied to the artist or generation run, STOP claiming canon-faithful output. Never attempt to reconstruct an approved face, hair, outfit, armor or weapon from memory alone.
 2. Never re-encode, crop, overwrite or rename approved master art. File extensions must match actual signatures. Preserve all originals and hash against the pinned SHA-256. Changes must create a NEW version and must obtain explicit owner signoff.
 3. Reuse the Vellaris **infographic layout and branding**, not her actual bloodshield character design. The board uses 4:3 master grid, AETHERFALL top bar, gothic violet-black background with luminous magenta/lavender frames, large portrait left, front/side/back/three-quarter views top middle, silhouettes top right, faces and materials middle, role/unique weapon/gameplay below, icon-labelled ability strip at bottom, and clear CONCEPT ART / NOT FINAL IN-GAME MODEL footer. Improved companion panels require owner approval; never drop key information.
-4. Character models must retain face, costume, silhouette, colours, props and identity across all four views. A blockout can simplify topology but MUST retain all signature proportions, shapes and focus. No generic shield on every tank: Vellaris uses her bloodshield; ThornDell uniquely uses the Root Bulwark.
+4. Character models must retain face, costume, silhouette, colours, props and identity across all four views. A blockout can simplify topology but MUST retain all signature proportions, shapes and focus. No generic shield on every tank: Vellaris's historical tank concept used her bloodshield; the current Damage kit is pending review. ThornDell uniquely uses the Root Bulwark.
 5. Generated output is PROPOSAL_PENDING_OWNER_REVIEW, not automatically approved art. Save variants separately; never replace a locked master or call a procedural GLB render a Blender/Godot screenshot.
 6. Identify conflicts between other branches before choosing a design. ThornDell ID does not rename to Thorndell; Corvex versus Korvex is unresolved; Razor/Raven weapons in PR #4 conflict with later asset-audit descriptions. Do not silently select one version.
 
@@ -38,3 +38,7 @@ Any FAIL or missing/not-tested critical identity/prop/kit evidence blocks canoni
 ## Evidence state
 
 Concept references approved; original binaries remain external to GitHub. No native Blender character render, in-game Godot visual or real device verification has been established. Plans and CI cannot turn an unverified candidate into a completed model.
+
+## Current owner authority — AF-TANK-CANON-002
+
+The [official tank roster V2](OFFICIAL_TANK_ROSTER.md), [machine lock](OFFICIAL_TANK_ROSTER.json) and archived exact 42142.webp supersede all earlier membership lists. Ten tanks only; Jesterlock is official, Vellaris is [Damage (blood manipulation)](VELLARIS_CURRENT_DAMAGE_ROLE.md), Korvex excluded, Maximus Support. No additions, removals, names, role or appearance changes without explicit owner authorisation. Preserve old master art, kit history and stable IDs. Vellaris's earlier sheet remains a layout/visual reference, not an active tank kit. Run `python3 tools/verify_tank_roster.py` and the existing source tests. Native model and gameplay evidence gates remain separate.
