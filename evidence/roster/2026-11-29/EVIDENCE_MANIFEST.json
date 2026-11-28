@@ -381,6 +381,28 @@
       "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
       "repo_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
       "git_blob_sha1": "153a9bc5f87eb5664831fba5ec82207cf37ad07d"
+    },
+    {
+      "hero": "ThornDell",
+      "filename": "42169.jpg",
+      "repo_path": "evidence/characters/CHR_ThornDell/originals/42169.webp",
+      "bytes": 109474,
+      "sha256": "a4cb56abbea6ca3cef4175ef6a1a3e8f92e0bc43d2cc4f1ed2580da6d71179c0",
+      "git_blob_sha1": "12f0582341fc9f5b96ec33bb63a1c7acbb8bdc15",
+      "scope": "Textured external model-viewer screenshot",
+      "media_type": "image/webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+    },
+    {
+      "hero": "ThornDell",
+      "filename": "42171.jpg",
+      "repo_path": "evidence/characters/CHR_ThornDell/originals/42171.webp",
+      "bytes": 40338,
+      "sha256": "2382a0844fbec06464a38febc1eafbbc6d520fea682ff5eb20daa739610e6f35",
+      "git_blob_sha1": "5e93f1bb1dd8b47e86ef82c6babd8b55699d5dcf",
+      "scope": "Export-format menu only; not proof of completed export",
+      "media_type": "image/webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
     }
   ],
   "missing_raw_mesh_or_current_source": [
@@ -393,7 +415,7 @@
     "Zul’Kari",
     "Tidebreaker"
   ],
-  "note": "Original roster poster, latest handwritten roster and K.R.A.I.T.O.R winged image archived directly; 29 earlier reference images archived byte-for-byte across six ZIPs. ThornDell candidate GLB separately archived and statically inspected, no rig or animations. MP4s and other original detailed source meshes remain pending Git transfer. No game-ready inference.",
+  "note": "Original roster poster, latest handwritten roster and K.R.A.I.T.O.R winged image archived directly; 29 earlier reference images archived byte-for-byte across six ZIPs. ThornDell candidate GLB separately archived and statically inspected, no rig or animations. MP4s and other original detailed source meshes remain pending Git transfer. No game-ready inference. New read-only phone audit identifies nine high-poly tank candidates; actual high-poly bytes remain on phone. Two new ThornDell screenshots archived directly.",
   "current_canonical_roster": {
     "record_id": "AF-TANK-CANON-003",
     "source": {
@@ -517,5 +539,6 @@
         "CHR_Thorndell_Venomroot.glb": "CHR_Thorndell_Venomroot.glb"
       }
     }
-  ]
+  ],
+  "phone_export_audit_path": "evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json"
 }

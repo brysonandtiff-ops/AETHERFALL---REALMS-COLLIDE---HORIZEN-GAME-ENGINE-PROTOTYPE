@@ -146,6 +146,25 @@
         "raw_mesh_verified": false,
         "rig_verified": false,
         "gameplay_verified": false
+      },
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_KRAIT",
+        "export_id": "49c0e1",
+        "filename": "Dark metallic mechanical mech armor with glowing neon cyan and vibrant electric blue energy lines, visor, and chest core, crimson accent plates_Meshy_AI_2026-11-28_49c0e1.glb",
+        "bytes": 141640460,
+        "triangles": 3311954,
+        "match": "NAMED_ARMOUR_CANDIDATE",
+        "notes": "New winged V3 export not identified.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
       }
     },
     {
@@ -170,7 +189,9 @@
       "combat": "Venom/root disruption; unique thorn-wrapped Root Bulwark; deny routes with poison and roots. Exact ability kit pending.",
       "kit_status": "PENDING_NAMED_KIT",
       "references": [
-        "CHR_Thorndell_Venomroot.glb"
+        "CHR_Thorndell_Venomroot.glb",
+        "42169.jpg",
+        "42171.jpg"
       ],
       "sources": [
         "docs/characters/plans/CHR_ThornDell.json",
@@ -199,8 +220,47 @@
           "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_ThornDell_GLB_candidate.zip",
           "archive_member": "CHR_Thorndell_Venomroot.glb"
+        },
+        {
+          "filename": "42169.jpg",
+          "repo_path": "evidence/characters/CHR_ThornDell/originals/42169.webp",
+          "bytes": 109474,
+          "sha256": "a4cb56abbea6ca3cef4175ef6a1a3e8f92e0bc43d2cc4f1ed2580da6d71179c0",
+          "git_blob_sha1": "12f0582341fc9f5b96ec33bb63a1c7acbb8bdc15",
+          "scope": "Textured external model-viewer screenshot",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+          "archive_member": null
+        },
+        {
+          "filename": "42171.jpg",
+          "repo_path": "evidence/characters/CHR_ThornDell/originals/42171.webp",
+          "bytes": 40338,
+          "sha256": "2382a0844fbec06464a38febc1eafbbc6d520fea682ff5eb20daa739610e6f35",
+          "git_blob_sha1": "5e93f1bb1dd8b47e86ef82c6babd8b55699d5dcf",
+          "scope": "Export-format menu only; not proof of completed export",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+          "archive_member": null
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_ThornDell",
+        "export_id": "19a785",
+        "filename": "export_Meshy_AI_2026-11-26_19a785.glb",
+        "bytes": 176165288,
+        "triangles": 4282582,
+        "match": "PRIOR_SAMPLED_VISUAL_AUDIT_MATCH",
+        "notes": "Antlered forest titan in /sdcard/Download/AETHERFALL_Meshy_audit_20261127/samples_0.jpg; full comparison with 42169.webp pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 3,
@@ -247,7 +307,26 @@
           "repo_path": null,
           "archive_member": null
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Nyxara",
+        "export_id": "8d983b",
+        "filename": "export_Meshy_AI_2026-11-28_8d983b.glb",
+        "bytes": 244126324,
+        "triangles": 6852636,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 4,
@@ -331,7 +410,26 @@
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
           "archive_member": "originals/Dreadhull/41526.webp"
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Dreadhull",
+        "export_id": "1515ec",
+        "filename": "weathered shipwreck wood, bone-brine armor plates, oxidized bronze, rusted chains, glowing cyan bioluminescent lantern core, tattered purple sails, realistic PBR materia_Meshy_AI_2026-11-27_1515ec.glb",
+        "bytes": 285530124,
+        "triangles": 7648332,
+        "match": "EXACT_COUNT_AND_NAMED_SOURCE_MATCH",
+        "notes": "Prior sampled visual audit also identifies shipwreck armour.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 5,
@@ -380,7 +478,26 @@
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
           "archive_member": "originals/Murkfin/42005.webp"
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Murkfin",
+        "export_id": "b746f4",
+        "filename": "export_Meshy_AI_2026-11-28_b746f4.glb",
+        "bytes": 78315372,
+        "triangles": 1187248,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 6,
@@ -438,7 +555,26 @@
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
           "archive_member": "originals/Tidebreaker/42029.webp"
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Tidebreaker",
+        "export_id": "a56667",
+        "filename": "export_Meshy_AI_2026-11-28_a56667.glb",
+        "bytes": 286342772,
+        "triangles": 7710126,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 7,
@@ -495,7 +631,26 @@
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
           "archive_member": "originals/MAWBROOD/42046.webp"
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Mawbriar",
+        "export_id": "16f9df",
+        "filename": "export_Meshy_AI_2026-11-28_16f9df.glb",
+        "bytes": 286383632,
+        "triangles": 7695408,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "MAWBROOD retains prior routing ID.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 8,
@@ -545,7 +700,26 @@
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
           "archive_member": "originals/Kumbralo/41998.webp"
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Kumbralo",
+        "export_id": null,
+        "filename": null,
+        "bytes": null,
+        "triangles": null,
+        "match": "EXACT_HIGH_POLY_EXPORT_NOT_LOCATED",
+        "notes": "Meshy screenshot reports 7,783,008 triangles; no exact count in inspected directory. Do not guess.",
+        "glb_header_valid": null,
+        "meshes": null,
+        "materials": null,
+        "images": null,
+        "skins": null,
+        "animations": null,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 9,
@@ -602,7 +776,26 @@
           "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_06.zip",
           "archive_member": "originals/Jesterlock/41993.webp"
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Jesterlock",
+        "export_id": "42ac70",
+        "filename": "export_Meshy_AI_2026-11-28_42ac70.glb",
+        "bytes": 178769864,
+        "triangles": 4415920,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     },
     {
       "slot": 10,
@@ -669,7 +862,27 @@
           "repo_path": null,
           "archive_member": null
         }
-      ]
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_ZulKari",
+        "export_id": "9c32e6",
+        "filename": "export_Meshy_AI_2026-11-28_9c32e6.glb",
+        "bytes": 110682332,
+        "triangles": 2260712,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
     }
-  ]
+  ],
+  "phone_audit_path": "evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json"
 }

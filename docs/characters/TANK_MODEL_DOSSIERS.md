@@ -35,3 +35,23 @@ For ThornDell, the archived GLB candidate contains 26,156 indexed triangles, sum
 - [AF_ThornDell_GLB_candidate.zip](../../evidence/roster/2026-11-29/reference_archives/AF_ThornDell_GLB_candidate.zip) — SHA-256 `6f82222ca783a3a2814a49a72e992e2724242d1b5e2fe3e6b66983afa1e16f28`
 
 Full [evidence manifest](../../evidence/roster/2026-11-29/EVIDENCE_MANIFEST.json) and [machine dossiers](TANK_MODEL_DOSSIERS.json). Viewer videos for Nyxara and Zul’Kari are indexed but not archived in Git. Missing source masters, actual rig, full kit approvals and native tests remain separate gates.
+
+
+## Current phone Meshy export discovery (29 November 2026)
+
+Read-only scan of `/sdcard/Meshy art`: 111 files, 28 export groups, 27,020,772,837 bytes; 28 GLB, 28 Blend, 27 FBX, 27 OBJ and one 3MF. Nine high-poly candidates identified; seven exact triangle-count matches to screenshot receipts, not final visual matches. These are header/accessor-level observations, not native geometry or gameplay certification. All nine matching/candidate GLBs have zero skins and zero animations. No high-poly files transferred or changed.
+
+| Tank | Export ID | Observed triangles | Match |
+|---|---|---:|---|
+| K.R.A.I.T.O.R | 49c0e1 | 3,311,954 | NAMED_ARMOUR_CANDIDATE |
+| ThornDell | 19a785 | 4,282,582 | PRIOR_SAMPLED_VISUAL_AUDIT_MATCH |
+| Nyxara | 8d983b | 6,852,636 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
+| Dreadhull | 1515ec | 7,648,332 | EXACT_COUNT_AND_NAMED_SOURCE_MATCH |
+| Murkfin | b746f4 | 1,187,248 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
+| Tidebreaker | a56667 | 7,710,126 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
+| MAWBROOD | 16f9df | 7,695,408 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
+| Kumbralo | Not located | Unknown | EXACT_HIGH_POLY_EXPORT_NOT_LOCATED |
+| Jesterlock | 42ac70 | 4,415,920 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
+| Zul’Kari | 9c32e6 | 2,260,712 | EXACT_REPORTED_TRIANGLE_COUNT_MATCH |
+
+[Complete phone audit](../../evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json). New ThornDell original viewer and format-menu screenshots are archived in his character evidence directory. Existing 26,156-triangle candidate remains separate from the 4,282,582-triangle phone candidate. Earlier evidence status remains historical. Do not infer winged K.R.A.I.T.O.R source, Kumbralo file identity, rig or gameplay readiness.
