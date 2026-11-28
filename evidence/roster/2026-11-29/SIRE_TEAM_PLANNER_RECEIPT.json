@@ -1,0 +1,1215 @@
+{
+  "sire_checkout": "e56ae0abb60217440b590a2b8d67f8a9a3766621",
+  "planner_source_changes": "",
+  "project_source": "d1d9059afd8994c6a68edc363908ad01c16230d6",
+  "stage_plan": {
+    "schema": "sire.law108.stage-specialist-plan/v1",
+    "project_id": "aetherfall",
+    "source_sha": "d1d9059afd8994c6a68edc363908ad01c16230d6",
+    "target_engine": "godot4",
+    "stages": [
+      [
+        {
+          "stage_number": 1,
+          "stage_key": "concept_art",
+          "stage_title": "Concept Art",
+          "agent_id": "law108.concept_art.art_director",
+          "duty": "Visual identity and art bible",
+          "candidate_adapter": "sire.sire.content_foundry",
+          "depends_on": [],
+          "required_evidence": [
+            "concept_art",
+            "art_direction"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 1,
+          "stage_key": "concept_art",
+          "stage_title": "Concept Art",
+          "agent_id": "law108.concept_art.character_concept",
+          "duty": "Anatomy, silhouettes, costume and expression",
+          "candidate_adapter": "sire.sire.content_foundry",
+          "depends_on": [],
+          "required_evidence": [
+            "concept_art",
+            "art_direction"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 1,
+          "stage_key": "concept_art",
+          "stage_title": "Concept Art",
+          "agent_id": "law108.concept_art.environment_concept",
+          "duty": "Biomes, landmarks, palette and mood",
+          "candidate_adapter": "sire.sire.content_foundry",
+          "depends_on": [],
+          "required_evidence": [
+            "concept_art",
+            "art_direction"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 1,
+          "stage_key": "concept_art",
+          "stage_title": "Concept Art",
+          "agent_id": "law108.concept_art.narrative_concept",
+          "duty": "Visual storytelling and player-readable intent",
+          "candidate_adapter": "sire.sire.content_foundry",
+          "depends_on": [],
+          "required_evidence": [
+            "concept_art",
+            "art_direction"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 2,
+          "stage_key": "level_blueprint",
+          "stage_title": "Level Blueprint",
+          "agent_id": "law108.level_blueprint.world_architect",
+          "duty": "World topology, scale and traversal routes",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.concept_art.art_director",
+            "law108.concept_art.character_concept",
+            "law108.concept_art.environment_concept",
+            "law108.concept_art.narrative_concept"
+          ],
+          "required_evidence": [
+            "level_blueprint",
+            "gameplay_routes"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "level_blueprint",
+          "stage_title": "Level Blueprint",
+          "agent_id": "law108.level_blueprint.level_designer",
+          "duty": "Level flow, pacing and greybox specifications",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.concept_art.art_director",
+            "law108.concept_art.character_concept",
+            "law108.concept_art.environment_concept",
+            "law108.concept_art.narrative_concept"
+          ],
+          "required_evidence": [
+            "level_blueprint",
+            "gameplay_routes"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "level_blueprint",
+          "stage_title": "Level Blueprint",
+          "agent_id": "law108.level_blueprint.encounter_designer",
+          "duty": "Threat placement, challenge and interaction beats",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.concept_art.art_director",
+            "law108.concept_art.character_concept",
+            "law108.concept_art.environment_concept",
+            "law108.concept_art.narrative_concept"
+          ],
+          "required_evidence": [
+            "level_blueprint",
+            "gameplay_routes"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "level_blueprint",
+          "stage_title": "Level Blueprint",
+          "agent_id": "law108.level_blueprint.mission_designer",
+          "duty": "Quests, goals, difficulty and completion criteria",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.concept_art.art_director",
+            "law108.concept_art.character_concept",
+            "law108.concept_art.environment_concept",
+            "law108.concept_art.narrative_concept"
+          ],
+          "required_evidence": [
+            "level_blueprint",
+            "gameplay_routes"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 3,
+          "stage_key": "kernel_rules",
+          "stage_title": "S.I.R.E. Kernel & Rules",
+          "agent_id": "law108.kernel_rules.systems_architect",
+          "duty": "Gameplay contracts and state transitions",
+          "candidate_adapter": "sire.sire.game_studio",
+          "depends_on": [
+            "law108.level_blueprint.world_architect",
+            "law108.level_blueprint.level_designer",
+            "law108.level_blueprint.encounter_designer",
+            "law108.level_blueprint.mission_designer"
+          ],
+          "required_evidence": [
+            "kernel_rules",
+            "scope_constraints"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kernel_rules",
+          "stage_title": "S.I.R.E. Kernel & Rules",
+          "agent_id": "law108.kernel_rules.engine_architect",
+          "duty": "Engine version, platform constraints and dependency locks",
+          "candidate_adapter": "sire.sire.game_studio",
+          "depends_on": [
+            "law108.level_blueprint.world_architect",
+            "law108.level_blueprint.level_designer",
+            "law108.level_blueprint.encounter_designer",
+            "law108.level_blueprint.mission_designer"
+          ],
+          "required_evidence": [
+            "kernel_rules",
+            "scope_constraints"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kernel_rules",
+          "stage_title": "S.I.R.E. Kernel & Rules",
+          "agent_id": "law108.kernel_rules.safety_engineer",
+          "duty": "Command permissions, provenance and threat boundaries",
+          "candidate_adapter": "sire.sire.game_studio",
+          "depends_on": [
+            "law108.level_blueprint.world_architect",
+            "law108.level_blueprint.level_designer",
+            "law108.level_blueprint.encounter_designer",
+            "law108.level_blueprint.mission_designer"
+          ],
+          "required_evidence": [
+            "kernel_rules",
+            "scope_constraints"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kernel_rules",
+          "stage_title": "S.I.R.E. Kernel & Rules",
+          "agent_id": "law108.kernel_rules.performance_planner",
+          "duty": "Target-device frame, memory and quality budgets",
+          "candidate_adapter": "sire.sire.game_studio",
+          "depends_on": [
+            "law108.level_blueprint.world_architect",
+            "law108.level_blueprint.level_designer",
+            "law108.level_blueprint.encounter_designer",
+            "law108.level_blueprint.mission_designer"
+          ],
+          "required_evidence": [
+            "kernel_rules",
+            "scope_constraints"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 4,
+          "stage_key": "modeling",
+          "stage_title": "3D Modelling",
+          "agent_id": "law108.modeling.sculptor",
+          "duty": "Blender sculpt anatomy, volume and primary forms",
+          "candidate_adapter": "sire.sire.character_production",
+          "depends_on": [
+            "law108.kernel_rules.systems_architect",
+            "law108.kernel_rules.engine_architect",
+            "law108.kernel_rules.safety_engineer",
+            "law108.kernel_rules.performance_planner"
+          ],
+          "required_evidence": [
+            "model_manifest",
+            "topology_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "modeling",
+          "stage_title": "3D Modelling",
+          "agent_id": "law108.modeling.retopology_td",
+          "duty": "Production mesh topology, normals and LODs",
+          "candidate_adapter": "sire.sire.character_production",
+          "depends_on": [
+            "law108.kernel_rules.systems_architect",
+            "law108.kernel_rules.engine_architect",
+            "law108.kernel_rules.safety_engineer",
+            "law108.kernel_rules.performance_planner"
+          ],
+          "required_evidence": [
+            "model_manifest",
+            "topology_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "modeling",
+          "stage_title": "3D Modelling",
+          "agent_id": "law108.modeling.procedural_modeler",
+          "duty": "Geometry Nodes, modular components and scale",
+          "candidate_adapter": "sire.sire.character_production",
+          "depends_on": [
+            "law108.kernel_rules.systems_architect",
+            "law108.kernel_rules.engine_architect",
+            "law108.kernel_rules.safety_engineer",
+            "law108.kernel_rules.performance_planner"
+          ],
+          "required_evidence": [
+            "model_manifest",
+            "topology_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "modeling",
+          "stage_title": "3D Modelling",
+          "agent_id": "law108.modeling.turnaround_reviewer",
+          "duty": "Real 0/90/180/270 source-render proof and hashes",
+          "candidate_adapter": "sire.sire.character_production",
+          "depends_on": [
+            "law108.kernel_rules.systems_architect",
+            "law108.kernel_rules.engine_architect",
+            "law108.kernel_rules.safety_engineer",
+            "law108.kernel_rules.performance_planner"
+          ],
+          "required_evidence": [
+            "model_manifest",
+            "topology_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 5,
+          "stage_key": "uv_pbr",
+          "stage_title": "UV & PBR Texturing",
+          "agent_id": "law108.uv_pbr.uv_specialist",
+          "duty": "Unwrap, seams, texel density and atlasing",
+          "candidate_adapter": "sire.forge.assets",
+          "depends_on": [
+            "law108.modeling.sculptor",
+            "law108.modeling.retopology_td",
+            "law108.modeling.procedural_modeler",
+            "law108.modeling.turnaround_reviewer"
+          ],
+          "required_evidence": [
+            "uv_layout",
+            "pbr_maps",
+            "material_validation"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "uv_pbr",
+          "stage_title": "UV & PBR Texturing",
+          "agent_id": "law108.uv_pbr.material_artist",
+          "duty": "Physically based surfaces, roughness and normal response",
+          "candidate_adapter": "sire.forge.assets",
+          "depends_on": [
+            "law108.modeling.sculptor",
+            "law108.modeling.retopology_td",
+            "law108.modeling.procedural_modeler",
+            "law108.modeling.turnaround_reviewer"
+          ],
+          "required_evidence": [
+            "uv_layout",
+            "pbr_maps",
+            "material_validation"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "uv_pbr",
+          "stage_title": "UV & PBR Texturing",
+          "agent_id": "law108.uv_pbr.texture_baker",
+          "duty": "Baked AO, normal, maps and provenance",
+          "candidate_adapter": "sire.forge.assets",
+          "depends_on": [
+            "law108.modeling.sculptor",
+            "law108.modeling.retopology_td",
+            "law108.modeling.procedural_modeler",
+            "law108.modeling.turnaround_reviewer"
+          ],
+          "required_evidence": [
+            "uv_layout",
+            "pbr_maps",
+            "material_validation"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "uv_pbr",
+          "stage_title": "UV & PBR Texturing",
+          "agent_id": "law108.uv_pbr.material_qa",
+          "duty": "Native material import, UV integrity and texture budgets",
+          "candidate_adapter": "sire.forge.assets",
+          "depends_on": [
+            "law108.modeling.sculptor",
+            "law108.modeling.retopology_td",
+            "law108.modeling.procedural_modeler",
+            "law108.modeling.turnaround_reviewer"
+          ],
+          "required_evidence": [
+            "uv_layout",
+            "pbr_maps",
+            "material_validation"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 6,
+          "stage_key": "rig_glb",
+          "stage_title": "Rigging & GLB Seal",
+          "agent_id": "law108.rig_glb.character_rigger",
+          "duty": "Skeleton hierarchy, skin weights and sockets",
+          "candidate_adapter": "sire.sire.animation",
+          "depends_on": [
+            "law108.uv_pbr.uv_specialist",
+            "law108.uv_pbr.material_artist",
+            "law108.uv_pbr.texture_baker",
+            "law108.uv_pbr.material_qa"
+          ],
+          "required_evidence": [
+            "rig_report",
+            "glb_export",
+            "animation_clips"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "rig_glb",
+          "stage_title": "Rigging & GLB Seal",
+          "agent_id": "law108.rig_glb.animation_td",
+          "duty": "Locomotion, states, blend trees and deformation",
+          "candidate_adapter": "sire.sire.animation",
+          "depends_on": [
+            "law108.uv_pbr.uv_specialist",
+            "law108.uv_pbr.material_artist",
+            "law108.uv_pbr.texture_baker",
+            "law108.uv_pbr.material_qa"
+          ],
+          "required_evidence": [
+            "rig_report",
+            "glb_export",
+            "animation_clips"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "rig_glb",
+          "stage_title": "Rigging & GLB Seal",
+          "agent_id": "law108.rig_glb.retargeting_td",
+          "duty": "Morphs, IK and animation retargeting",
+          "candidate_adapter": "sire.sire.animation",
+          "depends_on": [
+            "law108.uv_pbr.uv_specialist",
+            "law108.uv_pbr.material_artist",
+            "law108.uv_pbr.texture_baker",
+            "law108.uv_pbr.material_qa"
+          ],
+          "required_evidence": [
+            "rig_report",
+            "glb_export",
+            "animation_clips"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "rig_glb",
+          "stage_title": "Rigging & GLB Seal",
+          "agent_id": "law108.rig_glb.glb_export_validator",
+          "duty": "Independent GLB parse, animation and import proof",
+          "candidate_adapter": "sire.sire.animation",
+          "depends_on": [
+            "law108.uv_pbr.uv_specialist",
+            "law108.uv_pbr.material_artist",
+            "law108.uv_pbr.texture_baker",
+            "law108.uv_pbr.material_qa"
+          ],
+          "required_evidence": [
+            "rig_report",
+            "glb_export",
+            "animation_clips"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 7,
+          "stage_key": "greybox",
+          "stage_title": "Greybox Blockout",
+          "agent_id": "law108.greybox.world_blockout",
+          "duty": "Player-scale geometry, routes and landmarks",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.rig_glb.character_rigger",
+            "law108.rig_glb.animation_td",
+            "law108.rig_glb.retargeting_td",
+            "law108.rig_glb.glb_export_validator"
+          ],
+          "required_evidence": [
+            "greybox_scene",
+            "navigation_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "greybox",
+          "stage_title": "Greybox Blockout",
+          "agent_id": "law108.greybox.collision_architect",
+          "duty": "Physics shapes, boundaries and traversal",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.rig_glb.character_rigger",
+            "law108.rig_glb.animation_td",
+            "law108.rig_glb.retargeting_td",
+            "law108.rig_glb.glb_export_validator"
+          ],
+          "required_evidence": [
+            "greybox_scene",
+            "navigation_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "greybox",
+          "stage_title": "Greybox Blockout",
+          "agent_id": "law108.greybox.navigation_specialist",
+          "duty": "Navmesh and dynamic obstacle planning",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.rig_glb.character_rigger",
+            "law108.rig_glb.animation_td",
+            "law108.rig_glb.retargeting_td",
+            "law108.rig_glb.glb_export_validator"
+          ],
+          "required_evidence": [
+            "greybox_scene",
+            "navigation_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "greybox",
+          "stage_title": "Greybox Blockout",
+          "agent_id": "law108.greybox.greybox_playtester",
+          "duty": "Route, accessibility and interaction smoke test",
+          "candidate_adapter": "sire.sire.world_studio",
+          "depends_on": [
+            "law108.rig_glb.character_rigger",
+            "law108.rig_glb.animation_td",
+            "law108.rig_glb.retargeting_td",
+            "law108.rig_glb.glb_export_validator"
+          ],
+          "required_evidence": [
+            "greybox_scene",
+            "navigation_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 8,
+          "stage_key": "mechanics",
+          "stage_title": "Mechanics & GDScript",
+          "agent_id": "law108.mechanics.gameplay_programmer",
+          "duty": "Godot GDScript behavior and compilation",
+          "candidate_adapter": "sire.godot.agents.gameplay_tester",
+          "depends_on": [
+            "law108.greybox.world_blockout",
+            "law108.greybox.collision_architect",
+            "law108.greybox.navigation_specialist",
+            "law108.greybox.greybox_playtester"
+          ],
+          "required_evidence": [
+            "gdscript_tests",
+            "runtime_input_proof",
+            "gameplay_state_change"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 8,
+          "stage_key": "mechanics",
+          "stage_title": "Mechanics & GDScript",
+          "agent_id": "law108.mechanics.input_specialist",
+          "duty": "Touch, controller and keyboard bindings",
+          "candidate_adapter": "sire.godot.agents.gameplay_tester",
+          "depends_on": [
+            "law108.greybox.world_blockout",
+            "law108.greybox.collision_architect",
+            "law108.greybox.navigation_specialist",
+            "law108.greybox.greybox_playtester"
+          ],
+          "required_evidence": [
+            "gdscript_tests",
+            "runtime_input_proof",
+            "gameplay_state_change"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 8,
+          "stage_key": "mechanics",
+          "stage_title": "Mechanics & GDScript",
+          "agent_id": "law108.mechanics.ai_behaviour_designer",
+          "duty": "Agents, combat reactions and enemy behaviour",
+          "candidate_adapter": "sire.godot.agents.gameplay_tester",
+          "depends_on": [
+            "law108.greybox.world_blockout",
+            "law108.greybox.collision_architect",
+            "law108.greybox.navigation_specialist",
+            "law108.greybox.greybox_playtester"
+          ],
+          "required_evidence": [
+            "gdscript_tests",
+            "runtime_input_proof",
+            "gameplay_state_change"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 8,
+          "stage_key": "mechanics",
+          "stage_title": "Mechanics & GDScript",
+          "agent_id": "law108.mechanics.gameplay_state_tester",
+          "duty": "Real input, gameplay state change and persistence",
+          "candidate_adapter": "sire.godot.agents.gameplay_tester",
+          "depends_on": [
+            "law108.greybox.world_blockout",
+            "law108.greybox.collision_architect",
+            "law108.greybox.navigation_specialist",
+            "law108.greybox.greybox_playtester"
+          ],
+          "required_evidence": [
+            "gdscript_tests",
+            "runtime_input_proof",
+            "gameplay_state_change"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 9,
+          "stage_key": "integration",
+          "stage_title": "Asset Integration",
+          "agent_id": "law108.integration.scene_integrator",
+          "duty": "Import and scene tree binding",
+          "candidate_adapter": "sire.godot.agents.asset_validator",
+          "depends_on": [
+            "law108.mechanics.gameplay_programmer",
+            "law108.mechanics.input_specialist",
+            "law108.mechanics.ai_behaviour_designer",
+            "law108.mechanics.gameplay_state_tester"
+          ],
+          "required_evidence": [
+            "import_report",
+            "collision_report",
+            "animation_playback"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 9,
+          "stage_key": "integration",
+          "stage_title": "Asset Integration",
+          "agent_id": "law108.integration.rig_animation_integrator",
+          "duty": "Animation clips, sockets, events and blending",
+          "candidate_adapter": "sire.godot.agents.asset_validator",
+          "depends_on": [
+            "law108.mechanics.gameplay_programmer",
+            "law108.mechanics.input_specialist",
+            "law108.mechanics.ai_behaviour_designer",
+            "law108.mechanics.gameplay_state_tester"
+          ],
+          "required_evidence": [
+            "import_report",
+            "collision_report",
+            "animation_playback"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 9,
+          "stage_key": "integration",
+          "stage_title": "Asset Integration",
+          "agent_id": "law108.integration.physics_integrator",
+          "duty": "Collision, transforms, interaction bounds",
+          "candidate_adapter": "sire.godot.agents.asset_validator",
+          "depends_on": [
+            "law108.mechanics.gameplay_programmer",
+            "law108.mechanics.input_specialist",
+            "law108.mechanics.ai_behaviour_designer",
+            "law108.mechanics.gameplay_state_tester"
+          ],
+          "required_evidence": [
+            "import_report",
+            "collision_report",
+            "animation_playback"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 9,
+          "stage_key": "integration",
+          "stage_title": "Asset Integration",
+          "agent_id": "law108.integration.resource_integrity_tester",
+          "duty": "Resource hashes, paths and actual engine reload",
+          "candidate_adapter": "sire.godot.agents.asset_validator",
+          "depends_on": [
+            "law108.mechanics.gameplay_programmer",
+            "law108.mechanics.input_specialist",
+            "law108.mechanics.ai_behaviour_designer",
+            "law108.mechanics.gameplay_state_tester"
+          ],
+          "required_evidence": [
+            "import_report",
+            "collision_report",
+            "animation_playback"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 10,
+          "stage_key": "lighting_vfx",
+          "stage_title": "Lighting & VFX",
+          "agent_id": "law108.lighting_vfx.lighting_director",
+          "duty": "World light, tone and atmosphere",
+          "candidate_adapter": "sire.godot.visual_forge",
+          "depends_on": [
+            "law108.integration.scene_integrator",
+            "law108.integration.rig_animation_integrator",
+            "law108.integration.physics_integrator",
+            "law108.integration.resource_integrity_tester"
+          ],
+          "required_evidence": [
+            "lighting_capture",
+            "vfx_capture",
+            "performance_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 10,
+          "stage_key": "lighting_vfx",
+          "stage_title": "Lighting & VFX",
+          "agent_id": "law108.lighting_vfx.vfx_supervisor",
+          "duty": "Combat, weather, destruction and particle event direction",
+          "candidate_adapter": "sire.godot.visual_forge",
+          "depends_on": [
+            "law108.integration.scene_integrator",
+            "law108.integration.rig_animation_integrator",
+            "law108.integration.physics_integrator",
+            "law108.integration.resource_integrity_tester"
+          ],
+          "required_evidence": [
+            "lighting_capture",
+            "vfx_capture",
+            "performance_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 10,
+          "stage_key": "lighting_vfx",
+          "stage_title": "Lighting & VFX",
+          "agent_id": "law108.lighting_vfx.shader_engineer",
+          "duty": "Shader graphs, compilation and quality fallback",
+          "candidate_adapter": "sire.godot.visual_forge",
+          "depends_on": [
+            "law108.integration.scene_integrator",
+            "law108.integration.rig_animation_integrator",
+            "law108.integration.physics_integrator",
+            "law108.integration.resource_integrity_tester"
+          ],
+          "required_evidence": [
+            "lighting_capture",
+            "vfx_capture",
+            "performance_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 10,
+          "stage_key": "lighting_vfx",
+          "stage_title": "Lighting & VFX",
+          "agent_id": "law108.lighting_vfx.effects_integrator",
+          "duty": "Effect triggers, lifetime and sound synchronisation",
+          "candidate_adapter": "sire.godot.visual_forge",
+          "depends_on": [
+            "law108.integration.scene_integrator",
+            "law108.integration.rig_animation_integrator",
+            "law108.integration.physics_integrator",
+            "law108.integration.resource_integrity_tester"
+          ],
+          "required_evidence": [
+            "lighting_capture",
+            "vfx_capture",
+            "performance_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 10,
+          "stage_key": "lighting_vfx",
+          "stage_title": "Lighting & VFX",
+          "agent_id": "law108.lighting_vfx.vfx_performance_qa",
+          "duty": "Frame time, GPU overdraw and accessibility measurements",
+          "candidate_adapter": "sire.godot.visual_forge",
+          "depends_on": [
+            "law108.integration.scene_integrator",
+            "law108.integration.rig_animation_integrator",
+            "law108.integration.physics_integrator",
+            "law108.integration.resource_integrity_tester"
+          ],
+          "required_evidence": [
+            "lighting_capture",
+            "vfx_capture",
+            "performance_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 11,
+          "stage_key": "hud_telemetry",
+          "stage_title": "HUD & Telemetry Bridge",
+          "agent_id": "law108.hud_telemetry.ux_hud_designer",
+          "duty": "HUD hierarchy, legible prompts and visual feedback",
+          "candidate_adapter": "sire.godot.studio_pack",
+          "depends_on": [
+            "law108.lighting_vfx.lighting_director",
+            "law108.lighting_vfx.vfx_supervisor",
+            "law108.lighting_vfx.shader_engineer",
+            "law108.lighting_vfx.effects_integrator",
+            "law108.lighting_vfx.vfx_performance_qa"
+          ],
+          "required_evidence": [
+            "hud_capture",
+            "telemetry_report",
+            "touch_controller_proof"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 11,
+          "stage_key": "hud_telemetry",
+          "stage_title": "HUD & Telemetry Bridge",
+          "agent_id": "law108.hud_telemetry.telemetry_engineer",
+          "duty": "Real state to UI and S.I.R.E. overlays",
+          "candidate_adapter": "sire.godot.studio_pack",
+          "depends_on": [
+            "law108.lighting_vfx.lighting_director",
+            "law108.lighting_vfx.vfx_supervisor",
+            "law108.lighting_vfx.shader_engineer",
+            "law108.lighting_vfx.effects_integrator",
+            "law108.lighting_vfx.vfx_performance_qa"
+          ],
+          "required_evidence": [
+            "hud_capture",
+            "telemetry_report",
+            "touch_controller_proof"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 11,
+          "stage_key": "hud_telemetry",
+          "stage_title": "HUD & Telemetry Bridge",
+          "agent_id": "law108.hud_telemetry.mobile_controller_qa",
+          "duty": "Touch/gamepad focus, mapping and usability",
+          "candidate_adapter": "sire.godot.studio_pack",
+          "depends_on": [
+            "law108.lighting_vfx.lighting_director",
+            "law108.lighting_vfx.vfx_supervisor",
+            "law108.lighting_vfx.shader_engineer",
+            "law108.lighting_vfx.effects_integrator",
+            "law108.lighting_vfx.vfx_performance_qa"
+          ],
+          "required_evidence": [
+            "hud_capture",
+            "telemetry_report",
+            "touch_controller_proof"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 11,
+          "stage_key": "hud_telemetry",
+          "stage_title": "HUD & Telemetry Bridge",
+          "agent_id": "law108.hud_telemetry.accessibility_reviewer",
+          "duty": "Contrast, reduced motion, scaling and colour-independent cues",
+          "candidate_adapter": "sire.godot.studio_pack",
+          "depends_on": [
+            "law108.lighting_vfx.lighting_director",
+            "law108.lighting_vfx.vfx_supervisor",
+            "law108.lighting_vfx.shader_engineer",
+            "law108.lighting_vfx.effects_integrator",
+            "law108.lighting_vfx.vfx_performance_qa"
+          ],
+          "required_evidence": [
+            "hud_capture",
+            "telemetry_report",
+            "touch_controller_proof"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ],
+      [
+        {
+          "stage_number": 12,
+          "stage_key": "gold_seal",
+          "stage_title": "Gold Release Seal",
+          "agent_id": "law108.gold_seal.playthrough_qa",
+          "duty": "End-to-end real game run and acceptance",
+          "candidate_adapter": "sire.sire.proofstream",
+          "depends_on": [
+            "law108.hud_telemetry.ux_hud_designer",
+            "law108.hud_telemetry.telemetry_engineer",
+            "law108.hud_telemetry.mobile_controller_qa",
+            "law108.hud_telemetry.accessibility_reviewer"
+          ],
+          "required_evidence": [
+            "full_playthrough",
+            "save_reload",
+            "rollback_proof",
+            "independent_review",
+            "release_manifest",
+            "security_proof",
+            "final_perf_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 12,
+          "stage_key": "gold_seal",
+          "stage_title": "Gold Release Seal",
+          "agent_id": "law108.gold_seal.security_qa",
+          "duty": "Authorization, input safety and artifact trust",
+          "candidate_adapter": "sire.sire.proofstream",
+          "depends_on": [
+            "law108.hud_telemetry.ux_hud_designer",
+            "law108.hud_telemetry.telemetry_engineer",
+            "law108.hud_telemetry.mobile_controller_qa",
+            "law108.hud_telemetry.accessibility_reviewer"
+          ],
+          "required_evidence": [
+            "full_playthrough",
+            "save_reload",
+            "rollback_proof",
+            "independent_review",
+            "release_manifest",
+            "security_proof",
+            "final_perf_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 12,
+          "stage_key": "gold_seal",
+          "stage_title": "Gold Release Seal",
+          "agent_id": "law108.gold_seal.recovery_qa",
+          "duty": "Save/load, crash recovery and regression replay",
+          "candidate_adapter": "sire.sire.proofstream",
+          "depends_on": [
+            "law108.hud_telemetry.ux_hud_designer",
+            "law108.hud_telemetry.telemetry_engineer",
+            "law108.hud_telemetry.mobile_controller_qa",
+            "law108.hud_telemetry.accessibility_reviewer"
+          ],
+          "required_evidence": [
+            "full_playthrough",
+            "save_reload",
+            "rollback_proof",
+            "independent_review",
+            "release_manifest",
+            "security_proof",
+            "final_perf_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 12,
+          "stage_key": "gold_seal",
+          "stage_title": "Gold Release Seal",
+          "agent_id": "law108.gold_seal.independent_reviewer",
+          "duty": "Separate evidence review and signed approval",
+          "candidate_adapter": "sire.sire.proofstream",
+          "depends_on": [
+            "law108.hud_telemetry.ux_hud_designer",
+            "law108.hud_telemetry.telemetry_engineer",
+            "law108.hud_telemetry.mobile_controller_qa",
+            "law108.hud_telemetry.accessibility_reviewer"
+          ],
+          "required_evidence": [
+            "full_playthrough",
+            "save_reload",
+            "rollback_proof",
+            "independent_review",
+            "release_manifest",
+            "security_proof",
+            "final_perf_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        },
+        {
+          "stage_number": 12,
+          "stage_key": "gold_seal",
+          "stage_title": "Gold Release Seal",
+          "agent_id": "law108.gold_seal.release_custodian",
+          "duty": "Exact SHA, deployment equality and blocked-state governance",
+          "candidate_adapter": "sire.sire.proofstream",
+          "depends_on": [
+            "law108.hud_telemetry.ux_hud_designer",
+            "law108.hud_telemetry.telemetry_engineer",
+            "law108.hud_telemetry.mobile_controller_qa",
+            "law108.hud_telemetry.accessibility_reviewer"
+          ],
+          "required_evidence": [
+            "full_playthrough",
+            "save_reload",
+            "rollback_proof",
+            "independent_review",
+            "release_manifest",
+            "security_proof",
+            "final_perf_report"
+          ],
+          "status": "NOT_RUN",
+          "execution_authority": "NOT_GRANTED"
+        }
+      ]
+    ],
+    "stage_states": [
+      [
+        "concept_art",
+        "NOT_RUN"
+      ],
+      [
+        "level_blueprint",
+        "NOT_RUN"
+      ],
+      [
+        "kernel_rules",
+        "NOT_RUN"
+      ],
+      [
+        "modeling",
+        "NOT_RUN"
+      ],
+      [
+        "uv_pbr",
+        "NOT_RUN"
+      ],
+      [
+        "rig_glb",
+        "NOT_RUN"
+      ],
+      [
+        "greybox",
+        "NOT_RUN"
+      ],
+      [
+        "mechanics",
+        "NOT_RUN"
+      ],
+      [
+        "integration",
+        "NOT_RUN"
+      ],
+      [
+        "lighting_vfx",
+        "NOT_RUN"
+      ],
+      [
+        "hud_telemetry",
+        "NOT_RUN"
+      ],
+      [
+        "gold_seal",
+        "NOT_RUN"
+      ]
+    ],
+    "workflow_status": "PLANNED",
+    "workers_connected": false,
+    "runtime_proof": "NOT_RUN",
+    "independent_review": "NOT_PERFORMED",
+    "release_status": "BLOCKED",
+    "production_mutated": false
+  },
+  "kumbralo_asset_plan": {
+    "schema": "sire.game-creation-plan/v1",
+    "asset_id": "kumbralo",
+    "kind": "creature",
+    "source_sha": "d1d9059afd8994c6a68edc363908ad01c16230d6",
+    "target_engine": "godot4",
+    "steps": [
+      {
+        "role_id": "creature.biology",
+        "depends_on": [],
+        "proof_gate": "source artifacts, fresh import, real runtime and independent review",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.sculpt",
+        "depends_on": [
+          "creature.biology"
+        ],
+        "proof_gate": "source mesh plus topology, provenance and visual review",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.retopo",
+        "depends_on": [
+          "creature.sculpt"
+        ],
+        "proof_gate": "verified topology and LOD triangle budgets",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.rig",
+        "depends_on": [
+          "creature.retopo"
+        ],
+        "proof_gate": "joint names, weights, deformation and socket tests",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.animation",
+        "depends_on": [
+          "creature.rig"
+        ],
+        "proof_gate": "clip, blend and in-engine playback",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.effects",
+        "depends_on": [
+          "creature.animation"
+        ],
+        "proof_gate": "source artifacts, fresh import, real runtime and independent review",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.import",
+        "depends_on": [
+          "creature.effects"
+        ],
+        "proof_gate": "fresh game-engine scene import",
+        "status": "NOT_RUN"
+      },
+      {
+        "role_id": "creature.playtest",
+        "depends_on": [
+          "creature.import"
+        ],
+        "proof_gate": "real input, state change, restart and evidence",
+        "status": "NOT_RUN"
+      }
+    ],
+    "status": "PLANNED",
+    "mandatory_law": "LAW-108",
+    "required_game_pipeline": [
+      "concept_art",
+      "level_blueprint",
+      "kernel_rules",
+      "modeling",
+      "uv_pbr",
+      "rig_glb",
+      "greybox",
+      "mechanics",
+      "integration",
+      "lighting_vfx",
+      "hud_telemetry",
+      "gold_seal"
+    ],
+    "pipeline_state": "NOT_VERIFIED"
+  }
+}
