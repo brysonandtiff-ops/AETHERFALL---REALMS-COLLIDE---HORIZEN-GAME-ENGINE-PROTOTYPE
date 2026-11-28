@@ -1,0 +1,3 @@
+# AF-TANK-CANON-003 — owner whiteboard revision
+
+Owner instructed “Lock in repo docs and all chqr info about tank models and info”. Exact unchanged ten identities, reordered per new whiteboard. Original photo image-1795895585521.jpg is WebP, 73076 bytes, SHA-256 b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132. Existing spellings/IDs and prior approved poster and winged V3 reference preserved. All six reference ZIPs and ThornDell candidate GLB ZIP transferred with matching Git fingerprints. No new model/kit/rig/gameplay approval inferred. Work order accepted at repository review-branch stage only; no merge or deployment.

@@ -15,7 +15,7 @@ class TestOfficialTankRoster(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        for rel in (guard.ROSTER, guard.SOURCE, 'evidence/characters/CHR_KRAIT/originals/42158.webp', 'docs/characters/CANON_LOCKS.json', 'art/asset_registry.json', 'docs/characters/plans/CHR_Vellaris_Bloodshield.json'):
+        for rel in (guard.ROSTER, guard.SOURCE, guard.ORDER_SOURCE, guard.DOSSIER, *(x[0] for x in guard.ARCHIVE_PINS), 'evidence/characters/CHR_KRAIT/originals/42158.webp', 'docs/characters/CANON_LOCKS.json', 'art/asset_registry.json', 'docs/characters/plans/CHR_Vellaris_Bloodshield.json'):
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dst)
@@ -37,7 +37,7 @@ class TestOfficialTankRoster(unittest.TestCase):
         self.mutate(lambda d: d["active_tanks"].pop())
         self.reject("Ten-tank count")
     def test_rename(self):
-        self.mutate(lambda d: d["active_tanks"][7].update(name="Mawbriar"))
+        self.mutate(lambda d: d["active_tanks"][6].update(name="Mawbriar"))
         self.reject("identity, order or design drift")
     def test_reorder(self):
         self.mutate(lambda d: d["active_tanks"].reverse())
@@ -92,6 +92,22 @@ class TestOfficialTankRoster(unittest.TestCase):
     def test_kraitor_winged_metadata_tampering(self):
         self.mutate(lambda d: next(x for x in d["active_tanks"] if x["asset_id"] == "CHR_KRAIT")["current_winged_visual_revision"].update(role="damage"))
         self.reject("winged reference metadata drift")
+
+    def test_whiteboard_original_tampering(self):
+        (self.root / guard.ORDER_SOURCE).write_bytes(b"changed")
+        self.reject("Whiteboard original missing or changed")
+
+    def test_whiteboard_label_drift(self):
+        self.mutate(lambda d: d["active_tanks"][1].update(whiteboard_label="Another name"))
+        self.reject("Whiteboard order source metadata drift")
+
+    def test_archive_tampering(self):
+        (self.root / guard.ARCHIVE_PINS[0][0]).write_bytes(b"changed")
+        self.reject("Original reference archive missing or changed")
+
+    def test_model_dossier_order_drift(self):
+        self.mutate(lambda d: d["characters"].reverse(), guard.DOSSIER)
+        self.reject("Tank model dossier roster/identity drift")
 
 if __name__ == "__main__":
     unittest.main()

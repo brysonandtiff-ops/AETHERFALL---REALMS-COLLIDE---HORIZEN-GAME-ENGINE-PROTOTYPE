@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "project": "AETHERFALL: REALMS COLLIDE",
-  "record_id": "AF-TANK-CANON-002",
-  "owner_decision": "Cononically lock the repo and char design tanks to this exact list no more or less unless i auth lock it in images and docs in the repo document everythjng",
-  "approval_scope": "EXACT_ACTIVE_TANK_ROSTER_AND_POSTER_VISUAL_DESIGN_ONLY",
+  "record_id": "AF-TANK-CANON-003",
+  "owner_decision": "Lock in repo docs and all chqr info about tank models and info",
+  "approval_scope": "EXACT_TEN_TANKS_AND_OWNER_WHITEBOARD_ORDER_WITH_PREVIOUS_VISUAL_APPROVALS_PRESERVED",
   "source": {
     "upload": "42142.jpg",
     "format": "WEBP",
@@ -20,50 +20,6 @@
   "active_tanks": [
     {
       "slot": 1,
-      "name": "ThornDell",
-      "asset_id": "CHR_ThornDell",
-      "registration": "REGISTERED_MAIN",
-      "role": "tank",
-      "roster_owner_approved": true,
-      "model_evidence_class": "LOCAL_GLB_INSPECTED_PREVIOUSLY",
-      "notes": "Owner approved appearance in chat; source GLB identified in Library; production verification not established.",
-      "meshy_reported_triangles": null,
-      "meshy_reported_vertices": null,
-      "production_verified": false,
-      "gameplay_verified": false,
-      "poster_design_owner_approved": true,
-      "design_anchors": [
-        "Antlered ancient tree titan",
-        "Gnarled bark, moss and massive roots",
-        "Bright lime-green cores"
-      ],
-      "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
-    },
-    {
-      "slot": 2,
-      "name": "Dreadhull",
-      "asset_id": "CHR_Dreadhull",
-      "registration": "REGISTERED_MAIN",
-      "role": "tank",
-      "roster_owner_approved": true,
-      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
-      "notes": "Shipwreck identity and model viewer sources; geometry/rig/gameplay pending. Earlier individual approval PR #30 preserved.",
-      "meshy_reported_triangles": 7648332,
-      "meshy_reported_vertices": 4578205,
-      "production_verified": false,
-      "gameplay_verified": false,
-      "poster_design_owner_approved": true,
-      "design_anchors": [
-        "Hooded bone-brine shipwreck guardian",
-        "Cyan lanterns and soul energy",
-        "Ossuary Dredge, wreck rigging, chains and torn burgundy cloth"
-      ],
-      "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
-    },
-    {
-      "slot": 3,
       "name": "K.R.A.I.T.O.R",
       "asset_id": "CHR_KRAIT",
       "registration": "PENDING_PR_31",
@@ -114,10 +70,34 @@
         "raw_mesh_verified": false,
         "rig_verified": false,
         "gameplay_verified": false
-      }
+      },
+      "whiteboard_label": "K.R.A.I.T.O.R"
     },
     {
-      "slot": 4,
+      "slot": 2,
+      "name": "ThornDell",
+      "asset_id": "CHR_ThornDell",
+      "registration": "REGISTERED_MAIN",
+      "role": "tank",
+      "roster_owner_approved": true,
+      "model_evidence_class": "LOCAL_GLB_INSPECTED_PREVIOUSLY",
+      "notes": "Owner approved appearance in chat; source GLB identified in Library; production verification not established. Candidate GLB exact bytes archived in repository ZIP; static header/accessor inspection confirms 26,156 indexed triangles across 316 primitives and no skins or animations. Native import/fidelity unverified.",
+      "meshy_reported_triangles": null,
+      "meshy_reported_vertices": null,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "poster_design_owner_approved": true,
+      "design_anchors": [
+        "Antlered ancient tree titan",
+        "Gnarled bark, moss and massive roots",
+        "Bright lime-green cores"
+      ],
+      "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "THORDELL"
+    },
+    {
+      "slot": 3,
       "name": "Nyxara",
       "asset_id": "CHR_Nyxara",
       "registration": "INTAKE_REQUIRED",
@@ -135,32 +115,34 @@
         "Eclipse-themed purple shield and violet magic"
       ],
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "NYXARA"
     },
     {
-      "slot": 5,
-      "name": "Zul’Kari",
-      "asset_id": "CHR_ZulKari",
-      "registration": "INTAKE_REQUIRED",
+      "slot": 4,
+      "name": "Dreadhull",
+      "asset_id": "CHR_Dreadhull",
+      "registration": "REGISTERED_MAIN",
       "role": "tank",
       "roster_owner_approved": true,
-      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_VIDEO_AND_SCREENSHOTS",
-      "notes": "Owner model appearance approval in draft PR #37; original viewer video supplied.",
-      "meshy_reported_triangles": 2260712,
-      "meshy_reported_vertices": 1347802,
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "notes": "Shipwreck identity and model viewer sources; geometry/rig/gameplay pending. Earlier individual approval PR #30 preserved.",
+      "meshy_reported_triangles": 7648332,
+      "meshy_reported_vertices": 4578205,
       "production_verified": false,
       "gameplay_verified": false,
       "poster_design_owner_approved": true,
       "design_anchors": [
-        "Curved layered purple chitin",
-        "Cyan and teal bioluminescence",
-        "Mantis-like claws and insectoid body"
+        "Hooded bone-brine shipwreck guardian",
+        "Cyan lanterns and soul energy",
+        "Ossuary Dredge, wreck rigging, chains and torn burgundy cloth"
       ],
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "DREADHULL"
     },
     {
-      "slot": 6,
+      "slot": 5,
       "name": "Murkfin",
       "asset_id": "CHR_Murkfin",
       "registration": "INTAKE_REQUIRED",
@@ -179,32 +161,34 @@
         "Dark scales with cyan and magenta fins"
       ],
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "MERKFIN"
     },
     {
-      "slot": 7,
-      "name": "Kumbralo",
-      "asset_id": "CHR_Kumbralo",
+      "slot": 6,
+      "name": "Tidebreaker",
+      "asset_id": "CHR_Tidebreaker",
       "registration": "INTAKE_REQUIRED",
       "role": "tank",
       "roster_owner_approved": true,
       "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
-      "notes": "Owner approved model appearance in draft PR #39; vertex count partly obscured, not exact.",
-      "meshy_reported_triangles": 7783008,
-      "meshy_reported_vertices": null,
+      "notes": "Owner confirms roster selection via whiteboard; model preview supplied.",
+      "meshy_reported_triangles": 7710126,
+      "meshy_reported_vertices": 4628696,
       "production_verified": false,
       "gameplay_verified": false,
       "poster_design_owner_approved": true,
       "design_anchors": [
-        "Broad blue toad, gold eyes and moss",
-        "Purple mushrooms and leather harness",
-        "Spiral-marked belly; poster emission distinct from raw model"
+        "Crustacean reef titan",
+        "Large orange pincers, blue shell and cyan veins",
+        "Pink coral and barnacles"
       ],
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "TIDE BREAKER"
     },
     {
-      "slot": 8,
+      "slot": 7,
       "name": "MAWBROOD",
       "asset_id": "CHR_Mawbriar",
       "registration": "INTAKE_REQUIRED",
@@ -226,29 +210,31 @@
         "Cyan eyes and red/cyan glowing veins"
       ],
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "MAWBROOD"
     },
     {
-      "slot": 9,
-      "name": "Tidebreaker",
-      "asset_id": "CHR_Tidebreaker",
+      "slot": 8,
+      "name": "Kumbralo",
+      "asset_id": "CHR_Kumbralo",
       "registration": "INTAKE_REQUIRED",
       "role": "tank",
       "roster_owner_approved": true,
       "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
-      "notes": "Owner confirms roster selection via whiteboard; model preview supplied.",
-      "meshy_reported_triangles": 7710126,
-      "meshy_reported_vertices": 4628696,
+      "notes": "Owner approved model appearance in draft PR #39; vertex count partly obscured, not exact.",
+      "meshy_reported_triangles": 7783008,
+      "meshy_reported_vertices": null,
       "production_verified": false,
       "gameplay_verified": false,
       "poster_design_owner_approved": true,
       "design_anchors": [
-        "Crustacean reef titan",
-        "Large orange pincers, blue shell and cyan veins",
-        "Pink coral and barnacles"
+        "Broad blue toad, gold eyes and moss",
+        "Purple mushrooms and leather harness",
+        "Spiral-marked belly; poster emission distinct from raw model"
       ],
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
-      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d"
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "KUMBRALO"
     },
     {
       "registration": "INTAKE_REQUIRED",
@@ -256,7 +242,7 @@
       "notes": "Now official tank. Meshy 7.1 screenshot reports 4,415,920 faces and 2,615,647 vertices; geometry, rig and native proof pending.",
       "meshy_reported_triangles": 4415920,
       "meshy_reported_vertices": 2615647,
-      "slot": 10,
+      "slot": 9,
       "name": "Jesterlock",
       "asset_id": "CHR_Jesterlock",
       "role": "tank",
@@ -270,7 +256,31 @@
       "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
       "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
       "production_verified": false,
-      "gameplay_verified": false
+      "gameplay_verified": false,
+      "whiteboard_label": "JESTERLOCK"
+    },
+    {
+      "slot": 10,
+      "name": "Zul’Kari",
+      "asset_id": "CHR_ZulKari",
+      "registration": "INTAKE_REQUIRED",
+      "role": "tank",
+      "roster_owner_approved": true,
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_VIDEO_AND_SCREENSHOTS",
+      "notes": "Owner model appearance approval in draft PR #37; original viewer video supplied.",
+      "meshy_reported_triangles": 2260712,
+      "meshy_reported_vertices": 1347802,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "poster_design_owner_approved": true,
+      "design_anchors": [
+        "Curved layered purple chitin",
+        "Cyan and teal bioluminescence",
+        "Mantis-like claws and insectoid body"
+      ],
+      "visual_master_path": "evidence/roster/2026-11-29/originals/42142.webp",
+      "visual_master_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "whiteboard_label": "ZUL’KARI"
     }
   ],
   "outside_active_tank_roster": [
@@ -296,16 +306,14 @@
     "Document in repository",
     "Damage hero production next"
   ],
-  "source_scope_note": "Poster appearance and membership approved, not native geometry or gameplay. Preserve prior individual master/model sources. If poster details differ from an earlier source, compare and obtain owner approval for the versioned production change. No new numerical kit, source model, rig or game-ready claim inferred.",
+  "source_scope_note": "Poster appearance and membership approved, not native geometry or gameplay. Preserve prior individual master/model sources. If poster details differ from an earlier source, compare and obtain owner approval for the versioned production change. No new numerical kit, source model, rig or game-ready claim inferred. Latest owner whiteboard is the roster ordering authority; poster is the visual lineup reference, not an ordering override.",
   "latest_owner_revision": {
-    "record_id": "AF-TANK-CANON-002",
+    "record_id": "AF-TANK-CANON-003",
     "owner_approval_date": "2026-11-29",
     "supersedes": [
-      "AF-TANK-ROSTER-OWNER-20261129",
-      "prior Jesterlock reserve classification",
-      "prior Vellaris tank role"
+      "AF-TANK-CANON-002 slot order only"
     ],
-    "scope": "Exact ten identities and displayed poster composition. Jesterlock official; Vellaris offensive blood-manipulation DPS; Korvex excluded; Maximus support.",
+    "scope": "Exact ten unchanged hero identities, in newest whiteboard order. No role, kit, art, model-stage or asset-ID change authorised. Handwritten labels THORDELL, MERKFIN and TIDE BREAKER preserved as source transcriptions; existing canonical spellings remain ThornDell, Murkfin and Tidebreaker pending any explicit rename.",
     "poster_exclude": [
       "Korvex",
       "Vellaris",
@@ -353,13 +361,27 @@
     ],
     "agent_self_approval": false
   },
-  "historical_roster_path": "docs/characters/history/OFFICIAL_TANK_ROSTER_V1.json",
+  "historical_roster_path": "docs/characters/history/OFFICIAL_TANK_ROSTER_V2.json",
   "reference_pack": {
     "local_filename": "AETHERFALL_Tank_Canon_Original_Images.zip",
     "bytes": 3599059,
     "sha256": "18f0ccbc4d01f9cf1b5bc2e584583e779eef228bda47aad3eaf3dc25348c8a5e",
     "original_image_count": 30,
-    "repository_state": "SUPPLEMENTAL_BINARY_TRANSFER_PENDING",
-    "scope": "Exact original supplied images, not raw meshes. Primary approved poster is directly archived in Git; supplemental archive verified locally."
-  }
+    "repository_state": "ARCHIVED_AS_SIX_VERIFIED_IMAGE_ZIPS_AND_ORIGINAL_POSTER",
+    "scope": "Exact original supplied images, not raw meshes. Primary approved poster is directly archived in Git; supplemental archive verified locally.",
+    "image_archive_count": 6,
+    "archive_members": 29
+  },
+  "order_source": {
+    "upload": "image-1795895585521.jpg",
+    "format": "WEBP",
+    "width": 1152,
+    "height": 1536,
+    "bytes": 73076,
+    "sha256": "b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132",
+    "git_blob_sha1": "153a9bc5f87eb5664831fba5ec82207cf37ad07d",
+    "repo_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
+    "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+  },
+  "model_dossier_path": "docs/characters/TANK_MODEL_DOSSIERS.json"
 }

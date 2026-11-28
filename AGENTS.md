@@ -63,3 +63,8 @@ All raw AI sculpt → approved character conversions must follow [the detailed B
 ## HARD STOP — AF-TANK-CANON-002, owner-locked ten tanks
 
 Read [official roster](docs/characters/OFFICIAL_TANK_ROSTER.md), machine roster JSON and exact archived 42142.webp before any tank work. Only ThornDell, Dreadhull, K.R.A.I.T.O.R, Nyxara, Zul’Kari, Murkfin, Kumbralo, MAWBROOD, Tidebreaker, Jesterlock. No more or less, no changes of appearance, name or role without explicit owner authorisation. Jesterlock official; Vellaris Damage (offensive blood manipulation, new kit pending); Korvex excluded/preserved; Maximus Support. Prior reserve/whiteboard rules are historical. Do not overwrite prior individual source art or infer model readiness. Use `python3 tools/verify_tank_roster.py`, owner code review and existing source/runtime gates.
+
+
+## Latest exact tank order — AF-TANK-CANON-003
+
+The newest owner whiteboard supersedes prior slot order only. Read [OFFICIAL_TANK_ROSTER.md](docs/characters/OFFICIAL_TANK_ROSTER.md), [TANK_MODEL_DOSSIERS.md](docs/characters/TANK_MODEL_DOSSIERS.md) and corresponding JSON before all tank work. Exact order: K.R.A.I.T.O.R, ThornDell, Nyxara, Dreadhull, Murkfin, Tidebreaker, MAWBROOD, Kumbralo, Jesterlock, Zul’Kari. No changes without explicit owner authorisation. Preserve prior visual and gameplay decisions; check original archives and do not treat model previews as native completion. Older slot-order statements are historical.

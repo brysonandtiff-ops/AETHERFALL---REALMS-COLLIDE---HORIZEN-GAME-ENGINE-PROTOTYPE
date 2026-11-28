@@ -25,3 +25,8 @@ For current roster membership and evidence categories, use [OFFICIAL_TANK_ROSTER
 ## Current owner authority — AF-TANK-CANON-002
 
 The [official tank roster V2](OFFICIAL_TANK_ROSTER.md), [machine lock](OFFICIAL_TANK_ROSTER.json) and archived exact 42142.webp supersede all earlier membership lists. Ten tanks only; Jesterlock is official, Vellaris is [Damage (blood manipulation)](VELLARIS_CURRENT_DAMAGE_ROLE.md), Korvex excluded, Maximus Support. No additions, removals, names, role or appearance changes without explicit owner authorisation. Preserve old master art, kit history and stable IDs. Vellaris's earlier sheet remains a layout/visual reference, not an active tank kit. Run `python3 tools/verify_tank_roster.py` and the existing source tests. Native model and gameplay evidence gates remain separate.
+
+
+## Latest canonical tank order and source evidence
+
+AF-TANK-CANON-003: [official roster](OFFICIAL_TANK_ROSTER.md) and [all ten model dossiers](TANK_MODEL_DOSSIERS.md) supersede earlier ordering. Registry/intake state and actual production gates remain separate. Do not create duplicate character IDs or infer approved kits from proposals. Exact new whiteboard, six original-image ZIPs and ThornDell candidate GLB ZIP archived.

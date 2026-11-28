@@ -174,42 +174,45 @@
     "state": "requires_explicit_owner_identity_resolution"
   },
   "tank_roster_lock": {
-    "record_id": "AF-TANK-CANON-002",
+    "record_id": "AF-TANK-CANON-003",
     "owner_authorization_required": true,
     "count": 10,
     "roster_path": "docs/characters/OFFICIAL_TANK_ROSTER.json",
     "source_path": "evidence/roster/2026-11-29/originals/42142.webp",
     "source_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
     "active_ids": [
-      "CHR_ThornDell",
-      "CHR_Dreadhull",
       "CHR_KRAIT",
+      "CHR_ThornDell",
       "CHR_Nyxara",
-      "CHR_ZulKari",
+      "CHR_Dreadhull",
       "CHR_Murkfin",
-      "CHR_Kumbralo",
-      "CHR_Mawbriar",
       "CHR_Tidebreaker",
-      "CHR_Jesterlock"
+      "CHR_Mawbriar",
+      "CHR_Kumbralo",
+      "CHR_Jesterlock",
+      "CHR_ZulKari"
     ],
     "display_names": [
-      "ThornDell",
-      "Dreadhull",
       "K.R.A.I.T.O.R",
+      "ThornDell",
       "Nyxara",
-      "Zul’Kari",
+      "Dreadhull",
       "Murkfin",
-      "Kumbralo",
-      "MAWBROOD",
       "Tidebreaker",
-      "Jesterlock"
+      "MAWBROOD",
+      "Kumbralo",
+      "Jesterlock",
+      "Zul’Kari"
     ],
     "role_overrides": {
       "Vellaris": "damage",
       "Maximus": "support",
       "Korvex": "excluded"
     },
-    "visual_scope": "EXACT_POSTER_AND_MEMBERSHIP_NOT_NATIVE_PROOF"
+    "visual_scope": "EXACT_POSTER_AND_MEMBERSHIP_NOT_NATIVE_PROOF",
+    "order_source_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
+    "order_source_sha256": "b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132",
+    "model_dossier_path": "docs/characters/TANK_MODEL_DOSSIERS.json"
   },
   "kraitor_winged_visual_revision": {
     "record_id": "AF-CHR-KRAITOR-WINGED-20261129",

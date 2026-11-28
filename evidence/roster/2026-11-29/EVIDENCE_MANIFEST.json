@@ -11,7 +11,9 @@
       "bytes": 72562,
       "sha256": "97d93133495e55a33466853499be9e113c194a1f35be547b23ba0750835b370a",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "archive_member": "originals/Historical_whiteboard/image-1795889462437.webp"
     },
     {
       "hero": "Vellaris",
@@ -27,7 +29,9 @@
       "bytes": 374836,
       "sha256": "89a8510215b9a187735afb12129a89a1880729057cca6460c6a30c973691a935",
       "media_type": "model/gltf-binary",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_ThornDell_GLB_candidate.zip",
+      "archive_member": "CHR_Thorndell_Venomroot.glb"
     },
     {
       "hero": "Murkfin",
@@ -35,7 +39,9 @@
       "bytes": 69582,
       "sha256": "8a001aba28848133d99662d421e20d37c748eb227c0990efad046ceac9443da9",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+      "archive_member": "originals/Murkfin/42007.webp"
     },
     {
       "hero": "Murkfin",
@@ -43,7 +49,9 @@
       "bytes": 53560,
       "sha256": "30483c01cdea289d423415cdf5b67d707e85600782064acc0e9511a5701d97d8",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+      "archive_member": "originals/Murkfin/42005.webp"
     },
     {
       "hero": "Mawbriar",
@@ -51,7 +59,9 @@
       "bytes": 73076,
       "sha256": "7d3043ad995fedc88fa28396f94ed2e5bd9d6ec0f5fb108c710df276681b598c",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+      "archive_member": "originals/MAWBROOD/42043.webp"
     },
     {
       "hero": "Mawbriar",
@@ -59,7 +69,9 @@
       "bytes": 105294,
       "sha256": "aa368ddc24944b06a233743489760b0e76b09f1f6c4bb018fac38c78af44dfb9",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+      "archive_member": "originals/MAWBROOD/42046.webp"
     },
     {
       "hero": "Mawbriar",
@@ -67,7 +79,10 @@
       "bytes": 282742,
       "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+      "archive_member": "originals/MAWBROOD/42023.webp",
+      "note": "Byte-identical historical filename alias; canonical hero MAWBROOD."
     },
     {
       "hero": "Nyxara",
@@ -75,7 +90,9 @@
       "bytes": 59276,
       "sha256": "835dee7f68ee16f268cdc8ecbdaab2e494319475ca1726f9abdefb5ebda06535",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/Nyxara/41863.webp"
     },
     {
       "hero": "Nyxara",
@@ -91,7 +108,9 @@
       "bytes": 95590,
       "sha256": "3eee059988ac49f3a4ca11a4081832f6679cb5ec00451f03993cd89f27b242e0",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+      "archive_member": "originals/Kumbralo/41996.webp"
     },
     {
       "hero": "Kumbralo",
@@ -99,7 +118,9 @@
       "bytes": 71794,
       "sha256": "54431e2b7ab4cd2d1da35fe285a4db7ef7a2d9a0cf516852cce0a3b4c0d9f443",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+      "archive_member": "originals/Kumbralo/41998.webp"
     },
     {
       "hero": "Zul’Kari",
@@ -107,7 +128,9 @@
       "bytes": 96020,
       "sha256": "5833f03f7752c621b0f9183158063e4219b3c9e78c383acb9c6ec69e52cf9d2f",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/ZulKari/41976.webp"
     },
     {
       "hero": "Zul’Kari",
@@ -115,7 +138,9 @@
       "bytes": 58098,
       "sha256": "47dbc0692b7b27526e278fec22d12b4daf39b9d283aeb4336152493a05e08219",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/ZulKari/41969.webp"
     },
     {
       "hero": "Zul’Kari",
@@ -131,7 +156,9 @@
       "bytes": 151104,
       "sha256": "837e5ff994a5c787d2a74985662014ca8b8cf28e1494bf98aab4f29dd56da3dd",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+      "archive_member": "originals/Tidebreaker/42027.webp"
     },
     {
       "hero": "Tidebreaker",
@@ -139,7 +166,9 @@
       "bytes": 72196,
       "sha256": "7d96cf27f54ff46cc7d806b7c7ea731bacab3dfd3ac2e19a21f05b4a020ff9e4",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+      "archive_member": "originals/Tidebreaker/42029.webp"
     },
     {
       "hero": "Tidebreaker",
@@ -147,7 +176,9 @@
       "bytes": 265574,
       "sha256": "db05604c5f28273ce65151237a5fe6794a76f0916619363d9da2b73fea8e0849",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+      "archive_member": "originals/Tidebreaker/42025.webp"
     },
     {
       "hero": "K.R.A.I.T.O.R",
@@ -155,7 +186,9 @@
       "bytes": 90448,
       "sha256": "d1df2d31341813ac4c68b6cad0e6f63ed6be87bd12f27897a1721e7170685287",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/K.R.A.I.T.O.R/41513.webp"
     },
     {
       "hero": "K.R.A.I.T.O.R",
@@ -163,7 +196,9 @@
       "bytes": 49474,
       "sha256": "a889004338023da1995a78ea7357d3d7fe4d60160747422270555c6f6432a2da",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/K.R.A.I.T.O.R/41511.webp"
     },
     {
       "hero": "K.R.A.I.T.O.R",
@@ -171,7 +206,9 @@
       "bytes": 56490,
       "sha256": "f7ec475ae00a14e569309cc098e30df40abf38559cb635772a01e0fc05080271",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/K.R.A.I.T.O.R/41509.webp"
     },
     {
       "hero": "K.R.A.I.T.O.R",
@@ -179,7 +216,9 @@
       "bytes": 43210,
       "sha256": "9f4de87b84ec14288e251cf380d83dd51ccf5e5bc23f0da44b463848d3f96198",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/K.R.A.I.T.O.R/41507.webp"
     },
     {
       "hero": "K.R.A.I.T.O.R",
@@ -187,7 +226,9 @@
       "bytes": 67962,
       "sha256": "9849f266408ac6b7bec4ec2a94f3bc13591e3d490259d8297f884074853b3933",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING"
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/K.R.A.I.T.O.R/41505.webp"
     },
     {
       "hero": "MAWBROOD",
@@ -195,8 +236,10 @@
       "bytes": 282742,
       "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Owner rename reference; same bytes as prior historical Mawbriar reference 1795884761612.jpeg."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Owner rename reference; same bytes as prior historical Mawbriar reference 1795884761612.jpeg.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+      "archive_member": "originals/MAWBROOD/42023.webp"
     },
     {
       "hero": "ROSTER_V2",
@@ -214,8 +257,10 @@
       "bytes": 105908,
       "sha256": "7fcd7159eac969355875358ea68c576038f2c8d9697c284702dace0ce7586bd4",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "archive_member": "originals/Dreadhull/41516.webp"
     },
     {
       "hero": "Dreadhull",
@@ -223,8 +268,10 @@
       "bytes": 63608,
       "sha256": "3023f8195408776e96c257b782f5a863217a0bb6448384ae9971570dae65fda2",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "archive_member": "originals/Dreadhull/41518.webp"
     },
     {
       "hero": "Dreadhull",
@@ -232,8 +279,10 @@
       "bytes": 85888,
       "sha256": "072c0a9bfa6e852e1e3ded8a317863b135fa26cfe113424c78d140c0791ab5d9",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "archive_member": "originals/Dreadhull/41520.webp"
     },
     {
       "hero": "Dreadhull",
@@ -241,8 +290,10 @@
       "bytes": 61534,
       "sha256": "186bfff9207eeadefca54b64b1885420eb195b89da65efb959f83d85d6d726f7",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "archive_member": "originals/Dreadhull/41522.webp"
     },
     {
       "hero": "Dreadhull",
@@ -250,8 +301,10 @@
       "bytes": 152402,
       "sha256": "34a31f7c6dce8505c6940219d490c29b19c17d217e4e81e15ca646908b07f4da",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "archive_member": "originals/Dreadhull/41524.webp"
     },
     {
       "hero": "Dreadhull",
@@ -259,8 +312,10 @@
       "bytes": 74370,
       "sha256": "46ae3f93ba060f930fc36511b9768951048d75e19c764db7447745aa8ecb7c03",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "archive_member": "originals/Dreadhull/41526.webp"
     },
     {
       "hero": "Jesterlock",
@@ -268,8 +323,10 @@
       "bytes": 63384,
       "sha256": "37cda9268a68babefe1aea967d0af9cec392824348cedc79bdb4552dd98fff94",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+      "archive_member": "originals/Jesterlock/42015.webp"
     },
     {
       "hero": "Jesterlock",
@@ -277,8 +334,10 @@
       "bytes": 92344,
       "sha256": "24eba3df1363651ae786b73879dab949ea30bee83a586aa547c8b4660d3900d8",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_06.zip",
+      "archive_member": "originals/Jesterlock/42018.webp"
     },
     {
       "hero": "Jesterlock",
@@ -286,8 +345,10 @@
       "bytes": 369564,
       "sha256": "5f3915e9c5e834ea5e1d40d648ee92f73ed084c7b23c689056081eb83e4a74ea",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_06.zip",
+      "archive_member": "originals/Jesterlock/41993.webp"
     },
     {
       "hero": "Zul’Kari",
@@ -295,8 +356,10 @@
       "bytes": 377362,
       "sha256": "b937508ab8d3f354a97d3f890f30bf4b411eb46c9f16d5f998b6b06c83eef41d",
       "media_type": "image/webp",
-      "archive_state": "BINARY_CHECKIN_PENDING",
-      "note": "Verified local original image archive; not runtime evidence."
+      "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+      "note": "Verified local original image archive; not runtime evidence.",
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+      "archive_member": "originals/ZulKari/41945.webp"
     },
     {
       "hero": "K.R.A.I.T.O.R",
@@ -308,6 +371,16 @@
       "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
       "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
       "note": "New explicitly approved winged look; reference artwork only, not exported geometry."
+    },
+    {
+      "hero": "ROSTER_V3_WHITEBOARD",
+      "filename": "image-1795895585521.jpg",
+      "bytes": 73076,
+      "sha256": "b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132",
+      "media_type": "image/webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+      "repo_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
+      "git_blob_sha1": "153a9bc5f87eb5664831fba5ec82207cf37ad07d"
     }
   ],
   "missing_raw_mesh_or_current_source": [
@@ -320,9 +393,9 @@
     "Zul’Kari",
     "Tidebreaker"
   ],
-  "note": "Current exact roster poster binary archived; previous evidence records retained with their individual states. No model viewer screenshot is native game proof.",
+  "note": "Original roster poster, latest handwritten roster and K.R.A.I.T.O.R winged image archived directly; 29 earlier reference images archived byte-for-byte across six ZIPs. ThornDell candidate GLB separately archived and statically inspected, no rig or animations. MP4s and other original detailed source meshes remain pending Git transfer. No game-ready inference.",
   "current_canonical_roster": {
-    "record_id": "AF-TANK-CANON-002",
+    "record_id": "AF-TANK-CANON-003",
     "source": {
       "upload": "42142.jpg",
       "format": "WEBP",
@@ -334,6 +407,17 @@
       "repo_path": "evidence/roster/2026-11-29/originals/42142.webp",
       "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
     },
+    "order_source": {
+      "upload": "image-1795895585521.jpg",
+      "format": "WEBP",
+      "width": 1152,
+      "height": 1536,
+      "bytes": 73076,
+      "sha256": "b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132",
+      "git_blob_sha1": "153a9bc5f87eb5664831fba5ec82207cf37ad07d",
+      "repo_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+    },
     "original_binary_archived": true
   },
   "supplemental_reference_pack": {
@@ -341,7 +425,97 @@
     "bytes": 3599059,
     "sha256": "18f0ccbc4d01f9cf1b5bc2e584583e779eef228bda47aad3eaf3dc25348c8a5e",
     "original_image_count": 30,
-    "repository_state": "SUPPLEMENTAL_BINARY_TRANSFER_PENDING",
-    "scope": "Exact original supplied images, not raw meshes. Primary approved poster is directly archived in Git; supplemental archive verified locally."
-  }
+    "repository_state": "ARCHIVED_AS_SIX_VERIFIED_IMAGE_ZIPS_AND_ORIGINAL_POSTER",
+    "scope": "Exact original supplied images, not raw meshes. Primary approved poster is directly archived in Git; supplemental archive verified locally.",
+    "image_archive_count": 6,
+    "archive_members": 29
+  },
+  "reference_archives": [
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+      "bytes": 540530,
+      "sha256": "3f190244fa6915766d220ea6bc5b414e1b691c12ead5a6e899eada5f39ff38db",
+      "git_blob_sha1": "2d3ecd6fb772e75b88a7f7019b235f0fbcbadf3d",
+      "members": {
+        "image-1795889462437.jpg": "originals/Historical_whiteboard/image-1795889462437.webp",
+        "41516.jpg": "originals/Dreadhull/41516.webp",
+        "41518.jpg": "originals/Dreadhull/41518.webp",
+        "41520.jpg": "originals/Dreadhull/41520.webp",
+        "41522.jpg": "originals/Dreadhull/41522.webp",
+        "41524.jpg": "originals/Dreadhull/41524.webp"
+      }
+    },
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+      "bytes": 586689,
+      "sha256": "ab6a8061df69ce8a093c2ddae518e28582754cd7e7ca91161949469a0564b6ae",
+      "git_blob_sha1": "94584387ac6b6ba21fcefed96a45a7a084e080a0",
+      "members": {
+        "41526.jpg": "originals/Dreadhull/41526.webp",
+        "41513.jpg": "originals/K.R.A.I.T.O.R/41513.webp",
+        "41511.jpg": "originals/K.R.A.I.T.O.R/41511.webp",
+        "41509.jpg": "originals/K.R.A.I.T.O.R/41509.webp",
+        "41507.jpg": "originals/K.R.A.I.T.O.R/41507.webp",
+        "41505.jpg": "originals/K.R.A.I.T.O.R/41505.webp",
+        "41863.jpg": "originals/Nyxara/41863.webp",
+        "41976.jpg": "originals/ZulKari/41976.webp",
+        "41969.jpg": "originals/ZulKari/41969.webp"
+      }
+    },
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+      "bytes": 593316,
+      "sha256": "eee690e9e77fdd3d01f0d8fe6bf90689a971ba3f2a56273c327bb217af80f1f3",
+      "git_blob_sha1": "c3759dffb060e92d7fdeb94d2ef96b508462698d",
+      "members": {
+        "41945.png": "originals/ZulKari/41945.webp",
+        "42007.jpg": "originals/Murkfin/42007.webp",
+        "42005.jpg": "originals/Murkfin/42005.webp",
+        "41996.jpg": "originals/Kumbralo/41996.webp"
+      }
+    },
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+      "bytes": 528430,
+      "sha256": "1cd5162b7c32fa2ff5fc6035cf9b849080f075f64edec55414d5770732a04e2b",
+      "git_blob_sha1": "f5537b26471862523d91c963f6966883b7de93c9",
+      "members": {
+        "41998.jpg": "originals/Kumbralo/41998.webp",
+        "42023.jpg": "originals/MAWBROOD/42023.webp",
+        "42043.jpg": "originals/MAWBROOD/42043.webp",
+        "42046.jpg": "originals/MAWBROOD/42046.webp"
+      }
+    },
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+      "bytes": 548108,
+      "sha256": "802208584063a986346aa2c133df5b84c7316215fc179c04146621cd681b2988",
+      "git_blob_sha1": "40be202d19d6f57865f9e017e17cb517e43686ac",
+      "members": {
+        "42025.jpg": "originals/Tidebreaker/42025.webp",
+        "42027.jpg": "originals/Tidebreaker/42027.webp",
+        "42029.jpg": "originals/Tidebreaker/42029.webp",
+        "42015.jpg": "originals/Jesterlock/42015.webp"
+      }
+    },
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_06.zip",
+      "bytes": 460716,
+      "sha256": "51f654ef9115b9580c99ad688dc62a7758b7c6211129c621bf193671e71be206",
+      "git_blob_sha1": "0df475f4626d133d17d947de668a2d84c3e9a111",
+      "members": {
+        "42018.jpg": "originals/Jesterlock/42018.webp",
+        "41993.jpg": "originals/Jesterlock/41993.webp"
+      }
+    },
+    {
+      "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_ThornDell_GLB_candidate.zip",
+      "bytes": 101501,
+      "sha256": "6f82222ca783a3a2814a49a72e992e2724242d1b5e2fe3e6b66983afa1e16f28",
+      "git_blob_sha1": "7c7a1094a57d56fef4128e712a0c5ab16be7f055",
+      "members": {
+        "CHR_Thorndell_Venomroot.glb": "CHR_Thorndell_Venomroot.glb"
+      }
+    }
+  ]
 }
