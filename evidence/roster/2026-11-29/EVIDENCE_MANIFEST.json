@@ -188,6 +188,15 @@
       "sha256": "9849f266408ac6b7bec4ec2a94f3bc13591e3d490259d8297f884074853b3933",
       "media_type": "image/webp",
       "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "MAWBROOD",
+      "filename": "42023.jpg",
+      "bytes": 282742,
+      "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Owner rename reference; same bytes as prior historical Mawbriar reference 1795884761612.jpeg."
     }
   ],
   "missing_raw_mesh_or_current_source": [

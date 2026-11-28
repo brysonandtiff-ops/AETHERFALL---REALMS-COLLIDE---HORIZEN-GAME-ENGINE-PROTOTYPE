@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = ["Vellaris", "ThornDell", "Murkfin", "Dreadhull", "K.R.A.I.T.O.R", "Mawbriar", "Nyxara", "Kumbralo", "Zul’Kari", "Tidebreaker"]
+EXPECTED = ["Vellaris", "ThornDell", "Murkfin", "Dreadhull", "K.R.A.I.T.O.R", "MAWBROOD", "Nyxara", "Kumbralo", "Zul’Kari", "Tidebreaker"]
 
 class TestOfficialTankRoster(unittest.TestCase):
     def setUp(self):
@@ -26,6 +26,12 @@ class TestOfficialTankRoster(unittest.TestCase):
         self.assertNotIn("Jesterlock", [r["name"] for r in rows])
         self.assertEqual(self.data["latest_owner_revision"]["poster_reserve"][0]["name"], "Jesterlock")
         self.assertEqual(self.data["latest_owner_revision"]["maximus_role"], "support")
+    def test_mawbrood_owner_rename_preserves_identity(self):
+        rows = self.data["active_tanks"]
+        self.assertEqual(rows[5]["name"], "MAWBROOD")
+        self.assertEqual(rows[5]["asset_id"], "CHR_Mawbriar")
+        self.assertIn("Mawbriar", rows[5]["previous_display_names"])
+        self.assertNotIn("Mawbriar", [r["name"] for r in rows])
     def test_no_legacy_roster_drift(self):
         self.assertTrue(set(EXPECTED).isdisjoint(self.data["outside_active_tank_roster"]))
         self.assertTrue(self.data["preserve_excluded_assets"])

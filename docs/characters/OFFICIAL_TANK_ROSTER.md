@@ -11,7 +11,7 @@ Source: original upload `image-1795889462437.jpg` (actual WebP, 1152 x 1536, 72,
 | 3 | Murkfin | EXTERNAL MODEL VIEWER SCREENSHOTS |
 | 4 | Dreadhull | OWNER REPORTED MODEL APPROVAL |
 | 5 | K.R.A.I.T.O.R | EXTERNAL MODEL VIEWER SCREENSHOTS |
-| 6 | Mawbriar | EXTERNAL MODEL VIEWER SCREENSHOTS |
+| 6 | MAWBROOD | EXTERNAL MODEL VIEWER SCREENSHOTS |
 | 7 | Nyxara | EXTERNAL MODEL VIEWER VIDEO AND SCREENSHOTS |
 | 8 | Kumbralo | EXTERNAL MODEL VIEWER SCREENSHOTS |
 | 9 | Zul’Kari | EXTERNAL MODEL VIEWER VIDEO AND SCREENSHOTS |
@@ -31,3 +31,8 @@ Source: original upload `image-1795889462437.jpg` (actual WebP, 1152 x 1536, 72,
 ## Latest owner correction — 29 November 2026
 
 Slot 5 is **K.R.A.I.T.O.R** (`CHR_KRAIT`, same hero). Old display name is historical only. Exclude Korvex and the duplicate mislabelled hero from posters; use Tidebreaker, keep Mawbriar. Showcase Jesterlock separately as a reserve tank, not an extra active slot. Maximus remains Support. Preserve all old art and approvals. The name and model reference revision is documented in PR #31. Ten active slots remain unchanged.
+
+
+## Owner name correction — MAWBROOD
+
+29 November 2026: the plant-spider in slot 6 is **MAWBROOD**, formerly Mawbriar. Preserve the same model and original art, including the exact source `42023.jpg` (WebP, SHA-256 `3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062`). Existing proposed ID `CHR_Mawbriar` remains a routing identifier pending formal intake; do not create a duplicate hero. Earlier records remain historical. No change to official ten slots, reserve Jesterlock, ability kit or production status.
