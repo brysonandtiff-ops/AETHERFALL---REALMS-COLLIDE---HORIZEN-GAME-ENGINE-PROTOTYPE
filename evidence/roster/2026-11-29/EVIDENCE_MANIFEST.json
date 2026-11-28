@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "record_id": "AF-TANK-ROSTER-OWNER-20261129",
+  "base_commit": "b99d862070926d73d7c698399445e9c2baf273e5",
+  "source_status": "LOCAL_BYTES_HASHED; NOT GITHUB_BINARY_ARCHIVED",
+  "files": [
+    {
+      "hero": "ROSTER",
+      "filename": "image-1795889462437.jpg",
+      "bytes": 72562,
+      "sha256": "97d93133495e55a33466853499be9e113c194a1f35be547b23ba0750835b370a",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Vellaris",
+      "filename": "CHR_Vellaris_Bloodshield.glb",
+      "bytes": 24319824,
+      "sha256": "238bbab994b3bdf5eec00fc204902d4b3d32170cd4317a120224efaa27bf9cf2",
+      "media_type": "model/gltf-binary",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "ThornDell",
+      "filename": "CHR_Thorndell_Venomroot.glb",
+      "bytes": 374836,
+      "sha256": "89a8510215b9a187735afb12129a89a1880729057cca6460c6a30c973691a935",
+      "media_type": "model/gltf-binary",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Murkfin",
+      "filename": "42007.jpg",
+      "bytes": 69582,
+      "sha256": "8a001aba28848133d99662d421e20d37c748eb227c0990efad046ceac9443da9",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Murkfin",
+      "filename": "42005.jpg",
+      "bytes": 53560,
+      "sha256": "30483c01cdea289d423415cdf5b67d707e85600782064acc0e9511a5701d97d8",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Mawbriar",
+      "filename": "42043.jpg",
+      "bytes": 73076,
+      "sha256": "7d3043ad995fedc88fa28396f94ed2e5bd9d6ec0f5fb108c710df276681b598c",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Mawbriar",
+      "filename": "42046.jpg",
+      "bytes": 105294,
+      "sha256": "aa368ddc24944b06a233743489760b0e76b09f1f6c4bb018fac38c78af44dfb9",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Mawbriar",
+      "filename": "1795884761612.jpeg",
+      "bytes": 282742,
+      "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Nyxara",
+      "filename": "41863.jpg",
+      "bytes": 59276,
+      "sha256": "835dee7f68ee16f268cdc8ecbdaab2e494319475ca1726f9abdefb5ebda06535",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Nyxara",
+      "filename": "41865.mp4",
+      "bytes": 16172997,
+      "sha256": "e22fad15c11456bdad87a09ee7980bee51397a1fb09e067c55bc759c3dd18d9d",
+      "media_type": "video/mp4",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Kumbralo",
+      "filename": "41996.jpg",
+      "bytes": 95590,
+      "sha256": "3eee059988ac49f3a4ca11a4081832f6679cb5ec00451f03993cd89f27b242e0",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Kumbralo",
+      "filename": "41998.jpg",
+      "bytes": 71794,
+      "sha256": "54431e2b7ab4cd2d1da35fe285a4db7ef7a2d9a0cf516852cce0a3b4c0d9f443",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Zul’Kari",
+      "filename": "41976.jpg",
+      "bytes": 96020,
+      "sha256": "5833f03f7752c621b0f9183158063e4219b3c9e78c383acb9c6ec69e52cf9d2f",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Zul’Kari",
+      "filename": "41969.jpg",
+      "bytes": 58098,
+      "sha256": "47dbc0692b7b27526e278fec22d12b4daf39b9d283aeb4336152493a05e08219",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Zul’Kari",
+      "filename": "41974.mp4",
+      "bytes": 19424685,
+      "sha256": "e2d2ba43596e5e4e498994fb8c7826f26bbf45d749dc974bb25b931e04329495",
+      "media_type": "video/mp4",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Tidebreaker",
+      "filename": "42027.jpg",
+      "bytes": 151104,
+      "sha256": "837e5ff994a5c787d2a74985662014ca8b8cf28e1494bf98aab4f29dd56da3dd",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Tidebreaker",
+      "filename": "42029.jpg",
+      "bytes": 72196,
+      "sha256": "7d96cf27f54ff46cc7d806b7c7ea731bacab3dfd3ac2e19a21f05b4a020ff9e4",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "Tidebreaker",
+      "filename": "42025.jpg",
+      "bytes": 265574,
+      "sha256": "db05604c5f28273ce65151237a5fe6794a76f0916619363d9da2b73fea8e0849",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    }
+  ],
+  "missing_raw_mesh_or_current_source": [
+    "Dreadhull",
+    "K.R.A.I.T.",
+    "Murkfin",
+    "Mawbriar",
+    "Nyxara",
+    "Kumbralo",
+    "Zul’Kari",
+    "Tidebreaker"
+  ],
+  "note": "GLBs for Vellaris and ThornDell are located candidates, not approved production-ready exports. Existing PRs #30, #31, #37, #39 retain independent approval records. No screenshot is native engine evidence. No binaries are included in this text commit."
+}

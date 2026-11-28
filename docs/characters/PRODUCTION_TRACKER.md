@@ -16,3 +16,8 @@ Current truth is in `plans/<ID>.json`, not this snapshot. No character has verif
 | `CHR_Symbion` | Legacy candidate | Source not verified | Not verified |
 
 Vellaris art is **concept-only** and cannot be counted as Blender, Godot, gameplay or device proof.
+
+
+## Owner whiteboard update
+
+For current roster membership and evidence categories, use [OFFICIAL_TANK_ROSTER.json](OFFICIAL_TANK_ROSTER.json) and [OFFICIAL_TANK_ROSTER.md](OFFICIAL_TANK_ROSTER.md). 10/10 roster selection is not production completion. Historical snapshot above retained; no production gate promoted.
