@@ -4,12 +4,12 @@
   "source": "Read-only Android Termux session via existing Remote Desktop Commander connection",
   "folder": "/sdcard/Meshy art",
   "scope": "Direct directory listing, file sizes and GLB v2 header/JSON/accessor counts. Not full geometry-buffer validation, mesh render, checksum of full high-poly file or gameplay evidence. Top-level Downloads checked; not exhaustive recursive search. Recheck also validates Kumbralo candidate binary STL triangle count and expected file length; no full mesh buffer or visual validation.",
-  "files": 112,
+  "files": 113,
   "export_groups": 29,
-  "bytes": 27409923321,
+  "bytes": 28126177107,
   "formats": {
     "glb": 28,
-    "blend": 28,
+    "blend": 29,
     "fbx": 27,
     "obj": 27,
     "3mf": 1,
@@ -158,7 +158,7 @@
       "bytes": 389150484,
       "triangles": 7783008,
       "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
-      "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending.",
+      "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending. Subsequent phone recheck found a Blender file with the same Meshy export ID; real Blender header read, full import and texture checks pending.",
       "glb_header_valid": null,
       "meshes": null,
       "materials": null,
@@ -171,7 +171,24 @@
       "game_ready": false,
       "format": "binary_stl",
       "binary_stl_header_length_valid": true,
-      "embedded_textures": false
+      "embedded_textures": false,
+      "blender_source_candidate": {
+        "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
+        "folder": "/sdcard/Meshy art",
+        "export_id": "c18e7d",
+        "bytes": 716253786,
+        "format": "Blender",
+        "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
+        "header_magic_valid": true,
+        "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
+        "full_sha256": null,
+        "import_verified": false,
+        "texture_verified": false,
+        "rig_verified": false,
+        "visual_match_final": false,
+        "game_ready": false,
+        "high_poly_archived_in_git": false
+      }
     },
     {
       "asset_id": "CHR_Jesterlock",
@@ -276,5 +293,28 @@
     "scope": "Direct Meshy art directory fully enumerated; GLB headers and JSON triangle counts re-read; new STL header and total length checked. Bounded Downloads traversal stopped at 250 directories; not exhaustive. No newly identified winged K.R.A.I.T.O.R export. No file mutations or native rendering.",
     "stl_header": "Meshy glb-to-stl binary export",
     "stl_expected_bytes": 389150484
+  },
+  "latest_recheck": {
+    "record_id": "AF-MESHY-BLEND-RECHECK-20261129",
+    "scope": "Direct folder listing and first 32 bytes of newly found Blender file only; no heavy model load or changes.",
+    "new_file": {
+      "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
+      "folder": "/sdcard/Meshy art",
+      "export_id": "c18e7d",
+      "bytes": 716253786,
+      "format": "Blender",
+      "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
+      "header_magic_valid": true,
+      "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
+      "full_sha256": null,
+      "import_verified": false,
+      "texture_verified": false,
+      "rig_verified": false,
+      "visual_match_final": false,
+      "game_ready": false,
+      "high_poly_archived_in_git": false
+    },
+    "unchanged_glb_count": 28,
+    "winged_kraitor_source_identified": false
   }
 }

@@ -708,7 +708,7 @@
         "bytes": 389150484,
         "triangles": 7783008,
         "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
-        "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending.",
+        "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending. Subsequent phone recheck found a Blender file with the same Meshy export ID; real Blender header read, full import and texture checks pending.",
         "glb_header_valid": null,
         "meshes": null,
         "materials": null,
@@ -721,7 +721,24 @@
         "game_ready": false,
         "format": "binary_stl",
         "binary_stl_header_length_valid": true,
-        "embedded_textures": false
+        "embedded_textures": false,
+        "blender_source_candidate": {
+          "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
+          "folder": "/sdcard/Meshy art",
+          "export_id": "c18e7d",
+          "bytes": 716253786,
+          "format": "Blender",
+          "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
+          "header_magic_valid": true,
+          "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
+          "full_sha256": null,
+          "import_verified": false,
+          "texture_verified": false,
+          "rig_verified": false,
+          "visual_match_final": false,
+          "game_ready": false,
+          "high_poly_archived_in_git": false
+        }
       }
     },
     {

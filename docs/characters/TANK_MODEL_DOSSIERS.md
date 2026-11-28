@@ -60,3 +60,8 @@ Read-only scan of `/sdcard/Meshy art`: 111 files, 28 export groups, 27,020,772,8
 ## Latest recheck — Kumbralo STL located
 
 112 files across 29 export groups, 27,409,923,321 bytes. All ten tanks now have identifiable high-poly geometry candidates: nine GLB and one STL. Eight match Meshy screenshot triangle counts exactly. Kumbralo's `export_Meshy_AI_2026-11-28_c18e7d.stl` is 389,150,484 bytes with 7,783,008 triangles and valid binary STL header/length (84 + 50 × 7,783,008). Only STL found for this export ID; no textured GLB/Blend counterpart identified. Full visual comparison, high-poly archival, rigging and gameplay remain pending. The winged K.R.A.I.T.O.R source export remains unidentified. No phone file changes. See [updated audit](../../evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json).
+
+
+## Later recheck — Kumbralo Blender source candidate located
+
+113 files, 29 Blender files, 28 GLBs, 28,126,177,107 bytes total. Newly found `export_Meshy_AI_2026-11-28_c18e7d.blend` (716,253,786 bytes) has genuine uncompressed BLENDER magic and the same Meshy export ID as Kumbralo's exact-count STL. The candidate is not yet opened in Blender, hashed in full, checked for textures or rigging, visually matched, transferred or game-ready. No phone files modified. The textured GLB and winged K.R.A.I.T.O.R export were not identified. Existing S.I.R.E. route fix is tested in PR #901, but native model execution remains blocked.

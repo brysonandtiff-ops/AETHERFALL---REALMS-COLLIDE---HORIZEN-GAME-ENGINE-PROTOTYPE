@@ -12,7 +12,7 @@
   "model_execution_started": false,
   "active_first_task": {
     "asset_id": "CHR_Kumbralo",
-    "goal": "Obtain matching textured GLB or Blender source for the 7,783,008 triangle STL; preserve exact approved appearance and original files",
+    "goal": "Verify the newly located same-export-ID Blender source for Kumbralo, including texture fidelity, before optimising an isolated copy; preserve original STL and visual references.",
     "input": {
       "asset_id": "CHR_Kumbralo",
       "export_id": "c18e7d",
@@ -20,7 +20,7 @@
       "bytes": 389150484,
       "triangles": 7783008,
       "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
-      "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending.",
+      "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending. Subsequent phone recheck found a Blender file with the same Meshy export ID; real Blender header read, full import and texture checks pending.",
       "glb_header_valid": null,
       "meshes": null,
       "materials": null,
@@ -33,7 +33,24 @@
       "game_ready": false,
       "format": "binary_stl",
       "binary_stl_header_length_valid": true,
-      "embedded_textures": false
+      "embedded_textures": false,
+      "blender_source_candidate": {
+        "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
+        "folder": "/sdcard/Meshy art",
+        "export_id": "c18e7d",
+        "bytes": 716253786,
+        "format": "Blender",
+        "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
+        "header_magic_valid": true,
+        "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
+        "full_sha256": null,
+        "import_verified": false,
+        "texture_verified": false,
+        "rig_verified": false,
+        "visual_match_final": false,
+        "game_ready": false,
+        "high_poly_archived_in_git": false
+      }
     },
     "specialists": [
       "law108.modeling.sculptor",
@@ -46,7 +63,7 @@
       "law108.rig_glb.animation_td",
       "law108.rig_glb.glb_export_validator"
     ],
-    "status": "WAITING_AUTHORISED_EXECUTOR_AND_TEXTURED_SOURCE",
+    "status": "WAITING_AUTHORISED_EXECUTOR_AND_NATIVE_BLEND_VERIFICATION",
     "acceptance": [
       "Exact source identity and SHA-256; no invented textures or source provenance",
       "Preserve approved silhouette, markings, eyes, moss, mushrooms and gear",
@@ -109,8 +126,15 @@
   ],
   "blockers": [
     "Actual LAW-108 planner reports workers_connected=false",
-    "Current main KRAIT game-routing registry does not list AETHERFALL; phone checkout lacks that module",
-    "Kumbralo textured source and winged K.R.A.I.T.O.R source not located; high-poly originals not transferred to authenticated cloud worker"
+    "AETHERFALL routing repair is tested and committed to existing S.I.R.E. PR #901 (not integrated into main or live phone checkout)",
+    "Kumbralo Blender candidate requires native import/texture verification; winged K.R.A.I.T.O.R source unidentified; high-poly originals not transferred to an authenticated cloud worker"
   ],
-  "proof_scope": "Actual S.I.R.E. read-only planner run, not execution proof"
+  "proof_scope": "Actual S.I.R.E. read-only planner run, not execution proof",
+  "route_review": {
+    "repository": "brysonandtiff-ops/SIRE",
+    "pr": 901,
+    "commit": "c17c1b943d07fb7f16934e1d1c8f5666255d3e5a",
+    "test_scope": "24/24 targeted route contract tests; preview only",
+    "live_dispatch_verified": false
+  }
 }

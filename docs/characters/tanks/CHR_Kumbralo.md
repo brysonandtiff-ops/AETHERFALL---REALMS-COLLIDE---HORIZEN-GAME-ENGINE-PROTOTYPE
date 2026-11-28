@@ -43,3 +43,8 @@ Original asset, Blender, rig, Godot gameplay and device acceptance remain separa
 ## Phone recheck — exact-count STL candidate
 
 Located `/sdcard/Meshy art/export_Meshy_AI_2026-11-28_c18e7d.stl`: 389,150,484 bytes, 7,783,008 triangles, exact match to owner Meshy receipt. Binary header and size equation verified; header says `Meshy glb-to-stl binary export`. This is an STL geometry candidate, not proof of textured model, GLB, rig or gameplay. Preserve original; obtain matching GLB/Blend with textures and compare visually before game-ready promotion. No changes to existing design, mechanics or canonical roster.
+
+
+## Same-export-ID Blender source located
+
+`/sdcard/Meshy art/export_Meshy_AI_2026-11-28_c18e7d.blend` (716,253,786 bytes). The initial bytes have uncompressed `BLENDER` magic; the filename matches the already located exact-count STL's Meshy export ID c18e7d. This is a source candidate, not verified textured geometry or a native runtime. Preserve both originals. Next authorised native Blender worker must verify source hash, actual mesh and materials against approved reference, then create isolated optimised derivatives. No heavy phone processing.
