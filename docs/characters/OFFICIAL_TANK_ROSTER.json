@@ -76,17 +76,18 @@
     },
     {
       "slot": 5,
-      "name": "K.R.A.I.T.",
+      "name": "K.R.A.I.T.O.R",
       "asset_id": "CHR_KRAIT",
       "registration": "PENDING_PR_31",
       "role": "tank",
       "roster_owner_approved": true,
-      "model_evidence_class": "PREVIOUS_MODEL_PREVIEW_REPORT",
-      "notes": "Owner-approved visual record in PR #31 and prior conversation model review; raw model not located in current review.",
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "notes": "Owner rename and latest model appearance approved 29 November; stable ID unchanged. See PR #31 identity revision. Raw mesh/native proof pending.",
       "meshy_reported_triangles": null,
       "meshy_reported_vertices": null,
       "production_verified": false,
-      "gameplay_verified": false
+      "gameplay_verified": false,
+      "identity_revision_id": "AF-CHR-KRAITOR-IDENTITY-20261129"
     },
     {
       "slot": 6,
@@ -178,5 +179,28 @@
     "Document in repository",
     "Damage hero production next"
   ],
-  "source_scope_note": "Checkmarks and 10/10 on the board establish roster selection; they do not independently prove GLB, rig, gameplay or release completion. Asset IDs marked intake required are proposed routing labels, not registered IDs."
+  "source_scope_note": "Checkmarks and 10/10 on the board establish roster selection; they do not independently prove GLB, rig, gameplay or release completion. Asset IDs marked intake required are proposed routing labels, not registered IDs.",
+  "latest_owner_revision": {
+    "record_id": "AF-CHR-KRAITOR-IDENTITY-20261129",
+    "canonical_name": "K.R.A.I.T.O.R",
+    "asset_id": "CHR_KRAIT",
+    "previous_display_names": [
+      "K.R.A.I.T",
+      "K.R.A.I.T."
+    ],
+    "poster_exclude": [
+      "Korvex",
+      "K.R.A.I.T",
+      "K.R.A.I.T."
+    ],
+    "poster_reserve": [
+      {
+        "name": "Jesterlock",
+        "role": "tank",
+        "status": "RESERVE_SHOWCASE_NOT_ACTIVE_ROSTER"
+      }
+    ],
+    "maximus_role": "support",
+    "scope": "Name and poster correction; official ten tank slots unchanged."
+  }
 }

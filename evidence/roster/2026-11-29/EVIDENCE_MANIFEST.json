@@ -148,6 +148,46 @@
       "sha256": "db05604c5f28273ce65151237a5fe6794a76f0916619363d9da2b73fea8e0849",
       "media_type": "image/webp",
       "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "K.R.A.I.T.O.R",
+      "filename": "41513.jpg",
+      "bytes": 90448,
+      "sha256": "d1df2d31341813ac4c68b6cad0e6f63ed6be87bd12f27897a1721e7170685287",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "K.R.A.I.T.O.R",
+      "filename": "41511.jpg",
+      "bytes": 49474,
+      "sha256": "a889004338023da1995a78ea7357d3d7fe4d60160747422270555c6f6432a2da",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "K.R.A.I.T.O.R",
+      "filename": "41509.jpg",
+      "bytes": 56490,
+      "sha256": "f7ec475ae00a14e569309cc098e30df40abf38559cb635772a01e0fc05080271",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "K.R.A.I.T.O.R",
+      "filename": "41507.jpg",
+      "bytes": 43210,
+      "sha256": "9f4de87b84ec14288e251cf380d83dd51ccf5e5bc23f0da44b463848d3f96198",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
+    },
+    {
+      "hero": "K.R.A.I.T.O.R",
+      "filename": "41505.jpg",
+      "bytes": 67962,
+      "sha256": "9849f266408ac6b7bec4ec2a94f3bc13591e3d490259d8297f884074853b3933",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING"
     }
   ],
   "missing_raw_mesh_or_current_source": [

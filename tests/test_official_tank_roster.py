@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = ["Vellaris", "ThornDell", "Murkfin", "Dreadhull", "K.R.A.I.T.", "Mawbriar", "Nyxara", "Kumbralo", "Zul’Kari", "Tidebreaker"]
+EXPECTED = ["Vellaris", "ThornDell", "Murkfin", "Dreadhull", "K.R.A.I.T.O.R", "Mawbriar", "Nyxara", "Kumbralo", "Zul’Kari", "Tidebreaker"]
 
 class TestOfficialTankRoster(unittest.TestCase):
     def setUp(self):
@@ -18,6 +18,14 @@ class TestOfficialTankRoster(unittest.TestCase):
         self.assertEqual(self.data["selected_count"], len(rows))
         self.assertEqual(len({r["asset_id"] for r in rows}), 10)
         self.assertTrue(all(r["role"] == "tank" and r["roster_owner_approved"] for r in rows))
+    def test_kraitor_alias_and_reserve_do_not_add_slots(self):
+        rows = self.data["active_tanks"]
+        self.assertEqual(rows[4]["asset_id"], "CHR_KRAIT")
+        self.assertEqual(rows[4]["name"], "K.R.A.I.T.O.R")
+        self.assertNotIn("Korvex", [r["name"] for r in rows])
+        self.assertNotIn("Jesterlock", [r["name"] for r in rows])
+        self.assertEqual(self.data["latest_owner_revision"]["poster_reserve"][0]["name"], "Jesterlock")
+        self.assertEqual(self.data["latest_owner_revision"]["maximus_role"], "support")
     def test_no_legacy_roster_drift(self):
         self.assertTrue(set(EXPECTED).isdisjoint(self.data["outside_active_tank_roster"]))
         self.assertTrue(self.data["preserve_excluded_assets"])

@@ -10,7 +10,7 @@ Source: original upload `image-1795889462437.jpg` (actual WebP, 1152 x 1536, 72,
 | 2 | ThornDell | LOCAL GLB INSPECTED PREVIOUSLY |
 | 3 | Murkfin | EXTERNAL MODEL VIEWER SCREENSHOTS |
 | 4 | Dreadhull | OWNER REPORTED MODEL APPROVAL |
-| 5 | K.R.A.I.T. | PREVIOUS MODEL PREVIEW REPORT |
+| 5 | K.R.A.I.T.O.R | EXTERNAL MODEL VIEWER SCREENSHOTS |
 | 6 | Mawbriar | EXTERNAL MODEL VIEWER SCREENSHOTS |
 | 7 | Nyxara | EXTERNAL MODEL VIEWER VIDEO AND SCREENSHOTS |
 | 8 | Kumbralo | EXTERNAL MODEL VIEWER SCREENSHOTS |
@@ -26,3 +26,8 @@ Source: original upload `image-1795889462437.jpg` (actual WebP, 1152 x 1536, 72,
 - Only these ten names are active tanks. Other characters, including Korvex, Jesterlock, Jellynex, Mekarus and Morphroot, retain all prior files and approvals; no reassignment or deletion. Mawbriar occupies the selected spider slot instead of Morphroot. Accord Relay is an environment asset, not a tank.
 - Existing IDs and approval PRs #30, #31, #37, #39 are preserved. Proposed intake IDs in the JSON are not registry registrations. The current main asset registry describes historic/reserved asset storage, not active roster membership. Register missing IDs and plans through normal intake without fabricating approvals.
 - Work order AF-TANK-ROSTER-OWNER-20261129; executor ChatGPT using existing GitHub access. Base b99d862070926d73d7c698399445e9c2baf273e5. Acceptance: exact ten slots and preserved source provenance; separate binary upload and production checks. No merge, deployment, spending or changes to existing artwork. Rollback: revert this isolated documentation/test change.
+
+
+## Latest owner correction — 29 November 2026
+
+Slot 5 is **K.R.A.I.T.O.R** (`CHR_KRAIT`, same hero). Old display name is historical only. Exclude Korvex and the duplicate mislabelled hero from posters; use Tidebreaker, keep Mawbriar. Showcase Jesterlock separately as a reserve tank, not an extra active slot. Maximus remains Support. Preserve all old art and approvals. The name and model reference revision is documented in PR #31. Ten active slots remain unchanged.
