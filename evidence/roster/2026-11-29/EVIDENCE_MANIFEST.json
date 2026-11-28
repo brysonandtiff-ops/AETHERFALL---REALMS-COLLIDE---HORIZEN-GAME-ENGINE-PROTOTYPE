@@ -297,6 +297,17 @@
       "media_type": "image/webp",
       "archive_state": "BINARY_CHECKIN_PENDING",
       "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "K.R.A.I.T.O.R",
+      "filename": "42158.jpg",
+      "bytes": 252812,
+      "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+      "media_type": "image/webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+      "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+      "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+      "note": "New explicitly approved winged look; reference artwork only, not exported geometry."
     }
   ],
   "missing_raw_mesh_or_current_source": [

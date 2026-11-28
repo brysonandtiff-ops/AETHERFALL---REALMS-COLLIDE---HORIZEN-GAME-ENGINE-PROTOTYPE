@@ -15,7 +15,7 @@ class TestOfficialTankRoster(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        for rel in (guard.ROSTER, guard.SOURCE, 'docs/characters/CANON_LOCKS.json', 'art/asset_registry.json', 'docs/characters/plans/CHR_Vellaris_Bloodshield.json'):
+        for rel in (guard.ROSTER, guard.SOURCE, 'evidence/characters/CHR_KRAIT/originals/42158.webp', 'docs/characters/CANON_LOCKS.json', 'art/asset_registry.json', 'docs/characters/plans/CHR_Vellaris_Bloodshield.json'):
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dst)
@@ -85,6 +85,13 @@ class TestOfficialTankRoster(unittest.TestCase):
     def test_vellaris_unapproved_kit(self):
         self.mutate(lambda d: d["design"]["active_abilities"].append({"name":"Unapproved attack"}), "docs/characters/plans/CHR_Vellaris_Bloodshield.json")
         self.reject("unapproved kit drift")
+
+    def test_kraitor_winged_reference_tampering(self):
+        (self.root / "evidence/characters/CHR_KRAIT/originals/42158.webp").write_bytes(b"changed")
+        self.reject("winged reference bytes drift")
+    def test_kraitor_winged_metadata_tampering(self):
+        self.mutate(lambda d: next(x for x in d["active_tanks"] if x["asset_id"] == "CHR_KRAIT")["current_winged_visual_revision"].update(role="damage"))
+        self.reject("winged reference metadata drift")
 
 if __name__ == "__main__":
     unittest.main()

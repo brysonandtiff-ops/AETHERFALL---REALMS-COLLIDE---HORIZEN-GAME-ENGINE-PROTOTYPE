@@ -33,3 +33,8 @@ The original upload 42142.jpg is WebP, 1384 × 1536, 344,338 bytes. SHA-256: `51
 [Evidence manifest](../../evidence/roster/2026-11-29/EVIDENCE_MANIFEST.json) records exact references, hashes and archive states. The primary poster is committed byte-for-byte. A locally verified archive of 30 original image files exists; supplementary binary transfer remains pending. The original whiteboard is retained as historical evidence. Model viewer screenshots and topology numbers are not native Blender, rig, Godot or gameplay proof.
 
 Work order AF-TANK-CANON-002, AETHERFALL. Executor ChatGPT with existing GitHub connection; acceptance: exact ten identities, original poster archived, history preserved, anti-drift guard and tests. No new costs, deletion, merge or deployment.
+
+
+## Owner-approved K.R.A.I.T.O.R winged look
+
+Read [new exact winged reference V3](KRAITOR_WINGED_CANON_V3.md). The owner's new image is an explicit visual amendment for this same tank only. The original ten-tank poster is preserved; all ten identities and other designs remain unchanged. Stage/skin assignment and native production remain pending.

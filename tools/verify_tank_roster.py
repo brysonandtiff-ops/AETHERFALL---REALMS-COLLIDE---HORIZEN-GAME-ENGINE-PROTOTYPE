@@ -175,6 +175,50 @@ def check(root=ROOT):
     vi = (c.get("locked_characters") or {}).get("CHR_Vellaris_Bloodshield", {}).get("identity", {})
     if v.get("role") != "hero_damage_blood_manipulation" or p.get("registry_role") != v.get("role") or (p.get("identity") or {}).get("role_class") != "damage" or vi.get("role_class") != "damage" or vd.get("kit_status") != "pending" or vd.get("active_abilities") != [] or vd.get("passive") is not None or vi.get("active_ability_names") != [] or vi.get("passive_ability_name") is not None:
         errors.append("Vellaris current DPS role or unapproved kit drift")
+    # Explicit later owner approval: same hero, additional immutable visual reference.
+    wing = {
+  "record_id": "AF-CHR-KRAITOR-WINGED-20261129",
+  "owner_approval_date": "2026-11-29",
+  "asset_id": "CHR_KRAIT",
+  "display_name": "K.R.A.I.T.O.R",
+  "role": "tank",
+  "approval_scope": "OWNER_APPROVED_WINGED_VISUAL_REFERENCE",
+  "source": {
+    "upload": "42158.jpg",
+    "format": "WEBP",
+    "width": 1384,
+    "height": 1536,
+    "bytes": 252812,
+    "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+    "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+    "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+    "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+  },
+  "design_anchors": [
+    "Articulated black and silver graphite dragon armour with crimson plates",
+    "Swept horned helmet and cyan Y-shaped visor",
+    "Paired dragon-head shoulders, luminous cyan chest and joint cores",
+    "Large mechanically segmented wings with alternating cyan and crimson energy blades",
+    "Clawed gauntlets, cyan forearm jets and torn crimson cape"
+  ],
+  "previous_sources_preserved": True,
+  "base_or_ascension_stage": "UNSPECIFIED_PENDING_OWNER_STAGE_DECISION",
+  "raw_mesh_verified": False,
+  "rig_verified": False,
+  "gameplay_verified": False
+}
+    kraitor = next((x for x in rows if x.get("asset_id") == "CHR_KRAIT"), {})
+    if kraitor.get("current_winged_visual_revision") != wing or c.get("kraitor_winged_visual_revision") != wing:
+        errors.append("K.R.A.I.T.O.R winged reference metadata drift")
+    try:
+        fp = root / wing["source"]["repo_path"]
+        if fp.is_symlink() or not fp.resolve().is_relative_to(root):
+            raise ValueError("unsafe reference")
+        raw = fp.read_bytes()
+        if len(raw) != wing["source"]["bytes"] or hashlib.sha256(raw).hexdigest() != wing["source"]["sha256"]:
+            errors.append("K.R.A.I.T.O.R winged reference bytes drift")
+    except (OSError, ValueError):
+        errors.append("K.R.A.I.T.O.R winged reference missing or unsafe")
     return errors
 
 if __name__ == "__main__":
