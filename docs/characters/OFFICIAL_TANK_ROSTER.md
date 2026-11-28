@@ -1,38 +1,35 @@
-# Official tank roster — owner whiteboard, 29 November 2026
+# AETHERFALL — Official tank roster V2: exact owner lock
 
-**Owner-authorised roster selection:** 10/10. This is the authoritative active tank list for roster planning, character infograms, K.R.A.I.T. and HORIZON handoff. It supersedes generated posters, the older 14-tank expansion and legacy candidate lists **for membership only**. It does not replace any approved artwork, alter character roles outside this roster, grant a production gate, or delete excluded assets.
+**Law AF-TANK-CANON-002 · owner approval 29 November 2026 · EXACTLY TEN TANKS.**
+Owner instruction: “Cononically lock the repo and char design tanks to this exact list no more or less unless i auth lock it in images and docs in the repo document everythjng”.
 
-Source: original upload `image-1795889462437.jpg` (actual WebP, 1152 x 1536, 72,562 bytes). SHA-256 `97d93133495e55a33466853499be9e113c194a1f35be547b23ba0750835b370a`. Exact original was inspected and hashed; binary check-in remains pending. See [machine roster](OFFICIAL_TANK_ROSTER.json) and [source evidence manifest](../../evidence/roster/2026-11-29/EVIDENCE_MANIFEST.json).
+![Exact owner-approved poster](../../evidence/roster/2026-11-29/originals/42142.webp)
 
-| Slot | Tank | Current evidence classification |
+The original upload 42142.jpg is WebP, 1384 × 1536, 344,338 bytes. SHA-256: `516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d`. Git blob: `5ad58eab6f574e1bc0aef73263ec526fbfe4eec2`. Preserve exact original screenshot bytes and framing. The poster is the current visual lineup authority, not a native engine render. Order is top row left-to-right then bottom row.
+
+| Slot | Tank | Protected visual identity |
 |---:|---|---|
-| 1 | Vellaris | LOCAL GLB INSPECTED PREVIOUSLY |
-| 2 | ThornDell | LOCAL GLB INSPECTED PREVIOUSLY |
-| 3 | Murkfin | EXTERNAL MODEL VIEWER SCREENSHOTS |
-| 4 | Dreadhull | OWNER REPORTED MODEL APPROVAL |
-| 5 | K.R.A.I.T.O.R | EXTERNAL MODEL VIEWER SCREENSHOTS |
-| 6 | MAWBROOD | EXTERNAL MODEL VIEWER SCREENSHOTS |
-| 7 | Nyxara | EXTERNAL MODEL VIEWER VIDEO AND SCREENSHOTS |
-| 8 | Kumbralo | EXTERNAL MODEL VIEWER SCREENSHOTS |
-| 9 | Zul’Kari | EXTERNAL MODEL VIEWER VIDEO AND SCREENSHOTS |
-| 10 | Tidebreaker | EXTERNAL MODEL VIEWER SCREENSHOTS |
+| 1 | **ThornDell** (`CHR_ThornDell`) | Antlered ancient tree titan; Gnarled bark, moss and massive roots; Bright lime-green cores |
+| 2 | **Dreadhull** (`CHR_Dreadhull`) | Hooded bone-brine shipwreck guardian; Cyan lanterns and soul energy; Ossuary Dredge, wreck rigging, chains and torn burgundy cloth |
+| 3 | **K.R.A.I.T.O.R** (`CHR_KRAIT`) | Black graphite and crimson dragon armour; Cyan reactor and dragon-head shoulder armour; Owner-approved poster dragon mask, crimson cape and gold detailing |
+| 4 | **Nyxara** (`CHR_Nyxara`) | Pale silver hair and dark violet armour; Eclipse-themed purple shield and violet magic |
+| 5 | **Zul’Kari** (`CHR_ZulKari`) | Curved layered purple chitin; Cyan and teal bioluminescence; Mantis-like claws and insectoid body |
+| 6 | **Murkfin** (`CHR_Murkfin`) | Low four-legged aquatic predator; Large tooth-lined maw; Dark scales with cyan and magenta fins |
+| 7 | **Kumbralo** (`CHR_Kumbralo`) | Broad blue toad, gold eyes and moss; Purple mushrooms and leather harness; Spiral-marked belly; poster emission distinct from raw model |
+| 8 | **MAWBROOD** (`CHR_Mawbriar`) | Carnivorous plant-spider; Wooden articulated legs, red trap blooms and vines; Cyan eyes and red/cyan glowing veins |
+| 9 | **Tidebreaker** (`CHR_Tidebreaker`) | Crustacean reef titan; Large orange pincers, blue shell and cyan veins; Pink coral and barnacles |
+| 10 | **Jesterlock** (`CHR_Jesterlock`) | Bulky stitched harlequin puppet; Magenta, purple and blue patchwork; Gold bells, X-eye grin mask and belt |
 
-## Owner production queue from whiteboard
+## Owner-only change control
 
-2D and 3D blockouts; actual GLB files; proof images, videos and still shots; document in the repository; then move to Damage heroes. Do not mistake the tick marks for verified production. Preserve canon and high-poly originals; follow CHARACTER_WORKFLOW.md and the existing Meshy/Forge, Blender and combat-infogram handoff under review in PR #38. Native model, animation, Godot, gameplay and device gates remain independently required.
+- No additional, missing or reserve tanks, renamed hero, duplicate alias, role reassignment or redesign without explicit owner authorisation. No agent may self-approve. Use a new versioned approval, reference hash, corresponding guard/tests, owner review and passing required CI.
+- Jesterlock is official, not reserve. Vellaris is Damage: offensive blood manipulation; detailed kit pending. Korvex is excluded from the active lineup. Maximus remains Support. Preserve all existing artwork, stable IDs and historical records. Mawbriar and K.R.A.I.T. are historical names, not separate heroes. The game AI is a separate identity.
+- [Previous roster](history/OFFICIAL_TANK_ROSTER_V1.json) is historical. Do not overwrite earlier approved individual concept art or source mesh. The poster locks promotional appearance; individual model reference views govern actual geometry. Compare and resolve differences with the owner before changing either source, particularly K.R.A.I.T.O.R's poster mask/cape and Kumbralo's glow. No unshown geometry, kit or ascension mechanics inferred.
+- All tank artwork, plans, game menus, Meshy/Forge/Blender/HORIZON work orders and exports must use these ten exact identities, the approved reference and existing character workflow. Continue the combat-board and model-handoff policy in PR #38. Formal intake of missing IDs and individual plans remains necessary. Other open PRs must reconcile with the latest owner decision before integration.
+- Run `python3 tools/verify_tank_roster.py`. Structural checks detect roster and source-byte drift, not artistic likeness or genuine runtime proof. Server branch settings must require CI and code-owner approval; source code alone cannot authenticate an owner or prevent bypass by an authorised administrator.
 
-## Scope and drift prevention
+## Evidence
 
-- Only these ten names are active tanks. Other characters, including Korvex, Jesterlock, Jellynex, Mekarus and Morphroot, retain all prior files and approvals; no reassignment or deletion. Mawbriar occupies the selected spider slot instead of Morphroot. Accord Relay is an environment asset, not a tank.
-- Existing IDs and approval PRs #30, #31, #37, #39 are preserved. Proposed intake IDs in the JSON are not registry registrations. The current main asset registry describes historic/reserved asset storage, not active roster membership. Register missing IDs and plans through normal intake without fabricating approvals.
-- Work order AF-TANK-ROSTER-OWNER-20261129; executor ChatGPT using existing GitHub access. Base b99d862070926d73d7c698399445e9c2baf273e5. Acceptance: exact ten slots and preserved source provenance; separate binary upload and production checks. No merge, deployment, spending or changes to existing artwork. Rollback: revert this isolated documentation/test change.
+[Evidence manifest](../../evidence/roster/2026-11-29/EVIDENCE_MANIFEST.json) records exact references, hashes and archive states. The primary poster is committed byte-for-byte. A locally verified archive of 30 original image files exists; supplementary binary transfer remains pending. The original whiteboard is retained as historical evidence. Model viewer screenshots and topology numbers are not native Blender, rig, Godot or gameplay proof.
 
-
-## Latest owner correction — 29 November 2026
-
-Slot 5 is **K.R.A.I.T.O.R** (`CHR_KRAIT`, same hero). Old display name is historical only. Exclude Korvex and the duplicate mislabelled hero from posters; use Tidebreaker, keep Mawbriar. Showcase Jesterlock separately as a reserve tank, not an extra active slot. Maximus remains Support. Preserve all old art and approvals. The name and model reference revision is documented in PR #31. Ten active slots remain unchanged.
-
-
-## Owner name correction — MAWBROOD
-
-29 November 2026: the plant-spider in slot 6 is **MAWBROOD**, formerly Mawbriar. Preserve the same model and original art, including the exact source `42023.jpg` (WebP, SHA-256 `3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062`). Existing proposed ID `CHR_Mawbriar` remains a routing identifier pending formal intake; do not create a duplicate hero. Earlier records remain historical. No change to official ten slots, reserve Jesterlock, ability kit or production status.
+Work order AF-TANK-CANON-002, AETHERFALL. Executor ChatGPT with existing GitHub connection; acceptance: exact ten identities, original poster archived, history preserved, anti-drift guard and tests. No new costs, deletion, merge or deployment.

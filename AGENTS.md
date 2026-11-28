@@ -60,7 +60,6 @@ All raw AI sculpt → approved character conversions must follow [the detailed B
 
 **Handoff hardening:** Also follow `docs/art/BLENDER_EVIDENCE_HARDENING.md` before marking any Blender handoff stage `PASS`, `READY_FOR_OWNER_REVIEW` or `GAME_READY`. Original raw GLB files belong only in registered character `art/blender/characters/<CHR_ID>/raw/` archives, never mixed with finished runtime exports. These are source integrity gates, not evidence of engine execution.
 
+## HARD STOP — AF-TANK-CANON-002, owner-locked ten tanks
 
-## Owner whiteboard tank roster — AF-TANK-ROSTER-OWNER-20261129
-
-Read [OFFICIAL_TANK_ROSTER.md](docs/characters/OFFICIAL_TANK_ROSTER.md) and [OFFICIAL_TANK_ROSTER.json](docs/characters/OFFICIAL_TANK_ROSTER.json) before every tank roster, hero gallery, model or gameplay work order. Exact ten owner-selected slots supersede historical/expanded tank lists for active membership only. Keep all other assets, canonical identities and existing gates intact. K.R.A.I.T./HORIZON must use this roster; no additional tank without explicit owner decision. The source evidence manifest records hashes, not binary archival or runtime proof.
+Read [official roster](docs/characters/OFFICIAL_TANK_ROSTER.md), machine roster JSON and exact archived 42142.webp before any tank work. Only ThornDell, Dreadhull, K.R.A.I.T.O.R, Nyxara, Zul’Kari, Murkfin, Kumbralo, MAWBROOD, Tidebreaker, Jesterlock. No more or less, no changes of appearance, name or role without explicit owner authorisation. Jesterlock official; Vellaris Damage (offensive blood manipulation, new kit pending); Korvex excluded/preserved; Maximus Support. Prior reserve/whiteboard rules are historical. Do not overwrite prior individual source art or infer model readiness. Use `python3 tools/verify_tank_roster.py`, owner code review and existing source/runtime gates.

@@ -197,6 +197,106 @@
       "media_type": "image/webp",
       "archive_state": "BINARY_CHECKIN_PENDING",
       "note": "Owner rename reference; same bytes as prior historical Mawbriar reference 1795884761612.jpeg."
+    },
+    {
+      "hero": "ROSTER_V2",
+      "filename": "42142.jpg",
+      "bytes": 344338,
+      "sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "media_type": "image/webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+      "repo_path": "evidence/roster/2026-11-29/originals/42142.webp",
+      "git_blob_sha1": "5ad58eab6f574e1bc0aef73263ec526fbfe4eec2"
+    },
+    {
+      "hero": "Dreadhull",
+      "filename": "41516.jpg",
+      "bytes": 105908,
+      "sha256": "7fcd7159eac969355875358ea68c576038f2c8d9697c284702dace0ce7586bd4",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Dreadhull",
+      "filename": "41518.jpg",
+      "bytes": 63608,
+      "sha256": "3023f8195408776e96c257b782f5a863217a0bb6448384ae9971570dae65fda2",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Dreadhull",
+      "filename": "41520.jpg",
+      "bytes": 85888,
+      "sha256": "072c0a9bfa6e852e1e3ded8a317863b135fa26cfe113424c78d140c0791ab5d9",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Dreadhull",
+      "filename": "41522.jpg",
+      "bytes": 61534,
+      "sha256": "186bfff9207eeadefca54b64b1885420eb195b89da65efb959f83d85d6d726f7",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Dreadhull",
+      "filename": "41524.jpg",
+      "bytes": 152402,
+      "sha256": "34a31f7c6dce8505c6940219d490c29b19c17d217e4e81e15ca646908b07f4da",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Dreadhull",
+      "filename": "41526.jpg",
+      "bytes": 74370,
+      "sha256": "46ae3f93ba060f930fc36511b9768951048d75e19c764db7447745aa8ecb7c03",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Jesterlock",
+      "filename": "42015.jpg",
+      "bytes": 63384,
+      "sha256": "37cda9268a68babefe1aea967d0af9cec392824348cedc79bdb4552dd98fff94",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Jesterlock",
+      "filename": "42018.jpg",
+      "bytes": 92344,
+      "sha256": "24eba3df1363651ae786b73879dab949ea30bee83a586aa547c8b4660d3900d8",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Jesterlock",
+      "filename": "41993.jpg",
+      "bytes": 369564,
+      "sha256": "5f3915e9c5e834ea5e1d40d648ee92f73ed084c7b23c689056081eb83e4a74ea",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
+    },
+    {
+      "hero": "Zul’Kari",
+      "filename": "41945.png",
+      "bytes": 377362,
+      "sha256": "b937508ab8d3f354a97d3f890f30bf4b411eb46c9f16d5f998b6b06c83eef41d",
+      "media_type": "image/webp",
+      "archive_state": "BINARY_CHECKIN_PENDING",
+      "note": "Verified local original image archive; not runtime evidence."
     }
   ],
   "missing_raw_mesh_or_current_source": [
@@ -209,5 +309,28 @@
     "Zul’Kari",
     "Tidebreaker"
   ],
-  "note": "GLBs for Vellaris and ThornDell are located candidates, not approved production-ready exports. Existing PRs #30, #31, #37, #39 retain independent approval records. No screenshot is native engine evidence. No binaries are included in this text commit."
+  "note": "Current exact roster poster binary archived; previous evidence records retained with their individual states. No model viewer screenshot is native game proof.",
+  "current_canonical_roster": {
+    "record_id": "AF-TANK-CANON-002",
+    "source": {
+      "upload": "42142.jpg",
+      "format": "WEBP",
+      "width": 1384,
+      "height": 1536,
+      "bytes": 344338,
+      "sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+      "git_blob_sha1": "5ad58eab6f574e1bc0aef73263ec526fbfe4eec2",
+      "repo_path": "evidence/roster/2026-11-29/originals/42142.webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+    },
+    "original_binary_archived": true
+  },
+  "supplemental_reference_pack": {
+    "local_filename": "AETHERFALL_Tank_Canon_Original_Images.zip",
+    "bytes": 3599059,
+    "sha256": "18f0ccbc4d01f9cf1b5bc2e584583e779eef228bda47aad3eaf3dc25348c8a5e",
+    "original_image_count": 30,
+    "repository_state": "SUPPLEMENTAL_BINARY_TRANSFER_PENDING",
+    "scope": "Exact original supplied images, not raw meshes. Primary approved poster is directly archived in Git; supplemental archive verified locally."
+  }
 }
