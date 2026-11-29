@@ -40,6 +40,9 @@ var rig: Node3D
 var hub_cards: Array[Node3D] = []
 var overlay_status: Label
 var overlay_context: Label
+var touch_jump_was_down := false
+var touch_dash_was_down := false
+var touch_use_was_down := false
 
 func _ready() -> void:
 	super._ready()
@@ -176,7 +179,7 @@ func _build_interface() -> void:
 	touch_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	touch_layer.add_child(touch_ui)
 	touch_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for key in ["FIRE","DASH","USE","RETURN","HINTS"]:
+	for key in ["FIRE","AIM","JUMP","DASH","USE","RETURN","HINTS"]:
 		var action: String = key
 		var button := Button.new()
 		button.name = action
@@ -224,10 +227,14 @@ func _layout_touch_controls(view: Vector2) -> void:
 		touch_buttons["FIRE"].position = Vector2(right,bottom)
 		touch_buttons["DASH"].position = Vector2(middle,bottom)
 		touch_buttons["USE"].position = Vector2(right,bottom-62.0)
+		touch_buttons["JUMP"].position = Vector2(right,bottom-124.0)
+		touch_buttons["AIM"].position = Vector2(middle,bottom-62.0)
 	else:
 		touch_buttons["FIRE"].position = Vector2(right,bottom)
 		touch_buttons["DASH"].position = Vector2(middle,bottom)
 		touch_buttons["USE"].position = Vector2(view.x-266.0,bottom)
+		touch_buttons["JUMP"].position = Vector2(right,bottom-62.0)
+		touch_buttons["AIM"].position = Vector2(middle,bottom-62.0)
 	touch_buttons["RETURN"].position = Vector2(right,14)
 	touch_buttons["HINTS"].position = Vector2(middle,14)
 	for button in touch_buttons.values():
@@ -252,6 +259,9 @@ func _clear_touch_controls() -> void:
 	jump_requested = false
 	fire_requested = false
 	use_requested = false
+	touch_jump_was_down = false
+	touch_dash_was_down = false
+	touch_use_was_down = false
 	holding_use = false
 	touch_actions.clear()
 	if is_instance_valid(shield_ring): shield_ring.visible = false
@@ -335,6 +345,27 @@ func _click_pedestal(screen_pos: Vector2) -> bool:
 	return true
 
 func _unhandled_input(e: InputEvent) -> void:
+	# Godot logical Xbox packets go through the shared remapping adapter.
+	# The UI consumes its own navigation; no world action may leak from settings.
+	if e is InputEventJoypadButton or e is InputEventJoypadMotion:
+		var was_menu: bool = pad.menu
+		super._unhandled_input(e)
+		if pad.menu:
+			_clear_touch_controls()
+			return
+		if was_menu: return
+		if e is InputEventJoypadButton:
+			var token: String = str(pad.BUTTONS.get(e.button_index,""))
+			if e.pressed and token == pad.glyph("Dash"): _request_dash()
+			if e.pressed and token == pad.glyph("Hub"): return_to_hub()
+		# X can be held to shield the Warden or revive allies, even if remapped.
+		holding_use = bool(pad.held.get(pad.glyph("Interact"),false))
+		if holding_use and (current_drill == DRILL_ESCORT or nearest(pods,3.0)>=0):
+			use_requested = false
+		return
+	if pad.menu:
+		if e is InputEventKey: super._unhandled_input(e)
+		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_K: return_to_hub(); return
@@ -408,14 +439,25 @@ func _escort_tick(dt: float) -> void:
 func _physics_process(delta: float) -> void:
 	dash_cooldown = maxf(0.0,dash_cooldown-delta)
 	fire_cooldown = maxf(0.0,fire_cooldown-delta)
-	if bool(touch_actions.get("DASH",false)):
-		_request_dash()
-	if bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
+	var menu_open: bool = pad.menu
+	if menu_open and not touch_actions.is_empty(): _clear_touch_controls()
+	var dash_down := bool(touch_actions.get("DASH",false)) if not menu_open else false
+	if dash_down and not touch_dash_was_down: _request_dash()
+	touch_dash_was_down = dash_down
+	var jump_down := bool(touch_actions.get("JUMP",false)) if not menu_open else false
+	if jump_down and not touch_jump_was_down: jump_requested = true
+	touch_jump_was_down = jump_down
+	var use_down := bool(touch_actions.get("USE",false)) if not menu_open else false
+	if use_down and not touch_use_was_down and current_drill != DRILL_ESCORT and nearest(pods,3.0)<0:
+		use_requested = true
+	touch_use_was_down = use_down
+	if not menu_open and bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
 		fire_requested = true
 		fire_cooldown = 0.18
-	if bool(touch_actions.get("USE",false)) and current_drill != DRILL_ESCORT and nearest(pods,3.0)<0:
-		use_requested = true
 	super._physics_process(delta)
+	if bool(touch_actions.get("AIM",false)) and not menu_open:
+		camera.fov = move_toward(camera.fov,58.0,160.0*delta)
+	if is_instance_valid(touch_ui): touch_ui.visible = (DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1") and not pad.menu
 	if dash_left > 0:
 		dash_left = maxf(0.0,dash_left-delta)
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
@@ -430,10 +472,17 @@ func _physics_process(delta: float) -> void:
 			revive_progress = 0.0
 			super.interact()
 	else: revive_progress = 0.0
-	overlay_status.text = "%s   ·   SHOTS %d   HITS %d   DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
-	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("ALLY RECOVERY  %d%%   [ HOLD E ]" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
-	hud.text = ("AETHERFALL" if touch_ui != null and touch_ui.visible else "AETHERFALL  //  THE UNBOUND REACH") + ("\nWASD Move · Q Dash · Click Fire · E Interact/Hold Shield · K Hub · F1 Hints" if show_hints and (touch_ui == null or not touch_ui.visible) else "")
+	overlay_status.text = "%s  ·  SHOTS %d  HITS %d  DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
+	var context: String = ("WARDEN HP %d  ·  BLOCKED %d  ·  ESCORT %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("REVIVING  %d%%" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
+	if is_instance_valid(action_hint) and not pad.menu and not context.is_empty(): action_hint.text = context
+	overlay_context.hide()
+	# Keep separate drill status off the main player statistics at wider sizes.
+	var view_width := get_viewport().get_visible_rect().size.x
+	overlay_status.visible = not pad.menu and view_width >= 840
+	overlay_status.position = Vector2(view_width-490,18)
+	if is_instance_valid(control_hint) and show_hints and not pad.menu:
+		control_hint.text = "Q / B DASH   E / X HOLD\nK / Y HUB   F1 HINTS"
 
 func update_hud() -> void:
-	# The legacy debug banner is superseded by a small corner heading and status.
-	pass
+	# Retain the original range stats, context glyph and aim state.
+	super.update_hud()
