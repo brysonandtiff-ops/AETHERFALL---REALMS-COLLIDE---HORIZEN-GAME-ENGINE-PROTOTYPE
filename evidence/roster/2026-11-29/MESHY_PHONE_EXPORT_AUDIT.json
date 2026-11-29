@@ -187,7 +187,27 @@
         "rig_verified": false,
         "visual_match_final": false,
         "game_ready": false,
-        "high_poly_archived_in_git": false
+        "high_poly_archived_in_git": false,
+        "structure_inspection": {
+          "receipt_path": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json",
+          "record_id": "AF-KUMBRALO-BLEND-STRUCTURE-001",
+          "blocks": 1113,
+          "end_marker_and_length_match": true,
+          "sdna_record_counts": {
+            "Mesh": 1,
+            "Material": 1,
+            "Image": 3,
+            "ImagePackedFile": 3,
+            "PackedFile": 3,
+            "bArmature": 0,
+            "bAction": 0,
+            "Object": 1,
+            "bPose": 0,
+            "Bone": 0,
+            "bNodeTree": 2
+          },
+          "status": "METADATA_VERIFIED_ONLY"
+        }
       }
     },
     {
@@ -295,26 +315,14 @@
     "stl_expected_bytes": 389150484
   },
   "latest_recheck": {
-    "record_id": "AF-MESHY-BLEND-RECHECK-20261129",
-    "scope": "Direct folder listing and first 32 bytes of newly found Blender file only; no heavy model load or changes.",
-    "new_file": {
-      "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
-      "folder": "/sdcard/Meshy art",
-      "export_id": "c18e7d",
-      "bytes": 716253786,
-      "format": "Blender",
-      "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
-      "header_magic_valid": true,
-      "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
-      "full_sha256": null,
-      "import_verified": false,
-      "texture_verified": false,
-      "rig_verified": false,
-      "visual_match_final": false,
-      "game_ready": false,
-      "high_poly_archived_in_git": false
-    },
-    "unchanged_glb_count": 28,
-    "winged_kraitor_source_identified": false
+    "record_id": "AF-MESHY-RECHECK-20261129-1021",
+    "scope": "Direct directory listing and bounded metadata read of c18e7d source only; 113 files unchanged. No full mesh load, no file changes.",
+    "kumbralo_matching_files": [
+      "export_Meshy_AI_2026-11-28_c18e7d.stl",
+      "export_Meshy_AI_2026-11-28_c18e7d.blend"
+    ],
+    "textured_glb_located": false,
+    "winged_kraitor_export_located": false,
+    "structure_receipt_path": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json"
   }
 }

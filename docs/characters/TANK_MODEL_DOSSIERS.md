@@ -65,3 +65,8 @@ Read-only scan of `/sdcard/Meshy art`: 111 files, 28 export groups, 27,020,772,8
 ## Later recheck — Kumbralo Blender source candidate located
 
 113 files, 29 Blender files, 28 GLBs, 28,126,177,107 bytes total. Newly found `export_Meshy_AI_2026-11-28_c18e7d.blend` (716,253,786 bytes) has genuine uncompressed BLENDER magic and the same Meshy export ID as Kumbralo's exact-count STL. The candidate is not yet opened in Blender, hashed in full, checked for textures or rigging, visually matched, transferred or game-ready. No phone files modified. The textured GLB and winged K.R.A.I.T.O.R export were not identified. Existing S.I.R.E. route fix is tested in PR #901, but native model execution remains blocked.
+
+
+## Kumbralo structural preflight and Dream Forge archive
+
+Read-only scan of the 716,253,786-byte BLENDER-v404 file reached ENDB exactly at the end of the file after 1,113 bounded block headers. SDNA records: one Mesh, one Material, three Image, three ImagePackedFile and three PackedFile records, no bArmature/bAction/Bone records. This verifies metadata structure only, not actual image bytes, texture bindings, mesh fidelity, skeleton, animation or game readiness. Original phone files unchanged. [Inspection receipt](../../evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json). [Original Dream Forge planning snapshot](../../evidence/roster/2026-11-29/dream-forge/README.md) archived verbatim; its earlier phone-offline status is historical. Native model production remains blocked on an authorised worker.

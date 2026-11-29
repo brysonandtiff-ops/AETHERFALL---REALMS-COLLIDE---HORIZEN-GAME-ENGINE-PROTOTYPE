@@ -48,3 +48,8 @@ Located `/sdcard/Meshy art/export_Meshy_AI_2026-11-28_c18e7d.stl`: 389,150,484 b
 ## Same-export-ID Blender source located
 
 `/sdcard/Meshy art/export_Meshy_AI_2026-11-28_c18e7d.blend` (716,253,786 bytes). The initial bytes have uncompressed `BLENDER` magic; the filename matches the already located exact-count STL's Meshy export ID c18e7d. This is a source candidate, not verified textured geometry or a native runtime. Preserve both originals. Next authorised native Blender worker must verify source hash, actual mesh and materials against approved reference, then create isolated optimised derivatives. No heavy phone processing.
+
+
+## Native Blender input preflight
+
+Bounded metadata inspection completed through the exact end marker. One mesh, one material, three image/packed-image/packed-file records and no armature/action records. Packed image content and visual fidelity remain unverified; do not regenerate textures or claim native import. [Structural receipt](../../../evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json). Preserve the exact original; no model processing started.

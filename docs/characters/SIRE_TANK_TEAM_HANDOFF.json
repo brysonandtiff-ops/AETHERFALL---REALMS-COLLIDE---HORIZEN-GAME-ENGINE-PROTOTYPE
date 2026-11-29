@@ -12,7 +12,7 @@
   "model_execution_started": false,
   "active_first_task": {
     "asset_id": "CHR_Kumbralo",
-    "goal": "Verify the newly located same-export-ID Blender source for Kumbralo, including texture fidelity, before optimising an isolated copy; preserve original STL and visual references.",
+    "goal": "Verify actual packed-image contents, material bindings and visual fidelity in native Blender, then optimise and rig an isolated copy. Structure and SDNA metadata preflight completed. Preserve original STL/Blend.",
     "input": {
       "asset_id": "CHR_Kumbralo",
       "export_id": "c18e7d",
@@ -49,7 +49,27 @@
         "rig_verified": false,
         "visual_match_final": false,
         "game_ready": false,
-        "high_poly_archived_in_git": false
+        "high_poly_archived_in_git": false,
+        "structure_inspection": {
+          "receipt_path": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json",
+          "record_id": "AF-KUMBRALO-BLEND-STRUCTURE-001",
+          "blocks": 1113,
+          "end_marker_and_length_match": true,
+          "sdna_record_counts": {
+            "Mesh": 1,
+            "Material": 1,
+            "Image": 3,
+            "ImagePackedFile": 3,
+            "PackedFile": 3,
+            "bArmature": 0,
+            "bAction": 0,
+            "Object": 1,
+            "bPose": 0,
+            "Bone": 0,
+            "bNodeTree": 2
+          },
+          "status": "METADATA_VERIFIED_ONLY"
+        }
       }
     },
     "specialists": [
@@ -63,14 +83,15 @@
       "law108.rig_glb.animation_td",
       "law108.rig_glb.glb_export_validator"
     ],
-    "status": "WAITING_AUTHORISED_EXECUTOR_AND_NATIVE_BLEND_VERIFICATION",
+    "status": "WAITING_AUTHORISED_NATIVE_BLENDER_EXECUTOR",
     "acceptance": [
       "Exact source identity and SHA-256; no invented textures or source provenance",
       "Preserve approved silhouette, markings, eyes, moss, mushrooms and gear",
       "Optimised derivative mesh with measured target budget, UV/PBR, LODs, rig and animation",
       "Four authentic source-rendered orthographic views and clip evidence",
       "Native Godot import and real gameplay checks; independent reviewer and device evidence"
-    ]
+    ],
+    "preflight_receipt": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json"
   },
   "next_task": {
     "asset_id": "CHR_KRAIT",
@@ -136,5 +157,6 @@
     "commit": "c17c1b943d07fb7f16934e1d1c8f5666255d3e5a",
     "test_scope": "24/24 targeted route contract tests; preview only",
     "live_dispatch_verified": false
-  }
+  },
+  "dream_forge_snapshot_path": "evidence/roster/2026-11-29/dream-forge/MANIFEST.json"
 }

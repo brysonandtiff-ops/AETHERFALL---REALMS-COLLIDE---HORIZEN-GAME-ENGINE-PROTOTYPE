@@ -737,7 +737,27 @@
           "rig_verified": false,
           "visual_match_final": false,
           "game_ready": false,
-          "high_poly_archived_in_git": false
+          "high_poly_archived_in_git": false,
+          "structure_inspection": {
+            "receipt_path": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json",
+            "record_id": "AF-KUMBRALO-BLEND-STRUCTURE-001",
+            "blocks": 1113,
+            "end_marker_and_length_match": true,
+            "sdna_record_counts": {
+              "Mesh": 1,
+              "Material": 1,
+              "Image": 3,
+              "ImagePackedFile": 3,
+              "PackedFile": 3,
+              "bArmature": 0,
+              "bAction": 0,
+              "Object": 1,
+              "bPose": 0,
+              "Bone": 0,
+              "bNodeTree": 2
+            },
+            "status": "METADATA_VERIFIED_ONLY"
+          }
         }
       }
     },
