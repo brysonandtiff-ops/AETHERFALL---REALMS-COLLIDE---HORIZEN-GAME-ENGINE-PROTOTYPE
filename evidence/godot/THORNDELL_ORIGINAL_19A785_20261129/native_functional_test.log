@@ -1,0 +1,37 @@
+Godot Engine v4.7.stable.termux - https://godotengine.org
+
+THORNDELL_TRIAL_PASS: scene source load
+THORNDELL_HIGH_POLY_MODEL_LOADED: 4282582 triangles; 0 source animations
+AETHERFALL_THORNDELL_NATIVE_VISUAL_DEMO_READY
+THORNDELL_FUNCTIONAL_TRIAL_READY: exact highpoly visual + collision+movement+timed prototypes
+THORNDELL_TRIAL_PASS: real CharacterBody3D and damageable target
+THORNDELL_TRIAL_PASS: approved original mesh attached to controlled body
+THORNDELL_TRIAL_PASS: physics-driven forward motion across colliding floor
+THORNDELL_TRIAL_PASS: capsule constrained to ground
+THORNDELL_TRIAL_PASS: real physics jump velocity triggered by input action
+THORNDELL_ROOT_BULWARK_CAST: physics collision active
+THORNDELL_TRIAL_PASS: root ability cast accepts first activation
+THORNDELL_TRIAL_PASS: root wall creates real physical collision
+THORNDELL_TRIAL_PASS: cooldown prevents duplicate root ability
+THORNDELL_TRIAL_PASS: root wall blocks ray-based attack on target
+THORNDELL_TRIAL_PASS: unobstructed attack ray reaches real target
+THORNDELL_TRIAL_PASS: attack reduces target HP once
+THORNDELL_VENOM_CAST: damage field active
+THORNDELL_TRIAL_PASS: first venom field cast succeeds
+THORNDELL_TRIAL_PASS: venom field deals timed damage to a nearby target
+THORNDELL_TRIAL_PASS: venom cooldown prevents immediate repeat
+THORNDELL_TRIAL_PASS: incoming hit applies full damage without guard
+THORNDELL_GUARD_ACTIVATED: temporary damage mitigation
+THORNDELL_TRIAL_PASS: guard activation succeeds
+THORNDELL_TRIAL_PASS: guard mitigates actual player damage by 60 percent
+THORNDELL_TRIAL_PASS: guard cooldown prevents duplicate activation
+THORNDELL_TRIAL_PASS: interactive ability buttons connected
+THORNDELL_ROOT_BULWARK_CAST: physics collision active
+THORNDELL_TRIAL_PASS: root button signal triggers gameplay action
+THORNDELL_VENOM_CAST: damage field active
+THORNDELL_TRIAL_PASS: venom button signal triggers gameplay action
+THORNDELL_GUARD_ACTIVATED: temporary damage mitigation
+THORNDELL_TRIAL_PASS: guard button signal triggers gameplay action
+THORNDELL_AUTO_MODE: true
+THORNDELL_TRIAL_PASS: auto button signal toggles automated inspection mode
+THORNDELL_FUNCTIONAL_GODOT_PASS: real movement collision ground, ray hit/cover, venom DoT, guard reduction, cooldowns and control UI; no rig or game release claim
