@@ -49,6 +49,15 @@ jobs:
           godot --headless --fixed-fps 60 --path game --script "$GITHUB_WORKSPACE/tests/range/mobile_controls.gd" 2>&1 | tee "$RUNNER_TEMP/reach-proof/mobile-input.log"
           grep -Fq 'AF_MOBILE_RESULT PASS' "$RUNNER_TEMP/reach-proof/mobile-input.log"
           ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/mobile-input.log"
+      - name: Visual pass low/high render budgets and collision regression
+        run: |
+          set -euo pipefail
+          AF_VISUAL_QUALITY=low godot --headless --fixed-fps 60 --path game --script "$GITHUB_WORKSPACE/tests/range/visual_upgrade.gd" 2>&1 | tee "$RUNNER_TEMP/reach-proof/visual-low.log"
+          grep -Fq 'AF_ART_RESULT PASS' "$RUNNER_TEMP/reach-proof/visual-low.log"
+          ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/visual-low.log"
+          AF_VISUAL_QUALITY=high godot --headless --fixed-fps 60 --path game --script "$GITHUB_WORKSPACE/tests/range/visual_upgrade.gd" 2>&1 | tee "$RUNNER_TEMP/reach-proof/visual-high.log"
+          grep -Fq 'AF_ART_RESULT PASS' "$RUNNER_TEMP/reach-proof/visual-high.log"
+          ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/visual-high.log"
       - name: Capture real software-rendered Godot frames and interaction video
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'

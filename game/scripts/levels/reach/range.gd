@@ -4,10 +4,12 @@ const Valley = preload("res://scripts/levels/reach/valley.gd")
 const Pilot = preload("res://scripts/levels/reach/pilot.gd")
 const Interface = preload("res://scripts/levels/reach/hud.gd")
 const Gallery = preload("res://scripts/levels/reach/target_gallery.gd")
+const ArcaneArt = preload("res://scripts/levels/reach/visual_upgrade.gd")
 const RIGS := ["WARDEN", "STRIKER", "MENDER"]
 const TEAL := Color("72e7cf")
 const RED := Color("fa775e")
 var valley := Valley.new()
+var art_pass := ArcaneArt.new()
 var pilot := Pilot.new()
 var hud := Interface.new()
 var gallery := Gallery.new()
@@ -49,6 +51,9 @@ func _ready() -> void:
         window.content_scale_size = Vector2i(design_side,design_side)
     add_child(valley)
     valley.build()
+    art_pass.name = "ArcaneArtPass"
+    add_child(art_pass)
+    art_pass.build(valley)
     var env := Environment.new()
     env.background_mode = Environment.BG_SKY
     env.sky = Sky.new()
