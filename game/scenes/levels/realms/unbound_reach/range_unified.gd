@@ -22,6 +22,7 @@ var sentries: Array[Node3D] = []
 var attack_timers := [1.25,1.85]
 var show_hints := false
 var holding_use := false
+var revive_progress := 0.0
 var touch_move := Vector2.ZERO
 var touch_actions := {}
 var touch_layer: CanvasLayer
@@ -55,6 +56,10 @@ func _build_lighting() -> void:
 	sun.directional_shadow_max_distance = 75.0
 
 func _rebuild_hub() -> void:
+	# Hide obsolete upright debug panels without removing the original physical pedestals.
+	for child in get_children():
+		if child is MeshInstance3D and str(child.name).begins_with("HoloGlass"): child.hide()
+		if child is Label3D and (str(child.text).begins_with("PRACTICE MODE") or str(child.text).begins_with("CUSTOM DRILLS") or str(child.text).begins_with("QUICK PORTALS")): child.hide()
 	var steel := Color("182d3d")
 	var edge := Color("52798c")
 	for i in range(3):
@@ -251,7 +256,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if _click_pedestal(e.position): return
 	if e is InputEventKey and e.physical_keycode==KEY_E:
 		holding_use = e.pressed
-		if current_drill==DRILL_ESCORT: return
+		if current_drill==DRILL_ESCORT or nearest(pods,3.0)>=0: return
 	if e is InputEventScreenDrag:
 		if e.position.x>get_viewport().get_visible_rect().size.x*0.45:
 			player.rotate_y(-e.relative.x*0.0038)
@@ -267,7 +272,8 @@ func _request_dash() -> void:
 	message("DASH")
 
 func _escort_tick(dt: float) -> void:
-	escort_progress = minf(1.0,escort_progress+dt/29.0)
+	var nearby := player.position.distance_to(courier.position)<7.0
+	if nearby: escort_progress = minf(1.0,escort_progress+dt/29.0)
 	var points := [Vector3(-32,3.2,0),Vector3(-19,2,0),Vector3(0,1.3,0),Vector3(17,3,0),Vector3(33,7.2,0)]
 	var f := escort_progress*4.0
 	var seg := mini(int(f),3)
@@ -297,7 +303,7 @@ func _physics_process(delta: float) -> void:
 	if bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
 		fire_requested = true
 		fire_cooldown = 0.18
-	if bool(touch_actions.get("USE",false)) and current_drill != DRILL_ESCORT:
+	if bool(touch_actions.get("USE",false)) and current_drill != DRILL_ESCORT and nearest(pods,3.0)<0:
 		use_requested = true
 	super._physics_process(delta)
 	if dash_left > 0:
@@ -306,8 +312,16 @@ func _physics_process(delta: float) -> void:
 		if movement.length_squared()<0.25: movement = -player.global_basis.z
 		player.move_and_collide(movement.normalized()*17.0*delta)
 	if current_drill == DRILL_ESCORT: _escort_tick(delta)
+	var pod_id := nearest(pods,3.0)
+	var use_held := holding_use or bool(touch_actions.get("USE",false))
+	if pod_id>=0 and current_drill != DRILL_ESCORT and int(pods[pod_id].get_meta("health",0))<2 and use_held:
+		revive_progress += delta
+		if revive_progress >= 1.2:
+			revive_progress = 0.0
+			super.interact()
+	else: revive_progress = 0.0
 	overlay_status.text = "%s   ·   SHOTS %d   HITS %d   DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
-	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else notice
+	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("ALLY RECOVERY  %d%%   [ HOLD E ]" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
 	hud.text = "AETHERFALL  //  THE UNBOUND REACH" + ("\nWASD Move · Q Dash · Click Fire · E Interact/Hold Shield · K Hub · F1 Hints" if show_hints else "")
 
 func update_hud() -> void:
