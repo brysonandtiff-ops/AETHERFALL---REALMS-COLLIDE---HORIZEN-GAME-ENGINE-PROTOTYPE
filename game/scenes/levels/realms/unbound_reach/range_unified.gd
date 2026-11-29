@@ -468,7 +468,9 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if bool(touch_actions.get("AIM",false)) and not menu_open:
 		camera.fov = move_toward(camera.fov,58.0,160.0*delta)
-	if is_instance_valid(touch_ui): touch_ui.visible = (DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1") and not pad.menu
+	if is_instance_valid(touch_ui):
+		var forced_touch := OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
+		touch_ui.visible = (forced_touch or (DisplayServer.is_touchscreen_available() and not pad.active)) and not pad.menu
 	if dash_left > 0:
 		dash_left = maxf(0.0,dash_left-delta)
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
@@ -489,7 +491,11 @@ func _physics_process(delta: float) -> void:
 	overlay_context.hide()
 	# Keep separate drill status off the main player statistics at wider sizes.
 	var view_width := get_viewport().get_visible_rect().size.x
-	overlay_status.visible = not pad.menu and view_width >= 840
+	var touch_mode := is_instance_valid(touch_ui) and touch_ui.visible
+	# Never put keyboard hint plates under phone thumb controls or fire buttons.
+	if is_instance_valid(control_hint): control_hint.visible = not touch_mode and not pad.menu
+	if is_instance_valid(portal_hint): portal_hint.visible = not touch_mode and not pad.menu
+	overlay_status.visible = not pad.menu and not touch_mode and view_width >= 840
 	overlay_status.position = Vector2(view_width-490,18)
 	if is_instance_valid(control_hint) and show_hints and not pad.menu:
 		control_hint.text = "Q / B DASH   E / X HOLD\nK / Y HUB   F1 HINTS"

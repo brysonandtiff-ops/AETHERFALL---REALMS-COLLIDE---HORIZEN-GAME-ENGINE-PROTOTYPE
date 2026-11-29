@@ -47,6 +47,7 @@ func run() -> void:
 	var did_escort := false
 	var saw_settings := false
 	var returned := false
+	var touch_layout_clear := false
 	for i in range(240):
 		match i:
 			29: launch.pressed.emit()
@@ -55,6 +56,7 @@ func run() -> void:
 				if level == null or not level.has_method("activate_pedestal"): fail("Startup did not enter unified scene"); return
 				level.pad.defaults()
 				visited.append("HUB")
+			54: touch_layout_clear = level.touch_ui.visible and not level.control_hint.visible and not level.portal_hint.visible
 			59:
 				level.activate_pedestal(0)
 				level.camera.look_at(level.brawlers[0].global_position, Vector3.UP)
@@ -108,8 +110,8 @@ func run() -> void:
 			139: img.save_png(output.get_base_dir().path_join("05-portal.png"))
 			176: img.save_png(output.get_base_dir().path_join("06-controls.png"))
 			230: img.save_png(output.get_base_dir().path_join("07-return.png"))
-	if visited != ["HUB","TARGET","ESCORT","PORTAL","HUB"] or not shot_hit or not did_aim or not did_dash or not did_escort or not saw_settings or not returned:
-		fail("Route=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s" % [visited,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned])
+	if visited != ["HUB","TARGET","ESCORT","PORTAL","HUB"] or not shot_hit or not did_aim or not did_dash or not did_escort or not saw_settings or not returned or not touch_layout_clear:
+		fail("Route=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s touch-ui=%s" % [visited,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned,touch_layout_clear])
 		return
 	print("AETHERFALL_UNIFIED_VISUAL_PASS: 240 real Godot viewport frames; title, hub, target/ADS/fire/dash, Warden guard, portals, remapping settings, title return; software-controlled joypad, renderer=", RenderingServer.get_video_adapter_name())
 	quit(0)
