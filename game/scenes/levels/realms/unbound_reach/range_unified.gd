@@ -43,6 +43,13 @@ var overlay_context: Label
 var touch_jump_was_down := false
 var touch_dash_was_down := false
 var touch_use_was_down := false
+var auto_tour
+var auto_root: Control
+var auto_toggle: Button
+var auto_status_panel: Panel
+var auto_status: Label
+var auto_last_size := Vector2.ZERO
+var auto_layout_menu := false
 
 func _ready() -> void:
 	super._ready()
@@ -52,6 +59,107 @@ func _ready() -> void:
 	_build_lighting()
 	warp("Hub")
 	_set_mode("HUB")
+	_build_auto_tour_ui()
+	if get_tree().has_meta("af_auto_tour_on_launch"):
+		get_tree().remove_meta("af_auto_tour_on_launch")
+		auto_tour.start()
+
+func _build_auto_tour_ui() -> void:
+	auto_tour = preload("res://scripts/levels/unbound_auto_tour.gd").new()
+	auto_tour.name = "AutoTourController"
+	add_child(auto_tour)
+	auto_tour.bind_level(self)
+	auto_tour.state_changed.connect(_auto_tour_changed)
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	layer.name = "InspectionOverlay"
+	add_child(layer)
+	auto_root = Control.new()
+	auto_root.name = "InspectionControls"
+	auto_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(auto_root)
+	auto_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	auto_toggle = Button.new()
+	auto_toggle.name = "AutoTourToggle"
+	auto_toggle.text = "AUTO: OFF"
+	auto_toggle.focus_mode = Control.FOCUS_NONE
+	auto_toggle.mouse_filter = Control.MOUSE_FILTER_STOP
+	auto_toggle.custom_minimum_size = Vector2(108,49)
+	auto_toggle.add_theme_font_size_override("font_size",16)
+	var button_style := StyleBoxFlat.new()
+	button_style.bg_color = Color("29213c")
+	button_style.border_color = Color("ca93ef")
+	button_style.set_border_width_all(2)
+	button_style.set_corner_radius_all(8)
+	auto_toggle.add_theme_stylebox_override("normal",button_style)
+	auto_root.add_child(auto_toggle)
+	auto_toggle.pressed.connect(_toggle_auto_tour)
+	# Dark noninteractive plate: tour text must remain legible over bright sky.
+	auto_status_panel = Panel.new()
+	auto_status_panel.name = "AutoTourProgressPlate"
+	auto_status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var progress_style := StyleBoxFlat.new()
+	progress_style.bg_color = Color(0.07,0.10,0.17,0.88)
+	progress_style.border_color = Color(0.65,0.45,0.82,0.85)
+	progress_style.set_border_width_all(2)
+	progress_style.set_corner_radius_all(8)
+	auto_status_panel.add_theme_stylebox_override("panel", progress_style)
+	auto_root.add_child(auto_status_panel)
+	auto_status_panel.hide()
+	auto_status = Label.new()
+	auto_status.name = "AutoTourProgress"
+	auto_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	auto_status.add_theme_font_size_override("font_size",17)
+	auto_status.add_theme_color_override("font_color",Color("eee7ff"))
+	auto_status.add_theme_constant_override("outline_size",7)
+	auto_status.add_theme_color_override("font_outline_color",Color("21162f"))
+	auto_root.add_child(auto_status)
+	auto_status.hide()
+	_layout_auto_ui(get_viewport().get_visible_rect().size)
+
+func _layout_auto_ui(view: Vector2) -> void:
+	if auto_toggle == null: return
+	auto_last_size = view
+	auto_layout_menu = pad.menu
+	# Keep the always-accessible AUTO switch away from the phone menu buttons.
+	auto_toggle.position = Vector2(maxf(12.0,view.x-396.0),14) if view.x >= 700 else Vector2(12,14)
+	auto_toggle.size = Vector2(108,49)
+	var narrow := view.x < 500.0
+	var show_progress := true
+	if pad.menu:
+		# The Xbox settings panel is centred and 570 units wide. Use only
+		# the available left gutter; never draw the inspection plate over it.
+		var free_left := view.x*0.5-285.0-24.0
+		if free_left >= 165.0:
+			auto_status_panel.position = Vector2(12,84)
+			auto_status_panel.size = Vector2(minf(220.0,free_left-12.0),104)
+		else:
+			# On narrow phone views the modal fills the width. The AUTO switch
+			# stays available, but the supplementary progress plate is hidden.
+			show_progress = false
+	else:
+		# The ordinary stats plate ends near y=100; use a distinct row.
+		auto_status_panel.position = Vector2(12,114)
+		auto_status_panel.size = Vector2(minf(470.0,view.x-24.0),98.0 if narrow else 68.0)
+	auto_status.position = auto_status_panel.position + Vector2(12,9)
+	auto_status.size = auto_status_panel.size - Vector2(24,14)
+	auto_status.add_theme_font_size_override("font_size",13 if pad.menu or narrow else 17)
+	auto_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	auto_status_panel.visible = auto_tour != null and auto_tour.running and show_progress
+	auto_status.visible = auto_status_panel.visible
+
+func _toggle_auto_tour() -> void:
+	if auto_tour == null: return
+	if auto_tour.running: auto_tour.stop()
+	else: auto_tour.start()
+
+func _auto_tour_changed(active: bool) -> void:
+	if auto_toggle != null: auto_toggle.text = "AUTO: ON" if active else "AUTO: OFF"
+	if auto_status_panel != null: auto_status_panel.visible = active
+	if not active and auto_status != null: auto_status.hide()
+	# Touch buttons shown during the preview are noninteractive without greying.
+	for button in touch_buttons.values():
+		(button as Button).mouse_filter = Control.MOUSE_FILTER_IGNORE if active else Control.MOUSE_FILTER_STOP
 
 func _build_lighting() -> void:
 	var env := ($ValleyAtmosphere as WorldEnvironment).environment
@@ -273,11 +381,22 @@ func _clear_touch_controls() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_clear_touch_controls()
+		if auto_tour != null and auto_tour.running: auto_tour.stop()
 
 func _process(_delta: float) -> void:
-	if touch_ui != null and touch_ui.visible:
-		var view := get_viewport().get_visible_rect().size
-		if view != last_touch_view: _layout_touch_controls(view)
+	var view := get_viewport().get_visible_rect().size
+	if auto_root != null and (view != auto_last_size or pad.menu != auto_layout_menu): _layout_auto_ui(view)
+	if touch_ui != null and touch_ui.visible and view != last_touch_view: _layout_touch_controls(view)
+	if auto_tour != null and auto_tour.running:
+		auto_status.visible = auto_status_panel.visible
+		if pad.menu:
+			auto_status.text = "TOUR %d/%d  ·  %ds\nXBOX / SETTINGS" % [
+				auto_tour.index+1,auto_tour.STAGES.size(),auto_tour.remaining()
+			]
+		else:
+			auto_status.text = "SCRIPTED INSPECTION %d/%d  ·  %ds\n%s" % [
+				auto_tour.index+1,auto_tour.STAGES.size(),auto_tour.remaining(),auto_tour.title()
+			]
 
 func _set_mode(mode: String) -> void:
 	current_drill = mode
@@ -315,6 +434,7 @@ func return_to_hub() -> void:
 	warp("Hub")
 
 func back_to_title() -> void:
+	if auto_tour != null and auto_tour.running: auto_tour.stop()
 	_clear_touch_controls()
 	pad_reset()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -354,6 +474,13 @@ func _click_pedestal(screen_pos: Vector2) -> bool:
 	return true
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F9:
+		_toggle_auto_tour()
+		return
+	# Tour ON: only the AUTO button or Escape/F9 can end scripted input.
+	if auto_tour != null and auto_tour.running:
+		if e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE: auto_tour.stop()
+		return
 	# Godot logical Xbox packets go through the shared remapping adapter.
 	# The UI consumes its own navigation; no world action may leak from settings.
 	if e is InputEventJoypadButton or e is InputEventJoypadMotion:
@@ -451,26 +578,27 @@ func _physics_process(delta: float) -> void:
 	dash_cooldown = maxf(0.0,dash_cooldown-delta)
 	fire_cooldown = maxf(0.0,fire_cooldown-delta)
 	var menu_open: bool = pad.menu
-	if menu_open and not touch_actions.is_empty(): _clear_touch_controls()
-	var dash_down := bool(touch_actions.get("DASH",false)) if not menu_open else false
+	var touring: bool = auto_tour != null and auto_tour.running
+	if (menu_open or touring) and not touch_actions.is_empty(): _clear_touch_controls()
+	var dash_down := bool(touch_actions.get("DASH",false)) if not menu_open and not touring else false
 	if dash_down and not touch_dash_was_down: _request_dash()
 	touch_dash_was_down = dash_down
-	var jump_down := bool(touch_actions.get("JUMP",false)) if not menu_open else false
+	var jump_down := bool(touch_actions.get("JUMP",false)) if not menu_open and not touring else false
 	if jump_down and not touch_jump_was_down: jump_requested = true
 	touch_jump_was_down = jump_down
-	var use_down := bool(touch_actions.get("USE",false)) if not menu_open else false
+	var use_down := bool(touch_actions.get("USE",false)) if not menu_open and not touring else false
 	if use_down and not touch_use_was_down and current_drill != DRILL_ESCORT and nearest(pods,3.0)<0:
 		use_requested = true
 	touch_use_was_down = use_down
-	if not menu_open and bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
+	if not menu_open and not touring and bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
 		fire_requested = true
 		fire_cooldown = 0.18
 	super._physics_process(delta)
-	if bool(touch_actions.get("AIM",false)) and not menu_open:
+	if bool(touch_actions.get("AIM",false)) and not menu_open and not touring:
 		camera.fov = move_toward(camera.fov,58.0,160.0*delta)
 	if is_instance_valid(touch_ui):
 		var forced_touch := OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
-		touch_ui.visible = (forced_touch or (DisplayServer.is_touchscreen_available() and not pad.active)) and not pad.menu
+		touch_ui.visible = (auto_tour.preview_touch_ui if touring else (forced_touch or (DisplayServer.is_touchscreen_available() and not pad.active))) and not pad.menu
 	if dash_left > 0:
 		dash_left = maxf(0.0,dash_left-delta)
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
@@ -495,7 +623,7 @@ func _physics_process(delta: float) -> void:
 	# Never put keyboard hint plates under phone thumb controls or fire buttons.
 	if is_instance_valid(control_hint): control_hint.visible = not touch_mode and not pad.menu
 	if is_instance_valid(portal_hint): portal_hint.visible = not touch_mode and not pad.menu
-	overlay_status.visible = not pad.menu and not touch_mode and view_width >= 840
+	overlay_status.visible = not pad.menu and not touch_mode and not touring and view_width >= 840
 	overlay_status.position = Vector2(view_width-490,18)
 	if is_instance_valid(control_hint) and show_hints and not pad.menu:
 		control_hint.text = "Q / B DASH   E / X HOLD\nK / Y HUB   F1 HINTS"
