@@ -50,6 +50,18 @@ func run() -> void:
 		return
 	await ticks(40)
 	check(level.player.is_on_floor(), "Hub spawn must settle on collision")
+	var foliage_node := level.get_node_or_null("RangeEnvironmentDetail") as Node
+	check(foliage_node != null,"Decorative cliffside dressing is mounted")
+	if foliage_node != null:
+		var foliage_batches := 0
+		var foliage_total := 0
+		for node in foliage_node.get_children():
+			if node is MultiMeshInstance3D and str(node.name).begins_with("CliffFoliageBatch_"):
+				foliage_batches += 1
+				foliage_total += node.multimesh.instance_count
+				check(node.multimesh.mesh != null,"Each foliage batch has renderable leaf geometry")
+		check(foliage_batches==2 and foliage_total==96,"96 original rim foliage tufts are retained in two batched draw nodes")
+
 	var vista := level.get_node_or_null("CitadelVista") as Node3D
 	check(vista != null,"Distant citadel is mounted in the real range scene")
 	if vista != null:
