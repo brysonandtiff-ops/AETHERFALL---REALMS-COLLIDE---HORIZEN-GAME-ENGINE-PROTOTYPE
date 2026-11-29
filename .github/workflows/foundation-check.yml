@@ -68,6 +68,18 @@ jobs:
             exit 1
           fi
 
+      - name: Native headless opt-in AUTO practice gameplay test
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path game --script res://tests/auto_practice_smoke.gd 2>&1 | tee /tmp/aetherfall-auto-smoke.log
+          grep -q 'PASS: native Godot five-phase AUTO' /tmp/aetherfall-auto-smoke.log
+          if grep -Eiq '(^|[[:space:]])(ERROR|FATAL|FAIL):' /tmp/aetherfall-auto-smoke.log; then
+            echo 'Actual native Godot AUTO test logged an error' >&2
+            exit 1
+          fi
+
       - name: Attempt real Godot viewport capture in virtual display
         id: visual_capture
         continue-on-error: true
