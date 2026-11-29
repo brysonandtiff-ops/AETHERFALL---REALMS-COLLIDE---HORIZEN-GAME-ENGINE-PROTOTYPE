@@ -55,6 +55,18 @@ func look(dx: float,dy: float) -> void:
     pitch = clampf(pitch-dy,-1.35,1.35)
     camera.rotation.x = pitch
 
+# Clear virtual sticks if Android backgrounds the app while fingers are down.
+# A missing release event must not leave movement or camera drag latched.
+func clear_touch_input() -> void:
+    touch_move = Vector2.ZERO
+    move_finger = -1
+    look_finger = -1
+    jump_queued = false
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+        clear_touch_input()
+
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         look(event.relative.x*0.0023,event.relative.y*0.0023)
