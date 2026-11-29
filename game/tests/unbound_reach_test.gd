@@ -67,7 +67,7 @@ func run() -> void:
 		check(pane is StaticBody3D and pane.get_child(0) is CollisionShape3D,"Holo click ray keeps solid hit target")
 	var dark_panels := 0
 	for child in level.get_children():
-		if child.name=="DeckAlloyPanel": dark_panels += 1
+		if str(child.name).begins_with("DeckAlloyPanel_"): dark_panels += 1
 	check(dark_panels==6,"Six small metallic deck panels are present, without replacing original floor collision")
 	check(absf(level.player.position.y - 28.0) < 0.2, "Hub floor elevation")
 	check(level.drones.size() == 12, "Two groups of six drones")
