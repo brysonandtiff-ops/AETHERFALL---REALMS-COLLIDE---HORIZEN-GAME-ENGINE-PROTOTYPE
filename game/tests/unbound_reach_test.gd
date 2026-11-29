@@ -84,6 +84,28 @@ func run() -> void:
 	await ticks(120)
 	check(level.blocked>0 and level.courier_hp==100,"Warden proximity and shield block damage")
 	level.holding_use = false
+	# Finish state is two-stage: courier reaching Rescue is not an automatic win.
+	level.escort_progress = 0.999
+	level.courier.position = level.RESCUE_GATE_POSITION
+	level.player.position = Vector3(33,6.1,0)
+	level.attack_timers = [1000.0,1000.0]
+	await ticks(12)
+	check(level.current_drill=="ESCORT" and level.escort_progress>=1.0 and level.gate_progress==0.0,"Rescue arrival waits for deliberate E hold")
+	level.holding_use = true
+	await ticks(85)
+	check(level.current_drill=="ESCORT_COMPLETE" and level.gate_progress>=1.0,"Sustained close-range guard finishes RESCUE / 01")
+	level.holding_use = false
+	level.return_to_hub()
+	level.activate_pedestal(1)
+	check(level.current_drill=="ESCORT" and level.gate_progress==0.0 and level.escort_progress==0.0 and level.courier_hp==100,"Hub re-entry resets the completed Warden drill")
+	level.courier_hp = 9
+	level.attack_timers = [0.0,1000.0]
+	level.player.position = Vector3(0,0.1,0)
+	await ticks(3)
+	check(level.current_drill=="ESCORT_LOST" and level.courier_hp==0,"Unshielded sentry damage ends the courier trial")
+	level.return_to_hub()
+	level.activate_pedestal(1)
+	check(level.current_drill=="ESCORT" and level.courier_hp==100 and level.escort_progress==0.0,"Failed Warden trial restarts cleanly without scene reload")
 	level.return_to_hub()
 	level.activate_pedestal(2)
 	check(level.current_drill=="PORTAL" and level.player.position.distance_to(level.stops.Arena)<2.0,"Quick portal starts arena destination")
@@ -172,5 +194,5 @@ func run() -> void:
 	check(level.touch_move_axis.x > 0.4,"Touch movement recovers after foreground")
 	level._unhandled_input(touch(23,Vector2(145,605),false))
 	if failures.is_empty():
-		print("UNBOUND_REACH_NATIVE_PASS: unified hub, dash, Warden shield, portal, walked ledge D, rescue, mobile two-finger move/look/fire, screen layout, focus safety")
+		print("UNBOUND_REACH_NATIVE_PASS: unified hub, dash, Warden shield, portal, walked ledge D, rescue, courier gate win/loss/reset, mobile two-finger move/look/fire, screen layout, focus safety")
 	quit(0 if failures.is_empty() else 1)
