@@ -160,7 +160,7 @@ func _build_interface() -> void:
 	bar.position = Vector2(-425,-78)
 	touch_layer.add_child(bar)
 	for key in ["FIRE","DASH","USE","RETURN","HINTS"]:
-		var action := key
+		var action: String = key
 		var b := Button.new()
 		b.text = key
 		b.custom_minimum_size = Vector2(82,54)
