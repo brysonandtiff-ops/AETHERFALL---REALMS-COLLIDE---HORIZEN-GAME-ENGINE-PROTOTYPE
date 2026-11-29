@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/range_unified.gd" id="1_range"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/arrival_marker.gd" id="2_marker"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/dressing.gd" id="3_dress"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/reach_landscape.gd" id="4_horizon"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/vista_citadel.gd" id="5_citadel"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.23, 0.51, 0.77, 1)
@@ -39,6 +40,9 @@ script = ExtResource("3_dress")
 
 [node name="ValleyLandscape" type="Node3D" parent="."]
 script = ExtResource("4_horizon")
+
+[node name="CitadelVista" type="Node3D" parent="."]
+script = ExtResource("5_citadel")
 
 [node name="ValleyAtmosphere" type="WorldEnvironment" parent="."]
 environment = SubResource("Env")
