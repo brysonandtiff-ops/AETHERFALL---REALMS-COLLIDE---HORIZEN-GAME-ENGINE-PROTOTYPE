@@ -30,9 +30,9 @@ jobs:
           mv "$RUNNER_TEMP/engine/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/engine/godot"
           chmod +x "$RUNNER_TEMP/engine/godot"
           echo "$RUNNER_TEMP/engine" >> "$GITHUB_PATH"
-          godot --version | tee "$RUNNER_TEMP/hub-evidence/engine.txt"
+          "$RUNNER_TEMP/engine/godot" --version | tee "$RUNNER_TEMP/hub-evidence/engine.txt"
           git rev-parse HEAD | tee "$RUNNER_TEMP/hub-evidence/source-head.txt"
-          godot --headless --path game --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/hub-evidence/import.log"
+          "$RUNNER_TEMP/engine/godot" --headless --path game --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/hub-evidence/import.log"
           ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/hub-evidence/import.log"
       - name: Native Hub, Xbox, full gameplay, startup and Auto Tour checks
         run: |
