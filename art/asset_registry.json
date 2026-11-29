@@ -113,6 +113,16 @@
       "concept_dir": "art/concepts/characters/CHR_Symbion",
       "source_dir": "art/blender/characters/CHR_Symbion",
       "runtime_dir": "game/assets/characters/heroes/CHR_Symbion"
+    },
+    {
+      "id": "CHR_Cupcake",
+      "type": "character",
+      "role": "hero_support_heal_shield_buff",
+      "status": "reserved_no_source",
+      "concept_status": "owner_selected_reference_pending_source_archive",
+      "concept_dir": "art/concepts/characters/CHR_Cupcake",
+      "source_dir": "art/blender/characters/CHR_Cupcake",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Cupcake"
     }
   ]
 }
