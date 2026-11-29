@@ -15,6 +15,8 @@ config/features=PackedStringArray("4.0", "GL Compatibility")
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
+; Expand usable world/UI content instead of letterboxing phone/tablet screens.
+window/stretch/aspect="expand"
 
 [rendering]
 

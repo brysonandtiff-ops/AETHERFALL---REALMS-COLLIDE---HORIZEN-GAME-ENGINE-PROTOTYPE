@@ -41,6 +41,7 @@ var touch_buttons: Dictionary = {}
 var touch_pad: Panel
 var touch_thumb: Panel
 var last_touch_view := Vector2.ZERO
+var last_touch_safe := Rect2()
 var touch_actions := {}
 var touch_layer: CanvasLayer
 var rig: Node3D
@@ -63,6 +64,7 @@ var auto_toggle: Button
 var auto_status_panel: Panel
 var auto_status: Label
 var auto_last_size := Vector2.ZERO
+var last_auto_safe := Rect2()
 var auto_layout_menu := false
 
 func _ready() -> void:
@@ -131,30 +133,49 @@ func _build_auto_tour_ui() -> void:
 	auto_status.hide()
 	_layout_auto_ui(get_viewport().get_visible_rect().size)
 
-func _layout_auto_ui(view: Vector2) -> void:
+# DisplayServer safe bounds are physical display pixels. On Android/iOS
+# translate them into viewport coordinates; never mix pixel and UI units.
+# The optional viewport-local override is for synthetic Godot layout tests.
+func _viewport_safe_area(view: Vector2, safe_override: Rect2 = Rect2()) -> Rect2:
+	var full := Rect2(Vector2.ZERO, view)
+	if safe_override.has_area(): return full.intersection(safe_override)
+	if DisplayServer.get_name() not in ["Android","iOS"]: return full
+	var screen: Vector2i = DisplayServer.screen_get_size()
+	var safe_pixels: Rect2i = DisplayServer.get_display_safe_area()
+	if screen.x <= 0 or screen.y <= 0 or safe_pixels.size.x <= 0 or safe_pixels.size.y <= 0: return full
+	var area := Rect2(
+		Vector2(float(safe_pixels.position.x)/float(screen.x)*view.x, float(safe_pixels.position.y)/float(screen.y)*view.y),
+		Vector2(float(safe_pixels.size.x)/float(screen.x)*view.x, float(safe_pixels.size.y)/float(screen.y)*view.y)
+	).intersection(full)
+	return area if area.has_area() else full
+
+func _layout_auto_ui(view: Vector2, safe_override: Rect2 = Rect2()) -> void:
 	if auto_toggle == null: return
+	var safe: Rect2 = _viewport_safe_area(view,safe_override)
 	auto_last_size = view
+	last_auto_safe = safe
 	auto_layout_menu = pad.menu
-	# Keep the always-accessible AUTO switch away from the phone menu buttons.
-	auto_toggle.position = Vector2(maxf(12.0,view.x-396.0),14) if view.x >= 700 else Vector2(12,14)
+	# Keep AUTO on a second row beneath the 3 touch navigation buttons.
+	# It remains reachable above the Xbox settings modal on small displays.
+	auto_toggle.position = Vector2(safe.end.x-118.0,safe.position.y+70.0)
 	auto_toggle.size = Vector2(108,49)
-	var narrow := view.x < 500.0
+	var narrow := safe.size.x < 500.0
 	var show_progress := true
 	if pad.menu:
-		# The Xbox settings panel is centred and 570 units wide. Use only
-		# the available left gutter; never draw the inspection plate over it.
-		var free_left := view.x*0.5-285.0-24.0
+		# The legacy controller modal is 570px wide in the viewport center.
+		var free_left := view.x*0.5-285.0-safe.position.x-24.0
 		if free_left >= 165.0:
-			auto_status_panel.position = Vector2(12,84)
+			auto_status_panel.position = Vector2(safe.position.x+12.0,maxf(84.0,safe.position.y+70.0))
 			auto_status_panel.size = Vector2(minf(220.0,free_left-12.0),104)
 		else:
-			# On narrow phone views the modal fills the width. The AUTO switch
-			# stays available, but the supplementary progress plate is hidden.
 			show_progress = false
 	else:
-		# The ordinary stats plate ends near y=100; use a distinct row.
-		auto_status_panel.position = Vector2(12,114)
-		auto_status_panel.size = Vector2(minf(470.0,view.x-24.0),98.0 if narrow else 68.0)
+		# Avoid the top-left player HUD, notch and the Auto ON/OFF switch.
+		var y := maxf(120.0,safe.position.y+(134.0 if narrow else 100.0))
+		auto_status_panel.position = Vector2(safe.position.x+12.0,y)
+		auto_status_panel.size = Vector2(minf(470.0,safe.size.x-24.0),98.0 if narrow else 68.0)
+		if auto_status_panel.position.y+auto_status_panel.size.y > safe.end.y-10.0:
+			show_progress = false
 	auto_status.position = auto_status_panel.position + Vector2(12,9)
 	auto_status.size = auto_status_panel.size - Vector2(24,14)
 	auto_status.add_theme_font_size_override("font_size",13 if pad.menu or narrow else 17)
@@ -169,7 +190,8 @@ func _toggle_auto_tour() -> void:
 
 func _auto_tour_changed(active: bool) -> void:
 	if auto_toggle != null: auto_toggle.text = "AUTO: ON" if active else "AUTO: OFF"
-	if auto_status_panel != null: auto_status_panel.visible = active
+	# Keep the progress plate hidden over narrow Xbox menus even at tour start.
+	_layout_auto_ui(get_viewport().get_visible_rect().size)
 	if not active and auto_status != null: auto_status.hide()
 	# Touch buttons shown during the preview are noninteractive without greying.
 	for button in touch_buttons.values():
@@ -408,14 +430,21 @@ func _build_interface() -> void:
 	touch_ui.visible = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
 	if touch_ui.visible: _layout_touch_controls(get_viewport().get_visible_rect().size)
 
-func _layout_touch_controls(view: Vector2) -> void:
-	# UI coordinates are viewport-local, not physical screen pixels.
+func _layout_touch_controls(view: Vector2, safe_override: Rect2 = Rect2()) -> void:
 	if view.x < 320 or view.y < 320: return
+	var safe: Rect2 = _viewport_safe_area(view,safe_override)
 	last_touch_view = view
-	var right := view.x - 94.0
-	var middle := view.x - 180.0
-	var bottom := view.y - 74.0
-	if view.x < 660.0:
+	last_touch_safe = safe
+	# Three top actions, independent lower-right battle actions and left pad.
+	# Positions are local UI units, not physical screen pixels.
+	var width: float = minf(78.0,maxf(48.0,(safe.size.x-48.0)/3.0))
+	var gap := 8.0
+	var right := safe.end.x-width-10.0
+	var middle := right-width-gap
+	var third := middle-width-gap
+	var upper := safe.position.y+10.0
+	var bottom := safe.end.y-62.0
+	if safe.size.x < 660.0:
 		touch_buttons["FIRE"].position = Vector2(right,bottom)
 		touch_buttons["DASH"].position = Vector2(middle,bottom)
 		touch_buttons["USE"].position = Vector2(right,bottom-62.0)
@@ -424,25 +453,26 @@ func _layout_touch_controls(view: Vector2) -> void:
 	else:
 		touch_buttons["FIRE"].position = Vector2(right,bottom)
 		touch_buttons["DASH"].position = Vector2(middle,bottom)
-		touch_buttons["USE"].position = Vector2(view.x-266.0,bottom)
+		touch_buttons["USE"].position = Vector2(third,bottom)
 		touch_buttons["JUMP"].position = Vector2(right,bottom-62.0)
 		touch_buttons["AIM"].position = Vector2(middle,bottom-62.0)
-	touch_buttons["TITLE"].position = Vector2(view.x-266.0,14)
-	touch_buttons["RETURN"].position = Vector2(right,14)
-	touch_buttons["HINTS"].position = Vector2(middle,14)
+	touch_buttons["TITLE"].position = Vector2(third,upper)
+	touch_buttons["RETURN"].position = Vector2(right,upper)
+	touch_buttons["HINTS"].position = Vector2(middle,upper)
 	for button in touch_buttons.values():
-		(button as Button).size = Vector2(78,52)
-	touch_pad.position = Vector2(14,view.y-158.0)
-	touch_pad.size = Vector2(140,140)
+		(button as Button).size = Vector2(width,52)
+	var pad_width := minf(140.0,maxf(112.0,safe.size.x*0.34))
+	touch_pad.position = Vector2(safe.position.x+12.0,safe.end.y-pad_width-12.0)
+	touch_pad.size = Vector2(pad_width,pad_width)
 	touch_thumb.size = Vector2(40,40)
 	_update_touch_thumb()
-	# Keep context above the thumb on small landscape displays.
-	overlay_status.position = Vector2(18,77 if view.x<660.0 else 48)
-	overlay_context.position = Vector2(18,maxf(130.0,view.y-180.0))
+	overlay_status.position = Vector2(safe.position.x+12.0, maxf(77.0,safe.position.y+63.0))
+	overlay_context.position = Vector2(safe.position.x+12.0,maxf(130.0,safe.end.y-180.0))
 
 func _update_touch_thumb() -> void:
 	if touch_pad == null or touch_thumb == null: return
-	touch_thumb.position = touch_pad.position + Vector2(50,50) + touch_move*44.0
+	var room := touch_pad.size-touch_thumb.size
+	touch_thumb.position = touch_pad.position+room*0.5+touch_move*(room.x*0.45)
 
 func _clear_touch_controls() -> void:
 	hub_tap_finger = -1
@@ -470,8 +500,9 @@ func _notification(what: int) -> void:
 
 func _process(_delta: float) -> void:
 	var view := get_viewport().get_visible_rect().size
-	if auto_root != null and (view != auto_last_size or pad.menu != auto_layout_menu): _layout_auto_ui(view)
-	if touch_ui != null and touch_ui.visible and view != last_touch_view: _layout_touch_controls(view)
+	var safe := _viewport_safe_area(view)
+	if auto_root != null and (view != auto_last_size or pad.menu != auto_layout_menu or safe != last_auto_safe): _layout_auto_ui(view)
+	if touch_ui != null and touch_ui.visible and (view != last_touch_view or safe != last_touch_safe): _layout_touch_controls(view)
 	if auto_tour != null and auto_tour.running:
 		auto_status.visible = auto_status_panel.visible
 		if pad.menu:
