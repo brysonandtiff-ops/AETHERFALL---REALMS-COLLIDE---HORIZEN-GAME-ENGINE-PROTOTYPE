@@ -26,6 +26,12 @@ var holding_use := false
 var revive_progress := 0.0
 # Independent multitouch fingers: moving and looking must never steal one another.
 const TOUCH_STICK_RADIUS := 68.0
+const HUB_TAP_SLOP := 15.0
+# One short, independent touch can activate a world-space Hub hologram.
+# Any drag or second finger rejects the candidate, preserving aim/joystick.
+var hub_tap_finger := -1
+var hub_tap_start := Vector2.ZERO
+var hub_tap_cancelled := false
 var touch_move := Vector2.ZERO
 var move_finger := -1
 var look_finger := -1
@@ -439,6 +445,9 @@ func _update_touch_thumb() -> void:
 	touch_thumb.position = touch_pad.position + Vector2(50,50) + touch_move*44.0
 
 func _clear_touch_controls() -> void:
+	hub_tap_finger = -1
+	hub_tap_start = Vector2.ZERO
+	hub_tap_cancelled = false
 	touch_move = Vector2.ZERO
 	touch_move_axis = Vector2.ZERO
 	move_finger = -1
@@ -537,8 +546,10 @@ func interact() -> void:
 		return
 	super.interact()
 
-func _click_pedestal(screen_pos: Vector2) -> bool:
-	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE: return false
+func _activate_hub_screen_tap(screen_pos: Vector2) -> bool:
+	# Hit the actual physical hologram collider: do not use decorative
+	# rectangles or fake 2D buttons as a substitute for a 3D tap.
+	if current_drill != "HUB" or pad.menu or (auto_tour != null and auto_tour.running): return false
 	var start := camera.project_ray_origin(screen_pos)
 	var ray := PhysicsRayQueryParameters3D.create(start,start+camera.project_ray_normal(screen_pos)*35.0)
 	ray.exclude = [player.get_rid()]
@@ -549,6 +560,10 @@ func _click_pedestal(screen_pos: Vector2) -> bool:
 	if index < 0: return false
 	activate_pedestal(index)
 	return true
+
+func _click_pedestal(screen_pos: Vector2) -> bool:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE: return false
+	return _activate_hub_screen_tap(screen_pos)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_F9:
@@ -595,6 +610,13 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
 		var view := get_viewport().get_visible_rect().size
 		if e.pressed:
+			if current_drill == "HUB":
+				if hub_tap_finger < 0:
+					hub_tap_finger = e.index
+					hub_tap_start = e.position
+					hub_tap_cancelled = false
+				else:
+					hub_tap_cancelled = true
 			if e.position.x < view.x*0.44 and e.position.y > view.y*0.32 and move_finger < 0:
 				move_finger = e.index
 				move_origin = e.position
@@ -603,14 +625,21 @@ func _unhandled_input(e: InputEvent) -> void:
 			elif e.position.x >= view.x*0.44 and look_finger < 0:
 				look_finger = e.index
 		else:
+			var short_tap: bool = e.index == hub_tap_finger and not hub_tap_cancelled and e.position.distance_to(hub_tap_start) <= HUB_TAP_SLOP
+			if e.index == hub_tap_finger:
+				hub_tap_finger = -1
+				hub_tap_cancelled = false
 			if e.index == move_finger:
 				move_finger = -1
 				touch_move = Vector2.ZERO
 				touch_move_axis = Vector2.ZERO
 				_update_touch_thumb()
 			if e.index == look_finger: look_finger = -1
+			if short_tap and _activate_hub_screen_tap(e.position): return
 		return
 	if e is InputEventScreenDrag:
+		if e.index == hub_tap_finger and e.position.distance_to(hub_tap_start) > HUB_TAP_SLOP:
+			hub_tap_cancelled = true
 		if e.index == move_finger:
 			touch_move = ((e.position-move_origin)/TOUCH_STICK_RADIUS).limit_length(1.0)
 			touch_move_axis = touch_move
