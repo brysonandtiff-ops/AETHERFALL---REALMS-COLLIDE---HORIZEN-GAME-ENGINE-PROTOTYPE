@@ -78,6 +78,29 @@ func _run() -> void:
         return
     hud._set_button("fire", false)
 
+    hud.set_auto_enabled(true)
+    var press := InputEventScreenTouch.new()
+    press.index = 0
+    press.position = Vector2(140, 530)
+    press.pressed = true
+    Input.parse_input_event(press)
+    for i in range(4):
+        await process_frame
+    if tour.enabled:
+        _fail("Manual touchscreen press did not cancel AUTO")
+        return
+
+    var release := InputEventScreenTouch.new()
+    release.index = 0
+    release.position = Vector2(140, 530)
+    release.pressed = false
+    Input.parse_input_event(release)
+    for i in range(4):
+        await process_frame
+    if pilot.touch_move.length() > 0.001 or hud._move_finger != -1:
+        _fail("Manual touchscreen release left movement captured")
+        return
+
     print("PASS: native Godot five-phase AUTO, fire/hit, dash, jump, OFF cleanup, manual takeover")
     print("NOT_TESTED: real touch hardware, gamepad, Android APK, tablet and real-device visuals")
     quit(0)
