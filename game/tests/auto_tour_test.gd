@@ -79,6 +79,8 @@ func run() -> void:
 		var action_area := Rect2(level.auto_toggle.position,level.auto_toggle.size)
 		var inside: bool = area.position.x >= 0 and area.position.y >= 0 and area.end.x <= view.x and area.end.y <= view.y
 		check(inside and not area.intersects(action_area),"Inspection plate fits and avoids toggle at %dx%d" % [int(view.x),int(view.y)])
+		var stats_rect: Rect2 = (level.normal_hud.get_child(0) as Control).get_rect()
+		check(not area.intersects(stats_rect),"Tour progress never covers existing player HUD statistics")
 		var label_area := Rect2(level.auto_status.position,level.auto_status.size)
 		check(area.encloses(label_area),"Inspection text stays inside its plate")
 	level._layout_auto_ui(root.get_visible_rect().size)
