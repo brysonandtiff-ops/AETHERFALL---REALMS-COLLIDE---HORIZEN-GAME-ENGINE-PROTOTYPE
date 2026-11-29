@@ -31,7 +31,7 @@ fog_density = 0.0033
 script = ExtResource("1_range")
 
 [node name="HubArrival" type="Marker3D" parent="."]
-position = Vector3(0, 28, 51.3)
+position = Vector3(0, 28, 68)
 script = ExtResource("2_marker")
 
 [node name="RangeEnvironmentDetail" type="Node" parent="."]
