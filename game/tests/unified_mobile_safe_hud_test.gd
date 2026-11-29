@@ -25,6 +25,7 @@ func run() -> void:
     var level = packed.instantiate()
     root.add_child(level)
     await ticks(15)
+    check(root.content_scale_aspect == Window.CONTENT_SCALE_ASPECT_EXPAND, "mobile screen content expands to portrait and landscape without 16:9 bars")
     check(level.current_drill == "HUB" and level.touch_buttons.size() == 8, "original eight responsive touch actions preserved")
     check(level.auto_toggle != null and level.auto_tour != null, "existing AUTO ON/OFF preserved")
     var screens := [
