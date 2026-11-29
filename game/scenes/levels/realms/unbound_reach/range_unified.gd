@@ -23,7 +23,17 @@ var attack_timers := [1.25,1.85]
 var show_hints := false
 var holding_use := false
 var revive_progress := 0.0
+# Independent multitouch fingers: moving and looking must never steal one another.
+const TOUCH_STICK_RADIUS := 68.0
 var touch_move := Vector2.ZERO
+var move_finger := -1
+var look_finger := -1
+var move_origin := Vector2.ZERO
+var touch_ui: Control
+var touch_buttons: Dictionary = {}
+var touch_pad: Panel
+var touch_thumb: Panel
+var last_touch_view := Vector2.ZERO
 var touch_actions := {}
 var touch_layer: CanvasLayer
 var rig: Node3D
@@ -160,22 +170,100 @@ func _build_interface() -> void:
 	touch_layer = CanvasLayer.new()
 	touch_layer.name = "TouchActions"
 	add_child(touch_layer)
-	var bar := HBoxContainer.new()
-	bar.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	bar.position = Vector2(-425,-78)
-	touch_layer.add_child(bar)
+	touch_ui = Control.new()
+	touch_ui.name = "TouchLayout"
+	touch_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	touch_layer.add_child(touch_ui)
+	touch_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for key in ["FIRE","DASH","USE","RETURN","HINTS"]:
 		var action: String = key
-		var b := Button.new()
-		b.text = key
-		b.custom_minimum_size = Vector2(82,54)
-		bar.add_child(b)
-		if key=="RETURN": b.pressed.connect(return_to_hub)
-		elif key=="HINTS": b.pressed.connect(func(): show_hints = not show_hints)
+		var button := Button.new()
+		button.name = action
+		button.text = action
+		button.focus_mode = Control.FOCUS_NONE
+		button.mouse_filter = Control.MOUSE_FILTER_STOP
+		button.custom_minimum_size = Vector2(78,52)
+		touch_ui.add_child(button)
+		touch_buttons[action] = button
+		if action=="RETURN": button.pressed.connect(return_to_hub)
+		elif action=="HINTS": button.pressed.connect(func(): show_hints = not show_hints)
 		else:
-			b.button_down.connect(func(): touch_actions[action] = true)
-			b.button_up.connect(func(): touch_actions[action] = false)
-	bar.visible = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
+			button.button_down.connect(func(): touch_actions[action] = true)
+			button.button_up.connect(func(): touch_actions[action] = false)
+	# Draw a non-intercepting pad: all finger IDs are handled by the range.
+	touch_pad = Panel.new()
+	touch_pad.name = "MovePad"
+	touch_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	touch_ui.add_child(touch_pad)
+	var pad_style := StyleBoxFlat.new()
+	pad_style.bg_color = Color(0.05,0.15,0.24,0.42)
+	pad_style.border_color = Color(0.46,0.86,0.93,0.80)
+	pad_style.set_border_width_all(2)
+	pad_style.set_corner_radius_all(70)
+	touch_pad.add_theme_stylebox_override("panel",pad_style)
+	touch_thumb = Panel.new()
+	touch_thumb.name = "MoveThumb"
+	touch_thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	touch_ui.add_child(touch_thumb)
+	var thumb_style := StyleBoxFlat.new()
+	thumb_style.bg_color = Color(0.55,0.9,0.95,0.72)
+	thumb_style.set_corner_radius_all(26)
+	touch_thumb.add_theme_stylebox_override("panel",thumb_style)
+	touch_ui.visible = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
+	if touch_ui.visible: _layout_touch_controls(get_viewport().get_visible_rect().size)
+
+func _layout_touch_controls(view: Vector2) -> void:
+	# UI coordinates are viewport-local, not physical screen pixels.
+	if view.x < 320 or view.y < 320: return
+	last_touch_view = view
+	var right := view.x - 94.0
+	var middle := view.x - 180.0
+	var bottom := view.y - 74.0
+	if view.x < 660.0:
+		touch_buttons["FIRE"].position = Vector2(right,bottom)
+		touch_buttons["DASH"].position = Vector2(middle,bottom)
+		touch_buttons["USE"].position = Vector2(right,bottom-62.0)
+	else:
+		touch_buttons["FIRE"].position = Vector2(right,bottom)
+		touch_buttons["DASH"].position = Vector2(middle,bottom)
+		touch_buttons["USE"].position = Vector2(view.x-266.0,bottom)
+	touch_buttons["RETURN"].position = Vector2(right,14)
+	touch_buttons["HINTS"].position = Vector2(middle,14)
+	for button in touch_buttons.values():
+		(button as Button).size = Vector2(78,52)
+	touch_pad.position = Vector2(14,view.y-158.0)
+	touch_pad.size = Vector2(140,140)
+	touch_thumb.size = Vector2(40,40)
+	_update_touch_thumb()
+	# Keep context above the thumb on small landscape displays.
+	overlay_status.position = Vector2(18,77 if view.x<660.0 else 48)
+	overlay_context.position = Vector2(18,maxf(130.0,view.y-180.0))
+
+func _update_touch_thumb() -> void:
+	if touch_pad == null or touch_thumb == null: return
+	touch_thumb.position = touch_pad.position + Vector2(50,50) + touch_move*44.0
+
+func _clear_touch_controls() -> void:
+	touch_move = Vector2.ZERO
+	touch_move_axis = Vector2.ZERO
+	move_finger = -1
+	look_finger = -1
+	jump_requested = false
+	fire_requested = false
+	use_requested = false
+	holding_use = false
+	touch_actions.clear()
+	if is_instance_valid(shield_ring): shield_ring.visible = false
+	_update_touch_thumb()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_clear_touch_controls()
+
+func _process(_delta: float) -> void:
+	if touch_ui != null and touch_ui.visible:
+		var view := get_viewport().get_visible_rect().size
+		if view != last_touch_view: _layout_touch_controls(view)
 
 func _set_mode(mode: String) -> void:
 	current_drill = mode
@@ -208,8 +296,7 @@ func activate_pedestal(index: int) -> void:
 			portal_index=(portal_index+1)%portal_nodes.size()
 
 func return_to_hub() -> void:
-	touch_actions.clear()
-	holding_use = false
+	_clear_touch_controls()
 	_set_mode("HUB")
 	warp("Hub")
 
@@ -257,12 +344,34 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.physical_keycode==KEY_E:
 		holding_use = e.pressed
 		if current_drill==DRILL_ESCORT or nearest(pods,3.0)>=0: return
+	if e is InputEventScreenTouch:
+		var view := get_viewport().get_visible_rect().size
+		if e.pressed:
+			if e.position.x < view.x*0.44 and e.position.y > view.y*0.32 and move_finger < 0:
+				move_finger = e.index
+				move_origin = e.position
+				touch_move = Vector2.ZERO
+				touch_move_axis = Vector2.ZERO
+			elif e.position.x >= view.x*0.44 and look_finger < 0:
+				look_finger = e.index
+		else:
+			if e.index == move_finger:
+				move_finger = -1
+				touch_move = Vector2.ZERO
+				touch_move_axis = Vector2.ZERO
+				_update_touch_thumb()
+			if e.index == look_finger: look_finger = -1
+		return
 	if e is InputEventScreenDrag:
-		if e.position.x>get_viewport().get_visible_rect().size.x*0.45:
+		if e.index == move_finger:
+			touch_move = ((e.position-move_origin)/TOUCH_STICK_RADIUS).limit_length(1.0)
+			touch_move_axis = touch_move
+			_update_touch_thumb()
+		elif e.index == look_finger:
 			player.rotate_y(-e.relative.x*0.0038)
 			pitch = clampf(pitch-e.relative.y*0.0038,-1.42,1.42)
 			camera.rotation.x = pitch
-			return
+		return
 	super._unhandled_input(e)
 
 func _request_dash() -> void:
@@ -322,7 +431,7 @@ func _physics_process(delta: float) -> void:
 	else: revive_progress = 0.0
 	overlay_status.text = "%s   ·   SHOTS %d   HITS %d   DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
 	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("ALLY RECOVERY  %d%%   [ HOLD E ]" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
-	hud.text = "AETHERFALL  //  THE UNBOUND REACH" + ("\nWASD Move · Q Dash · Click Fire · E Interact/Hold Shield · K Hub · F1 Hints" if show_hints else "")
+	hud.text = ("AETHERFALL" if touch_ui != null and touch_ui.visible else "AETHERFALL  //  THE UNBOUND REACH") + ("\nWASD Move · Q Dash · Click Fire · E Interact/Hold Shield · K Hub · F1 Hints" if show_hints and (touch_ui == null or not touch_ui.visible) else "")
 
 func update_hud() -> void:
 	# The legacy debug banner is superseded by a small corner heading and status.
