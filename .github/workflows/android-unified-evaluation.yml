@@ -1,4 +1,4 @@
-name: AETHERFALL Unified Hero Hub Android ARM64 debug
+name: AETHERFALL Auto Tour Android ARM64 debug
 
 on:
   pull_request:
@@ -56,7 +56,7 @@ jobs:
           GODOT="$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
           mkdir -p "$RUNNER_TEMP/aetherfall-apk"
           "$GODOT" --headless --path game --editor --import --quit > "$RUNNER_TEMP/unified-android-import.log" 2>&1
-          for entry in "unified_startup_test:AETHERFALL_UNIFIED_STARTUP_PASS" "xbox_range_test:XBOX_RANGE_NATIVE_PASS" "unbound_reach_test:UNBOUND_REACH_NATIVE_PASS"; do
+          for entry in "unified_startup_test:AETHERFALL_UNIFIED_STARTUP_PASS" "xbox_range_test:XBOX_RANGE_NATIVE_PASS" "unbound_reach_test:UNBOUND_REACH_NATIVE_PASS" "auto_tour_test:AETHERFALL_AUTO_TOUR_PASS"; do
             script="${entry%%:*}"
             marker="${entry#*:}"
             timeout 120 "$GODOT" --headless --path game --script "res://tests/${script}.gd" 2>&1 | tee "$RUNNER_TEMP/aetherfall-apk/${script}.log"
@@ -105,18 +105,18 @@ jobs:
           GODOT="$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
           mkdir -p "$RUNNER_TEMP/aetherfall-apk"
           "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/android-import.log"
-          "$GODOT" --headless --path game --export-debug 'Android Mobile Test' "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk" 2>&1 | tee "$RUNNER_TEMP/android-export.log"
+          "$GODOT" --headless --path game --export-debug 'Android Mobile Test' "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk" 2>&1 | tee "$RUNNER_TEMP/android-export.log"
           if grep -Eiq '(^|[[:space:]])(ERROR|FATAL):' "$RUNNER_TEMP/android-import.log" "$RUNNER_TEMP/android-export.log"; then
             echo 'Godot logged an error during Android export' >&2
             exit 1
           fi
-          test -s "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk"
-          unzip -tq "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk" | tail -1
-          APK="$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk"
+          test -s "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk"
+          unzip -tq "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk" | tail -1
+          APK="$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk"
           AAPT="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name aapt | sort -V | tail -1)"
           test -x "$AAPT"
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
-          grep -q "package: name='com.sire.aetherfall.unifiedeval'" "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
+          grep -q "package: name='com.sire.aetherfall.autotour'" "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
           unzip -Z1 "$APK" > "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"
           grep -q '^lib/arm64-v8a/' "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"
           if grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/' "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"; then
@@ -124,15 +124,15 @@ jobs:
             exit 1
           fi
           cp "$RUNNER_TEMP/godot-version.txt" "$RUNNER_TEMP/aetherfall-apk/engine-version.txt"
-          sha256sum "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk" | tee "$RUNNER_TEMP/aetherfall-apk/SHA256SUMS.txt"
+          sha256sum "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk" | tee "$RUNNER_TEMP/aetherfall-apk/SHA256SUMS.txt"
           {
             echo "source_checkout_commit=${GITHUB_SHA}"
             echo "source_pr_head=${{ github.event.pull_request.head.sha || github.sha }}"
             echo "engine=Godot 4.7.2 stable"
             echo "build=isolated Android ARM64 debug APK"
-            echo "scene=actual startup menu -> Unbound Reach unified Hero Hub"
-            echo "gameplay_native_tests=STARTUP_CONTROLLER_RANGE_PASS"
-            echo "package=com.sire.aetherfall.unifiedeval"
+            echo "scene=actual startup menu -> Unbound Reach unified Hero Hub with visible AUTO ON/OFF inspection tour"
+            echo "gameplay_native_tests=STARTUP_CONTROLLER_RANGE_AUTOTOUR_PASS"
+            echo "package=com.sire.aetherfall.autotour"
             echo "verification=APK_EXISTS_ZIP_VALIDATED_AND_PACKAGE_READ"
             echo "real_android_phone_GUI=NOT_RUN"
             echo "real_android_tablet_GUI=NOT_RUN"
@@ -144,7 +144,7 @@ jobs:
       - name: Upload signed evaluation build and source-linked evidence (not Android GUI acceptance)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: aetherfall-unified-android-arm64-debug
+          name: aetherfall-auto-tour-android-arm64-debug
           path: ${{ runner.temp }}/aetherfall-apk/
           if-no-files-found: error
           retention-days: 7

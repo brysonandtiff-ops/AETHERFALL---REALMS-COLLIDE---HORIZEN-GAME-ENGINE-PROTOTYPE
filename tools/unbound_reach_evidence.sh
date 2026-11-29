@@ -20,13 +20,16 @@ fi
 grep -q '^4\.7\.2\.stable' "$OUT/engine.txt"
 git rev-parse HEAD > "$OUT/tested-commit.txt"
 printf '%s\n' "${PR_HEAD_SHA:-$(git rev-parse HEAD)}" > "$OUT/source-head.txt"
-printf '%s\n' 'Graphical Linux native software-rendered scripted test; NOT Android, human input or production FPS.' > "$OUT/scope.txt"
+printf '%s\n' 'Graphical Linux native software-rendered scripted test. Auto video accelerates dwell via tour.advance() but uses actual Godot scenes; not real Android GUI, human input, or production FPS.' > "$OUT/scope.txt"
 "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee "$OUT/import.log"
 timeout 75 "$GODOT" --headless --path game --script res://tests/xbox_range_test.gd 2>&1 | tee "$OUT/xbox.log"
 grep -q '^XBOX_RANGE_NATIVE_PASS:' "$OUT/xbox.log"
 timeout 75 "$GODOT" --headless --path game --script res://tests/unified_startup_test.gd 2>&1 | tee "$OUT/startup.log"
 grep -q '^AETHERFALL_UNIFIED_STARTUP_PASS:' "$OUT/startup.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/xbox.log" "$OUT/startup.log"; then exit 1; fi
+timeout 75 "$GODOT" --headless --path game --script res://tests/auto_tour_test.gd 2>&1 | tee "$OUT/auto-tour-native.log"
+grep -q '^AETHERFALL_AUTO_TOUR_PASS:' "$OUT/auto-tour-native.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/auto-tour-native.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path game --script res://tests/unbound_reach_test.gd 2>&1 | tee "$OUT/native.log"
 grep -q '^UNBOUND_REACH_NATIVE_PASS:' "$OUT/native.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/import.log" "$OUT/native.log"; then exit 1; fi
@@ -58,5 +61,22 @@ stream=json.load(open(sys.argv[1],encoding="utf-8"))["streams"][0]
 assert int(stream["nb_frames"])==240 and int(stream["width"])==960 and int(stream["height"])==540
 assert abs(float(stream["duration"])-10.0)<0.05
 PY
-git archive --format=zip --output="$OUT/Unbound-Reach-Godot-Project.zip" HEAD game/project.godot game/scenes/bootstrap/main.tscn game/scripts/core/startup_menu.gd game/scenes/levels/realms/unbound_reach game/tests/unbound_reach_test.gd game/tests/unbound_reach_capture.gd game/tests/xbox_range_test.gd game/tests/unified_startup_test.gd game/tests/unified_playtest_capture.gd docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json
+# The walkthrough below uses real viewport frames from the actual AUTO toggle,
+# with shortened dwell only in the capture script for concise owner review.
+mkdir -p "$OUT/frames/auto"
+export AF_AUTO_CAPTURE_DIR="$OUT/frames/auto" AF_FORCE_TOUCH_UI=1
+xvfb-run -a timeout 290 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path game --script res://tests/auto_tour_capture.gd 2>&1 | tee "$OUT/auto-tour-graphics.log"
+grep -q '^AETHERFALL_AUTO_TOUR_VISUAL_PASS:' "$OUT/auto-tour-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/auto-tour-graphics.log"; then exit 1; fi
+test "$(find "$OUT/frames/auto" -maxdepth 1 -name 'frame-*.png' | wc -l)" -eq 305
+ffmpeg -hide_banner -v error -framerate 24 -start_number 0 -i "$OUT/frames/auto/frame-%03d.png" -frames:v 305 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/auto-tour-on-off.mp4"
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,duration -of json "$OUT/auto-tour-on-off.mp4" > "$OUT/auto-tour-video.json"
+python3 - "$OUT/auto-tour-video.json" <<'PY'
+import json, sys
+stream=json.load(open(sys.argv[1],encoding="utf-8"))["streams"][0]
+assert int(stream["nb_frames"])==305
+assert int(stream["width"])==960 and int(stream["height"])==540
+assert abs(float(stream["duration"])-305/24)<0.05
+PY
+git archive --format=zip --output="$OUT/Unbound-Reach-Godot-Project.zip" HEAD game/project.godot game/scenes/bootstrap/main.tscn game/scripts/core/startup_menu.gd game/scripts/levels/unbound_auto_tour.gd game/scenes/levels/realms/unbound_reach game/tests/unbound_reach_test.gd game/tests/unbound_reach_capture.gd game/tests/xbox_range_test.gd game/tests/unified_startup_test.gd game/tests/unified_playtest_capture.gd game/tests/auto_tour_test.gd game/tests/auto_tour_capture.gd docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)
