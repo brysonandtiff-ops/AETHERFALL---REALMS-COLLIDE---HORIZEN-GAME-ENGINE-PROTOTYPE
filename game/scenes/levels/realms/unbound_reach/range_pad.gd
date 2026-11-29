@@ -63,11 +63,24 @@ func load_profile() -> void:
 	if cfg.load(file_path) != OK or cfg.get_value("profile","version",0) != 1: return
 	var seen := {}
 	var next := {}
+	# Keep existing player choices when new actions are introduced in later builds.
 	for a in BINDS:
+		if not cfg.has_section_key("binds",a): continue
 		var t: Variant = cfg.get_value("binds",a,"")
 		if typeof(t) != TYPE_STRING or t not in TOKENS or seen.has(t): return
 		seen[t] = true
 		next[a] = t
+	for a in BINDS:
+		if next.has(a): continue
+		var token: String = str(BINDS[a])
+		if seen.has(token):
+			for candidate in TOKENS:
+				if not seen.has(candidate):
+					token = candidate
+					break
+		if seen.has(token): return
+		next[a] = token
+		seen[token] = true
 	binds = next
 	for k in NUM:
 		var v: Variant = cfg.get_value("settings",k,NUM[k][0])

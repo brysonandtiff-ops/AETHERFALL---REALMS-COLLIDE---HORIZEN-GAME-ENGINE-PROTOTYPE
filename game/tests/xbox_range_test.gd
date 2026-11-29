@@ -85,6 +85,16 @@ func run() -> void:
 	level.pad.defaults()
 	level.pad.load_profile()
 	check(level.pad.glyph("Interact") == "Y", "remap survives reload")
+	var legacy := ConfigFile.new()
+	legacy.set_value("profile","version",1)
+	for action in level.pad.BINDS:
+		if action in ["Dash","Title"]: continue
+		legacy.set_value("binds",action,level.pad.binds[action])
+	check(legacy.save(level.pad.file_path) == OK,"write legacy controller profile")
+	level.pad.defaults()
+	level.pad.load_profile()
+	check(level.pad.glyph("Interact") == "Y" and level.pad.glyph("Dash") == "B" and level.pad.glyph("Title") == "View", "old remaps survive addition of dash and title controls")
+
 	level.pad_reset()
 	check(not level.pad.aiming() and level.pad.move().is_zero_approx(), "disconnect clears held actions")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(level.pad.file_path))
