@@ -12,6 +12,7 @@
 - Godot editor binary 4.7.2, Linux x86_64: official release and pinned SHA256 `cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4`.
 - Matching Godot 4.7.2 export template pack: official release and pinned SHA256 `f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011` (large download); extract Android debug/release templates without trusting unverified third-party APKs.
 - Android CI runner creates a disposable **debug** keystore outside Git; no real release key or credentials are stored or uploaded.
+- Prebuilt Android templates choose their own SDK levels; Gradle-only min/target SDK overrides are intentionally not set. Verify the packaged values from the actual APK before compatibility claims.
 - Unique temporary test package `com.sire.aetherfall.practicelab`; no overwrite of any existing production app. Only ARM64 CPU target for this first evaluation; add other architectures after compatibility evidence.
 - A successful CI export and ZIP/hash check prove **packaging** only. They never prove launch or gameplay on Android or tablets.
 - APK must not request unrelated permissions or be submitted to an app store; no automatic installation or device settings changes.
