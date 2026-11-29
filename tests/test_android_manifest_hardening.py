@@ -97,7 +97,7 @@ class ManifestSafetyTests(unittest.TestCase):
     def test_duplicate_provider_is_repaired_without_changing_launcher(self):
         blob, report = hard.repair_and_verify(fixture(), PACKAGE)
         self.assertEqual(report["status"], "REPAIRED")
-        self.assertEqual(report["launchers"], ["com.godot.game.GodotAppLauncher"])
+        self.assertEqual(report["launcher_aliases"], ["com.godot.game.GodotAppLauncher"])
         self.assertEqual(report["requested_permissions"], [])
         self.assertEqual(report["min_sdk"], 24)
         self.assertEqual(report["target_sdk"], 36)
@@ -115,7 +115,7 @@ class ManifestSafetyTests(unittest.TestCase):
             hard.repair_and_verify(fixture(), "com.different.example")
 
     def test_no_exported_launcher_fails_closed(self):
-        with self.assertRaisesRegex(hard.ManifestError, "launcher"):
+        with self.assertRaisesRegex(hard.ManifestError, "LAUNCHER"):
             hard.repair_and_verify(fixture(launcher=False), PACKAGE)
 
     def test_dangerous_permission_fails_closed(self):
