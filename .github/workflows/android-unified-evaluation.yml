@@ -1,4 +1,4 @@
-name: AETHERFALL Auto Tour Android ARM64 debug
+name: AETHERFALL Hardened Android Install Evaluation
 
 on:
   pull_request:
@@ -79,72 +79,148 @@ jobs:
           test -s "$TEMPLATE_DIR/android_debug.apk"
           unzip -tq "$TEMPLATE_DIR/android_debug.apk" | tail -1
 
-      - name: Make ephemeral isolated debug-only keystore
+      - name: Prepare isolated signing identity (optional stable secret)
         shell: bash
+        env:
+          EVAL_KEYSTORE_B64: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_B64 }}
+          EVAL_KEYSTORE_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
-          "$JAVA_HOME/bin/keytool" -genkeypair -noprompt \
-            -keystore "$RUNNER_TEMP/aetherfall-ephemeral-debug.keystore" \
-            -storepass android -keypass android -alias androiddebugkey \
-            -dname 'CN=Android Debug,O=Aetherfall Test,C=AU' -keyalg RSA -keysize 2048 -validity 365
-          test -s "$RUNNER_TEMP/aetherfall-ephemeral-debug.keystore"
-          echo 'Ephemeral DEBUG key lives only on runner; no release key is used or uploaded.'
+          umask 077
+          KEY="$RUNNER_TEMP/aetherfall-eval-debug.keystore"
+          if [[ -n "$EVAL_KEYSTORE_B64" || -n "$EVAL_KEYSTORE_PASSWORD" ]]; then
+            test -n "$EVAL_KEYSTORE_B64"
+            test -n "$EVAL_KEYSTORE_PASSWORD"
+            printf '%s' "$EVAL_KEYSTORE_B64" | base64 -d > "$KEY"
+            test -s "$KEY"
+            "$JAVA_HOME/bin/keytool" -list -keystore "$KEY" -storepass "$EVAL_KEYSTORE_PASSWORD" -alias androiddebugkey >/dev/null
+            echo 'encrypted-stable-debug-secret' > "$RUNNER_TEMP/signing-mode.txt"
+          else
+            "$JAVA_HOME/bin/keytool" -genkeypair -noprompt \
+              -keystore "$KEY" -storepass android -keypass android -alias androiddebugkey \
+              -dname 'CN=Android Debug,O=Aetherfall Evaluation,C=AU' \
+              -keyalg RSA -keysize 3072 -validity 365
+            echo 'disposable-debug-key-no-upgrade-guarantee' > "$RUNNER_TEMP/signing-mode.txt"
+          fi
+          chmod 600 "$KEY"
+          echo 'Private signing material remains in the disposable CI runner.'
 
-      - name: Export actual unified Godot ARM64 debug APK
+      - name: Export Godot intermediate and harden Android manifest
         shell: bash
         env:
-          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
-          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+          EVAL_KEYSTORE_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
           export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
-          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/aetherfall-ephemeral-debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="${EVAL_KEYSTORE_PASSWORD:-android}"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/aetherfall-eval-debug.keystore"
           GODOT="$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
-          mkdir -p "$RUNNER_TEMP/aetherfall-apk"
+          mkdir -p "$RUNNER_TEMP/aetherfall-apk" "$RUNNER_TEMP/aetherfall-intermediate"
           "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/android-import.log"
-          "$GODOT" --headless --path game --export-debug 'Android Mobile Test' "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk" 2>&1 | tee "$RUNNER_TEMP/android-export.log"
+          "$GODOT" --headless --path game --export-debug 'Android Mobile Test' \
+            "$RUNNER_TEMP/aetherfall-intermediate/export-original.apk" 2>&1 | tee "$RUNNER_TEMP/android-export.log"
           if grep -Eiq '(^|[[:space:]])(ERROR|FATAL):' "$RUNNER_TEMP/android-import.log" "$RUNNER_TEMP/android-export.log"; then
             echo 'Godot logged an error during Android export' >&2
             exit 1
           fi
-          test -s "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk"
-          unzip -tq "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk" | tail -1
-          APK="$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk"
-          AAPT="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name aapt | sort -V | tail -1)"
-          test -x "$AAPT"
-          "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
-          grep -q "package: name='com.sire.aetherfall.autotour'" "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
-          unzip -Z1 "$APK" > "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"
-          grep -q '^lib/arm64-v8a/' "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"
-          if grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/' "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"; then
-            echo "Unexpected extra CPU architecture in ARM64-only evaluation" >&2
+          test -s "$RUNNER_TEMP/aetherfall-intermediate/export-original.apk"
+          python3 tools/android/harden_manifest.py \
+            --input "$RUNNER_TEMP/aetherfall-intermediate/export-original.apk" \
+            --output "$RUNNER_TEMP/aetherfall-intermediate/manifest-fixed-unsigned.apk" \
+            --package 'com.sire.aetherfall.installcheck' \
+            --report "$RUNNER_TEMP/aetherfall-apk/manifest-hardening.json"
+          python3 - <<'PY'
+          import json, os
+          p=os.environ['RUNNER_TEMP']+'/aetherfall-apk/manifest-hardening.json'
+          report=json.load(open(p,encoding='utf-8'))
+          assert report['package']=='com.sire.aetherfall.installcheck'
+          assert len(report['launcher_aliases'])==1 and report['launcher_aliases'][0]=='com.godot.game.GodotAppLauncher'
+          assert len({p['authority'] for p in report['providers_after']})==len(report['providers_after'])
+          assert report['requested_permissions']==[] and not report['allow_backup'] and report['debuggable']
+          assert 24 <= report['min_sdk'] <= 30 and report['target_sdk']>=35
+          print('AETHERFALL_MANIFEST_SECURITY_PASS: package, launcher, providers, SDK and permissions')
+          PY
+
+      - name: Re-align, re-sign, verify installable APK and archive proof
+        shell: bash
+        env:
+          EVAL_KEYSTORE_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          test -x "$BUILD_TOOLS/aapt"
+          test -x "$BUILD_TOOLS/apksigner"
+          test -x "$BUILD_TOOLS/zipalign"
+          TEMP="$RUNNER_TEMP/aetherfall-intermediate"
+          OUT="$RUNNER_TEMP/aetherfall-apk"
+          ALIGNED="$TEMP/manifest-fixed-aligned.apk"
+          APK="$OUT/aetherfall-installcheck-arm64-debug.apk"
+          "$BUILD_TOOLS/zipalign" -P 16 -f 4 "$TEMP/manifest-fixed-unsigned.apk" "$ALIGNED"
+          export AF_SIGN_PASSWORD="${EVAL_KEYSTORE_PASSWORD:-android}"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/aetherfall-eval-debug.keystore" \
+            --ks-key-alias androiddebugkey \
+            --ks-pass env:AF_SIGN_PASSWORD \
+            --key-pass env:AF_SIGN_PASSWORD \
+            --v4-signing-enabled false \
+            --out "$APK" "$ALIGNED"
+          "$BUILD_TOOLS/apksigner" verify --min-sdk-version 24 --verbose --print-certs "$APK" \
+            > "$OUT/apk-signature-verify.txt"
+          grep -Fq 'Verified using v2 scheme (APK Signature Scheme v2): true' "$OUT/apk-signature-verify.txt"
+          "$BUILD_TOOLS/zipalign" -c -P 16 4 "$APK" | tee "$OUT/zipalign-check.txt"
+          unzip -tq "$APK" | tee "$OUT/apk-archive-check.txt"
+          "$BUILD_TOOLS/aapt" dump badging "$APK" > "$OUT/android-package-details.txt"
+          "$BUILD_TOOLS/aapt" dump xmltree "$APK" AndroidManifest.xml > "$OUT/android-manifest-tree.txt"
+          grep -q "package: name='com.sire.aetherfall.installcheck' versionCode='4'" "$OUT/android-package-details.txt"
+          unzip -Z1 "$APK" > "$OUT/apk-file-list.txt"
+          grep -q '^lib/arm64-v8a/libgodot_android.so$' "$OUT/apk-file-list.txt"
+          if grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/' "$OUT/apk-file-list.txt"; then
+            echo 'Unexpected architecture in ARM64 evaluation' >&2
             exit 1
           fi
-          cp "$RUNNER_TEMP/godot-version.txt" "$RUNNER_TEMP/aetherfall-apk/engine-version.txt"
-          sha256sum "$RUNNER_TEMP/aetherfall-apk/aetherfall-auto-tour-android-arm64-debug.apk" | tee "$RUNNER_TEMP/aetherfall-apk/SHA256SUMS.txt"
+          sha256sum "$APK" | tee "$OUT/SHA256SUMS.txt"
+          cp "$RUNNER_TEMP/godot-version.txt" "$OUT/engine-version.txt"
           {
-            echo "source_checkout_commit=${GITHUB_SHA}"
             echo "source_pr_head=${{ github.event.pull_request.head.sha || github.sha }}"
-            echo "engine=Godot 4.7.2 stable"
-            echo "build=isolated Android ARM64 debug APK"
-            echo "scene=actual startup menu -> Unbound Reach unified Hero Hub with visible AUTO ON/OFF inspection tour"
-            echo "gameplay_native_tests=STARTUP_CONTROLLER_RANGE_AUTOTOUR_PASS"
-            echo "package=com.sire.aetherfall.autotour"
-            echo "verification=APK_EXISTS_ZIP_VALIDATED_AND_PACKAGE_READ"
-            echo "real_android_phone_GUI=NOT_RUN"
-            echo "real_android_tablet_GUI=NOT_RUN"
-            echo "physical_touch_and_xbox=NOT_RUN"
-            echo "release_or_playstore=NOT_AUTHORISED"
-            echo "signing=ephemeral Android debug key; no upgrade signature continuity"
-          } > "$RUNNER_TEMP/aetherfall-apk/BUILD_EVIDENCE.txt"
+            echo "source_checkout_commit=$GITHUB_SHA"
+            echo "package=com.sire.aetherfall.installcheck"
+            echo "version=0.4.0-installcheck"
+            echo "build=Godot 4.7.2 Android ARM64 debug"
+            echo "manifest=VERIFIED_EXPORTED_MAIN_LAUNCHER_AND_UNIQUE_PROVIDERS"
+            echo "signature=VERIFIED_APK_V2_SCHEME"
+            echo "alignment=VERIFIED_16KB_NATIVE_PAGE"
+            echo "signing_mode=$(cat "$RUNNER_TEMP/signing-mode.txt")"
+            echo "android_gui_install=NOT_TESTED"
+            echo "physical_touch_controller_fps=NOT_TESTED"
+            echo "public_release=NOT_AUTHORISED"
+          } > "$OUT/BUILD_EVIDENCE.txt"
+          cat > "$OUT/INSTALL_README.txt" <<'INSTALL'
+          AETHERFALL — HARDENED ANDROID INSTALL CHECK
+          This is a pre-alpha signed ARM64 debug APK, not a production release.
+          Copy the APK to the phone's normal shared Downloads folder.
+          Open Samsung My Files -> Downloads and tap the .apk file.
+          Review the standard Android installation prompt, tap Install and Open.
+          Only allow installation through your trusted file manager if asked.
+          Never disable Android device-wide security safeguards.
+          The package com.sire.aetherfall.installcheck is separate from older tests.
+          Tap AUTO TOUR to view all 15 areas; AUTO OFF returns manual control.
+          If this build's debug key is ephemeral, a later key cannot upgrade it
+          in place. A stable update signature requires owner-managed GitHub
+          secrets AETHERFALL_EVAL_KEYSTORE_B64 and EVAL_KEYSTORE_PASSWORD.
+          No previous app should be uninstalled without protecting its data.
+          Installed Android GUI, real fingers, Xbox hardware and FPS NOT TESTED.
+          INSTALL
+          echo 'AETHERFALL_INSTALL_PACKAGE_PASS: APK aligned, signed and independently verified'
 
       - name: Upload signed evaluation build and source-linked evidence (not Android GUI acceptance)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: aetherfall-auto-tour-android-arm64-debug
+          name: aetherfall-installcheck-arm64-debug
           path: ${{ runner.temp }}/aetherfall-apk/
           if-no-files-found: error
           retention-days: 7
