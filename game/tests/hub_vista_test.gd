@@ -45,6 +45,12 @@ func test() -> void:
     for i in range(3):
         level.camera.look_at(level.holographic_ui.centers[i],Vector3.UP)
         await tick(3)
+        var ray_start: Vector3 = level.camera.global_position
+        var ray_end: Vector3 = ray_start-level.camera.global_transform.basis.z*35.0
+        var ray_query := PhysicsRayQueryParameters3D.create(ray_start,ray_end)
+        ray_query.exclude = [level.player.get_rid()]
+        var ray_hit: Dictionary = level.get_world_3d().direct_space_state.intersect_ray(ray_query)
+        print("AF_VISTA_RAY_DIAG ",i," from=",ray_start," to=",ray_end," actual=",ray_hit.get("collider",null)," focus=",level.get_hub_focus()," player=",level.player.position)
         check(level.get_hub_focus()==i,"genuine look-at ray selects hologram "+str(i))
     level.camera.rotation = Vector3(level.pitch,0,0)
 
