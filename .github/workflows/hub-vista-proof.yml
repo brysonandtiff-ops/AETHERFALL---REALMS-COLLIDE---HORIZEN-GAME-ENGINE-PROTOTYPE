@@ -5,6 +5,7 @@ on:
     paths:
       - 'game/scenes/levels/realms/unbound_reach/**'
       - 'game/tests/hub_vista_*.gd'
+      - 'game/tests/hub_touch_cards_test.gd'
       - '.github/workflows/hub-vista-proof.yml'
   workflow_dispatch:
 
@@ -37,11 +38,12 @@ jobs:
       - name: Native Hub, Xbox, full gameplay, startup and Auto Tour checks
         run: |
           set -euo pipefail
-          for name in hub_vista_test unified_startup_test xbox_range_test unbound_reach_test auto_tour_test; do
+          for name in hub_vista_test hub_touch_cards_test unified_startup_test xbox_range_test unbound_reach_test auto_tour_test; do
             timeout 110 godot --headless --fixed-fps 60 --path game --script "res://tests/$name.gd" 2>&1 | tee "$RUNNER_TEMP/hub-evidence/$name.log"
             ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/hub-evidence/$name.log"
           done
           grep -Fq 'AF_VISTA_RESULT PASS' "$RUNNER_TEMP/hub-evidence/hub_vista_test.log"
+          grep -Fq 'AF_HUB_TOUCH_RESULT PASS' "$RUNNER_TEMP/hub-evidence/hub_touch_cards_test.log"
           grep -Fq 'AETHERFALL_UNIFIED_STARTUP_PASS' "$RUNNER_TEMP/hub-evidence/unified_startup_test.log"
           grep -Fq 'XBOX_RANGE_NATIVE_PASS' "$RUNNER_TEMP/hub-evidence/xbox_range_test.log"
           grep -Fq 'UNBOUND_REACH_NATIVE_PASS' "$RUNNER_TEMP/hub-evidence/unbound_reach_test.log"
@@ -57,7 +59,7 @@ jobs:
           xvfb-run -a -s '-screen 0 1280x720x24' timeout 250 godot --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --write-movie "$AF_HUB_PROOF_DIR/hub-recording.avi" --fixed-fps 24 --script res://tests/hub_vista_capture.gd 2>&1 | tee "$AF_HUB_PROOF_DIR/capture.log"
           grep -Fq 'AF_HUB_VISTA_CAPTURE_PASS' "$AF_HUB_PROOF_DIR/capture.log"
           ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$AF_HUB_PROOF_DIR/capture.log"
-          for file in hub-01-overlook.png hub-02-focused-card.png drill-03-target.png drill-04-warden.png drill-05-revival-bar.png hub-06-controller-settings.png; do test -s "$AF_HUB_PROOF_DIR/$file"; done
+          for file in hub-01-overlook.png hub-02-focused-card.png hub-02b-touch-launch.png drill-03-target.png drill-04-warden.png drill-05-revival-bar.png hub-06-controller-settings.png; do test -s "$AF_HUB_PROOF_DIR/$file"; done
           ffmpeg -hide_banner -v error -i "$AF_HUB_PROOF_DIR/hub-recording.avi" -c:v libx264 -crf 23 -pix_fmt yuv420p -movflags +faststart "$AF_HUB_PROOF_DIR/hub-journey.mp4"
           ffprobe -hide_banner -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of json "$AF_HUB_PROOF_DIR/hub-journey.mp4" > "$AF_HUB_PROOF_DIR/video.json"
           rm "$AF_HUB_PROOF_DIR/hub-recording.avi"
