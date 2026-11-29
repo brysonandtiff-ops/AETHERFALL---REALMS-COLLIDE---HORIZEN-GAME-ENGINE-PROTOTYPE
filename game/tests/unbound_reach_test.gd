@@ -50,6 +50,15 @@ func run() -> void:
 		return
 	await ticks(40)
 	check(level.player.is_on_floor(), "Hub spawn must settle on collision")
+	for title in ["PracticeMode","CustomDrills","QuickPortals"]:
+		var legend := level.get_node_or_null(title) as Label3D
+		var fits := legend != null
+		if fits:
+			var rows := legend.text.split("\n")
+			fits = rows.size() == 2
+			for row in rows:
+				if row.length() > 10: fits = false
+		check(fits,"Hub legend exists and uses short readable lines: "+title)
 	check(absf(level.player.position.y - 28.0) < 0.2, "Hub floor elevation")
 	check(level.drones.size() == 12, "Two groups of six drones")
 	check(level.pods.size() == 4, "Four rescue pods")
