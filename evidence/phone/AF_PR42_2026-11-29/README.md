@@ -1,6 +1,6 @@
 # AF-MOBILE-APK-001 — actual Samsung phone processor verification (2026-11-29)
 
-**Status:** `PACKAGING_PASS / ON_DEVICE_HEADLESS_PASS / INSTALLED_ANDROID_GUI_NOT_TESTED`  
+**Status:** `PACKAGING_PASS / ON_DEVICE_HEADLESS_PASS / INSTALLED_ANDROID_GUI_NOT_TESTED`
 **Owner project:** AETHERFALL: REALMS COLLIDE. **Executor:** authorised Remote Desktop Commander Android/Termux device and existing GitHub repository tools. **Release:** NOT authorised; no application installed or settings modified.
 
 ## Evidence and provenance
