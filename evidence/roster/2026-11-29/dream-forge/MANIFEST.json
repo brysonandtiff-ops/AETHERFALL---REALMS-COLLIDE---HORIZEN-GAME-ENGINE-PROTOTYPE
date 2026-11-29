@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL",
+  "source_sha": "8b710601ec92329337d683ea4e10a7a111b2b859",
+  "design_plugin": "Dream Forge Design Studio",
+  "version": "1.0.3",
+  "canonical_lock": "AF-TANK-CANON-003",
+  "type": "DATED_PLANNING_ARTBOARD_NOT_RUNTIME",
+  "layers": 92,
+  "dimensions": {
+    "width": 1120,
+    "height": 1640
+  },
+  "files": [
+    {
+      "filename": "AETHERFALL_Dream_Forge_Tank_Handoff.sire.json",
+      "bytes": 23558,
+      "sha256": "2754df230eafa423fa9f464a0deabee8a8e70f183d16dcb663a72e1ad7487bc7",
+      "git_blob_sha1": "9d98c96af7847e541358fcb5cd42040c2d96ea88",
+      "path": "evidence/roster/2026-11-29/dream-forge/AETHERFALL_Dream_Forge_Tank_Handoff.sire.json"
+    },
+    {
+      "filename": "AETHERFALL_Dream_Forge_Tank_Handoff.svg",
+      "bytes": 26353,
+      "sha256": "3b59e96e9ba8b63c47d5b485389fb0b64e579fe45fff545961fcbc9fc7c49780",
+      "git_blob_sha1": "5c38b1b21045beed5b1522fa394dc48560ccf2cf",
+      "path": "evidence/roster/2026-11-29/dream-forge/AETHERFALL_Dream_Forge_Tank_Handoff.svg"
+    },
+    {
+      "filename": "AETHERFALL_Dream_Forge_Tank_Handoff.png",
+      "bytes": 220690,
+      "sha256": "3bfa4df75e69e48e3eae45c536b3f3c4d9e18312b1d4f87a5567ca488b4eaa80",
+      "git_blob_sha1": "1aed8aa45d038b92e95f9435b1e3f73c33e4ea18",
+      "path": "evidence/roster/2026-11-29/dream-forge/AETHERFALL_Dream_Forge_Tank_Handoff.png"
+    }
+  ],
+  "note": "Preserve the earlier snapshot verbatim: its phone-offline label describes the earlier board creation, not the latest phone status. Current model evidence is recorded separately. No art changes; no independent modelling worker or gameplay proof."
+}

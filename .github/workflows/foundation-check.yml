@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - name: Validate source and migration boundary
         run: python3 tools/validate_structure.py
+      - name: Verify exact owner-locked roster and original poster
+        run: python3 tools/verify_tank_roster.py
       - name: Run adversarial standard-library tests
         run: python3 -m unittest discover -s tests -v
 

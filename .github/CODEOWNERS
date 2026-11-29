@@ -12,3 +12,6 @@
 /.github/CODEOWNERS @brysonandtiff-ops
 /tools/verify_visual_canon.py @brysonandtiff-ops
 /docs/architecture/ @brysonandtiff-ops
+/evidence/roster/ @brysonandtiff-ops
+/tools/verify_tank_roster.py @brysonandtiff-ops
+/tests/test_official_tank_roster.py @brysonandtiff-ops

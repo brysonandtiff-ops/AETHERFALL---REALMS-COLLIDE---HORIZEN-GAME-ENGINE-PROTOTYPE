@@ -1,0 +1,162 @@
+{
+  "id": "AF-TANKS-SIRE-TEAM-HANDOFF-001",
+  "project": "AETHERFALL: Realms Collide",
+  "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+  "source_sha": "d1d9059afd8994c6a68edc363908ad01c16230d6",
+  "canonical_lock": "AF-TANK-CANON-003",
+  "owner_direction": "Just use sires teams",
+  "authority": "Use existing S.I.R.E. LAW-108 specialists; no new provider or expenditure",
+  "coordinator": "AXIOM G.A.I.S.",
+  "status": "PLANNED_BLOCKED_EXECUTOR_NOT_CONNECTED",
+  "dispatch_started": false,
+  "model_execution_started": false,
+  "active_first_task": {
+    "asset_id": "CHR_Kumbralo",
+    "goal": "Verify actual packed-image contents, material bindings and visual fidelity in native Blender, then optimise and rig an isolated copy. Structure and SDNA metadata preflight completed. Preserve original STL/Blend.",
+    "input": {
+      "asset_id": "CHR_Kumbralo",
+      "export_id": "c18e7d",
+      "filename": "export_Meshy_AI_2026-11-28_c18e7d.stl",
+      "bytes": 389150484,
+      "triangles": 7783008,
+      "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
+      "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending. Subsequent phone recheck found a Blender file with the same Meshy export ID; real Blender header read, full import and texture checks pending.",
+      "glb_header_valid": null,
+      "meshes": null,
+      "materials": null,
+      "images": null,
+      "skins": null,
+      "animations": null,
+      "raw_sha256": null,
+      "high_poly_archived_in_git": false,
+      "visual_match_final": false,
+      "game_ready": false,
+      "format": "binary_stl",
+      "binary_stl_header_length_valid": true,
+      "embedded_textures": false,
+      "blender_source_candidate": {
+        "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
+        "folder": "/sdcard/Meshy art",
+        "export_id": "c18e7d",
+        "bytes": 716253786,
+        "format": "Blender",
+        "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
+        "header_magic_valid": true,
+        "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
+        "full_sha256": null,
+        "import_verified": false,
+        "texture_verified": false,
+        "rig_verified": false,
+        "visual_match_final": false,
+        "game_ready": false,
+        "high_poly_archived_in_git": false,
+        "structure_inspection": {
+          "receipt_path": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json",
+          "record_id": "AF-KUMBRALO-BLEND-STRUCTURE-001",
+          "blocks": 1113,
+          "end_marker_and_length_match": true,
+          "sdna_record_counts": {
+            "Mesh": 1,
+            "Material": 1,
+            "Image": 3,
+            "ImagePackedFile": 3,
+            "PackedFile": 3,
+            "bArmature": 0,
+            "bAction": 0,
+            "Object": 1,
+            "bPose": 0,
+            "Bone": 0,
+            "bNodeTree": 2
+          },
+          "status": "METADATA_VERIFIED_ONLY"
+        }
+      }
+    },
+    "specialists": [
+      "law108.modeling.sculptor",
+      "law108.modeling.retopology_td",
+      "law108.modeling.turnaround_reviewer",
+      "law108.uv_pbr.material_artist",
+      "law108.uv_pbr.texture_baker",
+      "law108.uv_pbr.material_qa",
+      "law108.rig_glb.character_rigger",
+      "law108.rig_glb.animation_td",
+      "law108.rig_glb.glb_export_validator"
+    ],
+    "status": "WAITING_AUTHORISED_NATIVE_BLENDER_EXECUTOR",
+    "acceptance": [
+      "Exact source identity and SHA-256; no invented textures or source provenance",
+      "Preserve approved silhouette, markings, eyes, moss, mushrooms and gear",
+      "Optimised derivative mesh with measured target budget, UV/PBR, LODs, rig and animation",
+      "Four authentic source-rendered orthographic views and clip evidence",
+      "Native Godot import and real gameplay checks; independent reviewer and device evidence"
+    ],
+    "preflight_receipt": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json"
+  },
+  "next_task": {
+    "asset_id": "CHR_KRAIT",
+    "goal": "Find and verify the new winged V3 source separately from the base model; do not guess an ascension stage"
+  },
+  "remaining_candidates": [
+    {
+      "asset_id": "CHR_ThornDell",
+      "filename": "export_Meshy_AI_2026-11-26_19a785.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_Nyxara",
+      "filename": "export_Meshy_AI_2026-11-28_8d983b.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_Dreadhull",
+      "filename": "weathered shipwreck wood, bone-brine armor plates, oxidized bronze, rusted chains, glowing cyan bioluminescent lantern core, tattered purple sails, realistic PBR materia_Meshy_AI_2026-11-27_1515ec.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_Murkfin",
+      "filename": "export_Meshy_AI_2026-11-28_b746f4.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_Tidebreaker",
+      "filename": "export_Meshy_AI_2026-11-28_a56667.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_Mawbriar",
+      "filename": "export_Meshy_AI_2026-11-28_16f9df.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_Jesterlock",
+      "filename": "export_Meshy_AI_2026-11-28_42ac70.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    },
+    {
+      "asset_id": "CHR_ZulKari",
+      "filename": "export_Meshy_AI_2026-11-28_9c32e6.glb",
+      "status": "WAITING_FIRST_VERIFIED_VERTICAL_SLICE"
+    }
+  ],
+  "constraints": [
+    "No changes to ten locked names, membership, order, artwork or abilities without owner approval",
+    "Preserve source meshes and originals; operate on copies",
+    "No heavy phone processing, paid tools, new spending, merge or release",
+    "No worker launch or completion claim without an authenticated receipt"
+  ],
+  "blockers": [
+    "Actual LAW-108 planner reports workers_connected=false",
+    "AETHERFALL routing repair is tested and committed to existing S.I.R.E. PR #901 (not integrated into main or live phone checkout)",
+    "Kumbralo Blender candidate requires native import/texture verification; winged K.R.A.I.T.O.R source unidentified; high-poly originals not transferred to an authenticated cloud worker"
+  ],
+  "proof_scope": "Actual S.I.R.E. read-only planner run, not execution proof",
+  "route_review": {
+    "repository": "brysonandtiff-ops/SIRE",
+    "pr": 901,
+    "commit": "c17c1b943d07fb7f16934e1d1c8f5666255d3e5a",
+    "test_scope": "24/24 targeted route contract tests; preview only",
+    "live_dispatch_verified": false
+  },
+  "dream_forge_snapshot_path": "evidence/roster/2026-11-29/dream-forge/MANIFEST.json"
+}
