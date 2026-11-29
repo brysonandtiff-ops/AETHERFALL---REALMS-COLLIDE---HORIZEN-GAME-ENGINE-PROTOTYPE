@@ -77,7 +77,7 @@ func run() -> void:
 		level._layout_auto_ui(view)
 		var area := Rect2(level.auto_status_panel.position,level.auto_status_panel.size)
 		var action_area := Rect2(level.auto_toggle.position,level.auto_toggle.size)
-		var inside := area.position.x >= 0 and area.position.y >= 0 and area.end.x <= view.x and area.end.y <= view.y
+		var inside: bool = area.position.x >= 0 and area.position.y >= 0 and area.end.x <= view.x and area.end.y <= view.y
 		check(inside and not area.intersects(action_area),"Inspection plate fits and avoids toggle at %dx%d" % [int(view.x),int(view.y)])
 		var label_area := Rect2(level.auto_status.position,level.auto_status.size)
 		check(area.encloses(label_area),"Inspection text stays inside its plate")
