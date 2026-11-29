@@ -125,7 +125,7 @@ func _layout_auto_ui(view: Vector2) -> void:
 	# The stats plate ends near y=75, so the tour panel starts beneath it.
 	# Use a taller progress plate in portrait to avoid text spilling out.
 	var narrow := view.x < 500.0
-	auto_status_panel.position = Vector2(12,92)
+	auto_status_panel.position = Vector2(12,114)
 	auto_status_panel.size = Vector2(minf(470.0,view.x-24.0),98.0 if narrow else 68.0)
 	auto_status.position = auto_status_panel.position + Vector2(12,9)
 	auto_status.size = auto_status_panel.size - Vector2(24,14)
