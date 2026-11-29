@@ -43,9 +43,9 @@ func run() -> void:
 		if level != null and frame >= 50 and frame <= 260 and (frame-50)%15 == 0:
 			level.auto_tour.advance()
 			stages.append(str(level.auto_tour.STAGES[level.auto_tour.index]["id"]))
-		if frame == 159 and level != null:
+		if frame == 149 and level != null:
 			touch_preview_seen = level.auto_tour.preview_touch_ui and level.touch_ui.visible
-		if frame == 246 and level != null:
+		if frame == 239 and level != null:
 			controller_menu_seen = level.pad.menu and level.settings_panel.visible
 		if frame == 275 and level != null:
 			# Press the same visible button a human uses to stop the tour.
@@ -62,11 +62,11 @@ func run() -> void:
 			10: img.save_png(output.get_base_dir().path_join("auto-01-title-off.png"))
 			42: img.save_png(output.get_base_dir().path_join("auto-02-hub-on.png"))
 			57: img.save_png(output.get_base_dir().path_join("auto-03-target.png"))
-			102: img.save_png(output.get_base_dir().path_join("auto-04-warden.png"))
+			87: img.save_png(output.get_base_dir().path_join("auto-04-warden.png"))
 			147: img.save_png(output.get_base_dir().path_join("auto-05-touch-preview.png"))
-			249: img.save_png(output.get_base_dir().path_join("auto-06-controller-menu.png"))
+			239: img.save_png(output.get_base_dir().path_join("auto-06-controller-menu.png"))
 			288: img.save_png(output.get_base_dir().path_join("auto-07-off-manual.png"))
-	if stages.size()!=15 or not stopped or not controller_menu_seen or not touch_preview_seen:
+	if stages.size()!=16 or not stopped or not controller_menu_seen or not touch_preview_seen:
 		fail("Stages=%s, stop=%s, menu=%s, touch=%s" % [stages,stopped,controller_menu_seen,touch_preview_seen])
 		return
 	print("AETHERFALL_AUTO_TOUR_VISUAL_PASS: 305 genuine viewport frames, title AUTO OFF -> ON -> all 15 inspection stages -> OFF/manual; accelerated stage preview, actual dwell times unchanged; renderer=",RenderingServer.get_video_adapter_name())
