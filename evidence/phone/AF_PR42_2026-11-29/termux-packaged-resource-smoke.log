@@ -1,0 +1,18 @@
+AF-PR42 | Native phone processor check, NOT Android app installation
+UTC=2026-11-29T06:14:09Z
+ANDROID_MODEL=SM-F976B
+ANDROID_VERSION=17
+ANDROID_ABI=arm64-v8a
+GODOT_TERMUX_VERSION=4.7.stable.termux
+CI_APK_SOURCE_COMMIT=d2422da34ae5be9133838c22674315823349f65b
+APK_SHA256=fa9d2439a93c8ddffa0ae0e5e56c82afed0609514fd23fa1015adbda7d0cb3df
+CI_ARTIFACT_SHA256=fa9d2439a93c8ddffa0ae0e5e56c82afed0609514fd23fa1015adbda7d0cb3df
+CHECKSUM=PASS
+INSTALLED_APP=NO
+TEST=godot --headless --path <verified-APK-extracted-assets> --script res://tests/practice_lab_smoke.gd
+Godot Engine v4.7.stable.termux - https://godotengine.org
+
+PASS: native Godot headless scene, simulated touch move/fire/hit/dash, HUD wiring
+NOT_TESTED: physical touchscreen, Android/iOS export, FPS, controller hardware, visuals
+TEST_EXIT_CODE=0
+ACCEPTANCE=HEADLESS_ONLY; no real GUI/touch/Android install/controller/FPS/recording validated
