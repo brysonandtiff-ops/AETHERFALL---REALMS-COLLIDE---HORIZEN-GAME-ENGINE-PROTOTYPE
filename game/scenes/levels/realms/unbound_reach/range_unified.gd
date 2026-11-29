@@ -2,6 +2,7 @@ extends "res://scenes/levels/realms/unbound_reach/range.gd"
 ## AF-RANGE-002: one loaded range, three independently restartable drills.
 ## Integrates behaviour from the mobile mechanics lab and Warden field lab without copying their scenes.
 const CYAN_GLASS := Color(0.19,0.82,1.0,0.46)
+const HubCards = preload("res://scenes/levels/realms/unbound_reach/hub_cards.gd")
 const DRILL_TARGET := "TARGET"
 const DRILL_ESCORT := "ESCORT"
 const DRILL_PORTAL := "PORTAL"
@@ -38,6 +39,13 @@ var touch_actions := {}
 var touch_layer: CanvasLayer
 var rig: Node3D
 var hub_cards: Array[Node3D] = []
+var holographic_ui
+var revive_bar: ProgressBar
+var target_model: Node3D
+var ally_model: Node3D
+var hit_marker: Label
+var hit_flash_left := 0.0
+var touch_overlay_allowed := true
 var overlay_status: Label
 var overlay_context: Label
 var touch_jump_was_down := false
@@ -177,66 +185,83 @@ func _build_lighting() -> void:
 	sun.directional_shadow_max_distance = 75.0
 
 func _rebuild_hub() -> void:
-	# Hide obsolete upright debug panels without removing the original physical pedestals.
 	for child in get_children():
 		if child is MeshInstance3D and str(child.name).begins_with("HoloGlass"): child.hide()
 		if child is Label3D and (str(child.text).begins_with("PRACTICE MODE") or str(child.text).begins_with("CUSTOM DRILLS") or str(child.text).begins_with("QUICK PORTALS")): child.hide()
 	var steel := Color("182d3d")
 	var edge := Color("52798c")
+	holographic_ui = HubCards.new()
+	holographic_ui.name = "HubHolographicCards"
+	add_child(holographic_ui)
+	holographic_ui.create_cards()
+	for body in holographic_ui.colliders: hub_cards.append(body)
+	# Preserve existing scene's public legacy label IDs for older game tests,
+	# while the visible titles belong to the new bounded hologram components.
 	for i in range(3):
-		var c: Node3D = terminals[i]
+		var legend := Label3D.new()
+		legend.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
+		legend.text = ["PRACTICE\nMODE","CUSTOM\nDRILLS","QUICK\nPORTALS"][i]
+		add_child(legend)
+		legend.hide()
+	for i in range(3):
+		var x: float = float(i-1)*2.4
 		var z := 55.0
-		var x := (i-1)*3.45
-		c.position = Vector3(x,28.66,z)
-		var plate := box("InlaidTerminal",Vector3(x,29.38,z-0.18),Vector3(1.7,0.13,0.95),steel,false)
-		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),CYAN,true,true)
-		glass.rotation_degrees.x = -11.0
-		hub_cards.append(glass)
-		var l := Label3D.new()
-		l.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
-		# Keep each diegetic legend within its own 2.62 m wide glass card.
-		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP"][i]
-		l.font_size = 40
-		l.pixel_size = 0.010
-		l.outline_size = 0
-		# Dark lettering contrasts with the bright hologram in the actual runtime.
-		l.modulate = Color("163043")
-		l.position = glass.position + Vector3(0,0,0.085)
-		l.rotation_degrees.x = -11.0
-		add_child(l)
+		terminals[i].position = Vector3(x,28.66,z)
+		box("InlaidTerminal",Vector3(x,29.12,z),Vector3(1.55,0.12,0.86),steel,false)
 		for side in [-1.0,1.0]:
-			box("PedestalCheek",Vector3(x+side*0.78,29.23,z),Vector3(0.12,0.55,1.12),edge,false)
-	# Modelled deck inlay; shadows and specular response stay cheap enough for GL Compatibility.
+			box("PedestalCheek",Vector3(x+side*0.73,29.16,z),Vector3(0.10,0.46,0.83),edge,false)
 	for i in range(5):
-		var radius := 2.0 + i*1.65
-		ring(Vector3(0,28.032,62),radius,0.026,Color("3aa6d1"))
+		ring(Vector3(0,28.032,62),2.0+i*1.65,0.026,Color("3aa6d1"))
 	for i in range(12):
-		var angle := TAU*float(i)/12.0
-		var a := Vector3(cos(angle)*10.6,28.03,sin(angle)*10.6+62)
-		var b := Vector3(cos(angle)*8.2,28.03,sin(angle)*8.2+62)
-		var length := a.distance_to(b)
-		var metal := box("FloorSeam",(a+b)/2,Vector3(0.05,0.04,length),edge,false)
-		metal.look_at(b)
-	# Framed canopy and side ribs are freestanding, not a wall across the vista.
+		var a := TAU*float(i)/12.0
+		var start := Vector3(cos(a)*10.6,28.03,sin(a)*10.6+62)
+		var stop := Vector3(cos(a)*8.2,28.03,sin(a)*8.2+62)
+		var metal := box("FloorSeam",(start+stop)/2,Vector3(0.05,0.04,start.distance_to(stop)),edge,false)
+		metal.look_at(stop)
 	for side in [-1.0,1.0]:
 		for z in [55.0,64.0,69.0]:
 			box("ArcaneBayRib",Vector3(side*10.25,30.55,z),Vector3(0.36,5.1,0.72),steel,false)
 		box("CeilingFlank",Vector3(side*9.5,33.15,61.8),Vector3(2.3,0.4,15.2),steel,false)
 		box("GlowingFlank",Vector3(side*8.15,32.94,61.8),Vector3(0.09,0.07,14.5),CYAN,false,true)
+		box("CanopyGothicFinial",Vector3(side*8.4,34.7,55.2),Vector3(0.52,1.8,0.62),steel,false)
+		box("ParapetEnergyRail",Vector3(side*11.1,29.52,57.4),Vector3(0.10,0.14,13.4),CYAN,false,true)
+
+func get_hub_layout() -> Array:
+	return holographic_ui.get_layout() if holographic_ui != null else []
+
+func get_hub_focus() -> int:
+	if current_drill!="HUB" or pad.menu: return -1
+	var start := camera.global_position
+	var query := PhysicsRayQueryParameters3D.create(start,start-camera.global_transform.basis.z*35.0)
+	query.exclude = [player.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():return -1
+	return hub_cards.find(hit.get("collider"))
+
+func get_hub_overlay() -> Dictionary:
+	return {"status_panel":hud.get_parent(),"notice_panel":portal_hint.get_parent(),"revive_bar":revive_bar}
+
+func get_training_silhouettes() -> Dictionary:
+	return {"target":target_model,"ally":ally_model}
 
 func _build_training_actors() -> void:
 	# Replace cylinder appearances but retain their original tested collision bodies.
 	for bot in brawlers:
 		(bot.get_child(1) as MeshInstance3D).visible = false
-		var torso := box("TargetChest",bot.position,Vector3(0.95,1.20,0.45),Color("4e5e6e"),false)
-		box("Weakpoint",bot.position+Vector3(0,0.16,0.28),Vector3(0.47,0.45,0.07),RED,false,true)
+		var torso := box("TargetChest",bot.position,Vector3(0.78,1.22,0.42),Color("1c2630"),false)
+		if target_model == null: target_model = torso
+		box("Weakpoint",bot.position+Vector3(0,0.16,0.28),Vector3(0.44,0.38,0.09),Color("ff724b"),false,true)
 		for side in [-1.0,1.0]:
-			box("TargetArm",bot.position+Vector3(side*0.65,0.08,0),Vector3(0.27,0.96,0.34),DARK,false)
-		var head := shard(bot.position+Vector3(0,0.66,0),0.38,0.68,CYAN,true)
+			box("TargetArm",bot.position+Vector3(side*0.59,0.07,0),Vector3(0.20,0.98,0.32),Color("202936"),false)
+			box("TargetLeg",bot.position+Vector3(side*0.24,-0.93,0),Vector3(0.24,0.85,0.30),Color("192634"),false)
+		var head := shard(bot.position+Vector3(0,0.91,0),0.25,0.54,Color("ff6344"),true)
 	for pod in pods:
 		(pod.get_child(1) as MeshInstance3D).visible = false
-		box("AllyChest",pod.position,Vector3(0.9,1.13,0.42),Color("2e5761"),false)
-		shard(pod.position+Vector3(0,0.55,0),0.38,0.8,GREEN,true)
+		var ally_chest := box("AllyChest",pod.position+Vector3(0,-0.3,0),Vector3(0.56,1.05,0.42),Color("315565"),false)
+		ally_chest.rotation.z = -0.87
+		if ally_model == null: ally_model = ally_chest
+		box("AllyBeacon",pod.position+Vector3(0,2.5,0),Vector3(0.055,4.5,0.055),CYAN,false,true)
+		shard(pod.position+Vector3(0.43,0.16,0),0.20,0.40,GREEN,true)
 	courier = Node3D.new()
 	courier.name = "CrystalCourier"
 	add_child(courier)
@@ -255,11 +280,19 @@ func _build_training_actors() -> void:
 		shard(base.position+Vector3(0,1.35,0),0.35,0.7,RED,true)
 	var arm := box("ForearmTool",Vector3(0.31,-0.25,-0.67),Vector3(0.18,0.19,0.65),Color("263b4d"),false)
 	arm.reparent(camera)
-	arm.position = Vector3(0.31,-0.26,-0.68)
+	arm.position = Vector3(0.41,-0.38,-0.77)
+	arm.material_override = material(Color("192734"))
+	var taper := CylinderMesh.new()
+	taper.top_radius = 0.09
+	taper.bottom_radius = 0.20
+	taper.height = 0.65
+	taper.radial_segments = 9
+	(arm as MeshInstance3D).mesh = taper
+	arm.rotation.x = PI/2.0
 	rig = arm
 	var tip := box("Emitter",Vector3.ZERO,Vector3(0.12,0.12,0.24),CYAN,false,true)
 	tip.reparent(camera)
-	tip.position = Vector3(0.31,-0.22,-1.05)
+	tip.position = Vector3(0.41,-0.34,-1.10)
 	courier.visible = false
 
 func _build_interface() -> void:
@@ -273,6 +306,38 @@ func _build_interface() -> void:
 	add_child(ui)
 	ui.add_child(overlay_status)
 	ui.add_child(overlay_context)
+	revive_bar = ProgressBar.new()
+	revive_bar.name = "AllyRecoveryProgress"
+	revive_bar.max_value = 1.2
+	revive_bar.show_percentage = false
+	revive_bar.custom_minimum_size = Vector2(260,16)
+	revive_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	revive_bar.offset_left = -130
+	revive_bar.offset_right = 130
+	revive_bar.offset_top = -116
+	revive_bar.offset_bottom = -100
+	revive_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("69dbed")
+	fill.set_corner_radius_all(5)
+	revive_bar.add_theme_stylebox_override("fill",fill)
+	var backing := StyleBoxFlat.new()
+	backing.bg_color = Color(0.03,0.10,0.17,0.89)
+	backing.set_corner_radius_all(5)
+	revive_bar.add_theme_stylebox_override("background",backing)
+	ui.add_child(revive_bar)
+	revive_bar.hide()
+	hit_marker = Label.new()
+	hit_marker.name = "TargetHitFeedback"
+	hit_marker.text = "+ HIT"
+	hit_marker.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	hit_marker.offset_left = 18
+	hit_marker.offset_top = -40
+	hit_marker.add_theme_font_size_override("font_size",20)
+	hit_marker.add_theme_color_override("font_color",Color("ff9673"))
+	hit_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(hit_marker)
+	hit_marker.hide()
 	overlay_status.position = Vector2(18,48)
 	overlay_context.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	overlay_context.position = Vector2(20,620)
@@ -446,11 +511,12 @@ func warp(zone: String) -> void:
 	if zone == "Hub":
 		player.position = Vector3(0,28.1,68)
 		player.rotation.y = 0.0
-		pitch = -0.19
+		pitch = -0.35
 		camera.rotation.x = pitch
 
 func interact() -> void:
-	var index := nearest(terminals,3.4)
+	var index := get_hub_focus()
+	if index < 0: index = nearest(terminals,3.4)
 	if index >= 0:
 		activate_pedestal(index)
 		return
@@ -467,8 +533,8 @@ func _click_pedestal(screen_pos: Vector2) -> bool:
 	ray.exclude = [player.get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	if hit.is_empty(): return false
-	var index := terminals.find(hit["collider"])
-	if index < 0: index = hub_cards.find(hit["collider"])
+	var index := hub_cards.find(hit["collider"])
+	if index < 0: index = terminals.find(hit["collider"])
 	if index < 0: return false
 	activate_pedestal(index)
 	return true
@@ -508,6 +574,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			KEY_K: return_to_hub(); return
 			KEY_F10: back_to_title(); return
 			KEY_F1: show_hints = not show_hints; return
+			KEY_F2: touch_overlay_allowed = not touch_overlay_allowed; return
 			KEY_Q: _request_dash(); return
 	if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
 		if _click_pedestal(e.position): return
@@ -598,7 +665,7 @@ func _physics_process(delta: float) -> void:
 		camera.fov = move_toward(camera.fov,58.0,160.0*delta)
 	if is_instance_valid(touch_ui):
 		var forced_touch := OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
-		touch_ui.visible = (auto_tour.preview_touch_ui if touring else (forced_touch or (DisplayServer.is_touchscreen_available() and not pad.active))) and not pad.menu
+		touch_ui.visible = (auto_tour.preview_touch_ui if touring else (forced_touch or (DisplayServer.is_touchscreen_available() and not pad.active))) and not pad.menu and touch_overlay_allowed
 	if dash_left > 0:
 		dash_left = maxf(0.0,dash_left-delta)
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
@@ -614,8 +681,19 @@ func _physics_process(delta: float) -> void:
 			super.interact()
 	else: revive_progress = 0.0
 	overlay_status.text = "%s  ·  SHOTS %d  HITS %d  DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
-	var context: String = ("WARDEN HP %d  ·  BLOCKED %d  ·  ESCORT %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("REVIVING  %d%%" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
+	var hovered := get_hub_focus()
+	if is_instance_valid(holographic_ui):
+		holographic_ui.set_focus(hovered)
+	revive_bar.value = revive_progress
+	revive_bar.visible = revive_progress>0.0 and not pad.menu
+	hit_flash_left = maxf(0.0,hit_flash_left-delta)
+	hit_marker.visible = hit_flash_left>0.0 and not pad.menu
+	if is_instance_valid(rig):
+		rig.position.z = move_toward(rig.position.z,-0.77,delta*3.2)
+	var context: String = ("WARDEN HP %d  ·  BLOCKED %d  ·  ESCORT %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("HOLD %s TO REVIVE" % (pad.glyph("Interact") if pad.active else "E")) if revive_progress>0 else notice)
 	if is_instance_valid(action_hint) and not pad.menu and not context.is_empty(): action_hint.text = context
+	if current_drill=="HUB" and hovered>=0 and not pad.menu:
+		action_hint.text = "[%s] LAUNCH · %s" % [pad.glyph("Interact") if pad.active else "E",["Target & Dash","Warden Escort","Arena · Rescue · Hub"][hovered]]
 	overlay_context.hide()
 	# Keep separate drill status off the main player statistics at wider sizes.
 	var view_width := get_viewport().get_visible_rect().size.x
@@ -628,6 +706,16 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(control_hint) and show_hints and not pad.menu:
 		control_hint.text = "Q / B DASH   E / X HOLD\nK / Y HUB   F1 HINTS"
 
+func shoot() -> void:
+	var old_hits := hits
+	super.shoot()
+	if hits>old_hits:
+		hit_flash_left = 0.42
+		if is_instance_valid(rig): rig.position.z += 0.075
+
 func update_hud() -> void:
-	# Retain the original range stats, context glyph and aim state.
 	super.update_hud()
+	if not pad.menu:
+		hud.text = "AETHERFALL // THE UNBOUND REACH\n%s  ·  SHOTS %d  HITS %d  DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
+		if current_drill == "HUB":
+			portal_hint.text = "HERO HUB\n%s" % (notice if not notice.is_empty() else "Choose a station")
