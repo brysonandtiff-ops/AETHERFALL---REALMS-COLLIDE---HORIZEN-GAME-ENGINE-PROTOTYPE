@@ -1,6 +1,7 @@
 extends Control
 const AUTO_TOUR_SCRIPT = preload("res://scripts/systems/practice_auto_run.gd")
 const SAFE_LAYOUT = preload("res://scripts/ui/mobile_safe_layout.gd")
+const INPUT_PREFERENCES = preload("res://scripts/systems/mobile_input_preferences.gd")
 ## Input-only phone/tablet HUD for the temporary mechanics lab.
 ## This is NOT the approved final AETHERFALL HUD/artwork.
 
@@ -19,11 +20,18 @@ var _safe_ui_rect := Rect2()
 var _layout_ready := false
 var _auto_button: Button
 var _auto_runner = null
+var _input_preferences = null
 
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _input_preferences = INPUT_PREFERENCES.new()
+    _input_preferences.load_settings()
+    if is_instance_valid(player):
+        player.set_look_preferences(
+            _input_preferences.look_sensitivity, _input_preferences.invert_vertical
+        )
     _build_interface()
     _auto_runner = AUTO_TOUR_SCRIPT.new()
     _auto_runner.name = "AutoPracticeTour"
@@ -36,6 +44,27 @@ func _ready() -> void:
 
 func bind_player(value: Node) -> void:
     player = value
+    if is_instance_valid(_input_preferences):
+        player.set_look_preferences(
+            _input_preferences.look_sensitivity, _input_preferences.invert_vertical
+        )
+
+
+func update_control_preferences(
+    sensitivity: float, invert: bool, joystick_radius: float, persist: bool = true
+) -> Error:
+    # Technical adapter only. User-facing customization UI needs separate
+    # approved AETHERFALL UI design and real-device accessibility review.
+    if not is_instance_valid(_input_preferences):
+        return ERR_UNAVAILABLE
+    _input_preferences.set_values(sensitivity, invert, joystick_radius)
+    if is_instance_valid(player):
+        player.set_look_preferences(
+            _input_preferences.look_sensitivity, _input_preferences.invert_vertical
+        )
+    if persist:
+        return _input_preferences.save_settings()
+    return OK
 
 
 func _build_interface() -> void:
@@ -215,6 +244,8 @@ func _input(event: InputEvent) -> void:
         if event.index == _move_finger:
             _move_update(event.position)
         elif event.index == _look_finger:
+            # Preserve the existing touch scaling while the shared player
+            # camera applies the persisted sensitivity / invert-Y profile.
             player.apply_look(event.relative * 1.35)
 
 
@@ -265,7 +296,10 @@ func _over_button(point: Vector2) -> bool:
 
 
 func _move_update(position: Vector2) -> void:
-    var axis := ((position - _move_origin) / 90.0).limit_length(1.0)
+    var radius := 90.0
+    if is_instance_valid(_input_preferences):
+        radius = _input_preferences.move_radius
+    var axis := ((position - _move_origin) / radius).limit_length(1.0)
     player.set_touch_move(axis)
 
 
