@@ -1,7 +1,7 @@
 # AF-SIRE-JOB-BINDING-002 — Queue-bound source identity (review-only)
 
-**Project:** AETHERFALL: REALMS COLLIDE; S.I.R.E. review branch `audit/sire-hardened-e2e-20261129`.  
-**Authorized executor:** existing GitHub and the connected Android Termux test runner, no new agents, keys or transports.  
+**Project:** AETHERFALL: REALMS COLLIDE; S.I.R.E. review branch `audit/sire-hardened-e2e-20261129`.
+**Authorized executor:** existing GitHub and the connected Android Termux test runner, no new agents, keys or transports.
 **Status:** DRAFT / SECURITY REVIEW REQUIRED. This is an application-level source-binding check, **NOT** a secure OS sandbox or independent reviewer approval.
 
 ## What happened
