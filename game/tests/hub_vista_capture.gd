@@ -32,8 +32,27 @@ func run() -> void:
             level.camera.rotation.x = level.pitch
         if frame==59:
             if not await shot(dir,"hub-02-focused-card.png"): quit(3); return
+        if frame==67:
+            # The documented Android interaction: a finger taps the genuine
+            # physics hologram in the rendered player viewport, not a shortcut.
+            var screen_point: Vector2 = level.camera.unproject_position(level.holographic_ui.centers[0])
+            var down := InputEventScreenTouch.new()
+            down.index = 7
+            down.position = screen_point
+            down.pressed = true
+            level._unhandled_input(down)
+            var up := InputEventScreenTouch.new()
+            up.index = 7
+            up.position = screen_point
+            up.pressed = false
+            level._unhandled_input(up)
+            if level.current_drill != "TARGET":
+                push_error("Hub hologram touch failed to launch Target drill during capture")
+                quit(4)
+                return
+        if frame==73:
+            if not await shot(dir,"hub-02b-touch-launch.png"): quit(3); return
         if frame==76:
-            level.activate_pedestal(0)
             level.camera.look_at(level.brawlers[0].global_position,Vector3.UP)
         if frame==110:
             if not await shot(dir,"drill-03-target.png"): quit(3); return
@@ -63,5 +82,5 @@ func run() -> void:
             level.pad.set_menu(false)
             level.return_to_hub()
         await process_frame
-    print("AF_HUB_VISTA_CAPTURE_PASS: genuine Godot 260-frame hub, hologram focus, target/dash, Warden, revival and controller menu demonstration")
+    print("AF_HUB_VISTA_CAPTURE_PASS: genuine Godot 260-frame hub, hologram focus, input-injected touch launch, target/dash, Warden, revival and controller menu demonstration")
     quit(0)
