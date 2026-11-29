@@ -49,6 +49,7 @@ var auto_toggle: Button
 var auto_status_panel: Panel
 var auto_status: Label
 var auto_last_size := Vector2.ZERO
+var auto_layout_menu := false
 
 func _ready() -> void:
 	super._ready()
@@ -119,18 +120,33 @@ func _build_auto_tour_ui() -> void:
 func _layout_auto_ui(view: Vector2) -> void:
 	if auto_toggle == null: return
 	auto_last_size = view
-	# Keep the switch away from the phone's three upper-right menu buttons.
+	auto_layout_menu = pad.menu
+	# Keep the always-accessible AUTO switch away from the phone menu buttons.
 	auto_toggle.position = Vector2(maxf(12.0,view.x-396.0),14) if view.x >= 700 else Vector2(12,14)
 	auto_toggle.size = Vector2(108,49)
-	# The stats plate ends near y=75, so the tour panel starts beneath it.
-	# Use a taller progress plate in portrait to avoid text spilling out.
 	var narrow := view.x < 500.0
-	auto_status_panel.position = Vector2(12,114)
-	auto_status_panel.size = Vector2(minf(470.0,view.x-24.0),98.0 if narrow else 68.0)
+	var show_progress := true
+	if pad.menu:
+		# The Xbox settings panel is centred and 570 units wide. Use only
+		# the available left gutter; never draw the inspection plate over it.
+		var free_left := view.x*0.5-285.0-24.0
+		if free_left >= 165.0:
+			auto_status_panel.position = Vector2(12,84)
+			auto_status_panel.size = Vector2(minf(220.0,free_left-12.0),104)
+		else:
+			# On narrow phone views the modal fills the width. The AUTO switch
+			# stays available, but the supplementary progress plate is hidden.
+			show_progress = false
+	else:
+		# The ordinary stats plate ends near y=100; use a distinct row.
+		auto_status_panel.position = Vector2(12,114)
+		auto_status_panel.size = Vector2(minf(470.0,view.x-24.0),98.0 if narrow else 68.0)
 	auto_status.position = auto_status_panel.position + Vector2(12,9)
 	auto_status.size = auto_status_panel.size - Vector2(24,14)
-	auto_status.add_theme_font_size_override("font_size",14 if narrow else 17)
+	auto_status.add_theme_font_size_override("font_size",13 if pad.menu or narrow else 17)
 	auto_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	auto_status_panel.visible = auto_tour != null and auto_tour.running and show_progress
+	auto_status.visible = auto_status_panel.visible
 
 func _toggle_auto_tour() -> void:
 	if auto_tour == null: return
@@ -369,13 +385,18 @@ func _notification(what: int) -> void:
 
 func _process(_delta: float) -> void:
 	var view := get_viewport().get_visible_rect().size
-	if auto_root != null and view != auto_last_size: _layout_auto_ui(view)
+	if auto_root != null and (view != auto_last_size or pad.menu != auto_layout_menu): _layout_auto_ui(view)
 	if touch_ui != null and touch_ui.visible and view != last_touch_view: _layout_touch_controls(view)
 	if auto_tour != null and auto_tour.running:
-		auto_status.show()
-		auto_status.text = "SCRIPTED INSPECTION %d/%d  ·  %ds\n%s" % [
-			auto_tour.index+1,auto_tour.STAGES.size(),auto_tour.remaining(),auto_tour.title()
-		]
+		auto_status.visible = auto_status_panel.visible
+		if pad.menu:
+			auto_status.text = "TOUR %d/%d  ·  %ds\nXBOX / SETTINGS" % [
+				auto_tour.index+1,auto_tour.STAGES.size(),auto_tour.remaining()
+			]
+		else:
+			auto_status.text = "SCRIPTED INSPECTION %d/%d  ·  %ds\n%s" % [
+				auto_tour.index+1,auto_tour.STAGES.size(),auto_tour.remaining(),auto_tour.title()
+			]
 
 func _set_mode(mode: String) -> void:
 	current_drill = mode
