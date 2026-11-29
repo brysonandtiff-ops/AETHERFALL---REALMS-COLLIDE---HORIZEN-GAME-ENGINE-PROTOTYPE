@@ -50,6 +50,21 @@ func run() -> void:
 		return
 	await ticks(40)
 	check(level.player.is_on_floor(), "Hub spawn must settle on collision")
+	var vista := level.get_node_or_null("CitadelVista") as Node3D
+	check(vista != null,"Distant citadel is mounted in the real range scene")
+	if vista != null:
+		check(vista.get("part_count") >= 40,"Tiered citadel uses marble columns and crowns instead of single cones")
+		check(vista.get("replaced_cones") > 0,"Legacy distant cone silhouettes are hidden")
+		var gold_count := 0
+		var conduit_count := 0
+		var collision_found := false
+		for n in vista.get_children():
+			if str(n.name).begins_with("CitadelGold"): gold_count += 1
+			if str(n.name).begins_with("CitadelEnergyChannel"): conduit_count += 1
+			if n is CollisionObject3D or n is CollisionShape3D: collision_found = true
+		check(gold_count >= 10 and conduit_count == 7,"Seven distinct citadel towers have gold trim and cyan conduits")
+		check(not collision_found,"The visual citadel adds no collision or invisible gameplay obstacles")
+
 	for title in ["PracticeMode","CustomDrills","QuickPortals"]:
 		var legend := level.get_node_or_null(title) as Label3D
 		var fits := legend != null
