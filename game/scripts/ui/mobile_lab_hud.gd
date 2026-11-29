@@ -161,6 +161,11 @@ func _input(event: InputEvent) -> void:
     if not is_instance_valid(player):
         return
     if event is InputEventScreenTouch:
+        # Android can cancel a finger without a matching normal release,
+        # e.g. a system gesture or an interrupted multi-touch sequence.
+        if event.canceled:
+            _release_touch_finger(event.index)
+            return
         if event.pressed:
             # Any manual touch except the AUTO toggle immediately takes control.
             if is_instance_valid(_auto_runner) and _auto_runner.enabled:
@@ -176,17 +181,45 @@ func _input(event: InputEvent) -> void:
             elif event.position.x >= viewport_size.x * 0.44 and _look_finger == -1:
                 _look_finger = event.index
         else:
-            if event.index == _move_finger:
-                _move_finger = -1
-                player.set_touch_move(Vector2.ZERO)
-            if event.index == _look_finger:
-                _look_finger = -1
+            _release_touch_finger(event.index)
 
     elif event is InputEventScreenDrag:
         if event.index == _move_finger:
             _move_update(event.position)
         elif event.index == _look_finger:
             player.apply_look(event.relative * 1.35)
+
+
+func _release_touch_finger(index: int) -> void:
+    if index == _move_finger:
+        _move_finger = -1
+        if is_instance_valid(player):
+            player.set_touch_move(Vector2.ZERO)
+    if index == _look_finger:
+        _look_finger = -1
+
+
+func _notification(what: int) -> void:
+    if what in [
+        NOTIFICATION_APPLICATION_PAUSED,
+        NOTIFICATION_APPLICATION_FOCUS_OUT,
+        NOTIFICATION_WM_WINDOW_FOCUS_OUT
+    ]:
+        release_input_state()
+
+
+func release_input_state() -> void:
+    # Reset the input adapter even if Android does not send touch-up events.
+    _move_finger = -1
+    _look_finger = -1
+    if is_instance_valid(_auto_runner):
+        _auto_runner.set_enabled(false)
+    if is_instance_valid(_auto_button):
+        _auto_button.text = "AUTO: OFF"
+    if is_instance_valid(player):
+        player.set_touch_move(Vector2.ZERO)
+        for action in ["fire", "jump", "dash", "aim"]:
+            player.set_touch_action(action, false)
 
 
 func _over_button(point: Vector2) -> bool:
@@ -214,17 +247,9 @@ func _process(_delta: float) -> void:
 
 
 func _return_to_bootstrap() -> void:
-    set_auto_enabled(false)
-    if is_instance_valid(player):
-        player.set_touch_move(Vector2.ZERO)
-        for action in ["fire", "jump", "dash", "aim"]:
-            player.set_touch_action(action, false)
+    release_input_state()
     get_tree().change_scene_to_file("res://scenes/bootstrap/main.tscn")
 
 
 func _exit_tree() -> void:
-    set_auto_enabled(false)
-    if is_instance_valid(player):
-        player.set_touch_move(Vector2.ZERO)
-        for action in ["fire", "jump", "dash", "aim"]:
-            player.set_touch_action(action, false)
+    release_input_state()
