@@ -101,5 +101,6 @@ jobs:
           name: aetherfall-native-greybox
           path: |
             /tmp/aetherfall-evidence/practice-lab-native.png
+            /tmp/aetherfall-evidence/practice-lab-auto-on.png
             /tmp/aetherfall-evidence/frames/
           if-no-files-found: error
