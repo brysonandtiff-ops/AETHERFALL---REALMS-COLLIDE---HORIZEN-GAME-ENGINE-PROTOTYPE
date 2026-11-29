@@ -53,7 +53,12 @@ jobs:
         run: |
           set -euo pipefail
           command -v xvfb-run
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
           command -v ffmpeg
+          command -v ffprobe
           GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
           mkdir -p /tmp/af-startup/frames
           export AF_STARTUP_CAPTURE_DIR=/tmp/af-startup/frames LIBGL_ALWAYS_SOFTWARE=1
