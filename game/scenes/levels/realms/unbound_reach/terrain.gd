@@ -9,7 +9,7 @@ const RED := Color("fa513c")
 const VIOLET := Color("b366ec")
 const GREEN := Color("56e38e")
 const CYAN := Color("55daf5")
-const STOPS := {"Hub": Vector3(0,28,62), "Arena": Vector3(0,0,0), "Arch": Vector3(-32,2,0), "Rescue": Vector3(33,6,0), "A": Vector3(-36,14,-32), "B": Vector3(36,12,-32), "C": Vector3(-36,8,32), "D": Vector3(36,10,32)}
+const STOPS := {"Hub": Vector3(0,35,62), "Arena": Vector3(0,0,0), "Arch": Vector3(-32,2,0), "Rescue": Vector3(33,6,0), "A": Vector3(-36,14,-32), "B": Vector3(36,12,-32), "C": Vector3(-36,8,32), "D": Vector3(36,10,32)}
 var materials := {}
 var scenery := RandomNumberGenerator.new()
 
@@ -196,7 +196,7 @@ func make_world() -> void:
 			bridge(deck+Vector3(0,0,z*(7.8 if x<0 else 11.8)),ledge-Vector3(0,0,z*6.8),4.2)
 	bridge(Vector3(14,0,0),east-Vector3(11.8,0,0),5)
 	bridge(Vector3(-14,0,0),west+Vector3(7.8,0,0),5)
-	var hub: Vector3 = STOPS.Hub
+	var hub: Vector3 = Vector3(0,28,62) # Existing lower island remains intact
 	island(hub,12.5,24,DARK)
 	ring(hub+Vector3.UP*0.05,11.6,0.09,CYAN)
 	for i in range(12):
