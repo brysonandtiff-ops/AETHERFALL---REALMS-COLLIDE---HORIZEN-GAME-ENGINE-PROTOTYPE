@@ -44,6 +44,7 @@ func test() -> void:
     check(level.hub_cards.size()==3,"original three console interactions retained")
     for i in range(3):
         level.camera.look_at(level.holographic_ui.centers[i],Vector3.UP)
+        await tick(3)
         check(level.get_hub_focus()==i,"genuine look-at ray selects hologram "+str(i))
     level.camera.rotation = Vector3(level.pitch,0,0)
 
