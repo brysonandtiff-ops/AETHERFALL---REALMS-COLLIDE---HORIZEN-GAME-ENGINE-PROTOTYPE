@@ -1,0 +1,149 @@
+name: AETHERFALL Unified Hero Hub Android ARM64 debug
+
+on:
+  pull_request:
+    paths:
+      - "game/**"
+      - ".github/workflows/android-unified-evaluation.yml"
+      - "tools/android/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-arm64-debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout reviewed exact source (no retained credentials)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Inspect Android toolchain (no modification to installed hardware)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+          test -d "$JAVA_HOME"
+          "$JAVA_HOME/bin/java" -version
+          "$JAVA_HOME/bin/keytool" -help >/dev/null 2>&1
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -d "$ANDROID_HOME/build-tools"
+          ls "$ANDROID_HOME/build-tools"
+
+      - name: Obtain SHA256-pinned official Godot 4.7.2 editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aetherfall-godot"
+          curl --fail --location --silent --show-error --retry 3 --connect-timeout 30 \
+            -o "$RUNNER_TEMP/godot-editor.zip" \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot-editor.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/godot-editor.zip" -d "$RUNNER_TEMP/aetherfall-godot"
+          chmod +x "$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
+          "$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64" --version | tee "$RUNNER_TEMP/godot-version.txt"
+          grep -q '^4\.7\.2\.stable' "$RUNNER_TEMP/godot-version.txt"
+
+      - name: Verify actual Godot title, Xbox remapping, and unified gameplay before export
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT="$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
+          mkdir -p "$RUNNER_TEMP/aetherfall-apk"
+          "$GODOT" --headless --path game --editor --import --quit > "$RUNNER_TEMP/unified-android-import.log" 2>&1
+          for entry in "unified_startup_test:AETHERFALL_UNIFIED_STARTUP_PASS" "xbox_range_test:XBOX_RANGE_NATIVE_PASS" "unbound_reach_test:UNBOUND_REACH_NATIVE_PASS"; do
+            script="${entry%%:*}"
+            marker="${entry#*:}"
+            timeout 120 "$GODOT" --headless --path game --script "res://tests/${script}.gd" 2>&1 | tee "$RUNNER_TEMP/aetherfall-apk/${script}.log"
+            grep -q "^${marker}:" "$RUNNER_TEMP/aetherfall-apk/${script}.log"
+            if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$RUNNER_TEMP/aetherfall-apk/${script}.log"; then exit 1; fi
+          done
+
+      - name: Install SHA256-pinned matching official Android export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 --connect-timeout 30 --max-time 1200 \
+            -o "$RUNNER_TEMP/godot-templates.tpz" \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz'
+          echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  $RUNNER_TEMP/godot-templates.tpz" | sha256sum -c -
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          mkdir -p "$TEMPLATE_DIR"
+          unzip -q -j "$RUNNER_TEMP/godot-templates.tpz" 'templates/android_debug.apk' 'templates/android_release.apk' -d "$TEMPLATE_DIR"
+          printf '%s\n' '4.7.2.stable' > "$TEMPLATE_DIR/version.txt"
+          test -s "$TEMPLATE_DIR/android_debug.apk"
+          unzip -tq "$TEMPLATE_DIR/android_debug.apk" | tail -1
+
+      - name: Make ephemeral isolated debug-only keystore
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+          "$JAVA_HOME/bin/keytool" -genkeypair -noprompt \
+            -keystore "$RUNNER_TEMP/aetherfall-ephemeral-debug.keystore" \
+            -storepass android -keypass android -alias androiddebugkey \
+            -dname 'CN=Android Debug,O=Aetherfall Test,C=AU' -keyalg RSA -keysize 2048 -validity 365
+          test -s "$RUNNER_TEMP/aetherfall-ephemeral-debug.keystore"
+          echo 'Ephemeral DEBUG key lives only on runner; no release key is used or uploaded.'
+
+      - name: Export actual unified Godot ARM64 debug APK
+        shell: bash
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/aetherfall-ephemeral-debug.keystore"
+          GODOT="$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
+          mkdir -p "$RUNNER_TEMP/aetherfall-apk"
+          "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/android-import.log"
+          "$GODOT" --headless --path game --export-debug 'Android Mobile Test' "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk" 2>&1 | tee "$RUNNER_TEMP/android-export.log"
+          if grep -Eiq '(^|[[:space:]])(ERROR|FATAL):' "$RUNNER_TEMP/android-import.log" "$RUNNER_TEMP/android-export.log"; then
+            echo 'Godot logged an error during Android export' >&2
+            exit 1
+          fi
+          test -s "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk"
+          unzip -tq "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk" | tail -1
+          APK="$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -type f -name aapt | sort -V | tail -1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
+          grep -q "package: name='com.sire.aetherfall.unifiedeval'" "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
+          unzip -Z1 "$APK" | grep -q '^lib/arm64-v8a/'
+          if unzip -Z1 "$APK" | grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/'; then
+            echo "Unexpected extra CPU architecture in ARM64-only evaluation" >&2
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/godot-version.txt" "$RUNNER_TEMP/aetherfall-apk/engine-version.txt"
+          sha256sum "$RUNNER_TEMP/aetherfall-apk/aetherfall-unified-android-arm64-debug.apk" | tee "$RUNNER_TEMP/aetherfall-apk/SHA256SUMS.txt"
+          {
+            echo "source_checkout_commit=${GITHUB_SHA}"
+            echo "source_pr_head=${{ github.event.pull_request.head.sha || github.sha }}"
+            echo "engine=Godot 4.7.2 stable"
+            echo "build=isolated Android ARM64 debug APK"
+            echo "scene=actual startup menu -> Unbound Reach unified Hero Hub"
+            echo "gameplay_native_tests=STARTUP_CONTROLLER_RANGE_PASS"
+            echo "package=com.sire.aetherfall.unifiedeval"
+            echo "verification=APK_EXISTS_ZIP_VALIDATED_AND_PACKAGE_READ"
+            echo "real_android_phone_GUI=NOT_RUN"
+            echo "real_android_tablet_GUI=NOT_RUN"
+            echo "physical_touch_and_xbox=NOT_RUN"
+            echo "release_or_playstore=NOT_AUTHORISED"
+            echo "signing=ephemeral Android debug key; no upgrade signature continuity"
+          } > "$RUNNER_TEMP/aetherfall-apk/BUILD_EVIDENCE.txt"
+
+      - name: Upload signed evaluation build and source-linked evidence (not Android GUI acceptance)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aetherfall-unified-android-arm64-debug
+          path: ${{ runner.temp }}/aetherfall-apk/
+          if-no-files-found: error
+          retention-days: 7
