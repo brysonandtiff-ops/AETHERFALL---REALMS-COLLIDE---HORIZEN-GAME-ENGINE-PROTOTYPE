@@ -1,0 +1,315 @@
+extends "res://scenes/levels/realms/unbound_reach/range.gd"
+## AF-RANGE-002: one loaded range, three independently restartable drills.
+## Integrates behaviour from the mobile mechanics lab and Warden field lab without copying their scenes.
+const CYAN_GLASS := Color(0.19,0.82,1.0,0.46)
+const DRILL_TARGET := "TARGET"
+const DRILL_ESCORT := "ESCORT"
+const DRILL_PORTAL := "PORTAL"
+var current_drill := "HUB"
+var portal_index := 0
+var portal_nodes := ["Arena","Rescue","Hub"]
+var dash_cooldown := 0.0
+var dash_left := 0.0
+var fire_cooldown := 0.0
+var escort_progress := 0.0
+var courier_hp := 100
+var blocked := 0
+var courier: Node3D
+var courier_core: Node3D
+var shield_ring: Node3D
+var tether: Node3D
+var sentries: Array[Node3D] = []
+var attack_timers := [1.25,1.85]
+var show_hints := false
+var holding_use := false
+var touch_move := Vector2.ZERO
+var touch_actions := {}
+var touch_layer: CanvasLayer
+var rig: Node3D
+var hub_cards: Array[Node3D] = []
+var overlay_status: Label
+var overlay_context: Label
+
+func _ready() -> void:
+	super._ready()
+	_rebuild_hub()
+	_build_training_actors()
+	_build_interface()
+	_build_lighting()
+	warp("Hub")
+	_set_mode("HUB")
+
+func _build_lighting() -> void:
+	var env := ($ValleyAtmosphere as WorldEnvironment).environment
+	env.ambient_light_energy = 0.32
+	env.fog_density = 0.0042
+	env.fog_light_color = Color("b4afad")
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.glow_enabled = true
+	env.glow_intensity = 0.32
+	# Compatibility renderer cannot produce volumetric fog: retain distance fog on mobile.
+	var sun := $Sun as DirectionalLight3D
+	sun.light_color = Color("ffcd8c")
+	sun.light_energy = 1.25
+	sun.rotation_degrees = Vector3(-39,-34,0)
+	sun.directional_shadow_max_distance = 75.0
+
+func _rebuild_hub() -> void:
+	var steel := Color("182d3d")
+	var edge := Color("52798c")
+	for i in range(3):
+		var c: Node3D = terminals[i]
+		var z := 55.0
+		var x := (i-1)*3.45
+		c.position = Vector3(x,28.66,z)
+		var plate := box("InlaidTerminal",Vector3(x,29.38,z-0.18),Vector3(1.7,0.13,0.95),steel,false)
+		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),CYAN,false,true)
+		glass.rotation_degrees.x = -11.0
+		hub_cards.append(glass)
+		var l := Label3D.new()
+		l.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
+		l.text = ["◎  PRACTICE MODE\nTARGET  /  DASH","✣  CUSTOM DRILLS\nWARDEN  /  ESCORT","△  QUICK PORTALS\nARENA  ·  RESCUE  ·  HUB"][i]
+		l.font_size = 44
+		l.pixel_size = 0.010
+		l.outline_size = 7
+		l.modulate = Color("ccfaff")
+		l.position = glass.position + Vector3(0,0,0.055)
+		l.rotation_degrees.x = -11.0
+		add_child(l)
+		for side in [-1.0,1.0]:
+			box("PedestalCheek",Vector3(x+side*0.78,29.23,z),Vector3(0.12,0.55,1.12),edge,false)
+	# Modelled deck inlay; shadows and specular response stay cheap enough for GL Compatibility.
+	for i in range(5):
+		var radius := 2.0 + i*1.65
+		ring(Vector3(0,28.032,62),radius,0.026,Color("3aa6d1"))
+	for i in range(12):
+		var angle := TAU*float(i)/12.0
+		var a := Vector3(cos(angle)*10.6,28.03,sin(angle)*10.6+62)
+		var b := Vector3(cos(angle)*8.2,28.03,sin(angle)*8.2+62)
+		var length := a.distance_to(b)
+		var metal := box("FloorSeam",(a+b)/2,Vector3(0.05,0.04,length),edge,false)
+		metal.look_at(b)
+	# Framed canopy and side ribs are freestanding, not a wall across the vista.
+	for side in [-1.0,1.0]:
+		for z in [55.0,64.0,69.0]:
+			box("ArcaneBayRib",Vector3(side*10.25,30.55,z),Vector3(0.36,5.1,0.72),steel,false)
+		box("CeilingFlank",Vector3(side*9.5,33.15,61.8),Vector3(2.3,0.4,15.2),steel,false)
+		box("GlowingFlank",Vector3(side*8.15,32.94,61.8),Vector3(0.09,0.07,14.5),CYAN,false,true)
+
+func _build_training_actors() -> void:
+	# Replace cylinder appearances but retain their original tested collision bodies.
+	for bot in brawlers:
+		(bot.get_child(1) as MeshInstance3D).visible = false
+		var torso := box("TargetChest",bot.position,Vector3(0.95,1.20,0.45),Color("4e5e6e"),false)
+		box("Weakpoint",bot.position+Vector3(0,0.16,0.28),Vector3(0.47,0.45,0.07),RED,false,true)
+		for side in [-1.0,1.0]:
+			box("TargetArm",bot.position+Vector3(side*0.65,0.08,0),Vector3(0.27,0.96,0.34),DARK,false)
+		var head := shard(bot.position+Vector3(0,0.66,0),0.38,0.68,CYAN,true)
+	for pod in pods:
+		(pod.get_child(1) as MeshInstance3D).visible = false
+		box("AllyChest",pod.position,Vector3(0.9,1.13,0.42),Color("2e5761"),false)
+		shard(pod.position+Vector3(0,0.55,0),0.38,0.8,GREEN,true)
+	courier = Node3D.new()
+	courier.name = "CrystalCourier"
+	add_child(courier)
+	courier_core = shard(Vector3.ZERO,0.62,1.45,GREEN,true)
+	courier_core.reparent(courier)
+	courier_core.position = Vector3.ZERO
+	shield_ring = ring(Vector3.ZERO,1.75,0.11,CYAN)
+	shield_ring.reparent(courier)
+	shield_ring.visible = false
+	tether = ring(Vector3.ZERO,7.0,0.045,GREEN)
+	tether.reparent(courier)
+	tether.visible = false
+	for i in range(2):
+		var base := box("WardenSentry",Vector3(-11+i*21,3,-5),Vector3(1.1,1.8,0.7),RED,true)
+		sentries.append(base)
+		shard(base.position+Vector3(0,1.35,0),0.35,0.7,RED,true)
+	var arm := box("ForearmTool",Vector3(0.31,-0.25,-0.67),Vector3(0.18,0.19,0.65),Color("263b4d"),false)
+	arm.reparent(camera)
+	arm.position = Vector3(0.31,-0.26,-0.68)
+	rig = arm
+	var tip := box("Emitter",Vector3.ZERO,Vector3(0.12,0.12,0.24),CYAN,false,true)
+	tip.reparent(camera)
+	tip.position = Vector3(0.31,-0.22,-1.05)
+	courier.visible = false
+
+func _build_interface() -> void:
+	hud.text = ""
+	hud.position = Vector2(18,14)
+	hud.add_theme_font_size_override("font_size",15)
+	overlay_status = Label.new()
+	overlay_context = Label.new()
+	var ui := CanvasLayer.new()
+	ui.name = "UnifiedPlayHUD"
+	add_child(ui)
+	ui.add_child(overlay_status)
+	ui.add_child(overlay_context)
+	overlay_status.position = Vector2(18,48)
+	overlay_context.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	overlay_context.position = Vector2(20,620)
+	for label in [overlay_status,overlay_context]:
+		label.add_theme_color_override("font_color",Color("c3eaf5"))
+		label.add_theme_constant_override("outline_size",5)
+		label.add_theme_color_override("font_outline_color",Color("0a1823"))
+	touch_layer = CanvasLayer.new()
+	touch_layer.name = "TouchActions"
+	add_child(touch_layer)
+	var bar := HBoxContainer.new()
+	bar.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	bar.position = Vector2(-425,-78)
+	touch_layer.add_child(bar)
+	for key in ["FIRE","DASH","USE","RETURN","HINTS"]:
+		var action := key
+		var b := Button.new()
+		b.text = key
+		b.custom_minimum_size = Vector2(82,54)
+		bar.add_child(b)
+		if key=="RETURN": b.pressed.connect(return_to_hub)
+		elif key=="HINTS": b.pressed.connect(func(): show_hints = not show_hints)
+		else:
+			b.button_down.connect(func(): touch_actions[action] = true)
+			b.button_up.connect(func(): touch_actions[action] = false)
+	bar.visible = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
+
+func _set_mode(mode: String) -> void:
+	current_drill = mode
+	courier.visible = mode == DRILL_ESCORT
+	tether.visible = mode == DRILL_ESCORT
+	shield_ring.visible = false
+	if mode == DRILL_ESCORT:
+		escort_progress = 0.0
+		courier_hp = 100
+		blocked = 0
+		attack_timers = [1.25,1.85]
+		courier.position = Vector3(-32,3.2,0)
+		message("WARDEN / 01: Stay within 7 m. Hold E to shield the courier.")
+	elif mode == DRILL_TARGET:
+		message("TARGET / DASH: Move, dash with Q, aim and fire.")
+	elif mode == DRILL_PORTAL:
+		message("PORTAL HOP: E near a pad, K to return.")
+
+func activate_pedestal(index: int) -> void:
+	match index:
+		0:
+			warp("Arena")
+			_set_mode(DRILL_TARGET)
+		1:
+			warp("Arch")
+			_set_mode(DRILL_ESCORT)
+		2:
+			_set_mode(DRILL_PORTAL)
+			warp(portal_nodes[portal_index])
+			portal_index=(portal_index+1)%portal_nodes.size()
+
+func return_to_hub() -> void:
+	touch_actions.clear()
+	holding_use = false
+	_set_mode("HUB")
+	warp("Hub")
+
+func warp(zone: String) -> void:
+	super.warp(zone)
+	# Re-centre the player on the back of the deck to see all cards and the valley.
+	if zone == "Hub":
+		player.position = Vector3(0,28.1,68)
+		player.rotation.y = 0.0
+		pitch = -0.19
+		camera.rotation.x = pitch
+
+func interact() -> void:
+	var index := nearest(terminals,3.4)
+	if index >= 0:
+		activate_pedestal(index)
+		return
+	if current_drill==DRILL_PORTAL and player.position.distance_to(stops.get("Arena",Vector3.ZERO)) < 6.0:
+		portal_index = (portal_index+1)%portal_nodes.size()
+		warp(portal_nodes[portal_index])
+		return
+	super.interact()
+
+func _click_pedestal(screen_pos: Vector2) -> bool:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE: return false
+	var start := camera.project_ray_origin(screen_pos)
+	var ray := PhysicsRayQueryParameters3D.create(start,start+camera.project_ray_normal(screen_pos)*35.0)
+	ray.exclude = [player.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty(): return false
+	var index := terminals.find(hit["collider"])
+	if index < 0: return false
+	activate_pedestal(index)
+	return true
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo:
+		match e.physical_keycode:
+			KEY_K: return_to_hub(); return
+			KEY_F1: show_hints = not show_hints; return
+			KEY_Q: _request_dash(); return
+	if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
+		if _click_pedestal(e.position): return
+	if e is InputEventKey and e.physical_keycode==KEY_E:
+		holding_use = e.pressed
+		if current_drill==DRILL_ESCORT: return
+	if e is InputEventScreenDrag:
+		if e.position.x>get_viewport().get_visible_rect().size.x*0.45:
+			player.rotate_y(-e.relative.x*0.0038)
+			pitch = clampf(pitch-e.relative.y*0.0038,-1.42,1.42)
+			camera.rotation.x = pitch
+			return
+	super._unhandled_input(e)
+
+func _request_dash() -> void:
+	if current_drill != DRILL_TARGET or dash_cooldown>0.0: return
+	dash_left = 0.23
+	dash_cooldown = 2.0
+	message("DASH")
+
+func _escort_tick(dt: float) -> void:
+	escort_progress = minf(1.0,escort_progress+dt/29.0)
+	var points := [Vector3(-32,3.2,0),Vector3(-19,2,0),Vector3(0,1.3,0),Vector3(17,3,0),Vector3(33,7.2,0)]
+	var f := escort_progress*4.0
+	var seg := mini(int(f),3)
+	courier.position = points[seg].lerp(points[seg+1],f-seg)+Vector3(0,sin(clock*2.0)*0.13,0)
+	courier_core.rotation.y += dt
+	var nearby := player.position.distance_to(courier.position)<7.0
+	var defending := nearby and (holding_use or bool(touch_actions.get("USE",false)))
+	shield_ring.visible = defending
+	for i in range(attack_timers.size()):
+		attack_timers[i] -= dt
+		if attack_timers[i] <= 0.0:
+			attack_timers[i] += 1.9+i*0.25
+			if defending: blocked += 1
+			else: courier_hp = maxi(0,courier_hp-9)
+	if courier_hp <= 0:
+		message("WARDEN LOST — press K to restart from the hub.")
+		_set_mode("ESCORT_LOST")
+	elif escort_progress >= 1.0:
+		_set_mode("ESCORT_COMPLETE")
+		message("RESCUE / 01 COMPLETE  ·  K returns to Hub")
+
+func _physics_process(delta: float) -> void:
+	dash_cooldown = maxf(0.0,dash_cooldown-delta)
+	fire_cooldown = maxf(0.0,fire_cooldown-delta)
+	if bool(touch_actions.get("DASH",false)):
+		_request_dash()
+	if bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
+		fire_requested = true
+		fire_cooldown = 0.18
+	if bool(touch_actions.get("USE",false)) and current_drill != DRILL_ESCORT:
+		use_requested = true
+	super._physics_process(delta)
+	if dash_left > 0:
+		dash_left = maxf(0.0,dash_left-delta)
+		var movement := Vector3(player.velocity.x,0,player.velocity.z)
+		if movement.length_squared()<0.25: movement = -player.global_basis.z
+		player.velocity.x = movement.normalized().x*17.0
+		player.velocity.z = movement.normalized().z*17.0
+	if current_drill == DRILL_ESCORT: _escort_tick(delta)
+	overlay_status.text = "%s   ·   SHOTS %d   HITS %d   DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
+	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else notice
+	hud.text = "AETHERFALL  //  THE UNBOUND REACH" + ("\nWASD Move · Q Dash · Click Fire · E Interact/Hold Shield · K Hub · F1 Hints" if show_hints else "")
+
+func update_hud() -> void:
+	# The legacy debug banner is superseded by a small corner heading and status.
+	pass
