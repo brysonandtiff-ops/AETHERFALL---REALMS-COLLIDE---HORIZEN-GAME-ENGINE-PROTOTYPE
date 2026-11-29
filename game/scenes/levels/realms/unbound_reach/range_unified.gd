@@ -83,12 +83,13 @@ func _rebuild_hub() -> void:
 		hub_cards.append(glass)
 		var l := Label3D.new()
 		l.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
-		l.text = ["◎  PRACTICE MODE\nTARGET  /  DASH","✣  CUSTOM DRILLS\nWARDEN  /  ESCORT","△  QUICK PORTALS\nARENA  ·  RESCUE  ·  HUB"][i]
-		l.font_size = 44
+		# Keep each diegetic legend within its own 2.62 m wide glass card.
+		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP"][i]
+		l.font_size = 38
 		l.pixel_size = 0.010
-		l.outline_size = 7
+		l.outline_size = 5
 		l.modulate = Color("ccfaff")
-		l.position = glass.position + Vector3(0,0,0.055)
+		l.position = glass.position + Vector3(0,0,0.085)
 		l.rotation_degrees.x = -11.0
 		add_child(l)
 		for side in [-1.0,1.0]:
