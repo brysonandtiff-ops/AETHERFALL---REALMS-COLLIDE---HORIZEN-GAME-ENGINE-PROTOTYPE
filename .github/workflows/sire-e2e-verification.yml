@@ -1,0 +1,67 @@
+name: SIRE isolated hardened E2E review
+
+on:
+  pull_request:
+    paths:
+      - 'tools/sire_e2e_hardened.py'
+      - 'verification/sire/**'
+      - 'docs/security/SIRE_E2E_REVIEW.md'
+      - '.github/workflows/sire-e2e-verification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-local-proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Setup isolated test dependencies (not a production install)
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/sire-venv"
+          "$RUNNER_TEMP/sire-venv/bin/python" -m pip install --disable-pip-version-check -q cryptography==46.0.4 pytest==9.0.2 pillow==12.3.0
+          "$RUNNER_TEMP/sire-venv/bin/python" - <<'PY'
+          import cryptography,pytest,PIL
+          print("VERSIONS",cryptography.__version__,pytest.__version__,PIL.__version__)
+          PY
+      - name: Cryptography, real SIGKILL recovery, fencing and bound-source tests
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sire-proof"
+          "$RUNNER_TEMP/sire-venv/bin/python" -m pytest verification/sire -q -ra 2>&1 | tee "$RUNNER_TEMP/sire-proof/pytest.log"
+          grep -Eq '18 passed' "$RUNNER_TEMP/sire-proof/pytest.log"
+          git rev-parse HEAD > "$RUNNER_TEMP/sire-proof/source-head.txt"
+      - name: Verify actual Godot 4.7.2 GLB native geometry import
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sire-engine"
+          curl -fsSL --retry 3 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip' -o "$RUNNER_TEMP/sire-engine/godot.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/sire-engine/godot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/sire-engine/godot.zip" -d "$RUNNER_TEMP/sire-engine"
+          mv "$RUNNER_TEMP/sire-engine/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/sire-engine/godot"
+          chmod +x "$RUNNER_TEMP/sire-engine/godot"
+          "$RUNNER_TEMP/sire-engine/godot" --version | tee "$RUNNER_TEMP/sire-proof/engine-version.txt"
+          SIRE_GODOT_BIN="$RUNNER_TEMP/sire-engine/godot" SIRE_OUT="$RUNNER_TEMP/sire-proof" "$RUNNER_TEMP/sire-venv/bin/python" - <<'PY'
+          import os
+          from pathlib import Path
+          from tools.sire_e2e_hardened import write_valid_glb,verify_glb_native
+          out=Path(os.environ["SIRE_OUT"])
+          glb=out/"verification-tetra.glb"
+          print("GLB_SHA",write_valid_glb(glb))
+          print("SIRE_GODOT_PROOF",verify_glb_native(os.environ["SIRE_GODOT_BIN"],glb,out/"godot-test-project"))
+          PY
+          (cd "$RUNNER_TEMP/sire-proof" && sha256sum *.txt *.glb > SHA256SUMS.txt)
+      - name: Attach verified review evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SIRE-E2E-review-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/sire-proof
+          retention-days: 14
+          if-no-files-found: warn
