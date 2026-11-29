@@ -279,7 +279,7 @@ func _escort_tick(dt: float) -> void:
 	var seg := mini(int(f),3)
 	courier.position = points[seg].lerp(points[seg+1],f-seg)+Vector3(0,sin(clock*2.0)*0.13,0)
 	courier_core.rotation.y += dt
-	var nearby := player.position.distance_to(courier.position)<7.0
+	nearby = player.position.distance_to(courier.position)<7.0
 	var defending := nearby and (holding_use or bool(touch_actions.get("USE",false)))
 	shield_ring.visible = defending
 	for i in range(attack_timers.size()):
