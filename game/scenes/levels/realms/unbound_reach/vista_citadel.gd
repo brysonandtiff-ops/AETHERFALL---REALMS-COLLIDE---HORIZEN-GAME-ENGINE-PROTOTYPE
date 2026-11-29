@@ -31,7 +31,7 @@ func _add(label: String, shape: Mesh, location: Vector3, tint: Color, luminous: 
 	node.material_override = _mat(tint, luminous)
 	node.position = location
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(node)
+	add_child(node, true)
 	part_count += 1
 	return node
 
