@@ -1,4 +1,5 @@
 extends Control
+const AUTO_TOUR_SCRIPT = preload("res://scripts/systems/practice_auto_run.gd")
 ## Input-only phone/tablet HUD for the temporary mechanics lab.
 ## This is NOT the approved final AETHERFALL HUD/artwork.
 
@@ -8,12 +9,18 @@ var _look_finger := -1
 var _move_origin := Vector2.ZERO
 var _buttons: Array[Button] = []
 var _stats: Label
+var _auto_button: Button
+var _auto_runner = null
 
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     _build_interface()
+    _auto_runner = AUTO_TOUR_SCRIPT.new()
+    _auto_runner.name = "AutoPracticeTour"
+    _auto_runner.bind_player(player)
+    add_child(_auto_runner)
 
 
 func bind_player(value: Node) -> void:
@@ -24,13 +31,17 @@ func _build_interface() -> void:
     var heading := _label("AETHERFALL  /  UNBOUND REACH  /  MECHANICS TEST", 21)
     heading.offset_left = 24
     heading.offset_top = 16
-    heading.offset_right = 920
+    heading.anchor_right = 1.0
+    heading.offset_right = -300
+    heading.clip_text = true
     heading.offset_bottom = 52
 
     var instructions := _label("Move: WASD / left stick / left touch    Aim: mouse / right stick / right touch", 15)
     instructions.offset_left = 24
     instructions.offset_top = 54
-    instructions.offset_right = 900
+    instructions.anchor_right = 1.0
+    instructions.offset_right = -300
+    instructions.clip_text = true
     instructions.offset_bottom = 86
 
     _stats = _label("SHOTS 0    HITS 0    DASH READY", 20)
@@ -83,6 +94,19 @@ func _build_interface() -> void:
     add_child(back)
     _buttons.append(back)
 
+    _auto_button = Button.new()
+    _auto_button.text = "AUTO: OFF"
+    _auto_button.focus_mode = Control.FOCUS_NONE
+    _auto_button.anchor_left = 1.0
+    _auto_button.anchor_right = 1.0
+    _auto_button.offset_left = -275
+    _auto_button.offset_right = -150
+    _auto_button.offset_top = 15
+    _auto_button.offset_bottom = 65
+    _auto_button.pressed.connect(_toggle_auto)
+    add_child(_auto_button)
+    _buttons.append(_auto_button)
+
 
 func _label(value: String, font_size: int) -> Label:
     var result := Label.new()
@@ -112,8 +136,25 @@ func _action_button(title: String, action: String, left: float, top: float, righ
 
 
 func _set_button(action: String, is_down: bool) -> void:
+    if is_down and is_instance_valid(_auto_runner) and _auto_runner.enabled:
+        set_auto_enabled(false)
     if is_instance_valid(player):
         player.set_touch_action(action, is_down)
+
+
+func _toggle_auto() -> void:
+    set_auto_enabled(not _auto_runner.enabled)
+
+
+func set_auto_enabled(value: bool) -> void:
+    if not is_instance_valid(player) or not is_instance_valid(_auto_runner):
+        return
+    # The tour must never fight a held touchscreen control.
+    _move_finger = -1
+    _look_finger = -1
+    player.set_touch_move(Vector2.ZERO)
+    _auto_runner.set_enabled(value)
+    _auto_button.text = "AUTO: ON" if value else "AUTO: OFF"
 
 
 func _input(event: InputEvent) -> void:
@@ -121,6 +162,10 @@ func _input(event: InputEvent) -> void:
         return
     if event is InputEventScreenTouch:
         if event.pressed:
+            # Any manual touch except the AUTO toggle immediately takes control.
+            if is_instance_valid(_auto_runner) and _auto_runner.enabled:
+                if not _auto_button.get_global_rect().has_point(event.position):
+                    set_auto_enabled(false)
             if _over_button(event.position):
                 return
             var viewport_size := get_viewport_rect().size
@@ -162,10 +207,14 @@ func _process(_delta: float) -> void:
     var dash_label := "READY"
     if player.dash_cooldown > 0.0:
         dash_label = "%.1fs" % player.dash_cooldown
-    _stats.text = "SHOTS %d    HITS %d    DASH %s" % [player.shots_fired, player.targets_hit, dash_label]
+    var auto_status := ""
+    if is_instance_valid(_auto_runner) and _auto_runner.enabled:
+        auto_status = "    AUTO " + _auto_runner.current_phase()
+    _stats.text = "SHOTS %d    HITS %d    DASH %s%s" % [player.shots_fired, player.targets_hit, dash_label, auto_status]
 
 
 func _return_to_bootstrap() -> void:
+    set_auto_enabled(false)
     if is_instance_valid(player):
         player.set_touch_move(Vector2.ZERO)
         for action in ["fire", "jump", "dash", "aim"]:
@@ -174,6 +223,7 @@ func _return_to_bootstrap() -> void:
 
 
 func _exit_tree() -> void:
+    set_auto_enabled(false)
     if is_instance_valid(player):
         player.set_touch_move(Vector2.ZERO)
         for action in ["fire", "jump", "dash", "aim"]:
