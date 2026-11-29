@@ -1,9 +1,9 @@
 # AF-UNIFIED-SAFE-HUD-001 — unified Hero Hub Android/tablet safe touch areas
 
-**Project:** AETHERFALL: REALMS COLLIDE — The Unbound Reach  
-**Owner-directed goal:** Make the already playable unified Hub HUD usable on smartphone and tablet screens with notches and system-gesture areas.  
-**Authorized executor:** Existing GitHub-connected Godot CI and connected Samsung Android Termux Godot.  
-**Parent:** dependent draft PR #55 (the new real hologram tap-to-launch work), head `739da689cf5b428a708f3dbb7971e41b37a41cac`.  
+**Project:** AETHERFALL: REALMS COLLIDE — The Unbound Reach
+**Owner-directed goal:** Make the already playable unified Hub HUD usable on smartphone and tablet screens with notches and system-gesture areas.
+**Authorized executor:** Existing GitHub-connected Godot CI and connected Samsung Android Termux Godot.
+**Parent:** dependent draft PR #55 (the new real hologram tap-to-launch work), head `739da689cf5b428a708f3dbb7971e41b37a41cac`.
 **Status:** New dependent draft. No merge, Android app installation, device settings change, signed production release, or canonical art modification.
 
 ## FIND / PLAN
