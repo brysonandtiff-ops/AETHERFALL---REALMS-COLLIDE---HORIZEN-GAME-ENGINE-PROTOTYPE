@@ -43,8 +43,10 @@ func test() -> void:
     check(level.has_method("get_hub_focus"),"look-at selection method exists")
     check(level.hub_cards.size()==3,"original three console interactions retained")
     for i in range(3):
-        level.camera.look_at(level.holographic_ui.centers[i],Vector3.UP)
-        level.pitch = level.camera.rotation.x
+        var aim: Vector3 = level.holographic_ui.centers[i] - level.camera.global_position
+        level.player.rotation.y = atan2(-aim.x,-aim.z)
+        level.pitch = atan2(aim.y,Vector2(aim.x,aim.z).length())
+        level.camera.rotation.x = level.pitch
         await tick(3)
         var ray_start: Vector3 = level.camera.global_position
         var ray_end: Vector3 = ray_start-level.camera.global_transform.basis.z*35.0
