@@ -712,7 +712,7 @@ func _physics_process(delta: float) -> void:
 	# Never put keyboard hint plates under phone thumb controls or fire buttons.
 	if is_instance_valid(control_hint): control_hint.visible = not touch_mode and not pad.menu
 	if is_instance_valid(portal_hint): portal_hint.visible = not touch_mode and not pad.menu
-	overlay_status.visible = not pad.menu and not touch_mode and not touring and view_width >= 840
+	overlay_status.visible = false # The main dark HUD plate already contains these statistics.
 	overlay_status.position = Vector2(view_width-490,18)
 	if is_instance_valid(control_hint) and show_hints and not pad.menu:
 		control_hint.text = "Q / B DASH   E / X HOLD\nK / Y HUB   F1 HINTS"
