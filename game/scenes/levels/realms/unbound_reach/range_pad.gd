@@ -1,7 +1,7 @@
 extends RefCounted
 ## First-level input adapter. Uses Godot logical controls, not device-specific raw IDs.
 const BUTTONS := {JOY_BUTTON_A:"A", JOY_BUTTON_B:"B", JOY_BUTTON_X:"X", JOY_BUTTON_Y:"Y", JOY_BUTTON_LEFT_SHOULDER:"LB", JOY_BUTTON_RIGHT_SHOULDER:"RB", JOY_BUTTON_LEFT_STICK:"LS", JOY_BUTTON_RIGHT_STICK:"RS", JOY_BUTTON_DPAD_UP:"D-up", JOY_BUTTON_DPAD_DOWN:"D-down", JOY_BUTTON_DPAD_LEFT:"D-left", JOY_BUTTON_DPAD_RIGHT:"D-right", JOY_BUTTON_BACK:"View", JOY_BUTTON_START:"Menu"}
-const BINDS := {"Aim":"LT", "Fire":"RT", "Jump":"A", "Interact":"X", "Sprint":"LS", "Dash":"B", "Hub":"Y", "Reset drill":"D-down"}
+const BINDS := {"Aim":"LT", "Fire":"RT", "Jump":"A", "Interact":"X", "Sprint":"LS", "Dash":"B", "Hub":"Y", "Title":"View", "Reset drill":"D-down"}
 const TOKENS := ["A","B","X","Y","LB","RB","LT","RT","LS","RS","D-up","D-down","D-left","D-right","View"]
 # label: [default, minimum, maximum, adjustment step]
 const NUM := {"Move deadzone":[0.15,0.0,0.6,0.01],"Look deadzone":[0.10,0.0,0.6,0.01],"Horizontal speed":[190.0,20.0,440.0,5.0],"Vertical speed":[145.0,20.0,440.0,5.0],"ADS multiplier":[0.45,0.05,1.0,0.01],"Aim curve":[1.6,1.0,3.0,0.1],"LT threshold":[0.25,0.1,0.95,0.01],"RT threshold":[0.35,0.1,0.95,0.01]}
