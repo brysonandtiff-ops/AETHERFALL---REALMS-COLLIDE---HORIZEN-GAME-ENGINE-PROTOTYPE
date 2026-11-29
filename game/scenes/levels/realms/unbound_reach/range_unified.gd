@@ -179,7 +179,7 @@ func _build_interface() -> void:
 	touch_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	touch_layer.add_child(touch_ui)
 	touch_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for key in ["FIRE","AIM","JUMP","DASH","USE","RETURN","HINTS"]:
+	for key in ["FIRE","AIM","JUMP","DASH","USE","RETURN","HINTS","TITLE"]:
 		var action: String = key
 		var button := Button.new()
 		button.name = action
@@ -190,6 +190,7 @@ func _build_interface() -> void:
 		touch_ui.add_child(button)
 		touch_buttons[action] = button
 		if action=="RETURN": button.pressed.connect(return_to_hub)
+		elif action=="TITLE": button.pressed.connect(back_to_title)
 		elif action=="HINTS": button.pressed.connect(func(): show_hints = not show_hints)
 		else:
 			button.button_down.connect(func(): touch_actions[action] = true)
@@ -235,6 +236,7 @@ func _layout_touch_controls(view: Vector2) -> void:
 		touch_buttons["USE"].position = Vector2(view.x-266.0,bottom)
 		touch_buttons["JUMP"].position = Vector2(right,bottom-62.0)
 		touch_buttons["AIM"].position = Vector2(middle,bottom-62.0)
+	touch_buttons["TITLE"].position = Vector2(view.x-266.0,14)
 	touch_buttons["RETURN"].position = Vector2(right,14)
 	touch_buttons["HINTS"].position = Vector2(middle,14)
 	for button in touch_buttons.values():
@@ -311,6 +313,12 @@ func return_to_hub() -> void:
 	_set_mode("HUB")
 	warp("Hub")
 
+func back_to_title() -> void:
+	_clear_touch_controls()
+	pad_reset()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://scenes/bootstrap/main.tscn")
+
 func warp(zone: String) -> void:
 	super.warp(zone)
 	# Re-centre the player on the back of the deck to see all cards and the valley.
@@ -358,6 +366,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			var token: String = str(pad.BUTTONS.get(e.button_index,""))
 			if e.pressed and token == pad.glyph("Dash"): _request_dash()
 			if e.pressed and token == pad.glyph("Hub"): return_to_hub()
+			if e.pressed and token == pad.glyph("Title"): back_to_title()
 		# X can be held to shield the Warden or revive allies, even if remapped.
 		holding_use = bool(pad.held.get(pad.glyph("Interact"),false))
 		if holding_use and (current_drill == DRILL_ESCORT or nearest(pods,3.0)>=0):
@@ -369,6 +378,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
 			KEY_K: return_to_hub(); return
+			KEY_F10: back_to_title(); return
 			KEY_F1: show_hints = not show_hints; return
 			KEY_Q: _request_dash(); return
 	if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
