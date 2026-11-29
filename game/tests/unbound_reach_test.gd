@@ -59,6 +59,16 @@ func run() -> void:
 			for row in rows:
 				if row.length() > 10: fits = false
 		check(fits,"Hub legend exists and uses short readable lines: "+title)
+	check(level.hub_cards.size()==3,"Three separately targetable physical holograms")
+	for pane in level.hub_cards:
+		var surface := pane.get_child(1) as MeshInstance3D
+		var mat := surface.material_override as StandardMaterial3D
+		check(mat!=null and mat.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA and mat.albedo_color.a<0.4,"Holo card allows unobstructed valley context")
+		check(pane is StaticBody3D and pane.get_child(0) is CollisionShape3D,"Holo click ray keeps solid hit target")
+	var dark_panels := 0
+	for child in level.get_children():
+		if child.name=="DeckAlloyPanel": dark_panels += 1
+	check(dark_panels==6,"Six small metallic deck panels are present, without replacing original floor collision")
 	check(absf(level.player.position.y - 28.0) < 0.2, "Hub floor elevation")
 	check(level.drones.size() == 12, "Two groups of six drones")
 	check(level.pods.size() == 4, "Four rescue pods")
