@@ -1,0 +1,95 @@
+name: AETHERFALL genuine startup and practice walkthrough
+
+on:
+  pull_request:
+    paths:
+      - "game/**"
+      - ".github/workflows/startup-walkthrough-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  startup-runtime-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact proposed source without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Download SHA256-pinned official Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \
+            -o /tmp/godot.zip \
+            'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/godot.zip' | sha256sum -c -
+          mkdir -p /tmp/aetherfall-godot
+          unzip -q /tmp/godot.zip -d /tmp/aetherfall-godot
+          chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64 --version | tee /tmp/startup-engine.txt
+          grep -q '^4\.7\.2\.stable' /tmp/startup-engine.txt
+
+      - name: Import and run existing game tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path game --editor --import --quit > /tmp/startup-import.log 2>&1
+          "$GODOT" --headless --path game --script res://tests/practice_lab_smoke.gd > /tmp/startup-smoke.log 2>&1
+          grep -q '^PASS: native Godot headless scene' /tmp/startup-smoke.log
+          if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' /tmp/startup-import.log /tmp/startup-smoke.log; then
+            cat /tmp/startup-import.log /tmp/startup-smoke.log
+            exit 1
+          fi
+
+      - name: Start real rendered project and capture continuous startup-to-practice-to-menu interaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          command -v ffmpeg
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p /tmp/af-startup/frames
+          export AF_STARTUP_CAPTURE_DIR=/tmp/af-startup/frames LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s '-screen 0 960x540x24' timeout 300 "$GODOT" \
+            --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility \
+            --resolution 960x540 --fixed-fps 24 --path game \
+            --script res://tests/startup_walkthrough_capture.gd 2>&1 | tee /tmp/af-startup/runtime.log
+          grep -q '^AETHERFALL_STARTUP_DEMO_PASS:' /tmp/af-startup/runtime.log
+          if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' /tmp/af-startup/runtime.log; then exit 1; fi
+          test "$(find /tmp/af-startup/frames -name 'frame-*.png' | wc -l)" -eq 240
+          ffmpeg -hide_banner -v error -y -framerate 24 -start_number 0 -i /tmp/af-startup/frames/frame-%03d.png \
+            -frames:v 240 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -movflags +faststart \
+            /tmp/af-startup/aetherfall-startup-to-practice.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,duration -of json \
+            /tmp/af-startup/aetherfall-startup-to-practice.mp4 > /tmp/af-startup/metadata.json
+          python3 - <<'PY'
+          import json
+          v=json.load(open('/tmp/af-startup/metadata.json'))['streams'][0]
+          assert int(v['nb_frames']) == 240 and int(v['width']) == 960 and int(v['height']) == 540, v
+          assert abs(float(v['duration']) - 10) < 0.05, v
+          PY
+          cp /tmp/startup-engine.txt /tmp/af-startup/engine.txt
+          cp /tmp/startup-smoke.log /tmp/af-startup/gameplay-test.log
+          git rev-parse HEAD > /tmp/af-startup/source-commit.txt
+          printf '%s\n' 'Real 960x540 Godot 4.7.2 viewport in Linux virtual display; software/script-controlled start button, touch movement, fire, aim, dash, jump, return. NOT live streaming, phone/tablet screenshot, physical Xbox input, approved final art or released game.' > /tmp/af-startup/evidence-scope.txt
+          (cd /tmp/af-startup && sha256sum *.png *.mp4 *.txt > SHA256SUMS)
+
+      - name: Upload real runtime evidence, excluding temporary raw frames
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aetherfall-startup-real-runtime
+          path: |
+            /tmp/af-startup/*.png
+            /tmp/af-startup/*.mp4
+            /tmp/af-startup/*.json
+            /tmp/af-startup/*.txt
+            /tmp/af-startup/*.log
+          retention-days: 7
+          if-no-files-found: error
