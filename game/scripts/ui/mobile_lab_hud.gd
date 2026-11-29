@@ -1,5 +1,6 @@
 extends Control
 const AUTO_TOUR_SCRIPT = preload("res://scripts/systems/practice_auto_run.gd")
+const SAFE_LAYOUT = preload("res://scripts/ui/mobile_safe_layout.gd")
 ## Input-only phone/tablet HUD for the temporary mechanics lab.
 ## This is NOT the approved final AETHERFALL HUD/artwork.
 
@@ -9,6 +10,13 @@ var _look_finger := -1
 var _move_origin := Vector2.ZERO
 var _buttons: Array[Button] = []
 var _stats: Label
+var _heading: Label
+var _instructions: Label
+var _status_hint: Label
+var _move_hint: Label
+var _reticle: Label
+var _safe_ui_rect := Rect2()
+var _layout_ready := false
 var _auto_button: Button
 var _auto_runner = null
 
@@ -21,6 +29,9 @@ func _ready() -> void:
     _auto_runner.name = "AutoPracticeTour"
     _auto_runner.bind_player(player)
     add_child(_auto_runner)
+    _layout_ready = true
+    get_viewport().size_changed.connect(_refresh_layout)
+    _refresh_layout()
 
 
 func bind_player(value: Node) -> void:
@@ -28,21 +39,21 @@ func bind_player(value: Node) -> void:
 
 
 func _build_interface() -> void:
-    var heading := _label("AETHERFALL  /  UNBOUND REACH  /  MECHANICS TEST", 21)
-    heading.offset_left = 24
-    heading.offset_top = 16
-    heading.anchor_right = 1.0
-    heading.offset_right = -300
-    heading.clip_text = true
-    heading.offset_bottom = 52
+    _heading = _label("AETHERFALL  /  UNBOUND REACH  /  MECHANICS TEST", 21)
+    _heading.offset_left = 24
+    _heading.offset_top = 16
+    _heading.anchor_right = 1.0
+    _heading.offset_right = -300
+    _heading.clip_text = true
+    _heading.offset_bottom = 52
 
-    var instructions := _label("Move: WASD / left stick / left touch    Aim: mouse / right stick / right touch", 15)
-    instructions.offset_left = 24
-    instructions.offset_top = 54
-    instructions.anchor_right = 1.0
-    instructions.offset_right = -300
-    instructions.clip_text = true
-    instructions.offset_bottom = 86
+    _instructions = _label("Move: WASD / left stick / left touch    Aim: mouse / right stick / right touch", 15)
+    _instructions.offset_left = 24
+    _instructions.offset_top = 54
+    _instructions.anchor_right = 1.0
+    _instructions.offset_right = -300
+    _instructions.clip_text = true
+    _instructions.offset_bottom = 86
 
     _stats = _label("SHOTS 0    HITS 0    DASH READY", 20)
     _stats.offset_left = 24
@@ -50,31 +61,31 @@ func _build_interface() -> void:
     _stats.offset_right = 600
     _stats.offset_bottom = 130
 
-    var status := _label("GREYBOX ONLY  |  NOT A FINISHED MAP OR HERO", 15)
-    status.anchor_top = 1.0
-    status.anchor_bottom = 1.0
-    status.offset_left = 22
-    status.offset_right = 560
-    status.offset_top = -46
-    status.offset_bottom = -16
+    _status_hint = _label("GREYBOX ONLY  |  NOT A FINISHED MAP OR HERO", 15)
+    _status_hint.anchor_top = 1.0
+    _status_hint.anchor_bottom = 1.0
+    _status_hint.offset_left = 22
+    _status_hint.offset_right = 560
+    _status_hint.offset_top = -46
+    _status_hint.offset_bottom = -16
 
-    var move_hint := _label("MOVE", 26)
-    move_hint.anchor_top = 1.0
-    move_hint.anchor_bottom = 1.0
-    move_hint.offset_left = 60
-    move_hint.offset_right = 225
-    move_hint.offset_top = -175
-    move_hint.offset_bottom = -135
+    _move_hint = _label("MOVE", 26)
+    _move_hint.anchor_top = 1.0
+    _move_hint.anchor_bottom = 1.0
+    _move_hint.offset_left = 60
+    _move_hint.offset_right = 225
+    _move_hint.offset_top = -175
+    _move_hint.offset_bottom = -135
 
-    var reticle := _label("+", 38)
-    reticle.anchor_left = 0.5
-    reticle.anchor_top = 0.5
-    reticle.anchor_right = 0.5
-    reticle.anchor_bottom = 0.5
-    reticle.offset_left = -11
-    reticle.offset_top = -32
-    reticle.offset_right = 24
-    reticle.offset_bottom = 22
+    _reticle = _label("+", 38)
+    _reticle.anchor_left = 0.5
+    _reticle.anchor_top = 0.5
+    _reticle.anchor_right = 0.5
+    _reticle.anchor_bottom = 0.5
+    _reticle.offset_left = -11
+    _reticle.offset_top = -32
+    _reticle.offset_right = 24
+    _reticle.offset_bottom = 22
 
     _action_button("FIRE", "fire", -130, -127, -19, -22)
     _action_button("JUMP", "jump", -238, -118, -139, -25)
@@ -106,6 +117,19 @@ func _build_interface() -> void:
     _auto_button.pressed.connect(_toggle_auto)
     add_child(_auto_button)
     _buttons.append(_auto_button)
+
+
+func _refresh_layout() -> void:
+    # Godot may dispatch RESIZED during _ready before all children exist.
+    if not _layout_ready or _buttons.size() < 6:
+        return
+    var canvas := get_viewport_rect().size
+    _safe_ui_rect = SAFE_LAYOUT.arrange(self, canvas, SAFE_LAYOUT.device_safe_rect(canvas))
+
+
+func _apply_safe_layout_for_test(canvas: Vector2, safe: Rect2) -> void:
+    # Isolated native-test entrypoint. Production uses physical OS safe area.
+    _safe_ui_rect = SAFE_LAYOUT.arrange(self, canvas, safe)
 
 
 func _label(value: String, font_size: int) -> Label:
@@ -173,12 +197,16 @@ func _input(event: InputEvent) -> void:
                     set_auto_enabled(false)
             if _over_button(event.position):
                 return
-            var viewport_size := get_viewport_rect().size
-            if event.position.x < viewport_size.x * 0.44 and event.position.y > viewport_size.y * 0.33 and _move_finger == -1:
+            # A notch, gesture bar or non-interactive inset cannot start input.
+            if not _safe_ui_rect.has_point(event.position):
+                return
+            var split_x := _safe_ui_rect.position.x + _safe_ui_rect.size.x * 0.44
+            var move_min_y := _safe_ui_rect.position.y + _safe_ui_rect.size.y * 0.33
+            if event.position.x < split_x and event.position.y > move_min_y and _move_finger == -1:
                 _move_finger = event.index
                 _move_origin = event.position
                 _move_update(event.position)
-            elif event.position.x >= viewport_size.x * 0.44 and _look_finger == -1:
+            elif event.position.x >= split_x and _look_finger == -1:
                 _look_finger = event.index
         else:
             _release_touch_finger(event.index)
@@ -206,6 +234,13 @@ func _notification(what: int) -> void:
         NOTIFICATION_WM_WINDOW_FOCUS_OUT
     ]:
         release_input_state()
+    elif what in [
+        NOTIFICATION_APPLICATION_FOCUS_IN,
+        NOTIFICATION_WM_WINDOW_FOCUS_IN,
+        NOTIFICATION_RESIZED
+    ]:
+        if _layout_ready:
+            _refresh_layout()
 
 
 func release_input_state() -> void:
