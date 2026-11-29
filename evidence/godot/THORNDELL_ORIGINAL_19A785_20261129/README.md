@@ -31,6 +31,10 @@
 
 **[Watch native Godot MP4](ThornDell_Genuine_Godot_Showcase.mp4)**
 
+![Animated preview of the same native capture](ThornDell_Native_Capture_640.gif)
+
+The GIF is a 640×360, 6 FPS conversion of the genuine recorded Godot frames, not generated/simulated art. Full-resolution proof remains the original movie.
+
 ## Replay contract
 
 The `replay/` files are an **isolated demonstration project**, not merged into `game/`. To replay, place the exact verified GLB under `replay/assets/ThornDell_Original_Meshy_19a785.glb` (do **not** commit the big source or overwrite canonical art), open `replay/project.godot` with compatible Godot and run the scene. In the prototype script, 1–4 select visual effect states and 0 resumes auto-cycle; key paths and touch were **not** independently exercised. No game-ready hero, retopology, rigging, animations or acceptable mobile frame rate is claimed.
