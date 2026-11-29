@@ -43,17 +43,39 @@ func dress() -> void:
 		pier(Vector3(side*7.4,28,66),5.0,0.65)
 		w.box("OverlookRoofWing",Vector3(side*8.1,33.45,62.15),Vector3(2.1,0.40,12.5),BASE,false)
 	w.box("OverlookRearLintel",Vector3(0,33.45,66.7),Vector3(15.5,0.38,1.3),BASE,false)
-	# Small hanging foliage clusters on the cliff faces; shared low-poly mesh.
+	# Batch 96 cosmetic tufts into two MultiMesh surfaces, retaining original
+	# positions, silhouette sizes and tier-specific greens. No physics is added.
 	var leaf := SphereMesh.new()
-	leaf.radial_segments = 6; leaf.rings = 3; leaf.radius = 0.72; leaf.height = 1.1
+	leaf.radial_segments = 6
+	leaf.rings = 3
+	leaf.radius = 0.72
+	leaf.height = 1.1
+	var foliage_instances: Array[Array] = [[], []]
 	for k in ["A","B","C","D","Rescue","Arch"]:
 		var p: Vector3 = w.stops[k]
-		var r := 11.6 if k=="Rescue" else (7.8 if k=="Arch" else 6.8)
+		var radius := 11.6 if k=="Rescue" else (7.8 if k=="Arch" else 6.8)
 		for i in range(8):
 			var a := (float(i)+0.4)*TAU/8.0
 			for j in range(2):
-				var foliage: Node3D = w.piece("Tuft",leaf,p+Vector3(cos(a)*r,-0.25-j*0.76,sin(a)*r),Color("57724c").darkened(j*0.10))
-				foliage.scale = Vector3(1.9-j*0.45,0.75+j*0.75,1.4-j*0.35)
+				var pos := p+Vector3(cos(a)*radius,-0.25-j*0.76,sin(a)*radius)
+				var size := Vector3(1.9-j*0.45,0.75+j*0.75,1.4-j*0.35)
+				foliage_instances[j].append(Transform3D(Basis.IDENTITY.scaled(size),pos))
+	for tier in range(2):
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = leaf
+		mm.instance_count = foliage_instances[tier].size()
+		for idx in range(mm.instance_count):
+			mm.set_instance_transform(idx,foliage_instances[tier][idx])
+		var visual := MultiMeshInstance3D.new()
+		visual.name = "CliffFoliageBatch_%d" % tier
+		visual.multimesh = mm
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("57724c").darkened(tier*0.10)
+		mat.roughness = 0.91
+		visual.material_override = mat
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(visual)
 	# Apply detail without per-object shader compilation or touching emissive role markers / glass.
 	for item in w.find_children("*","MeshInstance3D",true,false):
 		var mesh := item as MeshInstance3D

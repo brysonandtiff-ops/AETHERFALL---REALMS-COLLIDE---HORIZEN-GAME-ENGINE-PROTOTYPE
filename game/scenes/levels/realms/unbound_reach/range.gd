@@ -16,6 +16,8 @@ var destination := 0
 var tempo := 1
 var clock := 0.0
 var pitch := 0.0
+# Neutral movement axis supplied by an optional touch interface; keyboard stays intact.
+var touch_move_axis := Vector2.ZERO
 var jump_requested := false
 var fire_requested := false
 var use_requested := false
@@ -133,7 +135,7 @@ func _physics_process(delta: float) -> void:
 		if not d.visible and clock>=float(d.get_meta("restore_at",0.0)):
 			d.show()
 			(d as StaticBody3D).collision_layer = 1
-	var k := Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))).limit_length(1)
+	var k := (Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))) + touch_move_axis).limit_length(1.0)
 	var motion := player.basis * Vector3(k.x,0,k.y) * (9.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 6.0)
 	player.velocity.x = motion.x
 	player.velocity.z = motion.z

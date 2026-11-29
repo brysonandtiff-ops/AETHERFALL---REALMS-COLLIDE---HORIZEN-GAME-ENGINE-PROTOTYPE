@@ -27,8 +27,9 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('[node name="UnboundReach" instance=ExtResource("1_range")]', boot)
         scene = (game / folder / "unbound_reach.tscn").read_text(encoding="utf-8")
         self.assertIn('[node name="UnboundReach" type="Node3D"]', scene)
-        self.assertIn(f'path="res://{folder}/range.gd"', scene)
+        self.assertIn(f'path="res://{folder}/range_unified.gd"', scene)
         self.assertTrue((game / folder / "range.gd").is_file())
+        self.assertTrue((game / folder / "range_unified.gd").is_file())
         self.assertTrue((game / folder / "terrain.gd").is_file())
 
     def test_each_character_has_a_registered_blueprint(self):

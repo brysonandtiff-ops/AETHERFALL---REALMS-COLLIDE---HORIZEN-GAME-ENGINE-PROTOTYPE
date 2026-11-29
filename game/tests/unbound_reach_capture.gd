@@ -38,12 +38,10 @@ func run() -> void:
 				var pod = level.pods[0]
 				level.player.position = pod.position+Vector3(0,-0.93,2.0)
 				level.camera.look_at(pod.global_position,Vector3.UP)
-			116: key(KEY_E,true)
-			117: key(KEY_E,false)
-			127: key(KEY_E,true)
-			128: key(KEY_E,false)
-			143: key(KEY_R,true)
-			144: key(KEY_R,false)
+			109: key(KEY_E,true)
+			144: key(KEY_E,false)
+			151: key(KEY_K,true)
+			152: key(KEY_K,false)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
@@ -52,5 +50,5 @@ func run() -> void:
 	if level.hits!=1 or level.rescued!=1 or level.player.position.distance_to(level.stops.Hub)>2.0:
 		push_error("Capture interactions failed; do not treat this as passing interaction proof")
 		quit(1); return
-	print("UNBOUND_REACH_GRAPHICAL_CAPTURE: 180 actual viewport frames; scripted walker, hit, revive, heal, return; renderer=", RenderingServer.get_video_adapter_name())
+	print("UNBOUND_REACH_GRAPHICAL_CAPTURE: 180 actual viewport frames; scripted walker, hit, hold-to-revive, hub return; renderer=", RenderingServer.get_video_adapter_name())
 	quit(0)
