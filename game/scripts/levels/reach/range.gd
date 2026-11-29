@@ -287,6 +287,14 @@ func _physics_process(dt: float) -> void:
         elif ally.position.z <= -14.0: finish(true)
     hud.refresh(self)
 
+# If Android loses focus mid-hold, the release event may never arrive.
+# Force the courier shield off so backgrounding cannot grant free protection.
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+        touch_guard = false
+        if is_instance_valid(ward):
+            ward.visible = false
+
 func _unhandled_input(e: InputEvent) -> void:
     if e is InputEventKey and e.pressed and not e.echo:
         match e.keycode:
