@@ -113,6 +113,16 @@
       "concept_dir": "art/concepts/characters/CHR_Symbion",
       "source_dir": "art/blender/characters/CHR_Symbion",
       "runtime_dir": "game/assets/characters/heroes/CHR_Symbion"
+    },
+    {
+      "id": "CHR_Pipspark",
+      "type": "character",
+      "role": "hero_tank_mobile_protection_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_approved",
+      "concept_dir": "art/concepts/characters/CHR_Pipspark",
+      "source_dir": "art/blender/characters/CHR_Pipspark",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Pipspark"
     }
   ]
 }
