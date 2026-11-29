@@ -57,6 +57,9 @@ func test() -> void:
         check(level.get_hub_focus()==i,"genuine look-at ray selects hologram "+str(i))
     level.camera.rotation = Vector3(level.pitch,0,0)
 
+    check(not level.overlay_status.visible,"no duplicate loose top-status text")
+    var hero_title = level.holographic_ui.get_node_or_null("PracticeHologram/Title")
+    check(hero_title is Label3D and hero_title.position.y < -0.10,"hologram title has clear space beneath icon")
     check(level.has_method("get_hub_overlay"),"unified HUD includes contextual radial progress")
     if level.has_method("get_hub_overlay"):
         var overlay: Dictionary=level.get_hub_overlay()
