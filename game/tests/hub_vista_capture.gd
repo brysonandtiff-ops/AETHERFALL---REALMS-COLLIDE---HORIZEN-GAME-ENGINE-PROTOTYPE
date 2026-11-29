@@ -26,8 +26,10 @@ func run() -> void:
         if frame==24:
             if not await shot(dir,"hub-01-overlook.png"): quit(3); return
         if frame==48:
-            level.camera.look_at(level.holographic_ui.centers[0],Vector3.UP)
-            level.pitch = level.camera.rotation.x
+            var aim: Vector3 = level.holographic_ui.centers[0] - level.camera.global_position
+            level.player.rotation.y = atan2(-aim.x,-aim.z)
+            level.pitch = atan2(aim.y,Vector2(aim.x,aim.z).length())
+            level.camera.rotation.x = level.pitch
         if frame==59:
             if not await shot(dir,"hub-02-focused-card.png"): quit(3); return
         if frame==76:
