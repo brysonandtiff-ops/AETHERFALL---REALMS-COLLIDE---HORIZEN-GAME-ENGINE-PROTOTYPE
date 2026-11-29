@@ -165,7 +165,10 @@
         "height": 1086,
         "sha256": "2745ab476e5b4add94adf87b29cc340d663c02057e2e25003bb13a0d452031cb",
         "state": "pending_binary_checkin",
-        "note": "Owner-directed no-cupcakes bone-curio/taxidermy tank revision 2026-11-29. Chat concept art not yet archived to GitHub; final sheet may contain a small stray confection in expressions which is NONCANONICAL and requires correction before art-package signoff."
+        "note": "Owner-directed no-cupcakes bone-curio/taxidermy tank revision 2026-11-29. Chat concept art not yet archived to GitHub; final sheet may contain a small stray confection in expressions which is NONCANONICAL and requires correction before art-package signoff.",
+        "bytes": 3272433,
+        "selection": "EXACT_OWNER_SELECTED_MASTER_IMAGE_2026-11-29",
+        "owner_selection": "Latest Pipspark bone-and-taxidermy tank board shown immediately before this owner lock request; exact PNG bytes and SHA256 are authoritative"
       },
       "identity": {
         "display_name": "Pipspark",
@@ -187,14 +190,17 @@
         "Signature transforming Trick Hoop becomes rib-shaped protective dome and springing bone ring; antlered bird skull, hanging curios, small preserved butterfly vial, soft taxidermy-style plush charm",
         "Dark gothic fantasy carnival with magenta/violet, frost blue, gold and bone ivory; adorable curious personality despite the spooky museum theme",
         "No cupcakes or edible confection motifs anywhere in final character, props, expressions, VFX, lore or icons; replace any incidental generated food shapes with fossil tokens, tiny skulls or preserved curios",
-        "This lock applies to this revised tank concept only; earlier support/disruptor and cupcake tank boards are superseded for Pipspark tank identity"
+        "This lock applies to this revised tank concept only; earlier support/disruptor and cupcake tank boards are superseded for Pipspark tank identity",
+        "Exact owner-selected 1448x1086 PNG is the canonical design reference in its entirety: no edits to face, eyes, ears, goggles, clothing, decorative skulls, charms, halo/hoop, visible bones, silhouette, colours, expression panels, layout or abilities without separately approved new revision.",
+        "Never silently retouch this pinned original even to address any stray image-generation artifacts; such corrections require a new proposal/version and owner signoff."
       ],
       "forbidden_drift": [
         "Do not reintroduce cupcakes or confectionery",
         "Do not turn Pipspark into a generic grim necromancer or remove cute trickster identity",
         "Do not replace signature hoop with a conventional shield, sword or gun",
         "Do not silently replace original artwork or claim Godot/Blender rig/gameplay evidence",
-        "Do not copy Vellaris bloodshield, ThornDell Root Bulwark or Dreadhull weapon"
+        "Do not copy Vellaris bloodshield, ThornDell Root Bulwark or Dreadhull weapon",
+        "Do not substitute the earlier cupcake tank or first taxidermy variant for the exact pinned master; later variants are only proposals."
       ]
     }
   },
