@@ -195,4 +195,50 @@ func build(_valley: Node3D) -> void:
             lamp.shadow_enabled = false
             gate.add_child(lamp)
             lights += 1
+    # Art-only carved fenestration and inlaid path. No StaticBody3D / collision.
+    var relief := layer("ArchitecturalRelief")
+    var glass := Color("315a79")
+    var warm := Color("b99765")
+    for tower in [-10.0,10.0]:
+        var x: float = float(tower)
+        for z in [-23.56]:
+            slab(relief,"ArchedWindowGlass",Vector3(x,4.4,z),
+                Vector3(1.36,3.25,0.09),glass,false,true)
+            slab(relief,"GildedLintel",Vector3(x,6.03,z+0.10),
+                Vector3(1.70,0.16,0.19),warm,true)
+            for side in [-1.0,1.0]:
+                slab(relief,"WindowTracery",Vector3(x+float(side)*0.68,4.42,z+0.12),
+                    Vector3(0.13,3.32,0.12),warm,true)
+            spindle(relief,"OculusCrown",Vector3(x,6.32,z+0.20),
+                0.71,0.39,CYAN,true,5)
+        if quality == "high":
+            # A second thin window frame sits behind the first in 3D.
+            slab(relief,"InnerTracery",Vector3(x,4.32,-23.32),
+                Vector3(0.11,2.9,0.10),warm,true)
+            halo(relief,"TowerOculus",Vector3(x,7.66,-23.9),0.59,PURPLE)
+    for side in [-1.0,1.0]:
+        var x: float = float(side)*3.7
+        for z in [5.8,-1.9,-9.0]:
+            slab(relief,"CarvedParapet",Vector3(x,1.18,z),
+                Vector3(0.21,0.36,1.36),STONE,true)
+            slab(relief,"EmbossedLeaf",Vector3(x,1.42,z),
+                Vector3(0.07,0.08,0.70),warm,true)
+    for z in [3.4,-7.2]:
+        var runic := TorusMesh.new()
+        runic.inner_radius = 1.36
+        runic.outer_radius = 1.40
+        runic.rings = 24
+        runic.ring_segments = 5
+        mesh(relief,"StoneCompassSeal",runic,Vector3(0,0.097,z),warm,true)
+        slab(relief,"CompassNeedle",Vector3(0,0.107,z),
+            Vector3(0.08,0.015,2.32),CYAN,false,true)
+    if quality == "high":
+        for z in [-29.0,-32.0]:
+            halo(relief,"SkyRefractor",Vector3(0,15.0,z),
+                2.5 if z < -30 else 1.6,BLUE)
+        for tower in [-10.0,10.0]:
+            var side: float = 1.0 if tower>0 else -1.0
+            slab(relief,"HangingPennant",Vector3(tower+side*1.3,7.8,-23.8),
+                Vector3(0.65,2.1,0.06),Color("744a79"))
+
     print("AF_VISUAL_PASS ",JSON.stringify(get_budget()))

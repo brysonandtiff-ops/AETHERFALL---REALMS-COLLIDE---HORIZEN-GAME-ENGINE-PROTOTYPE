@@ -7,6 +7,8 @@ const TRIM := Color("b7a491")
 const MOSS := Color("506663")
 const GOLD := Color("dba76a")
 const BLUE := Color("70dce1")
+const SurfacePaint = preload("res://scripts/levels/reach/surface_paint.gd")
+var paint: RefCounted
 var mats: Dictionary = {}
 var rng := RandomNumberGenerator.new()
 
@@ -16,6 +18,11 @@ func mat(tint: Color, glow: bool = false) -> StandardMaterial3D:
     var m := StandardMaterial3D.new()
     m.albedo_color = tint
     m.roughness = 0.86
+    if not glow and (tint == STONE or tint == PALE or tint == DARK or tint == MOSS):
+        if paint == null:
+            var preference := OS.get_environment("AF_VISUAL_QUALITY").to_lower()
+            paint = SurfacePaint.new(preference == "low" or (preference != "high" and DisplayServer.is_touchscreen_available()))
+        paint.apply(m)
     if glow:
         m.emission_enabled = true
         m.emission = tint

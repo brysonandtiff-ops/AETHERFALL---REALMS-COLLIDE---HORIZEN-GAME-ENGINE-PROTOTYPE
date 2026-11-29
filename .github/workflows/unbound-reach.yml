@@ -58,6 +58,14 @@ jobs:
           AF_VISUAL_QUALITY=high godot --headless --fixed-fps 60 --path game --script "$GITHUB_WORKSPACE/tests/range/visual_upgrade.gd" 2>&1 | tee "$RUNNER_TEMP/reach-proof/visual-high.log"
           grep -Fq 'AF_ART_RESULT PASS' "$RUNNER_TEMP/reach-proof/visual-high.log"
           ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/visual-high.log"
+      - name: Native textured material and architectural fidelity checks
+        run: |
+          set -euo pipefail
+          for quality in low high; do
+            AF_VISUAL_QUALITY="$quality" godot --headless --fixed-fps 60 --path game --script "$GITHUB_WORKSPACE/tests/range/visual_fidelity.gd" 2>&1 | tee "$RUNNER_TEMP/reach-proof/fidelity-$quality.log"
+            grep -Fq 'AF_FIDELITY_RESULT PASS' "$RUNNER_TEMP/reach-proof/fidelity-$quality.log"
+            ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/fidelity-$quality.log"
+          done
       - name: Capture real software-rendered Godot frames and interaction video
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
