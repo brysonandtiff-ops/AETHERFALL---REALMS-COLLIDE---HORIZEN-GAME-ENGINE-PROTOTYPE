@@ -22,10 +22,14 @@ def bound_station(tmp):
     sire.register_independent_review(db, commit=COMMIT, author="author",
         reviewer="reviewer", signature=sig,
         trusted_reviewer_id="reviewer",trusted_reviewer_public_key=pub)
-    return db, pub
+    return db, pub, priv
+
+def review_signature(reviewer, job_id, spec):
+    payload = sire.job_review_message(COMMIT, job_id, spec)
+    return base64.b64encode(reviewer.sign(payload)).decode()
 
 def test_enqueue_requires_source_hashes(tmp_path):
-    conn,pub = bound_station(tmp_path)
+    conn,pub,reviewer = bound_station(tmp_path)
     with pytest.raises((ValueError, PermissionError), match="spec|hash|source"):
         sire.enqueue_job(conn, "job-empty", COMMIT, {},
                          trusted_reviewer_public_key=pub,
@@ -33,12 +37,13 @@ def test_enqueue_requires_source_hashes(tmp_path):
     assert conn.execute("SELECT count(*) FROM jobs").fetchone()[0] == 0
 
 def test_worker_rejects_swapped_source_before_running(tmp_path):
-    conn,pub = bound_station(tmp_path)
+    conn,pub,reviewer = bound_station(tmp_path)
     spec={"module_sha256": sire.sha256(SOURCE.encode()),
           "test_sha256": sire.sha256(TEST.encode())}
     sire.enqueue_job(conn, "job-swapped", COMMIT, spec,
                      trusted_reviewer_public_key=pub,
-                     trusted_reviewer_id="reviewer")
+                     trusted_reviewer_id="reviewer",
+                     job_approval_signature=review_signature(reviewer, "job-swapped", spec))
     claim = sire.claim_job(conn, "worker-a",lease_seconds=60)
     assert claim is not None
     workspace = tmp_path / "work"
@@ -50,11 +55,12 @@ def test_worker_rejects_swapped_source_before_running(tmp_path):
     assert conn.execute("SELECT state FROM jobs WHERE job_id='job-swapped'").fetchone()[0] == "LEASED"
 
 def test_bound_source_runs_and_retains_binding(tmp_path):
-    conn,pub = bound_station(tmp_path)
+    conn,pub,reviewer = bound_station(tmp_path)
     spec={"module_sha256": sire.sha256(SOURCE.encode()),
           "test_sha256": sire.sha256(TEST.encode())}
     sire.enqueue_job(conn, "job-bound", COMMIT, spec,
-                     trusted_reviewer_public_key=pub,trusted_reviewer_id="reviewer")
+                     trusted_reviewer_public_key=pub,trusted_reviewer_id="reviewer",
+                     job_approval_signature=review_signature(reviewer, "job-bound", spec))
     claim = sire.claim_job(conn, "worker-b", lease_seconds=60)
     out = sire.execute_fenced_test_job(conn,claim,tmp_path / "work",secret=SECRET,
                                       module_source=SOURCE,test_source=TEST)
@@ -66,11 +72,12 @@ def test_bound_source_runs_and_retains_binding(tmp_path):
 
 def test_checkpoint_preserves_approved_spec_and_rejects_override(tmp_path):
     import json
-    conn,pub = bound_station(tmp_path)
+    conn,pub,reviewer = bound_station(tmp_path)
     spec={"module_sha256": sire.sha256(SOURCE.encode()),
           "test_sha256": sire.sha256(TEST.encode())}
     sire.enqueue_job(conn, "job-sealed", COMMIT, spec,
-                     trusted_reviewer_public_key=pub, trusted_reviewer_id="reviewer")
+                     trusted_reviewer_public_key=pub, trusted_reviewer_id="reviewer",
+                     job_approval_signature=review_signature(reviewer, "job-sealed", spec))
     claim = sire.claim_job(conn, "worker-c",lease_seconds=60)
     sire.fenced_update(conn, "job-sealed", "worker-c",claim["fencing_token"],
                        {"phase":"PATCHED"},state="PATCHED")

@@ -96,6 +96,7 @@ def create_db(path: Path) -> sqlite3.Connection:
         raise PermissionError("Refuse symlink-backed state DB")
     conn = sqlite3.connect(str(path), timeout=12, isolation_level=None)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA synchronous=FULL")
     conn.execute("PRAGMA busy_timeout=10000")
@@ -113,6 +114,14 @@ def create_db(path: Path) -> sqlite3.Connection:
         job_id TEXT PRIMARY KEY,commit_sha TEXT NOT NULL,state TEXT NOT NULL,
         fencing_token INTEGER NOT NULL DEFAULT 0,lease_owner TEXT,lease_expires INTEGER NOT NULL DEFAULT 0,
         checkpoint_json TEXT NOT NULL DEFAULT '{}',evidence_json TEXT);
+      CREATE TABLE IF NOT EXISTS job_reviews(
+        job_id TEXT PRIMARY KEY,
+        commit_sha TEXT NOT NULL,
+        reviewer_id TEXT NOT NULL,
+        reviewer_sig_b64 TEXT NOT NULL,
+        module_sha256 TEXT NOT NULL,
+        test_sha256 TEXT NOT NULL,
+        FOREIGN KEY (job_id) REFERENCES jobs(job_id));
     """)
     if os.name == "posix":
         os.chmod(path, 0o600)
@@ -247,24 +256,81 @@ def dispatch_verified_command(verified_receipt: dict[str, Any], secret: bytes,
     raise NotImplementedError("Remote transport not integrated: authenticated envelope-to-executor binding required")
 
 
+def job_review_message(commit: str, job_id: str, spec: dict[str, Any]) -> bytes:
+    """Domain-separated canonical approval of ONE job at ONE Git commit."""
+    if not SHA40.fullmatch(commit) or not IDENT.fullmatch(job_id):
+        raise ValueError("Invalid commit or job identity")
+    if not isinstance(spec, dict) or set(spec) != {"module_sha256", "test_sha256"} or any(
+        not isinstance(spec[k], str) or re.fullmatch(r"[0-9a-f]{64}", spec[k]) is None
+        for k in ("module_sha256", "test_sha256")
+    ):
+        raise ValueError("FAIL-CLOSED: job spec requires exact SHA-256 source hashes")
+    return b"SIRE_JOB_APPROVAL_V1\x00" + canonical_json(
+        {"commit_sha": commit, "job_id": job_id,
+         "source": {"module_sha256": spec["module_sha256"],
+                    "test_sha256": spec["test_sha256"]}}
+    )
+
+
+def verify_approved_job(conn: sqlite3.Connection, job_id: str) -> dict[str, Any]:
+    """Re-verify the staged reviewer and separately signed job before any execution."""
+    row = conn.execute(
+        "SELECT jobs.commit_sha, jobs.checkpoint_json, job_reviews.commit_sha AS review_commit, "
+        "job_reviews.reviewer_id, job_reviews.reviewer_sig_b64, "
+        "job_reviews.module_sha256, job_reviews.test_sha256 "
+        "FROM jobs JOIN job_reviews ON job_reviews.job_id=jobs.job_id WHERE jobs.job_id=?",
+        (job_id,),
+    ).fetchone()
+    if row is None:
+        raise PermissionError("FAIL-CLOSED: missing independent job approval")
+    staging = conn.execute(
+        "SELECT author_id, reviewer_id, pubkey_b64, sig_b64 FROM staging_reviews WHERE commit_sha=?",
+        (row["commit_sha"],),
+    ).fetchone()
+    if staging is None or staging["reviewer_id"] != row["reviewer_id"]:
+        raise PermissionError("FAIL-CLOSED: job reviewer not trusted for staged commit")
+    if staging["reviewer_id"].casefold() == staging["author_id"].casefold():
+        raise PermissionError("FAIL-CLOSED: self approval")
+    verify_ed25519(staging["pubkey_b64"], staging["sig_b64"],
+                   f"APPROVE_STAGING|{row['commit_sha']}|{staging['author_id']}|{staging['reviewer_id']}".encode())
+    if row["review_commit"] != row["commit_sha"]:
+        raise PermissionError("FAIL-CLOSED: job approval commit mismatch")
+    spec = {"module_sha256": row["module_sha256"], "test_sha256": row["test_sha256"]}
+    checkpoint = json.loads(row["checkpoint_json"])
+    if checkpoint.get("approved_source") != spec:
+        raise PermissionError("FAIL-CLOSED: independent job approval source mismatch")
+    verify_ed25519(staging["pubkey_b64"], row["reviewer_sig_b64"],
+                   job_review_message(row["commit_sha"], job_id, spec))
+    return spec
+
+
 def enqueue_job(conn: sqlite3.Connection, job_id: str, commit: str, spec: dict[str, Any], *,
-                trusted_reviewer_public_key: str, trusted_reviewer_id: str) -> None:
-    """Bind the reviewed queue entry to exact SHA-256 source bytes BEFORE leasing."""
+                trusted_reviewer_public_key: str, trusted_reviewer_id: str,
+                job_approval_signature: str = "") -> None:
+    """Require separate Ed25519 job-spec signature, in addition to staged commit review."""
     check_staging(conn, commit, trusted_reviewer_public_key=trusted_reviewer_public_key,
                   trusted_reviewer_id=trusted_reviewer_id)
-    if not IDENT.fullmatch(job_id):
-        raise ValueError("Invalid job identifier")
-    required = {"module_sha256", "test_sha256"}
-    if not isinstance(spec, dict) or set(spec) != required or any(
-        not isinstance(spec[key], str) or re.fullmatch(r"[0-9a-f]{64}", spec[key]) is None
-        for key in required
-    ):
-        raise ValueError("FAIL-CLOSED: job spec requires exact module/test SHA-256 source hashes")
-    bound = {"approved_source": {key: spec[key] for key in sorted(required)}}
-    conn.execute(
-        "INSERT INTO jobs(job_id,commit_sha,state,checkpoint_json) VALUES (?,?,'QUEUED',?)",
-        (job_id, commit, canonical_json(bound).decode("utf-8")),
-    )
+    message = job_review_message(commit, job_id, spec)
+    if not job_approval_signature:
+        raise PermissionError("FAIL-CLOSED: missing independent job approval signature")
+    verify_ed25519(trusted_reviewer_public_key, job_approval_signature, message)
+    bound = {"approved_source": {"module_sha256": spec["module_sha256"],
+                                  "test_sha256": spec["test_sha256"]}}
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        conn.execute(
+            "INSERT INTO jobs(job_id,commit_sha,state,checkpoint_json) VALUES (?,?,'QUEUED',?)",
+            (job_id, commit, canonical_json(bound).decode("utf-8")),
+        )
+        conn.execute(
+            "INSERT INTO job_reviews VALUES (?,?,?,?,?,?)",
+            (job_id, commit, trusted_reviewer_id, job_approval_signature,
+             spec["module_sha256"], spec["test_sha256"]),
+        )
+        conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction: conn.execute("ROLLBACK")
+        raise
 
 def claim_job(conn: sqlite3.Connection, worker: str, lease_seconds: int = 5,
               now: int | None = None) -> dict[str, Any] | None:
@@ -409,8 +475,11 @@ def execute_fenced_test_job(conn: sqlite3.Connection, claim: dict[str, Any], wor
         row["fencing_token"] != token or row["lease_expires"] <= int(time.time())
     ):
         raise PermissionError("FAIL-CLOSED: lease missing or stale before source validation")
+    approved_job_spec = verify_approved_job(conn, job_id)
     checkpoint_before = json.loads(row["checkpoint_json"])
     approved = checkpoint_before.get("approved_source")
+    if approved != approved_job_spec:
+        raise PermissionError("FAIL-CLOSED: approved job source drift")
     supplied = {"module_sha256": sha256(module_source.encode("utf-8")),
                 "test_sha256": sha256(test_source.encode("utf-8"))}
     if not isinstance(approved, dict) or set(approved) != set(supplied) or any(

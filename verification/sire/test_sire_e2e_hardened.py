@@ -40,11 +40,11 @@ def station(tmp_path):
                                      reviewer="external_auditor", trusted_reviewer_id="external_auditor",
                                      trusted_reviewer_public_key=pub,
                                      signature=signature(reviewer, f"APPROVE_STAGING|{COMMIT}|sire_builder|external_auditor".encode()))
-    return conn, pub
+    return conn, pub, reviewer
 
 
 def paired(station):
-    conn, pub = station
+    conn, pub, reviewer = station
     phone_key, phone_pub = keypair()
     token = sire.create_pairing_challenge(conn, "test-phone", now=1000)
     sire.pair_phone(conn, "test-phone", token, phone_pub,
@@ -71,7 +71,7 @@ def test_canonical_and_hmac_fail_closed(monkeypatch):
 
 
 def test_only_trusted_external_reviewer_can_unlock(tmp_path, station):
-    conn, pub = station
+    conn, pub, reviewer = station
     sire.check_staging(conn, COMMIT, trusted_reviewer_public_key=pub,
                        trusted_reviewer_id="external_auditor")
     fake_private, fake_pub = keypair()
@@ -126,9 +126,11 @@ def test_command_nonce_action_and_no_phantom_execution(station):
 
 
 def test_fencing_reclaims_expired_worker_and_blocks_stale(station):
-    conn, pub = station
+    conn, pub, reviewer = station
     sire.enqueue_job(conn, "job-01", COMMIT, DUMMY_SPEC, trusted_reviewer_public_key=pub,
-                     trusted_reviewer_id="external_auditor")
+                     trusted_reviewer_id="external_auditor",
+                     job_approval_signature=signature(
+                         reviewer, sire.job_review_message(COMMIT, "job-01", DUMMY_SPEC)))
     a = sire.claim_job(conn, "worker-a", lease_seconds=2, now=100)
     assert a["fencing_token"] == 1
     sire.fenced_update(conn, "job-01", "worker-a", 1, {"phase": "PATCHED"}, now=101)
@@ -152,9 +154,11 @@ def killed_worker(path, event):
 
 @pytest.mark.skipif(os.name != "posix", reason="POSIX SIGKILL proof")
 def test_real_os_process_kill_and_recovery(tmp_path, station):
-    conn, pub = station
+    conn, pub, reviewer = station
     sire.enqueue_job(conn, "job-kill", COMMIT, DUMMY_SPEC, trusted_reviewer_public_key=pub,
-                     trusted_reviewer_id="external_auditor")
+                     trusted_reviewer_id="external_auditor",
+                     job_approval_signature=signature(
+                         reviewer, sire.job_review_message(COMMIT, "job-kill", DUMMY_SPEC)))
     ctx = mp.get_context("spawn")
     event = ctx.Event()
     proc = ctx.Process(target=killed_worker, args=(str(tmp_path / "evidence.sqlite"), event))
@@ -179,13 +183,15 @@ def test_real_os_process_kill_and_recovery(tmp_path, station):
 
 
 def test_local_pytest_attestation_not_sandbox(station, tmp_path):
-    conn, pub = station
+    conn, pub, reviewer = station
     module_text = "def rebound(v):\n    return v*1.1\n"
     test_text = "from kinetic_wall_bounce import rebound\ndef test_rebound():\n    assert rebound(20)==22\n"
     spec = {"module_sha256": sire.sha256(module_text.encode()),
             "test_sha256": sire.sha256(test_text.encode())}
     sire.enqueue_job(conn, "job-test", COMMIT, spec, trusted_reviewer_public_key=pub,
-                     trusted_reviewer_id="external_auditor")
+                     trusted_reviewer_id="external_auditor",
+                     job_approval_signature=signature(
+                         reviewer, sire.job_review_message(COMMIT, "job-test", spec)))
     claim = sire.claim_job(conn, "qa-worker", lease_seconds=45)
     result = sire.execute_fenced_test_job(conn, claim, tmp_path / "workspace", secret=SECRET,
                 module_source=module_text,
