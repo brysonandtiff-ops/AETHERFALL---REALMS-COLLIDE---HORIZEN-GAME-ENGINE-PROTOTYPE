@@ -25,7 +25,7 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
-	var scene := load(str(ProjectSettings.get_setting("application/run/main_scene"))) as PackedScene
+	var scene := load("res://scenes/levels/realms/unbound_reach/unbound_reach.tscn") as PackedScene
 	var level = scene.instantiate()
 	root.add_child(level)
 	await process_frame

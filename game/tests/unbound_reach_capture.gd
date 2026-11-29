@@ -18,7 +18,7 @@ func run() -> void:
 		push_error("A real renderer and AF_CAPTURE_DIR are required")
 		quit(1)
 		return
-	var packed := load(str(ProjectSettings.get_setting("application/run/main_scene"))) as PackedScene
+	var packed := load("res://scenes/levels/realms/unbound_reach/unbound_reach.tscn") as PackedScene
 	var level = packed.instantiate()
 	root.add_child(level)
 	await process_frame
