@@ -88,10 +88,11 @@ func _rebuild_hub() -> void:
 		l.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
 		# Keep each diegetic legend within its own 2.62 m wide glass card.
 		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP"][i]
-		l.font_size = 38
+		l.font_size = 40
 		l.pixel_size = 0.010
-		l.outline_size = 5
-		l.modulate = Color("ccfaff")
+		l.outline_size = 0
+		# Dark lettering contrasts with the bright hologram in the actual runtime.
+		l.modulate = Color("163043")
 		l.position = glass.position + Vector3(0,0,0.085)
 		l.rotation_degrees.x = -11.0
 		add_child(l)
