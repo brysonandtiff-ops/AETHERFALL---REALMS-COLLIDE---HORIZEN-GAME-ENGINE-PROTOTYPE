@@ -15,6 +15,8 @@ var touch_actions: Dictionary = {}
 var shots_fired := 0
 var targets_hit := 0
 var dash_cooldown := 0.0
+var look_sensitivity := 1.0
+var invert_vertical := false
 
 var _camera: Camera3D
 var _pitch := 0.0
@@ -54,9 +56,19 @@ func set_touch_action(action: String, pressed: bool) -> void:
         touch_actions[action] = pressed
 
 
+func set_look_preferences(sensitivity: float, invert: bool) -> void:
+    look_sensitivity = clampf(sensitivity, 0.5, 2.5) if is_finite(sensitivity) else 1.0
+    invert_vertical = invert
+
+
 func apply_look(delta_pixels: Vector2) -> void:
-    rotation.y -= delta_pixels.x * 0.004
-    _pitch = clampf(_pitch - delta_pixels.y * 0.004, -1.34, 1.34)
+    # One camera control path for mouse, right stick and mobile look drag.
+    rotation.y -= delta_pixels.x * 0.004 * look_sensitivity
+    var y_direction := -1.0 if invert_vertical else 1.0
+    _pitch = clampf(
+        _pitch - delta_pixels.y * 0.004 * look_sensitivity * y_direction,
+        -1.34, 1.34
+    )
     if is_instance_valid(_camera):
         _camera.rotation.x = _pitch
 
