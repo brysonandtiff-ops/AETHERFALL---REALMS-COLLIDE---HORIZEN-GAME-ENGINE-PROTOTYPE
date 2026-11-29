@@ -117,8 +117,9 @@ jobs:
           test -x "$AAPT"
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
           grep -q "package: name='com.sire.aetherfall.unifiedeval'" "$RUNNER_TEMP/aetherfall-apk/android-package-details.txt"
-          unzip -Z1 "$APK" | grep -q '^lib/arm64-v8a/'
-          if unzip -Z1 "$APK" | grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/'; then
+          unzip -Z1 "$APK" > "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"
+          grep -q '^lib/arm64-v8a/' "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"
+          if grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/' "$RUNNER_TEMP/aetherfall-apk/apk-file-list.txt"; then
             echo "Unexpected extra CPU architecture in ARM64-only evaluation" >&2
             exit 1
           fi
