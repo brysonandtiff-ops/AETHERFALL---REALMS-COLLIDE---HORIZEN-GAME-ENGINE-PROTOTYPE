@@ -1,7 +1,7 @@
 # AETHERFALL / HORIZEN — Genuine ThornDell Original-Mesh Godot Video
 
-**Work order:** AF-THORNDELL-REAL-ENGINE-20261129  
-**Executed:** 29 November 2026, user-connected Samsung SM-F976B Android / Termux.  
+**Work order:** AF-THORNDELL-REAL-ENGINE-20261129
+**Executed:** 29 November 2026, user-connected Samsung SM-F976B Android / Termux.
 **Execution scope:** Isolated native rendering test, **not a change to the production game**, hero gameplay, art canon, or an Android APK.
 
 ## Actual source model
