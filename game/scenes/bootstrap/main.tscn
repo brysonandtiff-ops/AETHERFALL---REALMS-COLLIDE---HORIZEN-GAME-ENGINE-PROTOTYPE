@@ -1,5 +1,82 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/realms/unbound_reach/unbound_reach.tscn" id="1_range"]
+[ext_resource type="Script" path="res://scripts/core/startup_menu.gd" id="1_start"]
 
-[node name="UnboundReach" instance=ExtResource("1_range")]
+[node name="AetherfallStart" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_start")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.034, 0.024, 0.075, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.90, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "AETHERFALL"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.65, 0.91, 1)
+theme_override_font_sizes/font_size = 20
+text = "REALMS COLLIDE"
+horizontal_alignment = 1
+
+[node name="Stage" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.94, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "THE UNBOUND REACH  |  PRACTICE PLAYTEST"
+horizontal_alignment = 1
+
+[node name="EnterRange" type="Button" parent="Center/Column"]
+custom_minimum_size = Vector2(320, 66)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "ENTER HERO HUB"
+focus_mode = 2
+
+[node name="Instructions" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.81, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "MOVE  •  AIM  •  TARGET / DASH\nWARDEN ESCORT  •  PORTAL DRILLS"
+horizontal_alignment = 1
+
+[node name="Platform" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.7, 0.81, 1)
+theme_override_font_sizes/font_size = 13
+text = "KEYBOARD / MOUSE  ·  XBOX PAD  ·  TOUCH"
+horizontal_alignment = 1
+
+[node name="Disclaimer" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.63, 0.76, 1)
+theme_override_font_sizes/font_size = 12
+text = "PRE-ALPHA ENGINE PLAYTEST  •  NO FINAL HERO ART"
+horizontal_alignment = 1
