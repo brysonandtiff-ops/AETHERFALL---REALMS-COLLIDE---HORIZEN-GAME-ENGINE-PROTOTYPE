@@ -91,8 +91,8 @@ func run() -> void:
 			175: saw_settings = level.pad.menu and level.settings_panel.visible
 			187: button(level,JOY_BUTTON_B,true)
 			189: button(level,JOY_BUTTON_B,false)
+			# View changes the scene immediately; the old level must not receive a release packet.
 			207: button(level,JOY_BUTTON_BACK,true)
-			208: button(level,JOY_BUTTON_BACK,false)
 			223: returned = current_scene != null and current_scene.scene_file_path == "res://scenes/bootstrap/main.tscn"
 		await process_frame
 		await RenderingServer.frame_post_draw
