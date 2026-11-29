@@ -12,6 +12,9 @@ var dash_cooldown := 0.0
 var dash_left := 0.0
 var fire_cooldown := 0.0
 var escort_progress := 0.0
+var gate_progress := 0.0
+const GATE_HOLD_SECONDS := 1.2
+const RESCUE_GATE_POSITION := Vector3(33,7.2,0)
 var courier_hp := 100
 var blocked := 0
 var courier: Node3D
@@ -269,11 +272,12 @@ func _process(_delta: float) -> void:
 
 func _set_mode(mode: String) -> void:
 	current_drill = mode
-	courier.visible = mode == DRILL_ESCORT
+	courier.visible = mode == DRILL_ESCORT or mode == "ESCORT_COMPLETE" or mode == "ESCORT_LOST"
 	tether.visible = mode == DRILL_ESCORT
 	shield_ring.visible = false
 	if mode == DRILL_ESCORT:
 		escort_progress = 0.0
+		gate_progress = 0.0
 		courier_hp = 100
 		blocked = 0
 		attack_timers = [1.25,1.85]
@@ -405,11 +409,17 @@ func _escort_tick(dt: float) -> void:
 			if defending: blocked += 1
 			else: courier_hp = maxi(0,courier_hp-9)
 	if courier_hp <= 0:
-		message("WARDEN LOST — press K to restart from the hub.")
+		message("WARDEN LOST — return to Hub to restart.")
 		_set_mode("ESCORT_LOST")
 	elif escort_progress >= 1.0:
-		_set_mode("ESCORT_COMPLETE")
-		message("RESCUE / 01 COMPLETE  ·  K returns to Hub")
+		# Completing the route alone is not a win: stabilize the courier at the Rescue gate.
+		if player.position.distance_to(RESCUE_GATE_POSITION) < 7.0 and defending:
+			gate_progress = minf(1.0, gate_progress + dt/GATE_HOLD_SECONDS)
+		else:
+			gate_progress = 0.0
+		if gate_progress >= 1.0:
+			_set_mode("ESCORT_COMPLETE")
+			message("RESCUE / 01 COMPLETE  ·  K returns to Hub")
 
 func _physics_process(delta: float) -> void:
 	dash_cooldown = maxf(0.0,dash_cooldown-delta)
@@ -437,7 +447,7 @@ func _physics_process(delta: float) -> void:
 			super.interact()
 	else: revive_progress = 0.0
 	overlay_status.text = "%s   ·   SHOTS %d   HITS %d   DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
-	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("ALLY RECOVERY  %d%%   [ HOLD E ]" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
+	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  ROUTE %d%%  ·  GATE %d%% [HOLD E]" % [courier_hp,blocked,int(escort_progress*100),int(gate_progress*100)]) if current_drill==DRILL_ESCORT else (("ALLY RECOVERY  %d%%   [ HOLD E ]" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
 	hud.text = ("AETHERFALL" if touch_ui != null and touch_ui.visible else "AETHERFALL  //  THE UNBOUND REACH") + ("\nWASD Move · Q Dash · Click Fire · E Interact/Hold Shield · K Hub · F1 Hints" if show_hints and (touch_ui == null or not touch_ui.visible) else "")
 
 func update_hud() -> void:
