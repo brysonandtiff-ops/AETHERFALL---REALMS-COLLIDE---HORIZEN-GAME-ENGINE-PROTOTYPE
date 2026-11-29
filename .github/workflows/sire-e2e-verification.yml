@@ -30,12 +30,12 @@ jobs:
           import cryptography,pytest,PIL
           print("VERSIONS",cryptography.__version__,pytest.__version__,PIL.__version__)
           PY
-      - name: Cryptography, real SIGKILL recovery, and fencing tests
+      - name: Cryptography, real SIGKILL recovery, fencing and bound-source tests
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/sire-proof"
-          "$RUNNER_TEMP/sire-venv/bin/python" -m pytest verification/sire/test_sire_e2e_hardened.py -q -ra 2>&1 | tee "$RUNNER_TEMP/sire-proof/pytest.log"
-          grep -Eq '8 passed' "$RUNNER_TEMP/sire-proof/pytest.log"
+          "$RUNNER_TEMP/sire-venv/bin/python" -m pytest verification/sire -q -ra 2>&1 | tee "$RUNNER_TEMP/sire-proof/pytest.log"
+          grep -Eq '12 passed' "$RUNNER_TEMP/sire-proof/pytest.log"
           git rev-parse HEAD > "$RUNNER_TEMP/sire-proof/source-head.txt"
       - name: Verify actual Godot 4.7.2 GLB native geometry import
         run: |

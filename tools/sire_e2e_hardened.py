@@ -249,12 +249,22 @@ def dispatch_verified_command(verified_receipt: dict[str, Any], secret: bytes,
 
 def enqueue_job(conn: sqlite3.Connection, job_id: str, commit: str, spec: dict[str, Any], *,
                 trusted_reviewer_public_key: str, trusted_reviewer_id: str) -> None:
+    """Bind the reviewed queue entry to exact SHA-256 source bytes BEFORE leasing."""
     check_staging(conn, commit, trusted_reviewer_public_key=trusted_reviewer_public_key,
                   trusted_reviewer_id=trusted_reviewer_id)
-    if not IDENT.fullmatch(job_id) or len(canonical_json(spec)) > 32_768:
-        raise ValueError("Invalid job specification")
-    conn.execute("INSERT INTO jobs(job_id,commit_sha,state) VALUES(?,?,'QUEUED')", (job_id, commit))
-
+    if not IDENT.fullmatch(job_id):
+        raise ValueError("Invalid job identifier")
+    required = {"module_sha256", "test_sha256"}
+    if not isinstance(spec, dict) or set(spec) != required or any(
+        not isinstance(spec[key], str) or re.fullmatch(r"[0-9a-f]{64}", spec[key]) is None
+        for key in required
+    ):
+        raise ValueError("FAIL-CLOSED: job spec requires exact module/test SHA-256 source hashes")
+    bound = {"approved_source": {key: spec[key] for key in sorted(required)}}
+    conn.execute(
+        "INSERT INTO jobs(job_id,commit_sha,state,checkpoint_json) VALUES (?,?,'QUEUED',?)",
+        (job_id, commit, canonical_json(bound).decode("utf-8")),
+    )
 
 def claim_job(conn: sqlite3.Connection, worker: str, lease_seconds: int = 5,
               now: int | None = None) -> dict[str, Any] | None:
@@ -288,6 +298,15 @@ def fenced_update(conn: sqlite3.Connection, job_id: str, worker: str, token: int
     now = int(time.time()) if now is None else now
     conn.execute("BEGIN IMMEDIATE")
     try:
+        row = conn.execute("SELECT checkpoint_json FROM jobs WHERE job_id=?", (job_id,)).fetchone()
+        if not row:
+            raise PermissionError("FAIL-CLOSED: missing source job spec")
+        bound = json.loads(row["checkpoint_json"]).get("approved_source")
+        if not isinstance(bound, dict) or set(bound) != {"module_sha256", "test_sha256"}:
+            raise PermissionError("FAIL-CLOSED: missing approved source spec")
+        if "approved_source" in checkpoint and checkpoint["approved_source"] != bound:
+            raise PermissionError("FAIL-CLOSED: approved source spec cannot be replaced")
+        checkpoint = {**checkpoint, "approved_source": bound}
         result = conn.execute("UPDATE jobs SET checkpoint_json=?,state=? WHERE job_id=? "
                               "AND lease_owner=? AND fencing_token=? AND lease_expires>? AND state NOT IN ('PROVEN','QUARANTINED')",
                               (canonical_json(checkpoint).decode(), state, job_id, worker, token, now))
@@ -380,6 +399,25 @@ def execute_fenced_test_job(conn: sqlite3.Connection, claim: dict[str, Any], wor
     job_id, token, worker = claim["job_id"], claim["fencing_token"], claim["worker"]
     if not IDENT.fullmatch(job_id) or not IDENT.fullmatch(worker):
         raise ValueError("Invalid job identifiers")
+    # Fetch binding from the trusted database (never from worker-supplied arguments).
+    # Verify before writing even a single untrusted module byte to a workspace.
+    row = conn.execute(
+        "SELECT checkpoint_json,commit_sha,state,lease_owner,fencing_token,lease_expires "
+        "FROM jobs WHERE job_id=?", (job_id,)
+    ).fetchone()
+    if not row or row["state"] != "LEASED" or row["lease_owner"] != worker or (
+        row["fencing_token"] != token or row["lease_expires"] <= int(time.time())
+    ):
+        raise PermissionError("FAIL-CLOSED: lease missing or stale before source validation")
+    checkpoint_before = json.loads(row["checkpoint_json"])
+    approved = checkpoint_before.get("approved_source")
+    supplied = {"module_sha256": sha256(module_source.encode("utf-8")),
+                "test_sha256": sha256(test_source.encode("utf-8"))}
+    if not isinstance(approved, dict) or set(approved) != set(supplied) or any(
+        not isinstance(approved[key], str) or not hmac.compare_digest(approved[key], supplied[key])
+        for key in supplied
+    ):
+        raise PermissionError("FAIL-CLOSED: source spec hash mismatch; refused execution")
     scope = workspace / job_id / f"attempt_{token}"
     scope.mkdir(parents=True, exist_ok=False)
     module_file = scope / "kinetic_wall_bounce.py"
@@ -392,7 +430,8 @@ def execute_fenced_test_job(conn: sqlite3.Connection, claim: dict[str, Any], wor
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
-    checkpoint = {"module_sha256": sha256_file(module_file), "test_sha256": sha256_file(test_file),
+    checkpoint = {"approved_source": approved,
+                  "module_sha256": sha256_file(module_file), "test_sha256": sha256_file(test_file),
                   "workspace": str(scope)}
     fenced_update(conn, job_id, worker, token, checkpoint, state="PATCHED")
     local_env = {"PATH": os.environ.get("PATH", ""), "HOME": str(scope),

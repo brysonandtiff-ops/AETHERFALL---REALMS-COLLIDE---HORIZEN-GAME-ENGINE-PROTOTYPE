@@ -17,6 +17,8 @@ from tools import sire_e2e_hardened as sire
 
 COMMIT = "209a816ba1e27e9e50ec9fd6c3c9f2a905e39663"
 SECRET = bytes(range(32))
+DUMMY_SPEC = {"module_sha256": sire.sha256(b"fenced-only-module"),
+              "test_sha256": sire.sha256(b"fenced-only-test")}
 
 
 def keypair():
@@ -125,7 +127,7 @@ def test_command_nonce_action_and_no_phantom_execution(station):
 
 def test_fencing_reclaims_expired_worker_and_blocks_stale(station):
     conn, pub = station
-    sire.enqueue_job(conn, "job-01", COMMIT, {}, trusted_reviewer_public_key=pub,
+    sire.enqueue_job(conn, "job-01", COMMIT, DUMMY_SPEC, trusted_reviewer_public_key=pub,
                      trusted_reviewer_id="external_auditor")
     a = sire.claim_job(conn, "worker-a", lease_seconds=2, now=100)
     assert a["fencing_token"] == 1
@@ -151,7 +153,7 @@ def killed_worker(path, event):
 @pytest.mark.skipif(os.name != "posix", reason="POSIX SIGKILL proof")
 def test_real_os_process_kill_and_recovery(tmp_path, station):
     conn, pub = station
-    sire.enqueue_job(conn, "job-kill", COMMIT, {}, trusted_reviewer_public_key=pub,
+    sire.enqueue_job(conn, "job-kill", COMMIT, DUMMY_SPEC, trusted_reviewer_public_key=pub,
                      trusted_reviewer_id="external_auditor")
     ctx = mp.get_context("spawn")
     event = ctx.Event()
@@ -178,12 +180,16 @@ def test_real_os_process_kill_and_recovery(tmp_path, station):
 
 def test_local_pytest_attestation_not_sandbox(station, tmp_path):
     conn, pub = station
-    sire.enqueue_job(conn, "job-test", COMMIT, {}, trusted_reviewer_public_key=pub,
+    module_text = "def rebound(v):\n    return v*1.1\n"
+    test_text = "from kinetic_wall_bounce import rebound\ndef test_rebound():\n    assert rebound(20)==22\n"
+    spec = {"module_sha256": sire.sha256(module_text.encode()),
+            "test_sha256": sire.sha256(test_text.encode())}
+    sire.enqueue_job(conn, "job-test", COMMIT, spec, trusted_reviewer_public_key=pub,
                      trusted_reviewer_id="external_auditor")
     claim = sire.claim_job(conn, "qa-worker", lease_seconds=45)
     result = sire.execute_fenced_test_job(conn, claim, tmp_path / "workspace", secret=SECRET,
-                module_source="def rebound(v):\n    return v*1.1\n",
-                test_source="from kinetic_wall_bounce import rebound\ndef test_rebound():\n    assert rebound(20)==22\n")
+                module_source=module_text,
+                test_source=test_text)
     assert "1 passed" in result["test_summary"]
     assert result["status"] == "LOCAL_PYTEST_NOT_OS_SANDBOX"
     sire.verify_receipt(SECRET, result)
