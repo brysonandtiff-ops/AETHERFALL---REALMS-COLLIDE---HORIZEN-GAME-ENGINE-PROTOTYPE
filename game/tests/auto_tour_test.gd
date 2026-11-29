@@ -46,6 +46,7 @@ func run() -> void:
 		quit(1)
 		return
 	check(not level.auto_tour.running and not level.cinematic_mode,"Manual Play never autostarts")
+	check(not level.auto_status_panel.visible,"Progress backdrop hidden during normal manual play")
 	level.back_to_title()
 	await process_frame
 	await process_frame
@@ -68,6 +69,19 @@ func run() -> void:
 	check(tour.index == 0 and tour.title().contains("HERO HUB"),"First location is Hero Hub")
 	check(tour.STAGES.size() == 15, "All 15 inspection stages are present")
 	check(level.auto_toggle.visible and level.auto_toggle.text == "AUTO: ON","Visible in-game button indicates ON")
+	check(level.auto_status_panel.visible,"Inspection progress has its own contrast backdrop")
+	check(level.auto_status_panel.mouse_filter == Control.MOUSE_FILTER_IGNORE,"Inspection backdrop never steals player input")
+	var status_style := level.auto_status_panel.get_theme_stylebox("panel") as StyleBoxFlat
+	check(status_style != null and status_style.bg_color.a >= 0.8,"Inspection backdrop stays opaque enough over bright skies")
+	for view in [Vector2(844,390),Vector2(390,844),Vector2(1024,768)]:
+		level._layout_auto_ui(view)
+		var area := Rect2(level.auto_status_panel.position,level.auto_status_panel.size)
+		var action_area := Rect2(level.auto_toggle.position,level.auto_toggle.size)
+		var inside := area.position.x >= 0 and area.position.y >= 0 and area.end.x <= view.x and area.end.y <= view.y
+		check(inside and not area.intersects(action_area),"Inspection plate fits and avoids toggle at %dx%d" % [int(view.x),int(view.y)])
+		var label_area := Rect2(level.auto_status.position,level.auto_status.size)
+		check(area.encloses(label_area),"Inspection text stays inside its plate")
+	level._layout_auto_ui(root.get_visible_rect().size)
 	check(tour.remaining() >= 6 and tour.remaining() <= 7,"Tour holds each stop for readable inspection")
 	# No synthetic gamepad fire may leak into tour mode.
 	var before_shots: int = level.shots
@@ -120,6 +134,7 @@ func run() -> void:
 	check(not tour.running and not level.cinematic_mode,"AUTO OFF gives manual control back")
 	check(here.distance_to(level.player.position)<0.5,"AUTO OFF leaves player where inspection stopped")
 	check(level.auto_toggle.text == "AUTO: OFF" and not level.auto_status.visible,"OFF button and status update correctly")
+	check(not level.auto_status_panel.visible,"OFF hides progress backdrop completely")
 	check(not level.holding_use and level.touch_actions.is_empty() and not level.pad.menu,"No held inputs or modal menu leak after OFF")
 	for button in level.touch_buttons.values():
 		check((button as Button).mouse_filter == Control.MOUSE_FILTER_STOP,"Touch buttons reenable when tour stops")
