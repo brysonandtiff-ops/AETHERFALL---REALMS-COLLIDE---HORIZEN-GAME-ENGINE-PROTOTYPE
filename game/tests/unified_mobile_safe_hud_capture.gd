@@ -18,6 +18,9 @@ func run() -> void:
         fail("Expected landscape or portrait capture view")
         return
     root.size = Vector2i(844,390) if label == "landscape" else Vector2i(390,844)
+    if root.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
+        fail("Viewport stretch aspect is not EXPAND; phone letterboxing remains")
+        return
     var packed := load("res://scenes/levels/realms/unbound_reach/unbound_reach.tscn") as PackedScene
     if packed == null:
         fail("Actual Hub scene could not be loaded")
@@ -39,6 +42,9 @@ func run() -> void:
     var frame = root.get_texture().get_image()
     if frame == null or frame.is_empty():
         fail("RenderingServer returned no pixels")
+        return
+    if frame.get_width() != root.size.x or frame.get_height() != root.size.y:
+        fail("Actual viewport %dx%d did not fill requested %dx%d mobile screen" % [frame.get_width(),frame.get_height(),root.size.x,root.size.y])
         return
     var output := directory.path_join("safe-touch-"+label+".png")
     if frame.save_png(output) != OK:
