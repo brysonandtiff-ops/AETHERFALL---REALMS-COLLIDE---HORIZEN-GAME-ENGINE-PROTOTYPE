@@ -1,12 +1,12 @@
 # AETHERFALL / UNBOUND REACH — Real Android hardware test receipt
 
-**Work order:** AF-RANGE-002-PHONE-20261129  
-**Project:** AETHERFALL: REALMS COLLIDE  
-**Executor:** Authorised Remote Desktop Commander on the user's paired Android device, existing `godot` binary in Termux.  
-**Source under test:** `2ab68a8e7ebfd5663fa51e96d38fe5a30d309f5b`, existing draft PR #34 (`build/unbound-reach-bridge-drill-v1`).  
-**Date:** 2026-11-29, Australia/Perth.  
-**Device platform:** Android 17, SM-F976B, ARM64 (actual phone; not a cloud emulator).  
-**Runtime binary:** `Godot Engine v4.7.stable.termux`, **not** the separate pinned 4.7.2 Linux CI binary.  
+**Work order:** AF-RANGE-002-PHONE-20261129
+**Project:** AETHERFALL: REALMS COLLIDE
+**Executor:** Authorised Remote Desktop Commander on the user's paired Android device, existing `godot` binary in Termux.
+**Source under test:** `2ab68a8e7ebfd5663fa51e96d38fe5a30d309f5b`, existing draft PR #34 (`build/unbound-reach-bridge-drill-v1`).
+**Date:** 2026-11-29, Australia/Perth.
+**Device platform:** Android 17, SM-F976B, ARM64 (actual phone; not a cloud emulator).
+**Runtime binary:** `Godot Engine v4.7.stable.termux`, **not** the separate pinned 4.7.2 Linux CI binary.
 **Scope:** Actual Android hardware CPU / Termux native headless gameplay test and local HTTP serving; **not** a graphical Android app or genuine finger input acceptance.
 
 ## FIND / PLAN / BUILD
