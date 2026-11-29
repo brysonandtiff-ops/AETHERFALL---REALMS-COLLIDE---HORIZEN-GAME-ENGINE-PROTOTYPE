@@ -625,7 +625,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			elif e.position.x >= view.x*0.44 and look_finger < 0:
 				look_finger = e.index
 		else:
-			var short_tap := e.index == hub_tap_finger and not hub_tap_cancelled and e.position.distance_to(hub_tap_start) <= HUB_TAP_SLOP
+			var short_tap: bool = e.index == hub_tap_finger and not hub_tap_cancelled and e.position.distance_to(hub_tap_start) <= HUB_TAP_SLOP
 			if e.index == hub_tap_finger:
 				hub_tap_finger = -1
 				hub_tap_cancelled = false
