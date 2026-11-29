@@ -57,7 +57,7 @@ func run() -> void:
 	level.activate_pedestal(1)
 	check(level.current_drill=="ESCORT" and level.courier.visible and level.courier_hp==100,"Custom drills start Warden escort")
 	level.holding_use = true
-	level.player.position=level.courier.position+Vector3(0,-3.2,1.0)
+	level.player.position=level.courier.position+Vector3(0,-1.2,1.0)
 	await ticks(120)
 	check(level.blocked>0 and level.courier_hp==100,"Warden proximity and shield block damage")
 	level.holding_use = false
