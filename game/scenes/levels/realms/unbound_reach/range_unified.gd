@@ -316,10 +316,15 @@ func interact() -> void:
 	if index >= 0:
 		activate_pedestal(index)
 		return
-	if current_drill==DRILL_PORTAL and player.position.distance_to(stops.get("Arena",Vector3.ZERO)) < 6.0:
-		portal_index = (portal_index+1)%portal_nodes.size()
-		warp(portal_nodes[portal_index])
-		return
+	# Each active portal destination must be a real usable node, not just Arena.
+	if current_drill == DRILL_PORTAL:
+		for node_name in portal_nodes:
+			if player.position.distance_to(stops[node_name]) < 6.0:
+				var next_name: String = portal_nodes[portal_index]
+				portal_index = (portal_index+1)%portal_nodes.size()
+				warp(next_name)
+				message("PORTAL HOP  /  " + next_name)
+				return
 	super.interact()
 
 func _click_pedestal(screen_pos: Vector2) -> bool:
