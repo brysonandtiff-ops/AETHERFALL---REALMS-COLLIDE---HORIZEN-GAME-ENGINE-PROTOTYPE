@@ -150,8 +150,11 @@ def read_manifest(blob: bytes) -> tuple[Element, dict[str, object]]:
                 root = node
             stack.append(node)
         elif kind == END_TAG:
-            if not stack:
+            if header_len != 16 or chunk_len < 24 or not stack:
                 raise ManifestError("Unexpected closing XML tag")
+            ending = string(u32(blob, pos + 20))
+            if stack[-1].name != ending:
+                raise ManifestError("Mismatched binary XML closing tag")
             stack.pop()
         pos += chunk_len
     if root is None or stack or root.name != "manifest":
@@ -190,6 +193,8 @@ def read_manifest(blob: bytes) -> tuple[Element, dict[str, object]]:
         "permissions": [
             e.attrs.get("name") for e in root.children if e.name.startswith("uses-permission")
         ],
+        "debuggable": app.attrs.get("debuggable") == "true",
+        "allow_backup": app.attrs.get("allowBackup") != "false",
     }
     return root, details
 
@@ -237,6 +242,10 @@ def repair_and_verify(blob: bytes, expected_package: str) -> tuple[bytes, dict[s
         raise ManifestError("Missing Android SDK compatibility metadata")
     if before["permissions"]:
         raise ManifestError("Unexpected Android permissions in evaluation app")
+    if not before["debuggable"] or before["allow_backup"]:
+        raise ManifestError("Unsafe debug-build flags or application backups enabled")
+    if before["min_sdk"] < 24 or before["target_sdk"] < 35:
+        raise ManifestError("Unsupported or outdated Android SDK policy")
     app = next(e for e in root.children if e.name == "application")
     providers = {e.attrs.get("name"): e for e in app.children if e.name == "provider"}
     file_provider = providers.get("androidx.core.content.FileProvider")
@@ -275,6 +284,7 @@ def repair_and_verify(blob: bytes, expected_package: str) -> tuple[bytes, dict[s
                       "package": expected_package, "launcher_aliases": after["launchers"],
                       "min_sdk": after["min_sdk"], "target_sdk": after["target_sdk"],
                       "requested_permissions": after["permissions"],
+                      "debuggable": after["debuggable"], "allow_backup": after["allow_backup"],
                       "providers_before": before["providers"], "providers_after": after["providers"]}
 
 
