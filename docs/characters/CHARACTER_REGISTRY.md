@@ -11,3 +11,10 @@ The ten character concepts reflect older owner roster selections, but the seven 
 ## New required per-character contract
 
 For every registered character, review `docs/characters/plans/<ID>.json` and `CHARACTER_WORKFLOW.md` before concept, Blender or gameplay work. The Vellaris, ThornDell and Dreadhull master references are supplied in conversation but not committed; all source/model/engine/gameplay gates remain pending. Additional proposed heroes go through `CHARACTER_INTAKE.md` and an explicit unique ID approval first.
+
+## 2026-11-29 — newly owner-selected model appearances (review branch)
+
+- `CHR_Cupcake`: owner-approved **visual design** from actual Meshy screenshot; model source and runtime remain unavailable.
+- `CHR_BonewheelRider`: owner-approved **visual design**, name still provisional; not automatically the same as PipSpark or Maximus.
+
+See `OWNER_VISUAL_LOCK_2026-11-29_CUPCAKE_BONEWHEEL.md` and screenshot SHA-256 register. Both remain `reserved_no_source` until real binaries are committed and verified.

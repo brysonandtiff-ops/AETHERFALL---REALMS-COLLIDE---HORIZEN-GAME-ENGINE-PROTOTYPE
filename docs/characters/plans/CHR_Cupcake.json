@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Cupcake",
+  "display_name": "Cupcake",
+  "epithet": "The Heartbrew Confectioner",
+  "registry_role": "support_alchemy_healing",
+  "registry_concept_status": "aetherfall_approved",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "support",
+    "archetype": "Heartbrew support alchemist",
+    "one_of_one_hook": "Tall pink twin-volume ponytail, extravagant tiered heart-trim confectioner dress and potion-flask spell focus",
+    "silhouette_read": "Tall pink twin-volume ponytail, extravagant tiered heart-trim confectioner dress and potion-flask spell focus",
+    "gameplay_promise": "Owner-selected healer appearance; detailed skill kit not yet approved",
+    "counterplay": "Healing/utility timings, ranges and interrupts must be designed and tested"
+  },
+  "design": {
+    "owner_status": "approved_concept_only",
+    "visual_identity": "Preserve this exact owner-selected pink-haired confectioner model appearance; do not replace with a literal cupcake creature",
+    "signature_prop": "Pink glowing heart-shaped magical potion flask",
+    "palette": [
+      "hot pink",
+      "rose",
+      "white",
+      "black",
+      "antique gold"
+    ],
+    "materials": [
+      "ruffled white lace",
+      "pink satin fabric",
+      "black corset fabric",
+      "gold metallic trim",
+      "glass flask"
+    ],
+    "accessibility_notes": "Check contrast, gameplay-distance silhouette, VFX obstruction, color-blind readability, sound alternatives and safe flashes in real tests.",
+    "kit_status": "pending",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Cupcake/CHR_Cupcake_OWNER_SELECTED_20261129.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": "8d9a46e46456d9f3f0a83c4290be5264665e2f59d1a29d73e5fd863395ba018c",
+    "origin_note": "Owner explicitly locked the appearance from uploaded Meshy screenshot 45188.jpg on 2026-11-29; source screenshot binary is not yet committed and original 3D mesh export not supplied."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": true,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Archive the exact unmodified owner-selected screenshot WebP and verify its SHA-256 in Git (do not treat image filename extension as MIME).",
+    "Obtain real Meshy GLB/FBX or OBJ with textures; screenshot-only UI topology numbers are not file verification.",
+    "Make full AETHERFALL 4:3 concept sheet, consistent four-view turnarounds, unique kit and owner-reviewed model comparison.",
+    "Retopology, rig, animation, native Blender, Godot and real device/gameplay evidence all pending."
+  ],
+  "provenance_note": "OWNER SELECTED VISUAL IDENTITY ONLY. No GLB, topology, retopo, rig, animation, engine screenshot or gameplay independently verified."
+}

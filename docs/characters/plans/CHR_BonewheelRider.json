@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_BonewheelRider",
+  "display_name": "Bonewheel Rider",
+  "epithet": "The Grinning Bonewheel Rider",
+  "registry_role": "damage_mobility_disruptor",
+  "registry_concept_status": "aetherfall_approved",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "damage",
+    "archetype": "Rolling momentum disruptor",
+    "one_of_one_hook": "Small fuzzy white/lavender oversized-eared grinning rider visibly perched ABOVE a massive bone-and-gold rolling mechanism, with specimen lanterns and crimson scarf",
+    "silhouette_read": "Small fuzzy white/lavender oversized-eared grinning rider visibly perched ABOVE a massive bone-and-gold rolling mechanism, with specimen lanterns and crimson scarf",
+    "gameplay_promise": "Owner-selected rolling disruptor appearance; exact mechanics not yet approved",
+    "counterplay": "Movement trajectory, collision hitbox, stopping windows and displacement counters require real prototype tests"
+  },
+  "design": {
+    "owner_status": "approved_concept_only",
+    "visual_identity": "Owner-selected design is wheel-rider creature, not hamster inside spherical mech; do not substitute previous PipSpark or Maximus concepts without explicit identity decision",
+    "signature_prop": "Large ornate bone-rimmed rolling wheel with glass specimen vials and purple energy core",
+    "palette": [
+      "violet",
+      "lavender-white",
+      "crimson",
+      "antique gold",
+      "ivory"
+    ],
+    "materials": [
+      "soft two-tone fur",
+      "aged brass",
+      "bone/rib mechanisms",
+      "torn crimson cloth",
+      "purple emissive glass"
+    ],
+    "accessibility_notes": "Check contrast, gameplay-distance silhouette, VFX obstruction, color-blind readability, sound alternatives and safe flashes in real tests.",
+    "kit_status": "pending",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_BonewheelRider/CHR_BonewheelRider_OWNER_SELECTED_20261129.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": "be71047ab9ec88f8e5f4bd78dead1ecdfed646affaf8f599c3d4de6a7ee05b8d",
+    "origin_note": "Owner explicitly locked the appearance from uploaded Meshy screenshot 45192.jpg on 2026-11-29; source screenshot binary is not yet committed and original 3D mesh export not supplied."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": true,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Archive the exact unmodified owner-selected screenshot WebP and verify its SHA-256 in Git (do not treat image filename extension as MIME).",
+    "Obtain real Meshy GLB/FBX or OBJ with textures; screenshot-only UI topology numbers are not file verification.",
+    "Make full AETHERFALL 4:3 concept sheet, consistent four-view turnarounds, unique kit and owner-reviewed model comparison.",
+    "Retopology, rig, animation, native Blender, Godot and real device/gameplay evidence all pending."
+  ],
+  "provenance_note": "OWNER SELECTED VISUAL IDENTITY ONLY. No GLB, topology, retopo, rig, animation, engine screenshot or gameplay independently verified."
+}
