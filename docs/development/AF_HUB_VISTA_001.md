@@ -26,3 +26,7 @@ Pinned Godot 4.7.2 Linux CI provides independent native checks, real graphical v
 ## Hard stop / limits
 
 No main-branch merge, release, real on-device GPU/FPS proof, gamepad hardware signoff, final world art approval or finished hero meshes. Preserve exact Vellaris, ThornDell, Dreadhull and MIDNIGHT canonical artwork.
+
+## Raised Hub overlook — repair after real rendered screenshot
+
+The initial Godot 1280×720 screenshot proved the deck obstructed the island vista despite passing static card checks. The second test-first iteration adds a **real walkable overlook**: upper terrace at approximately Y=35, access ramp from the original Y=28 Hub island, supporting architecture for the hologram stations, and a corrected spawn at (0,35.1,62). The lower Hub remains at its original elevation and its terrain geometry is not deleted; the gameplay warp destination now refers to the actual upper viewing platform. The existing physics floor-height tests were updated to assert the new explicit Hub height. The two previous test-driven visual/layout and full Xbox/range/startup/Auto Tour suites passed on real Android ARM64 CPU with native Godot Termux. Exact-source graphical comparison is independently required before final acceptance; no actual physical-phone FPS claim.

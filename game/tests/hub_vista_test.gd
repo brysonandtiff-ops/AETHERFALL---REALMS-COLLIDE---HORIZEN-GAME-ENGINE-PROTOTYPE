@@ -30,7 +30,16 @@ func test() -> void:
                 check(layout[i]["width"]<=2.18,"holographic panel width no overlap "+str(i))
                 check(layout[i]["alpha"]>=0.70 and layout[i]["alpha"]<=0.86,"dark readable hologram opacity "+str(i))
                 check(layout[i]["angled"] == (i!=1),"side pedestals angled only")
-    check(level.player.position.y >= 28.0 and level.pitch <= -0.28,"raised Hub view pitches down to islands")
+    check(level.player.position.y >= 34.9 and level.pitch <= -0.28,"raised Hub observation platform")
+    check(level.player.position.z < 63.0,"Hub spawn near forward overlook edge")
+    await tick(30)
+    check(level.player.is_on_floor(),"elevated Hub platform has real walkable collision")
+    var origin: Vector3 = level.camera.global_position
+    var ray := PhysicsRayQueryParameters3D.create(origin,Vector3(0,0,0))
+    ray.exclude = [level.player.get_rid()]
+    var hit: Dictionary = level.get_world_3d().direct_space_state.intersect_ray(ray)
+    check(hit.is_empty() or not str(hit.get("collider",level)).contains("ObservationSill"),"central arena sightline avoids Hub wall")
+
     check(level.has_method("get_hub_focus"),"look-at selection method exists")
     check(level.hub_cards.size()==3,"original three console interactions retained")
     for i in range(3):

@@ -59,7 +59,7 @@ func run() -> void:
 			for row in rows:
 				if row.length() > 10: fits = false
 		check(fits,"Hub legend exists and uses short readable lines: "+title)
-	check(absf(level.player.position.y - 28.0) < 0.2, "Hub floor elevation")
+	check(absf(level.player.position.y - 35.0) < 0.2, "Hub floor elevation")
 	check(level.drones.size() == 12, "Two groups of six drones")
 	check(level.pods.size() == 4, "Four rescue pods")
 	check(level.brawlers.size() == 4, "Four arena drills")
@@ -76,7 +76,7 @@ func run() -> void:
 	level._request_dash()
 	check(level.dash_cooldown>0.0 and level.dash_left>0.0,"Dash starts cooldown")
 	level.return_to_hub()
-	check(level.current_drill=="HUB" and level.player.position.distance_to(Vector3(0,28.1,68))<1.0,"K style return restores hub")
+	check(level.current_drill=="HUB" and level.player.position.distance_to(Vector3(0,35.1,62))<1.0,"K style return restores hub")
 	level.activate_pedestal(1)
 	check(level.current_drill=="ESCORT" and level.courier.visible and level.courier_hp==100,"Custom drills start Warden escort")
 	level.holding_use = true

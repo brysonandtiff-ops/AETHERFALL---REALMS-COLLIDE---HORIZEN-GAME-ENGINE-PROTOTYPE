@@ -206,10 +206,21 @@ func _rebuild_hub() -> void:
 	for i in range(3):
 		var x: float = float(i-1)*2.4
 		var z := 55.0
-		terminals[i].position = Vector3(x,28.66,z)
-		box("InlaidTerminal",Vector3(x,29.12,z),Vector3(1.55,0.12,0.86),steel,false)
+		terminals[i].position = Vector3(x,34.66,z)
+		box("InlaidTerminal",Vector3(x,35.12,z),Vector3(1.55,0.12,0.86),steel,false)
+		box("OverlookPedestalColumn",Vector3(x,31.5,z),Vector3(0.46,6.8,0.54),steel,false)
 		for side in [-1.0,1.0]:
-			box("PedestalCheek",Vector3(x+side*0.73,29.16,z),Vector3(0.10,0.46,0.83),edge,false)
+			box("PedestalCheek",Vector3(x+side*0.73,35.16,z),Vector3(0.10,0.46,0.83),edge,false)
+	# Raised but compact real observation terrace. The lower Hub island remains
+	# below it: from the new eye height the sightline clears the old rim.
+	box("HeroObservationDeck",Vector3(0,34.49,62),Vector3(13.3,1.02,5.45),steel,true)
+	var access := box("ObservationRamp",Vector3(0,31.5,69.0),Vector3(5.0,0.46,10.6),steel,true)
+	access.rotation.x = 0.72
+	for side in [-1.0,1.0]:
+		for z in [60.4,64.3]:
+			box("ObservationStrut",Vector3(side*6.2,31.5,z),Vector3(0.52,6.2,0.52),steel,false)
+	for i in range(3):
+		ring(Vector3(0,35.04,62),1.7+i*1.6,0.035,Color("3aa6d1"))
 	for i in range(5):
 		ring(Vector3(0,28.032,62),2.0+i*1.65,0.026,Color("3aa6d1"))
 	for i in range(12):
@@ -509,7 +520,7 @@ func warp(zone: String) -> void:
 	super.warp(zone)
 	# Re-centre the player on the back of the deck to see all cards and the valley.
 	if zone == "Hub":
-		player.position = Vector3(0,28.1,68)
+		player.position = Vector3(0,35.1,62)
 		player.rotation.y = 0.0
 		pitch = -0.35
 		camera.rotation.x = pitch
