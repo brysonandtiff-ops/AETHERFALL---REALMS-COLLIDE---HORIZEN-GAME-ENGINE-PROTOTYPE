@@ -1,4 +1,5 @@
 extends Node3D
+const TerrainDepth = preload("res://scripts/levels/reach/terrain_depth.gd")
 # AF-RANGE-VIS-003 — provisional environment dressing, not approved canonical map art.
 # Deliberately visual-only. The original valley owns every gameplay collision.
 const GILT := Color("ad936b")
@@ -241,4 +242,11 @@ func build(_valley: Node3D) -> void:
             slab(relief,"HangingPennant",Vector3(tower+side*1.3,7.8,-23.8),
                 Vector3(0.65,2.1,0.06),Color("744a79"))
 
+    var terrain := TerrainDepth.new()
+    terrain.name = "TerrainDepth"
+    add_child(terrain)
+    terrain.build(quality)
+    var stats: Dictionary = terrain.get_stats()
+    details += stats.get("instances",0)
+    draw_nodes += stats.get("draw_nodes",0)
     print("AF_VISUAL_PASS ",JSON.stringify(get_budget()))

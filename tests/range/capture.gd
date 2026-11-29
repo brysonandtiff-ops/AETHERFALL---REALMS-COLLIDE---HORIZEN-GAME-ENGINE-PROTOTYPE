@@ -39,6 +39,18 @@ func record() -> void:
                 return
             key(KEY_R,true)
         if i == 401: key(KEY_R,false)
+        if i == 412:
+            # Authentic 1P viewport: turn toward the west cliff after the replay resets.
+            level.pilot.position = Vector3(0.0,0.10,-2.0)
+            level.pilot.rotation.y = PI/2
+            level.pilot.camera.rotation.x = -0.26
+        if i == 422:
+            await RenderingServer.frame_post_draw
+            var terrain_image := root.get_texture().get_image()
+            if terrain_image == null or terrain_image.is_empty() or terrain_image.save_png(dest.path_join("terrain-west.png")) != OK:
+                push_error("Real terrain viewport readback failed")
+                quit(6)
+                return
     if level.phase != "READY":
         quit(4)
         return

@@ -17,13 +17,13 @@ func finish_lighting() -> void:
     var env: Environment = s.get_world_3d().environment
     if env != null:
         env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-        env.tonemap_exposure = 0.90
-        env.ambient_light_energy = 0.50
-        env.fog_density = 0.004
-        env.fog_light_color = Color("827b91")
+        env.tonemap_exposure = 1.025
+        env.ambient_light_energy = 0.58
+        env.fog_density = 0.005
+        env.fog_light_color = Color("96899e")
         var sky_mat: ProceduralSkyMaterial = env.sky.sky_material
-        sky_mat.sky_horizon_color = Color("9b8589")
-        sky_mat.sky_top_color = Color("263655")
+        sky_mat.sky_horizon_color = Color("bca0a0")
+        sky_mat.sky_top_color = Color("28375d")
     for child in s.get_children():
         if child is DirectionalLight3D:
             child.light_energy = 0.95

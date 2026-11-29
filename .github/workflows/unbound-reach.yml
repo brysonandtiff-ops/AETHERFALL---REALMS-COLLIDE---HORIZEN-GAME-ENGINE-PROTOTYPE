@@ -66,6 +66,14 @@ jobs:
             grep -Fq 'AF_FIDELITY_RESULT PASS' "$RUNNER_TEMP/reach-proof/fidelity-$quality.log"
             ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/fidelity-$quality.log"
           done
+      - name: Rift sculpt low/high geometry, gameplay collision and lighting tests
+        run: |
+          set -euo pipefail
+          for mode in low high; do
+            AF_VISUAL_QUALITY="$mode" godot --headless --fixed-fps 60 --path game --script "$GITHUB_WORKSPACE/tests/range/terrain_depth.gd" 2>&1 | tee "$RUNNER_TEMP/reach-proof/terrain-$mode.log"
+            grep -Fq 'AF_TERRAIN_RESULT PASS' "$RUNNER_TEMP/reach-proof/terrain-$mode.log"
+            ! grep -Ei 'SCRIPT ERROR|^ERROR:' "$RUNNER_TEMP/reach-proof/terrain-$mode.log"
+          done
       - name: Capture real software-rendered Godot frames and interaction video
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -77,6 +85,7 @@ jobs:
           xvfb-run -a -s '-screen 0 1280x720x24' godot --path game --rendering-method gl_compatibility --audio-driver Dummy --resolution 960x540 --write-movie "$AF_CAPTURE_DIR/session.avi" --fixed-fps 30 --script "$GITHUB_WORKSPACE/tests/range/capture.gd" 2>&1 | tee "$AF_CAPTURE_DIR/capture.log"
           grep -Fq 'AF_CAPTURE_PASS' "$AF_CAPTURE_DIR/capture.log"
           test -s "$AF_CAPTURE_DIR/bridge.png"
+          test -s "$AF_CAPTURE_DIR/terrain-west.png"
           ffmpeg -v error -i "$AF_CAPTURE_DIR/session.avi" -c:v libx264 -crf 23 -pix_fmt yuv420p -an -movflags +faststart "$AF_CAPTURE_DIR/bridge.mp4"
           ffprobe -v error -show_entries stream=codec_name,width,height,duration -of json "$AF_CAPTURE_DIR/bridge.mp4" > "$AF_CAPTURE_DIR/video.json"
           rm "$AF_CAPTURE_DIR/session.avi"
