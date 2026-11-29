@@ -1,8 +1,8 @@
 # AETHERFALL — Android installation package hardening
 
-**Work order:** AF-ANDROID-INSTALL-001.  
-**Project:** AETHERFALL: REALMS COLLIDE.  
-**Executor:** Existing GitHub/Godot 4.7.2 CI and the connected authorized Android test environment.  
+**Work order:** AF-ANDROID-INSTALL-001.
+**Project:** AETHERFALL: REALMS COLLIDE.
+**Executor:** Existing GitHub/Godot 4.7.2 CI and the connected authorized Android test environment.
 **Status:** Debug package security and installability under verification; real Android GUI and real-finger/gamepad acceptance remains separate.
 
 ## What the prior APK audit actually found
