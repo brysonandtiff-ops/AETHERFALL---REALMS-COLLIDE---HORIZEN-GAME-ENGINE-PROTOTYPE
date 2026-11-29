@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = (
     "README.md", "AGENTS.md", ".gitignore", ".gitattributes",
     "game/project.godot", "game/scenes/bootstrap/main.tscn", "game/scripts/core/startup_menu.gd",
+    "game/scenes/levels/realms/unbound_reach/unbound_reach.tscn",
     "art/asset_registry.json", "docs/architecture/REPO_LAYOUT.md",
     "docs/art/ASSET_PIPELINE.md",
     "docs/art/UNIVERSAL_INFOGRAPHIC_STANDARD.md",
