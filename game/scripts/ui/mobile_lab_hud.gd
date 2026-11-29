@@ -10,7 +10,7 @@ var _move_origin := Vector2.ZERO
 var _buttons: Array[Button] = []
 var _stats: Label
 var _auto_button: Button
-var _auto_runner: Node
+var _auto_runner = null
 
 
 func _ready() -> void:
