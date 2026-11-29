@@ -74,7 +74,7 @@ func text_label(parent: Node3D,name: String,text: String,position: Vector3,
 func create_cards() -> void:
     for i in range(3):
         var x: float = float(i-1)*2.4
-        var y := 30.05
+        var y := 36.05
         var z := 54.65
         var yaw := 13.5 if i==0 else (-13.5 if i==2 else 0.0)
         var root := Node3D.new()
