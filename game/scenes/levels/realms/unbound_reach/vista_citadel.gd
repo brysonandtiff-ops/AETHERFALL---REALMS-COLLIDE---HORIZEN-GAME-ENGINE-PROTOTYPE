@@ -5,6 +5,8 @@ const CENTER := Vector3(0.0, 1.0, -105.0)
 var part_count := 0
 var replaced_cones := 0
 var palette := {}
+var batches := {}
+var batch_count := 0
 
 func _ready() -> void:
 	call_deferred("build")
@@ -24,16 +26,32 @@ func _mat(color: Color, luminous: bool = false) -> StandardMaterial3D:
 	palette[key] = mat
 	return mat
 
-func _add(label: String, shape: Mesh, location: Vector3, tint: Color, luminous: bool = false) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	node.name = label
-	node.mesh = shape
-	node.material_override = _mat(tint, luminous)
-	node.position = location
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(node, true)
+func _add(label: String, shape: Mesh, location: Vector3, tint: Color, luminous: bool = false) -> void:
+	# One source mesh is still authored for each distinct tower component,
+	# but meshes sharing a material are joined into a single GPU draw surface.
+	# Location remains exact; only the presentation node count changes.
+	var key := tint.to_html() + str(luminous)
+	if not batches.has(key):
+		batches[key] = {"material": _mat(tint,luminous), "parts": []}
+	batches[key]["parts"].append({"mesh":shape,"position":location})
 	part_count += 1
-	return node
+
+func _emit_batches() -> void:
+	for key in batches.keys():
+		var group: Dictionary = batches[key]
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool.set_material(group["material"])
+		for part in group["parts"]:
+			var source: Mesh = part["mesh"]
+			var location: Vector3 = part["position"]
+			tool.append_from(source,0,Transform3D(Basis.IDENTITY,location))
+		var node := MeshInstance3D.new()
+		node.name = "CitadelBatch_" + str(batch_count)
+		node.mesh = tool.commit()
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+		batch_count += 1
 
 func _column(label: String, p: Vector3, radius: float, height: float, tint: Color, sides: int = 10) -> void:
 	var cylinder := CylinderMesh.new()
@@ -96,3 +114,4 @@ func build() -> void:
 		var mesh := BoxMesh.new()
 		mesh.size = Vector3(0.36,20.0,0.50)
 		_add("CitadelButtress",mesh,CENTER + Vector3(side*5.2,12.0,0),Color("b9aa88"))
+	_emit_batches()
