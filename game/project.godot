@@ -5,6 +5,8 @@ config_version=5
 [application]
 
 config/name="AETHERFALL: REALMS COLLIDE"
+; Temporary CI/evaluation icon. NOT the approved AETHERFALL logo.
+config/icon="res://assets/dev_launcher_icon.svg"
 run/main_scene="res://scenes/bootstrap/main.tscn"
 config/features=PackedStringArray("4.0", "GL Compatibility")
 
