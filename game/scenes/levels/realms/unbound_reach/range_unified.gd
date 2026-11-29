@@ -63,7 +63,7 @@ func _rebuild_hub() -> void:
 		var x := (i-1)*3.45
 		c.position = Vector3(x,28.66,z)
 		var plate := box("InlaidTerminal",Vector3(x,29.38,z-0.18),Vector3(1.7,0.13,0.95),steel,false)
-		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),CYAN,false,true)
+		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),CYAN,true,true)
 		glass.rotation_degrees.x = -11.0
 		hub_cards.append(glass)
 		var l := Label3D.new()
@@ -236,6 +236,7 @@ func _click_pedestal(screen_pos: Vector2) -> bool:
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
 	if hit.is_empty(): return false
 	var index := terminals.find(hit["collider"])
+	if index < 0: index = hub_cards.find(hit["collider"])
 	if index < 0: return false
 	activate_pedestal(index)
 	return true
@@ -303,8 +304,7 @@ func _physics_process(delta: float) -> void:
 		dash_left = maxf(0.0,dash_left-delta)
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
 		if movement.length_squared()<0.25: movement = -player.global_basis.z
-		player.velocity.x = movement.normalized().x*17.0
-		player.velocity.z = movement.normalized().z*17.0
+		player.move_and_collide(movement.normalized()*17.0*delta)
 	if current_drill == DRILL_ESCORT: _escort_tick(delta)
 	overlay_status.text = "%s   ·   SHOTS %d   HITS %d   DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
 	overlay_context.text = ("WARDEN HP %d  ·  BLOCKED %d  ·  RESCUE / 01  %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else notice
