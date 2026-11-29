@@ -152,6 +152,50 @@
         "Do not replace the six named kit abilities/passive or change tank role; the earlier Kraken ideas are not part of this approved source.",
         "Never present concept art as a verified 3D model, animation, gameplay or engine render."
       ]
+    },
+    "CHR_Pipspark": {
+      "approval": "owner_approved_aetherfall_concept",
+      "evidence_class": "CONCEPT_ONLY",
+      "source": {
+        "path": "art/concepts/characters/CHR_Pipspark/Pipspark_Tank_Bone_Curios_v1.png",
+        "uploaded_filename": "a_highly_detailed_neon_lit_gothic_fantasy_sci_fi.png",
+        "format": "PNG",
+        "media_type": "image/png",
+        "width": 1448,
+        "height": 1086,
+        "sha256": "2745ab476e5b4add94adf87b29cc340d663c02057e2e25003bb13a0d452031cb",
+        "state": "pending_binary_checkin",
+        "note": "Owner-directed no-cupcakes bone-curio/taxidermy tank revision 2026-11-29. Chat concept art not yet archived to GitHub; final sheet may contain a small stray confection in expressions which is NONCANONICAL and requires correction before art-package signoff."
+      },
+      "identity": {
+        "display_name": "Pipspark",
+        "epithet": "The Laughing Comet",
+        "role_class": "tank",
+        "signature_focus": "ornate transforming bone-and-gold Trick Hoop, ribbed carnival ward and preserved relics",
+        "active_ability_names": [
+          "Bone Hoop",
+          "Taxidermy Dome",
+          "Snare Trap",
+          "Giggle Pulse",
+          "Carnival Reliquary"
+        ],
+        "passive_ability_name": "Relic Armour"
+      },
+      "visual_lock": [
+        "Cute tiny plushlike lavender-white trickster with oversized upward orange-pink wing ears, big amber eyes and pink paw pads; keep recognisable front, side and rear silhouette",
+        "Blue-violet aviator goggles, deep magenta scarf, gold fittings, glowing violet crystalline accents and ornate hoop",
+        "Signature transforming Trick Hoop becomes rib-shaped protective dome and springing bone ring; antlered bird skull, hanging curios, small preserved butterfly vial, soft taxidermy-style plush charm",
+        "Dark gothic fantasy carnival with magenta/violet, frost blue, gold and bone ivory; adorable curious personality despite the spooky museum theme",
+        "No cupcakes or edible confection motifs anywhere in final character, props, expressions, VFX, lore or icons; replace any incidental generated food shapes with fossil tokens, tiny skulls or preserved curios",
+        "This lock applies to this revised tank concept only; earlier support/disruptor and cupcake tank boards are superseded for Pipspark tank identity"
+      ],
+      "forbidden_drift": [
+        "Do not reintroduce cupcakes or confectionery",
+        "Do not turn Pipspark into a generic grim necromancer or remove cute trickster identity",
+        "Do not replace signature hoop with a conventional shield, sword or gun",
+        "Do not silently replace original artwork or claim Godot/Blender rig/gameplay evidence",
+        "Do not copy Vellaris bloodshield, ThornDell Root Bulwark or Dreadhull weapon"
+      ]
     }
   },
   "alternate_references": {
