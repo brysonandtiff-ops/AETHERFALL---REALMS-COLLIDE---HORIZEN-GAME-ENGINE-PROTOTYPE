@@ -17,7 +17,7 @@
   },
   "design": {
     "owner_status": "owner_approved_concept_identity",
-    "visual_identity": "Owner-selected Pipspark tank bone/taxidermy revision, cute lavender fur, warm ears, gold hoop, bone relics, spooky carnival; absolutely no cupcakes",
+    "visual_identity": "Owner-selected Pipspark tank bone/taxidermy revision, cute lavender fur, warm ears, gold hoop, bone relics, spooky carnival; absolutely no cupcakes Exact latest image approved as source master; no edits or substitutions.",
     "signature_prop": "Transforming bone-and-crystal Trick Hoop, preserved butterfly/relic vials and antlered-skull curio",
     "palette": [
       "lavender fur",
@@ -79,7 +79,9 @@
     "repo_path": "art/concepts/characters/CHR_Pipspark/Pipspark_Tank_Bone_Curios_v1.png",
     "archive_status": "visible_in_unarchived_reference",
     "sha256": "2745ab476e5b4add94adf87b29cc340d663c02057e2e25003bb13a0d452031cb",
-    "origin_note": "Owner requested conversion to tank, then removal of cupcakes in favour of taxidermy/bones on 2026-11-29. Exact candidate chat PNG fingerprint pinned; image bytes not committed. One small confection-looking expression detail in generated board remains a correction gate and is not approved as character identity."
+    "origin_note": "Exact owner-selected latest 1448x1086 PNG locked 2026-11-29, SHA-256 2745ab476e5b4add94adf87b29cc340d663c02057e2e25003bb13a0d452031cb, 3272433 bytes. Original remains available in conversation; no binary check-in has occurred. Any adjustment must be new proposal, never edit original.",
+    "bytes": 3272433,
+    "source_revision": "PINNED_EXACT_OWNER_MASTER_2026-11-29"
   },
   "sheet_sections": {
     "hero_portrait": "visible_in_unarchived_reference",
@@ -114,7 +116,7 @@
   "stage_evidence": {},
   "blockers": [
     "Commit byte-identical original PNG and verify pinned SHA-256",
-    "Remove all stray generated cupcake/food-looking expression details before complete visual package signoff",
+    "Inspect incidental generated expression details against the owner's no-cupcakes rule without modifying this exact master; any corrections must be separately owner-approved new image version.",
     "Complete original-versus-candidate human art comparison and source/archive gates",
     "Native Blender/Godot/gameplay/mobile proof and balance tests are not present"
   ],
