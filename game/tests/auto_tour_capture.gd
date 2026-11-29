@@ -60,12 +60,12 @@ func run() -> void:
 			return
 		match frame:
 			10: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-01-title-off.png"))
-			42: img.save_png(output.get_base_dir().path_join("auto-02-hub-on.png"))
-			57: img.save_png(output.get_base_dir().path_join("auto-03-target.png"))
-			87: img.save_png(output.get_base_dir().path_join("auto-04-warden.png"))
-			147: img.save_png(output.get_base_dir().path_join("auto-05-touch-preview.png"))
-			239: img.save_png(output.get_base_dir().path_join("auto-06-controller-menu.png"))
-			288: img.save_png(output.get_base_dir().path_join("auto-07-off-manual.png"))
+			42: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-02-hub-on.png"))
+			57: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-03-target.png"))
+			87: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-04-warden.png"))
+			147: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-05-touch-preview.png"))
+			239: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-06-controller-menu.png"))
+			288: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-07-off-manual.png"))
 	if stages.size()!=16 or not stopped or not controller_menu_seen or not touch_preview_seen:
 		fail("Stages=%s, stop=%s, menu=%s, touch=%s" % [stages,stopped,controller_menu_seen,touch_preview_seen])
 		return
