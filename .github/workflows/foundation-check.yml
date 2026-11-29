@@ -80,6 +80,18 @@ jobs:
             exit 1
           fi
 
+      - name: Native Android-style focus and touch-cancellation regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path game --script res://tests/mobile_focus_recovery_smoke.gd 2>&1 | tee /tmp/aetherfall-mobile-focus.log
+          grep -q 'PASS: Godot two-finger focus out, cancel, pause' /tmp/aetherfall-mobile-focus.log
+          if grep -Eiq '(^|[[:space:]])(ERROR|FATAL|FAIL):' /tmp/aetherfall-mobile-focus.log; then
+            echo 'Mobile focus recovery native test logged an error' >&2
+            exit 1
+          fi
+
       - name: Attempt real Godot viewport capture in virtual display
         id: visual_capture
         continue-on-error: true
