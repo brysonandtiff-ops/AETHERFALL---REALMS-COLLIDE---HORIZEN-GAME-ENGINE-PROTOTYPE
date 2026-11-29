@@ -13,7 +13,11 @@ func _fail(message: String) -> void:
 func _dispatch_touch(finger: int, point: Vector2, pressed: bool) -> void:
     var event := InputEventScreenTouch.new()
     event.index = finger
-    event.position = point
+    # Input.parse_input_event takes screen-space coordinates, while our
+    # assertions use the logical Control canvas after viewport stretching.
+    # Godot's headless visible_rect remains the project design resolution.
+    var ratio := Vector2(root.size) / root.get_visible_rect().size
+    event.position = point * ratio
     event.pressed = pressed
     Input.parse_input_event(event)
 
@@ -21,8 +25,9 @@ func _dispatch_touch(finger: int, point: Vector2, pressed: bool) -> void:
 func _dispatch_drag(finger: int, point: Vector2, relative: Vector2) -> void:
     var event := InputEventScreenDrag.new()
     event.index = finger
-    event.position = point
-    event.relative = relative
+    var ratio := Vector2(root.size) / root.get_visible_rect().size
+    event.position = point * ratio
+    event.relative = relative * ratio
     Input.parse_input_event(event)
 
 
