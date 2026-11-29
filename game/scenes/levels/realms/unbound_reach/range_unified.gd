@@ -46,6 +46,7 @@ var touch_use_was_down := false
 var auto_tour
 var auto_root: Control
 var auto_toggle: Button
+var auto_status_panel: Panel
 var auto_status: Label
 var auto_last_size := Vector2.ZERO
 
@@ -92,6 +93,18 @@ func _build_auto_tour_ui() -> void:
 	auto_toggle.add_theme_stylebox_override("normal",button_style)
 	auto_root.add_child(auto_toggle)
 	auto_toggle.pressed.connect(_toggle_auto_tour)
+	# Dark noninteractive plate: tour text must remain legible over bright sky.
+	auto_status_panel = Panel.new()
+	auto_status_panel.name = "AutoTourProgressPlate"
+	auto_status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var progress_style := StyleBoxFlat.new()
+	progress_style.bg_color = Color(0.07,0.10,0.17,0.88)
+	progress_style.border_color = Color(0.65,0.45,0.82,0.85)
+	progress_style.set_border_width_all(2)
+	progress_style.set_corner_radius_all(8)
+	auto_status_panel.add_theme_stylebox_override("panel", progress_style)
+	auto_root.add_child(auto_status_panel)
+	auto_status_panel.hide()
 	auto_status = Label.new()
 	auto_status.name = "AutoTourProgress"
 	auto_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -109,8 +122,15 @@ func _layout_auto_ui(view: Vector2) -> void:
 	# Keep the switch away from the phone's three upper-right menu buttons.
 	auto_toggle.position = Vector2(maxf(12.0,view.x-396.0),14) if view.x >= 700 else Vector2(12,14)
 	auto_toggle.size = Vector2(108,49)
-	auto_status.position = Vector2(16,127)
-	auto_status.size = Vector2(minf(490,view.x-32),54)
+	# The stats plate ends near y=75, so the tour panel starts beneath it.
+	# Use a taller progress plate in portrait to avoid text spilling out.
+	var narrow := view.x < 500.0
+	auto_status_panel.position = Vector2(12,92)
+	auto_status_panel.size = Vector2(minf(470.0,view.x-24.0),98.0 if narrow else 68.0)
+	auto_status.position = auto_status_panel.position + Vector2(12,9)
+	auto_status.size = auto_status_panel.size - Vector2(24,14)
+	auto_status.add_theme_font_size_override("font_size",14 if narrow else 17)
+	auto_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _toggle_auto_tour() -> void:
 	if auto_tour == null: return
@@ -119,6 +139,7 @@ func _toggle_auto_tour() -> void:
 
 func _auto_tour_changed(active: bool) -> void:
 	if auto_toggle != null: auto_toggle.text = "AUTO: ON" if active else "AUTO: OFF"
+	if auto_status_panel != null: auto_status_panel.visible = active
 	if not active and auto_status != null: auto_status.hide()
 	# Touch buttons shown during the preview are noninteractive without greying.
 	for button in touch_buttons.values():
