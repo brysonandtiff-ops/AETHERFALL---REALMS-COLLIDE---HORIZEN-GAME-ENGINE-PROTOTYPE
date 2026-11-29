@@ -113,6 +113,26 @@
       "concept_dir": "art/concepts/characters/CHR_Symbion",
       "source_dir": "art/blender/characters/CHR_Symbion",
       "runtime_dir": "game/assets/characters/heroes/CHR_Symbion"
+    },
+    {
+      "id": "CHR_Cupcake",
+      "type": "character",
+      "role": "support_alchemy_healing",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_approved",
+      "concept_dir": "art/concepts/characters/CHR_Cupcake",
+      "source_dir": "art/blender/characters/CHR_Cupcake",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Cupcake"
+    },
+    {
+      "id": "CHR_BonewheelRider",
+      "type": "character",
+      "role": "damage_mobility_disruptor",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_approved",
+      "concept_dir": "art/concepts/characters/CHR_BonewheelRider",
+      "source_dir": "art/blender/characters/CHR_BonewheelRider",
+      "runtime_dir": "game/assets/characters/heroes/CHR_BonewheelRider"
     }
   ]
 }
