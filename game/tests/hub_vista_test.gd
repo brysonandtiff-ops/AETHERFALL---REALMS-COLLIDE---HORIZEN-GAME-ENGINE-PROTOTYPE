@@ -44,6 +44,7 @@ func test() -> void:
     check(level.hub_cards.size()==3,"original three console interactions retained")
     for i in range(3):
         level.camera.look_at(level.holographic_ui.centers[i],Vector3.UP)
+        level.pitch = level.camera.rotation.x
         await tick(3)
         var ray_start: Vector3 = level.camera.global_position
         var ray_end: Vector3 = ray_start-level.camera.global_transform.basis.z*35.0
