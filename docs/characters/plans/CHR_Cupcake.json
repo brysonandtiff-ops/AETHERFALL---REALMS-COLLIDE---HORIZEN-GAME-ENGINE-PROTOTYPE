@@ -10,10 +10,10 @@
   "identity": {
     "role_class": "support",
     "archetype": "mobile healer, shielder and team buffer",
-    "one_of_one_hook": "Pastry-engineer support using cupcake drones, heart shields and a healing party dome",
+    "one_of_one_hook": "The Living Recipe: teammates' actions complete Cupcake's visible two-ingredient recipes; cute dessert-tech constructs create deliberate, nonrandom battlefield interactions.",
     "silhouette_read": "Pink twin-bun/tousled hair, cupcake headpiece, candy-pink layered dress, translucent pink wings, airborne companion drone",
-    "gameplay_promise": "Heal and protect teammates while enabling coordinated pushes",
-    "counterplay": "Drone can be destroyed; healing has range, line-of-sight and resource constraints to tune in actual gameplay"
+    "gameplay_promise": "An expressive tactical support whose allies co-create bounce, rescue and burst effects through action-triggered recipes; healing remains dependable without minigame input.",
+    "counterplay": "Opponent can destroy the Cupcake Oven drone, deny frosting routes, break marshmallow protection with focused fire, and disengage the clearly telegraphed ultimate; recipe results are deterministic and capped."
   },
   "design": {
     "owner_status": "owner_selected_reference_identity; model_and_concept_package_unverified",
@@ -32,33 +32,38 @@
       "frosted confection accents",
       "translucent luminous wings"
     ],
-    "accessibility_notes": "Separate ally heals from enemy damage by shape and sound as well as colour; cap intense flashes and large dome obstruction.",
-    "kit_status": "reference_kit_owner_selected_not_runtime_implemented",
+    "accessibility_notes": "Recipes must use shape + symbol + tone as well as hue: POP=spring spiral, SPARK=star, MALLOW=pillow shield. Reduced-motion dessert VFX, capped screen coverage, teammate opt-in momentum launch and deterministic gameplay. Validate controller and mobile touch.",
+    "kit_status": "owner_requested_kit_redesign_proposal_pending_balance_and_native_tests",
     "active_abilities": [
       {
-        "name": "Sugar Shot",
-        "summary": "Projectile heals teammates and provides a temporary buff."
+        "name": "Sugar Shot — Sprinkle Stitch",
+        "summary": "Primary fire heals on hit and attaches a visible Sprinkle to an ally (max 2). The ally's next action determines its flavour: mobility → POP (spring), dealing damage → SPARK (attack assist), or protecting/receiving damage → MALLOW (guard). Aimed alternate fire damages enemies modestly; no random results.",
+        "counterplay": "Requires line of sight and hits; temporary toppings expire; opponent can pressure the target."
       },
       {
-        "name": "Cupcake Drone",
-        "summary": "Deploys cupcake robot that heals and applies light protection."
+        "name": "Cupcake Drone — Pocket Oven",
+        "summary": "Deploy a cheerful destructible flying oven. It gathers two different nearby ally-made Sprinkle flavours and bakes one deterministic Recipe Treat. Pop+Mallow = Rescue Puff (bounce ally and soften landing); Pop+Spark = Pinball Tart (ally dash rebound); Spark+Mallow = Brave Biscuit (small barrier followed by brief empowered counter-shot). Allies tap/pick up, not another complex menu.",
+        "counterplay": "One oven active; audible bake cue, visible recipe preview, destructible and can be zoned out."
       },
       {
-        "name": "Sweet Shield",
-        "summary": "Heart-themed absorb shield."
+        "name": "Sweet Shield — Marshmallow Rebound",
+        "summary": "Aim a soft inflatable heart-shaped shield at one teammate. It absorbs a bounded amount of damage, then its remaining energy creates a directional bouncing cushion; skilled teammates can trigger the bounce deliberately to escape or reposition. Cannot knock enemies through walls.",
+        "counterplay": "Focus-fire breaks it early and reduces its bounce; prominent wind-up and cooldown."
       },
       {
-        "name": "Sugar Rush",
-        "summary": "Short team movement/attack-speed boost."
+        "name": "Sugar Rush — Frosting Runway",
+        "summary": "Paint a short curved frosting track onto traversable ground. Allies who step on it can choose to slide or jump with controllable momentum; opponents crossing it are lightly slowed (not rooted). Treats from Pocket Oven can be launched along the rail for clutch delivery.",
+        "counterplay": "Track is visible, short lived, bounded in length; can be avoided; no placement through walls or spawn barriers."
       },
       {
-        "name": "Party Time!",
-        "summary": "Ultimate: dessert healing dome with cleansing and team protection."
+        "name": "ULT — Party Time! The Living Cake",
+        "summary": "Raise a giant translucent three-tier cake stage with three visible recipe stations. Teammates earn recipe flavours by moving, dealing damage or defending while inside; each completed pair creates a temporary team-benefit dessert (rescue bounce, counterattack biscuit or mobile healing cloud). Cupcake provides steady moderate healing in the area regardless of recipes. Players choose their actions; no random buffs, invulnerability or endless stacking.",
+        "counterplay": "Large wind-up and clear border; opponents can leave, contest space, eliminate Cupcake, and interrupt ingredient generation; the cake is timed and its benefits are capped."
       }
     ],
     "passive": {
-      "name": "Sweet Momentum",
-      "summary": "PROPOSED, not depicted in reference: successful team healing builds a limited sugar-energy charge."
+      "name": "The Living Recipe",
+      "summary": "Actions by Cupcake-healed allies fill two shared ingredient slots (POP, SPARK, MALLOW). Two different flavours bake a predictable treat at Pocket Oven; icons, audio and accessible non-colour patterns show the combination. Maximum two carried ingredients; unused ingredients expire."
     }
   },
   "concept_reference": {
@@ -101,7 +106,8 @@
   "blockers": [
     "Exact original screenshot master must be archived with matching SHA-256; current GitHub path is not yet populated.",
     "Complete character-specific 4:3 Vellaris-format board, side-by-side review and production panel checks; generated draft had unsupported game-ready claims.",
-    "No Blender model, rig, Godot scene, gameplay, controller or device proof exists."
+    "No Blender model, rig, Godot scene, gameplay, controller or device proof exists.",
+    "Redesigned Living Recipe kit is a proposal: prototype action-triggered recipes and assess readability, cooldowns, enemy counterplay, mobile input and hero originality before locking the gameplay kit."
   ],
   "provenance_note": "Owner directly requested Cupcake support roster addition and visual lock on 2026-11-29. This is a registration/canon-intake candidate only; no source art or model archived in repository."
 }
