@@ -1,10 +1,10 @@
 # AF-MOBILE-APK-001 — Android smartphone/tablet evaluation package
 
-**Project:** AETHERFALL: REALMS COLLIDE  
-**Goal:** Export a genuine installable Android test package from the Godot 4.7.2 practice-range gameplay branch, then require real phone/tablet acceptance.  
-**Authorised executor:** GitHub-connected ChatGPT using existing repository CI; no new S.I.R.E. agent, store submission or release authorised.  
-**Parent work:** draft PR #36 (mechanics range) at `8b091bfabf70fd94a26e3f4257c2f9479d80ff0a`; requirements draft PR #35 remains under review.  
-**Current status (before workflows are inspected):** ANDROID_EXPORT_PROPOSED / NOT_DEVICE_TESTED.  
+**Project:** AETHERFALL: REALMS COLLIDE
+**Goal:** Export a genuine installable Android test package from the Godot 4.7.2 practice-range gameplay branch, then require real phone/tablet acceptance.
+**Authorised executor:** GitHub-connected ChatGPT using existing repository CI; no new S.I.R.E. agent, store submission or release authorised.
+**Parent work:** draft PR #36 (mechanics range) at `8b091bfabf70fd94a26e3f4257c2f9479d80ff0a`; requirements draft PR #35 remains under review.
+**Current status (before workflows are inspected):** ANDROID_EXPORT_PROPOSED / NOT_DEVICE_TESTED.
 **Scope:** debug-only ARM64 APK, not a finished game or public store package. Existing locked art, models and exact SHA records are untouched.
 
 ## Build contract
