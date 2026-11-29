@@ -103,7 +103,7 @@ func create_cards() -> void:
         for row in range(6):
             box(root,"HologramScanline",Vector3(0,-0.49+float(row)*0.17,0.038),Vector3(1.95,0.007,0.005),Color("45a4c9"),0.25)
         icon(root,i)
-        text_label(root,"Title",TITLES[i],Vector3(0,-0.07,0.074),56,0.0052,Color("ecfcff"))
+        text_label(root,"Title",TITLES[i],Vector3(0,-0.19,0.074),50,0.0048,Color("ecfcff"))
         text_label(root,"Subtitle",SUBTITLES[i],Vector3(0,-0.56,0.075),43,0.0026,Color("7fe1ee"))
     print("AF_HUB_CARDS_READY ",colliders.size())
 
