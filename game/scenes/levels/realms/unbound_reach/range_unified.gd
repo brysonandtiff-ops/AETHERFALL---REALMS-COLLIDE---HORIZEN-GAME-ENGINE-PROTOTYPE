@@ -83,6 +83,16 @@ func _rebuild_hub() -> void:
 		var plate := box("InlaidTerminal",Vector3(x,29.38,z-0.18),Vector3(1.7,0.13,0.95),steel,false)
 		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),CYAN,true,true)
 		glass.rotation_degrees.x = -11.0
+		# A physical collider is retained for mouse raycasting, but the card itself
+		# must be translucent so the central arena stays visible through it.
+		var holo_mat := StandardMaterial3D.new()
+		holo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		holo_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		holo_mat.albedo_color = Color(0.10,0.60,0.90,0.27)
+		holo_mat.emission_enabled = true
+		holo_mat.emission = Color(0.12,0.72,1.0)
+		holo_mat.emission_energy_multiplier = 0.95
+		(glass.get_child(1) as MeshInstance3D).material_override = holo_mat
 		hub_cards.append(glass)
 		var l := Label3D.new()
 		l.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
@@ -109,6 +119,22 @@ func _rebuild_hub() -> void:
 		var length := a.distance_to(b)
 		var metal := box("FloorSeam",(a+b)/2,Vector3(0.05,0.04,length),edge,false)
 		metal.look_at(b)
+	# Shallow dark-metal deck panelling around the central inlaid rings:
+	# all pieces are cosmetic and sit above the existing walkable deck.
+	var alloy := StandardMaterial3D.new()
+	alloy.albedo_color = Color("172a37")
+	alloy.metallic = 0.74
+	alloy.roughness = 0.29
+	for side in [-1.0,1.0]:
+		for z in [58.2,62.4,66.6]:
+			var plate_mesh := BoxMesh.new()
+			plate_mesh.size = Vector3(1.85,0.032,3.65)
+			var plate := MeshInstance3D.new()
+			plate.name = "DeckAlloyPanel"
+			plate.mesh = plate_mesh
+			plate.material_override = alloy
+			plate.position = Vector3(side*9.45,28.038,z)
+			add_child(plate)
 	# Framed canopy and side ribs are freestanding, not a wall across the vista.
 	for side in [-1.0,1.0]:
 		for z in [55.0,64.0,69.0]:
