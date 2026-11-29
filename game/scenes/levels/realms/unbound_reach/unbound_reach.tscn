@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/range.gd" id="1_range"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/range_unified.gd" id="1_range"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/arrival_marker.gd" id="2_marker"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/dressing.gd" id="3_dress"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/reach_landscape.gd" id="4_horizon"]
