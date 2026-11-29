@@ -16,6 +16,7 @@ var _status_hint: Label
 var _move_hint: Label
 var _reticle: Label
 var _safe_ui_rect := Rect2()
+var _layout_ready := false
 var _auto_button: Button
 var _auto_runner = null
 
@@ -28,6 +29,7 @@ func _ready() -> void:
     _auto_runner.name = "AutoPracticeTour"
     _auto_runner.bind_player(player)
     add_child(_auto_runner)
+    _layout_ready = true
     get_viewport().size_changed.connect(_refresh_layout)
     _refresh_layout()
 
@@ -118,6 +120,9 @@ func _build_interface() -> void:
 
 
 func _refresh_layout() -> void:
+    # Godot may dispatch RESIZED during _ready before all children exist.
+    if not _layout_ready or _buttons.size() < 6:
+        return
     var canvas := get_viewport_rect().size
     _safe_ui_rect = SAFE_LAYOUT.arrange(self, canvas, SAFE_LAYOUT.device_safe_rect(canvas))
 
@@ -234,7 +239,7 @@ func _notification(what: int) -> void:
         NOTIFICATION_WM_WINDOW_FOCUS_IN,
         NOTIFICATION_RESIZED
     ]:
-        if is_node_ready():
+        if _layout_ready:
             _refresh_layout()
 
 
