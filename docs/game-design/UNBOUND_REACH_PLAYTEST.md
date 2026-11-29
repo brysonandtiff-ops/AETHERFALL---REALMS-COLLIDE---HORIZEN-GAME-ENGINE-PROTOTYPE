@@ -2,8 +2,17 @@
 
 Project: AETHERFALL: REALMS COLLIDE. Goal: test the game in the owner's practice range before building any competitive map. Work is under the existing HORIZON/Godot repository and its checks; no external agent or hero asset is asserted. Status: first training blockout, not final environment art. Owner's design source: the conversation's dark technical plate titled THE UNBOUND REACH / PRACTICE RANGE. Original file SHA-256: `a4d29cb7d569a93604127257cef3b3d1dc98f02d9c3e9518b95818d7b8a50109`. The Split Gate board is not a second level in this work order.
 
-## Try it
-Open `game/project.godot` in the project's Godot 4.7.2 stable editor and press F6 on the range scene or F5 to test the complete entry point. At the observation glass you face the valley. Click to capture the mouse, move the mouse to turn around to the three terminals. WASD moves, Shift runs, Space jumps, Escape releases the mouse. E near Practice Mode cycles the portal destination; E at Custom Drills changes drone respawn time; E at Quick Portals enters the selected zone. Click again to fire a test ray. In Rescue, use E once to revive a pod and again to heal it. T resets counters and targets. R returns to the Hub. No gamepad, touchscreen, networking, audio or hero loadouts certified.
+## Unified Playtest — launch and use
+
+Open `game/project.godot` with native Godot 4.7.2 and run F5. The standalone pre-alpha title screen offers **ENTER HERO HUB**, which opens **The Unbound Reach**, one continuous range with three foreground stations (target-and-dash, Warden escort, portal hops). `F6` on `game/scenes/levels/realms/unbound_reach/unbound_reach.tscn` loads the level directly.
+
+Keyboard: WASD move, mouse look, click to fire, Shift run, Space jump, Q dash, E interact or hold to shield/revive, K hub, T reset drill, F1 hints, F10 returns to title, Escape releases the mouse. Xbox-style logical pad: LS move, RS look, LT precision aim, RT fire, A jump, B dash, X interact/hold, Y hub, View returns to title, Menu opens remappable controls; Save and Cancel use A/Menu and B. Default button actions, thresholds, deadzones, sensitivity and persistable layouts live in `range_pad.gd`. Actual USB/Bluetooth Xbox hardware and Xbox console publishing remain **NOT VERIFIED**.
+
+Phone/tablet: left-side virtual stick or left finger controls movement; a separate right finger controls look; FIRE, AIM, JUMP, DASH and USE are touch buttons. RETURN goes to the hub and TITLE goes to the startup screen. Layouts are exercised at 844×390, 390×844 and 1024×768 with scripted screen events, not a complete physical-device visual or multitouch certification. Gameplay, support and movement use the same physics scene for keyboard, logical gamepad and touch. This is a playable **blockout**, not a finished competitive map, hero model or approved final HUD.
+
+## Evidence and acceptance
+
+`GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/unique-folder` runs structure-adjacent native gamepad, startup/scene-route and original range tests; then uses a real GL Compatibility viewport to film the range and title → hub → target → escort → portal → settings → title sequence. Each artifact records the source commit and video metadata; injected controller/touch actions are synthetic and do **not** prove human hardware input. Run physical Android multitouch and USB/Bluetooth controller sessions, battery/FPS, accessibility and source-to-approved-art comparison separately. Keep integration draft until reviewed and approved.
 
 ## Blockout contract
 | Zone | Board dimensions | What must read in play |

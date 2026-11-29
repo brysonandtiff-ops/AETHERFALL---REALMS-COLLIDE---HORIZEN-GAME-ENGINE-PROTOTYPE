@@ -22,6 +22,11 @@ git rev-parse HEAD > "$OUT/tested-commit.txt"
 printf '%s\n' "${PR_HEAD_SHA:-$(git rev-parse HEAD)}" > "$OUT/source-head.txt"
 printf '%s\n' 'Graphical Linux native software-rendered scripted test; NOT Android, human input or production FPS.' > "$OUT/scope.txt"
 "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee "$OUT/import.log"
+timeout 75 "$GODOT" --headless --path game --script res://tests/xbox_range_test.gd 2>&1 | tee "$OUT/xbox.log"
+grep -q '^XBOX_RANGE_NATIVE_PASS:' "$OUT/xbox.log"
+timeout 75 "$GODOT" --headless --path game --script res://tests/unified_startup_test.gd 2>&1 | tee "$OUT/startup.log"
+grep -q '^AETHERFALL_UNIFIED_STARTUP_PASS:' "$OUT/startup.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/xbox.log" "$OUT/startup.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path game --script res://tests/unbound_reach_test.gd 2>&1 | tee "$OUT/native.log"
 grep -q '^UNBOUND_REACH_NATIVE_PASS:' "$OUT/native.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/import.log" "$OUT/native.log"; then exit 1; fi
@@ -39,5 +44,19 @@ with open(sys.argv[1], encoding='utf-8') as f:
 if int(stream['nb_frames']) != 180 or abs(float(stream['duration']) - 7.5) > 0.05:
     raise SystemExit('Unexpected recording length')
 PY
-git archive --format=zip --output="$OUT/Unbound-Reach-Godot-Project.zip" HEAD game/project.godot game/scenes/bootstrap/main.tscn game/scenes/levels/realms/unbound_reach game/tests/unbound_reach_test.gd game/tests/unbound_reach_capture.gd docs/game-design/UNBOUND_REACH_PLAYTEST.md
+# Genuine single-take title -> hub -> drills -> title demonstration from the same checkout.
+mkdir -p "$OUT/frames/unified"
+export AF_UNIFIED_CAPTURE_DIR="$OUT/frames/unified" AF_FORCE_TOUCH_UI=1
+xvfb-run -a timeout 280 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path game --script res://tests/unified_playtest_capture.gd 2>&1 | tee "$OUT/unified-graphics.log"
+grep -q '^AETHERFALL_UNIFIED_VISUAL_PASS:' "$OUT/unified-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/unified-graphics.log"; then exit 1; fi
+ffmpeg -v error -framerate 24 -start_number 0 -i "$OUT/frames/unified/frame-%03d.png" -frames:v 240 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/unified-startup-drills.mp4"
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,duration -of json "$OUT/unified-startup-drills.mp4" > "$OUT/unified-startup-metadata.json"
+python3 - "$OUT/unified-startup-metadata.json" <<'PY'
+import json,sys
+stream=json.load(open(sys.argv[1],encoding="utf-8"))["streams"][0]
+assert int(stream["nb_frames"])==240 and int(stream["width"])==960 and int(stream["height"])==540
+assert abs(float(stream["duration"])-10.0)<0.05
+PY
+git archive --format=zip --output="$OUT/Unbound-Reach-Godot-Project.zip" HEAD game/project.godot game/scenes/bootstrap/main.tscn game/scripts/core/startup_menu.gd game/scenes/levels/realms/unbound_reach game/tests/unbound_reach_test.gd game/tests/unbound_reach_capture.gd game/tests/xbox_range_test.gd game/tests/unified_startup_test.gd game/tests/unified_playtest_capture.gd docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)

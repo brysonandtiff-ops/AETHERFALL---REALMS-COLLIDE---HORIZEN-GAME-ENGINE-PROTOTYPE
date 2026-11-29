@@ -61,7 +61,7 @@ class HardenedStructureTests(unittest.TestCase):
 
     def test_missing_first_level_fails(self):
         (self.root / "game/scenes/levels/realms/unbound_reach/unbound_reach.tscn").unlink()
-        self.assert_rejected("Missing/unsafe Godot ext_resource")
+        self.assert_rejected("Missing/unsafe file: game/scenes/levels/realms/unbound_reach/unbound_reach.tscn")
 
     def test_escape_main_scene_fails(self):
         path = self.root / "game/project.godot"

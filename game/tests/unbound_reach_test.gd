@@ -37,7 +37,7 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://scenes/levels/realms/unbound_reach/unbound_reach.tscn") as PackedScene
 	if scene == null:
 		quit(1)
 		return
