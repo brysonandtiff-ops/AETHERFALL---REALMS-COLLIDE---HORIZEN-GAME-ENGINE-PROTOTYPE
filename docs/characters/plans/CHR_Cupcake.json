@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Cupcake",
+  "display_name": "Cupcake",
+  "epithet": "Sweet Restoration",
+  "registry_role": "hero_support_heal_shield_buff",
+  "registry_concept_status": "owner_selected_reference_pending_source_archive",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "support",
+    "archetype": "mobile healer, shielder and team buffer",
+    "one_of_one_hook": "Pastry-engineer support using cupcake drones, heart shields and a healing party dome",
+    "silhouette_read": "Pink twin-bun/tousled hair, cupcake headpiece, candy-pink layered dress, translucent pink wings, airborne companion drone",
+    "gameplay_promise": "Heal and protect teammates while enabling coordinated pushes",
+    "counterplay": "Drone can be destroyed; healing has range, line-of-sight and resource constraints to tune in actual gameplay"
+  },
+  "design": {
+    "owner_status": "owner_selected_reference_identity; model_and_concept_package_unverified",
+    "visual_identity": "Preserve EXACT owner-provided Cupcake panel from uploaded AETHERFALL roster screenshot: pink-haired smiling support with cupcake headpiece, pink-and-gold layered fantasy dress, heart ornaments, pastel translucent wings and cupcake held aloft. Do not silently substitute generated likeness.",
+    "signature_prop": "Floating cupcake healing drone and cupcake-shaped healing emitter",
+    "palette": [
+      "hot pink",
+      "pastel pink",
+      "gold",
+      "cream",
+      "heartlight magenta"
+    ],
+    "materials": [
+      "satin",
+      "gold metal trim",
+      "frosted confection accents",
+      "translucent luminous wings"
+    ],
+    "accessibility_notes": "Separate ally heals from enemy damage by shape and sound as well as colour; cap intense flashes and large dome obstruction.",
+    "kit_status": "reference_kit_owner_selected_not_runtime_implemented",
+    "active_abilities": [
+      {
+        "name": "Sugar Shot",
+        "summary": "Projectile heals teammates and provides a temporary buff."
+      },
+      {
+        "name": "Cupcake Drone",
+        "summary": "Deploys cupcake robot that heals and applies light protection."
+      },
+      {
+        "name": "Sweet Shield",
+        "summary": "Heart-themed absorb shield."
+      },
+      {
+        "name": "Sugar Rush",
+        "summary": "Short team movement/attack-speed boost."
+      },
+      {
+        "name": "Party Time!",
+        "summary": "Ultimate: dessert healing dome with cleansing and team protection."
+      }
+    ],
+    "passive": {
+      "name": "Sweet Momentum",
+      "summary": "PROPOSED, not depicted in reference: successful team healing builds a limited sugar-energy charge."
+    }
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Cupcake/Cupcake_owner_reference_original.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": "3b2909ed0262e61593d32fa2b361d9abe9121014b0c849d72d7e07060095e999",
+    "origin_note": "Owner-uploaded cropped screenshot 43297.jpg, actual WebP, includes Cupcake panel among adjacent hero designs. Original reference not committed to repository; screenshot SHA pinned. Newly generated independent presentation is proposal only, SHA256 2ca608df935afbff7bfa507c741c37a858a74d7bff93c71fea8c54f8ed3b19aa; no game-ready claims."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": true,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Exact original screenshot master must be archived with matching SHA-256; current GitHub path is not yet populated.",
+    "Complete character-specific 4:3 Vellaris-format board, side-by-side review and production panel checks; generated draft had unsupported game-ready claims.",
+    "No Blender model, rig, Godot scene, gameplay, controller or device proof exists."
+  ],
+  "provenance_note": "Owner directly requested Cupcake support roster addition and visual lock on 2026-11-29. This is a registration/canon-intake candidate only; no source art or model archived in repository."
+}
