@@ -19,6 +19,20 @@ func ticks(count: int) -> void:
 	for i in range(count):
 		await physics_frame
 
+func touch(index: int, pos: Vector2, down: bool) -> InputEventScreenTouch:
+	var e := InputEventScreenTouch.new()
+	e.index = index
+	e.position = pos
+	e.pressed = down
+	return e
+
+func drag(index: int, pos: Vector2, rel: Vector2) -> InputEventScreenDrag:
+	var e := InputEventScreenDrag.new()
+	e.index = index
+	e.position = pos
+	e.relative = rel
+	return e
+
 func _initialize() -> void:
 	call_deferred("run")
 
@@ -99,6 +113,51 @@ func run() -> void:
 	level.player.position.y = -50.0
 	await ticks(5)
 	check(level.player.position.distance_to(level.stops["Hub"]) < 2.0, "Fall recovery")
+	# Touch tests use synthetic screen events in native Godot; not physical Android proof.
+	for view in [Vector2(844,390),Vector2(390,844),Vector2(1024,768)]:
+		level._layout_touch_controls(view)
+		var inside := true
+		for button in level.touch_buttons.values():
+			var area := Rect2(button.position,button.size)
+			if area.position.x < 0 or area.position.y < 0 or area.end.x > view.x or area.end.y > view.y:
+				inside = false
+		var pad := Rect2(level.touch_pad.position,level.touch_pad.size)
+		if pad.position.x < 0 or pad.position.y < 0 or pad.end.x > view.x or pad.end.y > view.y: inside = false
+		check(inside,"Touch actions and pad fit %dx%d viewport" % [int(view.x),int(view.y)])
+	level._layout_touch_controls(root.get_visible_rect().size)
+	level.warp("Arena")
+	await ticks(6)
+	var touch_start: Vector3 = level.player.global_position
+	level._unhandled_input(touch(11,Vector2(94,605),true))
+	level._unhandled_input(drag(11,Vector2(94,535),Vector2(0,-70)))
+	check(level.touch_move_axis.y < -0.9,"Left finger drives virtual forward axis")
+	var yaw_before: float = level.player.rotation.y
+	level._unhandled_input(touch(12,Vector2(770,410),true))
+	level._unhandled_input(drag(12,Vector2(810,410),Vector2(40,0)))
+	check(absf(level.player.rotation.y-yaw_before) > 0.1,"Independent right finger moves camera")
+	await ticks(16)
+	check(level.player.global_position.distance_to(touch_start) > 0.6,"Touch movement drives real character physics")
+	level._unhandled_input(touch(11,Vector2(94,535),false))
+	check(level.touch_move_axis == Vector2.ZERO,"Touch release stops movement")
+	level._unhandled_input(touch(12,Vector2(810,410),false))
+	level.touch_buttons["FIRE"].button_down.emit()
+	check(bool(level.touch_actions.get("FIRE",false)),"Touch FIRE press is held")
+	var before_fire: int = level.shots
+	await ticks(2)
+	check(level.shots > before_fire,"Touch FIRE reaches existing raycast")
+	level.touch_buttons["FIRE"].button_up.emit()
+	level._unhandled_input(touch(21,Vector2(95,605),true))
+	level._unhandled_input(drag(21,Vector2(160,605),Vector2(65,0)))
+	level._unhandled_input(touch(22,Vector2(770,410),true))
+	level.touch_actions["USE"] = true
+	level.holding_use = true
+	level._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(level.touch_move_axis == Vector2.ZERO and level.move_finger == -1 and level.look_finger == -1,"Background clears both touch fingers")
+	check(level.touch_actions.is_empty() and not level.holding_use,"Background clears held action and GUARD")
+	level._unhandled_input(touch(23,Vector2(95,605),true))
+	level._unhandled_input(drag(23,Vector2(145,605),Vector2(50,0)))
+	check(level.touch_move_axis.x > 0.4,"Touch movement recovers after foreground")
+	level._unhandled_input(touch(23,Vector2(145,605),false))
 	if failures.is_empty():
-		print("UNBOUND_REACH_NATIVE_PASS: unified hub pedestals, dash, Warden shield, portal hop, walked ledge D, target and rescue, reset, fall recovery")
+		print("UNBOUND_REACH_NATIVE_PASS: unified hub, dash, Warden shield, portal, walked ledge D, rescue, mobile two-finger move/look/fire, screen layout, focus safety")
 	quit(0 if failures.is_empty() else 1)
