@@ -67,6 +67,9 @@ mkdir -p "$OUT/frames/auto"
 export AF_AUTO_CAPTURE_DIR="$OUT/frames/auto" AF_FORCE_TOUCH_UI=1
 xvfb-run -a timeout 290 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path game --script res://tests/auto_tour_capture.gd 2>&1 | tee "$OUT/auto-tour-graphics.log"
 grep -q '^AETHERFALL_AUTO_TOUR_VISUAL_PASS:' "$OUT/auto-tour-graphics.log"
+for image in auto-01-title-off.png auto-02-hub-on.png auto-03-target.png auto-04-warden.png auto-05-touch-preview.png auto-06-controller-menu.png auto-07-off-manual.png; do
+  test -s "$OUT/$image"
+done
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/auto-tour-graphics.log"; then exit 1; fi
 test "$(find "$OUT/frames/auto" -maxdepth 1 -name 'frame-*.png' | wc -l)" -eq 305
 ffmpeg -hide_banner -v error -framerate 24 -start_number 0 -i "$OUT/frames/auto/frame-%03d.png" -frames:v 305 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/auto-tour-on-off.mp4"

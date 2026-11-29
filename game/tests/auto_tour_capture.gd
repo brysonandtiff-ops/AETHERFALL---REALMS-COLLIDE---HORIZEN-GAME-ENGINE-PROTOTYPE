@@ -59,7 +59,7 @@ func run() -> void:
 			fail("Could not write genuine viewport frame %d" % frame)
 			return
 		match frame:
-			10: img.save_png(output.get_base_dir().path_join("auto-01-title-off.png"))
+			10: img.save_png(output.get_base_dir().get_base_dir().path_join("auto-01-title-off.png"))
 			42: img.save_png(output.get_base_dir().path_join("auto-02-hub-on.png"))
 			57: img.save_png(output.get_base_dir().path_join("auto-03-target.png"))
 			87: img.save_png(output.get_base_dir().path_join("auto-04-warden.png"))

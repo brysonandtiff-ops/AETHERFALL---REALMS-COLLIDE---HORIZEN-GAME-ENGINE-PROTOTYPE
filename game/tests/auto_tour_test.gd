@@ -109,6 +109,10 @@ func run() -> void:
 	tour.advance()
 	await ticks(2)
 	check(tour.index == 0 and tour.loops == 1,"Tour loops automatically until switched OFF")
+	# Verify the actual physics timer advances, not only explicit test shortcuts.
+	tour.elapsed = float(tour.STAGES[tour.index]["seconds"])-0.08
+	await ticks(10)
+	check(tour.index == 1 and tour.loops == 1, "Timer automatically moves to the next inspection stage")
 	# Tour OFF must hand control back immediately and avoid changing location.
 	var here: Vector3 = level.player.position
 	level.auto_toggle.pressed.emit()
@@ -125,6 +129,16 @@ func run() -> void:
 	check(not tour.running, "Escape cancels the tour immediately")
 	level.auto_toggle.pressed.emit()
 	check(tour.running,"Tour can restart repeatedly")
+	var original_binding: String = level.pad.glyph("Interact")
+	for i in range(13): tour.advance()
+	await ticks()
+	check(tour.index == 13 and level.pad.menu, "Controller settings stage remains available")
+	level.auto_toggle.pressed.emit()
+	await ticks()
+	check(not tour.running and not level.pad.menu, "AUTO OFF closes settings even during the modal")
+	check(level.pad.glyph("Interact") == original_binding, "Inspecting settings cannot overwrite saved bindings")
+	level.auto_toggle.pressed.emit()
+	check(tour.running, "AUTO can restart after stopping in settings")
 	level._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	check(not tour.running,"Background/focus loss safely stops the tour")
 	if failed.is_empty():
