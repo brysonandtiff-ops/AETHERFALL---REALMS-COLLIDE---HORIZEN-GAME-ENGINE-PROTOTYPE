@@ -3,12 +3,8 @@ extends Node
 ## Executes existing movement/aim/fire/jump/dash code, not a prerecorded
 ## animation or a substitute for actual phone/tablet acceptance.
 
-const PHASE_NAMES: PackedStringArray = PackedStringArray([
-    "TARGET FIRE", "MOVE + FIRE", "DASH", "JUMP + AIM", "LOOK + FIRE"
-])
-const PHASE_DURATIONS: PackedFloat32Array = PackedFloat32Array([
-    1.2, 1.3, 1.1, 1.2, 1.4
-])
+const PHASE_NAMES := ["TARGET FIRE", "MOVE + FIRE", "DASH", "JUMP + AIM", "LOOK + FIRE"]
+const PHASE_DURATIONS := [1.2, 1.3, 1.1, 1.2, 1.4]
 
 var player = null
 var enabled := false
