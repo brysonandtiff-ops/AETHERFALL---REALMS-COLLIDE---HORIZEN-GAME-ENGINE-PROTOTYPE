@@ -25,6 +25,8 @@ var tempo := 1
 var clock := 0.0
 var pitch := 0.0
 var touch_move_axis := Vector2.ZERO
+# Scripted inspection actions must never mix with physical gameplay input.
+var cinematic_mode := false
 var jump_requested := false
 var fire_requested := false
 var use_requested := false
@@ -235,7 +237,7 @@ func _physics_process(delta: float) -> void:
 	if not is_zero_approx(look.y): camera.rotation.x = pitch
 	camera.fov = move_toward(camera.fov,58.0 if pad.aiming() else 78.0,160.0*delta)
 	var k := Vector2.ZERO
-	if not menu_open:
+	if not menu_open and not cinematic_mode:
 		k = Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
 		k = (k+pad.move()+touch_move_axis).limit_length(1)
 	var motion := player.basis * Vector3(k.x,0,k.y) * (9.0 if Input.is_physical_key_pressed(KEY_SHIFT) or pad.running() else 6.0)
@@ -246,8 +248,8 @@ func _physics_process(delta: float) -> void:
 	jump_requested = false
 	player.move_and_slide()
 	if player.position.y < -34: warp("Hub")
-	if not menu_open and fire_requested: shoot()
-	if not menu_open and use_requested: interact()
+	if not menu_open and not cinematic_mode and fire_requested: shoot()
+	if not menu_open and not cinematic_mode and use_requested: interact()
 	fire_requested = false
 	use_requested = false
 	if menu_open:

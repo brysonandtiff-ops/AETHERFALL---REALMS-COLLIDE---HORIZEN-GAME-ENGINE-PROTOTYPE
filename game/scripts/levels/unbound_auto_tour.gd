@@ -143,7 +143,7 @@ func enter_stage(id: String) -> void:
 
 func _look_at(world_point: Vector3, subtle_pan: float = 0.5) -> void:
 	if not is_instance_valid(level.camera): return
-	var aim := world_point + Vector3(sinf(elapsed*0.42)*subtle_pan,sinf(elapsed*0.28)*0.19,0.0)
+	var aim := world_point + Vector3(sin(elapsed*0.42)*subtle_pan,sin(elapsed*0.28)*0.19,0.0)
 	if level.camera.global_position.distance_squared_to(aim) < 0.35: return
 	level.camera.look_at(aim,Vector3.UP)
 	level.pitch = clampf(level.camera.rotation.x,-1.42,1.42)
