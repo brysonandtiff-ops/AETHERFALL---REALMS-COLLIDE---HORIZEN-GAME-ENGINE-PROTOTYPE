@@ -66,6 +66,18 @@ func run() -> void:
     pilot._unhandled_input(touch(0,Vector2(165,570),false))
     check(pilot.touch_move.length()<0.01,"release stops analog movement")
     pilot._unhandled_input(touch(1,Vector2(990,400),false))
+    # On mobile, the OS may background the app without sending finger-up events.
+    pilot._unhandled_input(touch(2,Vector2(110,610),true))
+    pilot._unhandled_input(drag(2,Vector2(166,570),Vector2(56,-40)))
+    pilot._unhandled_input(touch(3,Vector2(950,400),true))
+    pilot.jump_queued = true
+    pilot._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+    check(pilot.touch_move == Vector2.ZERO and pilot.move_finger == -1 and pilot.look_finger == -1,"background clears held touches")
+    check(not pilot.jump_queued,"background clears queued jump")
+    pilot._unhandled_input(touch(4,Vector2(110,610),true))
+    pilot._unhandled_input(drag(4,Vector2(160,610),Vector2(50,0)))
+    check(pilot.touch_move.x > 0.3,"touch stick recovers after app resumes")
+    pilot._unhandled_input(touch(4,Vector2(160,610),false))
     level.pilot.position = level.ally.position + Vector3(0,0,1)
     hud.touch_actions["BEGIN"].pressed.emit()
     await frames(2)
