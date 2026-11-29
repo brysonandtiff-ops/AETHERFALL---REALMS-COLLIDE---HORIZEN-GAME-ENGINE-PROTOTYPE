@@ -130,7 +130,7 @@ func _rebuild_hub() -> void:
 			var plate_mesh := BoxMesh.new()
 			plate_mesh.size = Vector3(1.85,0.032,3.65)
 			var plate := MeshInstance3D.new()
-			plate.name = "DeckAlloyPanel"
+			plate.name = "DeckAlloyPanel_%d_%d" % [int(side),int(z)]
 			plate.mesh = plate_mesh
 			plate.material_override = alloy
 			plate.position = Vector3(side*9.45,28.038,z)
