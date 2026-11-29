@@ -120,6 +120,17 @@ func run() -> void:
 		if expected[pos] == "SETTINGS":
 			check(level.pad.menu and level.settings_panel.visible,"Tour exposes actual Xbox settings overlay")
 			check(level.auto_toggle.visible,"AUTO OFF remains accessible above controller settings")
+			# Model the actual centered 570×426 controller panel with the same
+			# margin used by the reviewed native scene. Resize the Auto Tour
+			# plate at each viewport without changing device display settings.
+			for view in [Vector2(960,540),Vector2(844,390),Vector2(390,844),Vector2(1024,768)]:
+				level._layout_auto_ui(view)
+				var modal_bounds := Rect2(Vector2(view.x*0.5-285.0,view.y*0.5-213.0),Vector2(570,426))
+				var plate_bounds := Rect2(level.auto_status_panel.position,level.auto_status_panel.size)
+				check(not level.auto_status_panel.visible or not plate_bounds.intersects(modal_bounds),
+					"Auto Tour progress never obstructs Xbox settings at %dx%d" % [int(view.x),int(view.y)])
+				check(level.auto_toggle.visible,"AUTO OFF remains reachable with controller menu open")
+			level._layout_auto_ui(root.get_visible_rect().size)
 		if expected[pos] == "RETURN":
 			check(not level.pad.menu and level.current_drill == "HUB","Settings close without changing saved mappings")
 	tour.advance()
