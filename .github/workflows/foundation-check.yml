@@ -18,6 +18,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Verify immutable AETHERFALL map source references
+        run: python3 tools/verify_map_canon.py
       - name: Validate source and migration boundary
         run: python3 tools/validate_structure.py
       - name: Run adversarial standard-library tests
