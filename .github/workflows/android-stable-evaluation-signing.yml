@@ -1,0 +1,144 @@
+name: AETHERFALL Protected Evaluation Signing
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Reviewed successful manual Android build run on protected main
+        required: true
+        type: string
+      artifact_id:
+        description: Reviewed hardened APK artifact ID
+        required: true
+        type: string
+      source_head:
+        description: Approved current protected-main commit (40 hex characters)
+        required: true
+        type: string
+      archive_sha256:
+        description: Approved GitHub artifact ZIP digest
+        required: true
+        type: string
+      apk_sha256:
+        description: Approved disposable APK digest
+        required: true
+        type: string
+      version_code:
+        description: New Android version code (above last stable version)
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aetherfall-evaluation-signing
+  cancel-in-progress: false
+jobs:
+  stable-sign:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected
+    environment: aetherfall-evaluation-signing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout protected signer policy only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate reviewed input and download only immutable artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          SOURCE_HEAD: ${{ inputs.source_head }}
+          ZIP_SHA: ${{ inputs.archive_sha256 }}
+          APK_SHA: ${{ inputs.apk_sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          [[ "$SOURCE_HEAD" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_HEAD" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$ZIP_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$APK_SHA" =~ ^[0-9a-f]{64}$ ]]
+          D="$RUNNER_TEMP/af-stable-input"
+          mkdir "$D"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$D/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$D/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$D/artifact.zip"
+          python3 tools/android/signing_continuity.py archive "$D/artifact.zip" "$D/artifact.json" "$D/run.json" "$GITHUB_REPOSITORY" "$SOURCE_HEAD" "$ZIP_SHA" "$APK_SHA" "$D/input.apk"
+      - name: Preflight APK identity and version before loading any key
+        shell: bash
+        env:
+          PRIOR_VERSION: ${{ vars.AETHERFALL_LAST_STABLE_VERSION_CODE }}
+          TARGET_VERSION: ${{ inputs.version_code }}
+          SIGNING_ENABLED: ${{ vars.AETHERFALL_SIGNING_ENABLED }}
+          APK_SHA: ${{ inputs.apk_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$SIGNING_ENABLED" == 'true' ]]
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          for tool in apksigner aapt zipalign; do test -x "$BT/$tool"; done
+          D="$RUNNER_TEMP/af-stable-input"
+          printf '%s  %s\n' "$APK_SHA" "$D/input.apk" | sha256sum -c -
+          "$BT/apksigner" verify --min-sdk-version 24 "$D/input.apk"
+          "$BT/zipalign" -c -P 16 4 "$D/input.apk"
+          "$BT/aapt" dump badging "$D/input.apk" > "$D/input-package.txt"
+          python3 tools/android/signing_continuity.py package "$D/input-package.txt" "$TARGET_VERSION" "$PRIOR_VERSION"
+      - name: Sign with protected evaluation key and enforce continuity
+        shell: bash
+        env:
+          KEY_B64: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_B64 }}
+          KEY_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
+          CERT_PIN: ${{ vars.AETHERFALL_EVAL_CERT_SHA256 }}
+          PRIOR_VERSION: ${{ vars.AETHERFALL_LAST_STABLE_VERSION_CODE }}
+          TARGET_VERSION: ${{ inputs.version_code }}
+          SOURCE_HEAD: ${{ inputs.source_head }}
+          APK_SHA: ${{ inputs.apk_sha256 }}
+          ZIP_SHA: ${{ inputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${KEY_B64:?Missing protected keystore}"
+          : "${KEY_PASSWORD:?Missing protected key password}"
+          [[ "$CERT_PIN" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$PRIOR_VERSION" =~ ^(0|[1-9][0-9]{0,9})$ ]]
+          [[ "$TARGET_VERSION" =~ ^[1-9][0-9]{0,9}$ ]]
+          (( 10#$TARGET_VERSION > 10#$PRIOR_VERSION && 10#$TARGET_VERSION <= 2100000000 ))
+          KEY="$RUNNER_TEMP/af-stable-keystore"
+          CERT="$RUNNER_TEMP/af-stable-cert.der"
+          trap 'rm -f -- "$KEY" "$CERT"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$KEY"
+          unset KEY_B64
+          test -s "$KEY"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          for tool in apksigner aapt zipalign; do test -x "$BT/$tool"; done
+          D="$RUNNER_TEMP/af-stable-input"
+          OUT="$RUNNER_TEMP/af-stable-output"
+          mkdir "$OUT"
+          printf '%s  %s\n' "$APK_SHA" "$D/input.apk" | sha256sum -c -
+          JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+          test -x "$JAVA_HOME/bin/keytool"
+          "$JAVA_HOME/bin/keytool" -exportcert -alias androiddebugkey -keystore "$KEY" -storepass:env KEY_PASSWORD -file "$CERT"
+          printf '%s  %s\n' "$CERT_PIN" "$CERT" | sha256sum -c -
+          "$BT/apksigner" sign --ks "$KEY" --ks-key-alias androiddebugkey --ks-pass env:KEY_PASSWORD --key-pass env:KEY_PASSWORD --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$OUT/aetherfall-stable-evaluation.apk" "$D/input.apk"
+          unset KEY_PASSWORD
+          rm -f -- "$KEY" "$CERT"
+          "$BT/apksigner" verify --min-sdk-version 24 --verbose --print-certs "$OUT/aetherfall-stable-evaluation.apk" > "$OUT/signature.txt"
+          "$BT/aapt" dump badging "$OUT/aetherfall-stable-evaluation.apk" > "$OUT/package.txt"
+          "$BT/zipalign" -c -P 16 4 "$OUT/aetherfall-stable-evaluation.apk"
+          unzip -tq "$OUT/aetherfall-stable-evaluation.apk"
+          python3 tools/android/signing_continuity.py identity "$OUT/package.txt" "$OUT/signature.txt" "$CERT_PIN" "$TARGET_VERSION" "$PRIOR_VERSION"
+          (cd "$OUT" && sha256sum aetherfall-stable-evaluation.apk > SHA256SUMS.txt)
+          printf 'source_head=%s\nsource_apk_sha256=%s\nsource_archive_sha256=%s\ncertificate_sha256=%s\nversion_code=%s\nprior_stable_version_code=%s\nsigning=protected-evaluation-not-production\nphone_install=NOT_RUN\n' "$SOURCE_HEAD" "$APK_SHA" "$ZIP_SHA" "$CERT_PIN" "$TARGET_VERSION" "$PRIOR_VERSION" > "$OUT/BUILD_EVIDENCE.txt"
+      - name: Archive only verified stable APK and public evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aetherfall-stable-evaluation-${{ inputs.version_code }}
+          path: ${{ runner.temp }}/af-stable-output/
+          if-no-files-found: error
+          retention-days: 7

@@ -20,9 +20,9 @@ Each earlier GitHub CI debug build also used a different temporary signing certi
 5. The unsigned intermediate is **16 KiB page-aligned** with Android zipalign, signed again with the isolated debug key, then independently verified using Android apksigner (including APK Signature Scheme v2), AAPT, ZIP CRC checks, manifest evidence and native ARM64 library inventory.
 6. Archive only the final signed APK, package report, signing certificate digest, original-source identity, test logs and installation instructions. Unverified intermediates and private keys stay outside CI artifacts.
 
-### Secure update signing (optional, never in source)
+### Secure update signing (separate protected workflow)
 
-For repeated updates to the *same* install-check package, configure BOTH GitHub Actions encrypted secrets **AETHERFALL_EVAL_KEYSTORE_B64** and **AETHERFALL_EVAL_KEYSTORE_PASSWORD**. The keystore must contain alias **androiddebugkey** and use the same key and store password. The secret is decoded into the temporary runner, not uploaded or logged. When no secrets exist, the workflow creates a temporary debug key and explicitly reports **NO UPGRADE CONTINUITY**. Never publish a real release with a debug key.
+Ordinary evaluation builds always use a disposable key and cannot promise in-place updates. Stable evaluation signing must use the protected manual workflow documented in [ANDROID_STABLE_SIGNING.md](ANDROID_STABLE_SIGNING.md). Never add persistent signing secrets to ordinary pull-request builds. Existing disposable-key installations are not automatically upgrade-compatible.
 
 ## Easiest owner install — only with owner's decision
 

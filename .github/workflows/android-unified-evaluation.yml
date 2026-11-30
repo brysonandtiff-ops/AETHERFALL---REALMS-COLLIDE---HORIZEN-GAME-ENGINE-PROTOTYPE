@@ -79,44 +79,30 @@ jobs:
           test -s "$TEMPLATE_DIR/android_debug.apk"
           unzip -tq "$TEMPLATE_DIR/android_debug.apk" | tail -1
 
-      - name: Prepare isolated signing identity (optional stable secret)
+      - name: Prepare disposable PR evaluation key only
         shell: bash
-        env:
-          EVAL_KEYSTORE_B64: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_B64 }}
-          EVAL_KEYSTORE_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
           umask 077
           KEY="$RUNNER_TEMP/aetherfall-eval-debug.keystore"
-          if [[ -n "$EVAL_KEYSTORE_B64" || -n "$EVAL_KEYSTORE_PASSWORD" ]]; then
-            test -n "$EVAL_KEYSTORE_B64"
-            test -n "$EVAL_KEYSTORE_PASSWORD"
-            printf '%s' "$EVAL_KEYSTORE_B64" | base64 -d > "$KEY"
-            test -s "$KEY"
-            "$JAVA_HOME/bin/keytool" -list -keystore "$KEY" -storepass "$EVAL_KEYSTORE_PASSWORD" -alias androiddebugkey >/dev/null
-            echo 'encrypted-stable-debug-secret' > "$RUNNER_TEMP/signing-mode.txt"
-          else
-            "$JAVA_HOME/bin/keytool" -genkeypair -noprompt \
-              -keystore "$KEY" -storepass android -keypass android -alias androiddebugkey \
-              -dname 'CN=Android Debug,O=Aetherfall Evaluation,C=AU' \
-              -keyalg RSA -keysize 3072 -validity 365
-            echo 'disposable-debug-key-no-upgrade-guarantee' > "$RUNNER_TEMP/signing-mode.txt"
-          fi
+          "$JAVA_HOME/bin/keytool" -genkeypair -noprompt \
+            -keystore "$KEY" -storepass android -keypass android -alias androiddebugkey \
+            -dname 'CN=Android Debug,O=Aetherfall Evaluation,C=AU' \
+            -keyalg RSA -keysize 3072 -validity 365
+          test -s "$KEY"
           chmod 600 "$KEY"
-          echo 'Private signing material remains in the disposable CI runner.'
+          echo 'disposable-debug-key-no-upgrade-guarantee' > "$RUNNER_TEMP/signing-mode.txt"
 
       - name: Export Godot intermediate and harden Android manifest
         shell: bash
-        env:
-          EVAL_KEYSTORE_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
           export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
-          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="${EVAL_KEYSTORE_PASSWORD:-android}"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/aetherfall-eval-debug.keystore"
           GODOT="$RUNNER_TEMP/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64"
           mkdir -p "$RUNNER_TEMP/aetherfall-apk" "$RUNNER_TEMP/aetherfall-intermediate"
@@ -147,8 +133,6 @@ jobs:
 
       - name: Re-align, re-sign, verify installable APK and archive proof
         shell: bash
-        env:
-          EVAL_KEYSTORE_PASSWORD: ${{ secrets.AETHERFALL_EVAL_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
           export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
@@ -161,7 +145,7 @@ jobs:
           ALIGNED="$TEMP/manifest-fixed-aligned.apk"
           APK="$OUT/aetherfall-installcheck-arm64-debug.apk"
           "$BUILD_TOOLS/zipalign" -P 16 -f 4 "$TEMP/manifest-fixed-unsigned.apk" "$ALIGNED"
-          export AF_SIGN_PASSWORD="${EVAL_KEYSTORE_PASSWORD:-android}"
+          export AF_SIGN_PASSWORD="android"
           "$BUILD_TOOLS/apksigner" sign \
             --ks "$RUNNER_TEMP/aetherfall-eval-debug.keystore" \
             --ks-key-alias androiddebugkey \
@@ -176,7 +160,9 @@ jobs:
           unzip -tq "$APK" | tee "$OUT/apk-archive-check.txt"
           "$BUILD_TOOLS/aapt" dump badging "$APK" > "$OUT/android-package-details.txt"
           "$BUILD_TOOLS/aapt" dump xmltree "$APK" AndroidManifest.xml > "$OUT/android-manifest-tree.txt"
-          grep -q "package: name='com.sire.aetherfall.installcheck' versionCode='4'" "$OUT/android-package-details.txt"
+          VERSION_CODE="$(sed -n 's/^version\/code=\([0-9][0-9]*\)$/\1/p' game/export_presets.cfg)"
+          [[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]]
+          grep -Fq "package: name='com.sire.aetherfall.installcheck' versionCode='$VERSION_CODE'" "$OUT/android-package-details.txt"
           unzip -Z1 "$APK" > "$OUT/apk-file-list.txt"
           grep -q '^lib/arm64-v8a/libgodot_android.so$' "$OUT/apk-file-list.txt"
           if grep -Eq '^lib/(x86|x86_64|armeabi-v7a)/' "$OUT/apk-file-list.txt"; then
@@ -189,7 +175,7 @@ jobs:
             echo "source_pr_head=${{ github.event.pull_request.head.sha || github.sha }}"
             echo "source_checkout_commit=$GITHUB_SHA"
             echo "package=com.sire.aetherfall.installcheck"
-            echo "version=0.4.0-installcheck"
+            echo "version_code=$VERSION_CODE"
             echo "build=Godot 4.7.2 Android ARM64 debug"
             echo "manifest=VERIFIED_EXPORTED_MAIN_LAUNCHER_AND_UNIQUE_PROVIDERS"
             echo "signature=VERIFIED_APK_V2_SCHEME"
@@ -210,8 +196,7 @@ jobs:
           The package com.sire.aetherfall.installcheck is separate from older tests.
           Tap AUTO TOUR to view all 15 areas; AUTO OFF returns manual control.
           If this build's debug key is ephemeral, a later key cannot upgrade it
-          in place. A stable update signature requires owner-managed GitHub
-          secrets AETHERFALL_EVAL_KEYSTORE_B64 and EVAL_KEYSTORE_PASSWORD.
+          in place. Stable signing is a separate protected manual workflow.
           No previous app should be uninstalled without protecting its data.
           Installed Android GUI, real fingers, Xbox hardware and FPS NOT TESTED.
           INSTALL
