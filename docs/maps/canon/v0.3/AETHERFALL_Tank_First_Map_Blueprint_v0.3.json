@@ -1,0 +1,684 @@
+{
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "work_order": "AF-MAP-TANK-FIRST-20261201",
+  "version": "v0.3-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "scope": "8 owner-selected map themes plus 2 new contenders. Layouts, IDs, modes, measurements, asset budgets and mechanics are proposals, not approved or implemented.",
+  "executor": "ChatGPT concept and technical planning using GitHub read access; Blender/HORIZON team handoff only, not dispatched or executed.",
+  "source_roster": {
+    "pr": 40,
+    "head": "09760cac3c8c338aeb54fe65ce051c8052772586",
+    "url": "https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/pull/40",
+    "files": [
+      "docs/characters/OFFICIAL_TANK_ROSTER.md",
+      "docs/characters/TANK_MODEL_DOSSIERS.json"
+    ],
+    "state": "open PR; current owner-selected roster recorded; no merge or runtime proof"
+  },
+  "tanks": [
+    {
+      "name": "K.R.A.I.T.O.R",
+      "source_combat_summary": "Mobile dive/rescue; full kit transfer and ascension pending",
+      "environment_response": "Elevated rescue ledges with walkable access, clear landing pockets and retreat sightlines"
+    },
+    {
+      "name": "ThornDell",
+      "source_combat_summary": "Venom/root disruption; exact kit pending",
+      "environment_response": "Wide anchor bays, branched approaches and counter-flanks around roots"
+    },
+    {
+      "name": "Nyxara",
+      "source_combat_summary": "Eclipse shield/protection direction; exact kit pending",
+      "environment_response": "Team-width cover pockets, shield staging positions and two retreat exits"
+    },
+    {
+      "name": "Dreadhull",
+      "source_combat_summary": "Reclamation/temporary cover and displacement; selected concept kit",
+      "environment_response": "Clearly marked, symmetric salvage sockets; fixed cover remains; open lateral displacement lanes"
+    },
+    {
+      "name": "Murkfin",
+      "source_combat_summary": "Ambush/dive/denial concept; final kit pending",
+      "environment_response": "Low concealed approaches with safe exit, readable ambush corners and reveal angles"
+    },
+    {
+      "name": "Tidebreaker",
+      "source_combat_summary": "Reef engage/zone control concept; final kit pending",
+      "environment_response": "Broad turns, nonlethal displacement space and edge barriers"
+    },
+    {
+      "name": "MAWBROOD",
+      "source_combat_summary": "Plant-spider interception/ambush; final kit pending",
+      "environment_response": "Readable trap sockets at route junctions, never the only way through"
+    },
+    {
+      "name": "Kumbralo",
+      "source_combat_summary": "Owner-directed damaging mushroom mist and consent-based carry of up to two allies; tuning pending",
+      "environment_response": "Extra-wide bypasses, protected unloading pockets; test consent, safe exit and disconnect recovery"
+    },
+    {
+      "name": "Jesterlock",
+      "source_combat_summary": "Decoy/taunt/misdirection proposal; final kit pending",
+      "environment_response": "Distinct landmarks, alternate entries and decoy positions with clear counter-angles"
+    },
+    {
+      "name": "Zul’Kari",
+      "source_combat_summary": "Chitin anchor/control/sustain concept; kit reconciliation pending",
+      "environment_response": "Anchor niches, retreat/recovery cover and re-engagement routes"
+    }
+  ],
+  "standards": {
+    "scale": "1 Blender unit = 1 metre; apply transforms before export",
+    "grid_snap_m": 0.5,
+    "design_proxy_not_actual_hero": {
+      "width_m": 3.2,
+      "height_m": 4.5
+    },
+    "main_lane_clear_width_m": [
+      9,
+      12
+    ],
+    "flank_clear_width_m": [
+      5,
+      6.5
+    ],
+    "large_gate_clear_opening_m": [
+      4.5,
+      5.5
+    ],
+    "turning_bay_min_m": [
+      8,
+      8
+    ],
+    "landing_bay_min_m": [
+      8,
+      8
+    ],
+    "full_cover_height_m": [
+      4.5,
+      5.5
+    ],
+    "full_cover_width_m": [
+      4.5,
+      6
+    ],
+    "low_cover_height_m": [
+      1.0,
+      1.4
+    ],
+    "mid_cover_height_m": [
+      2.2,
+      3.0
+    ],
+    "wall_thickness_m": [
+      0.4,
+      0.6
+    ],
+    "headroom_m": 5.5,
+    "max_primary_ramp_slope_deg_provisional": 15,
+    "clearance_rule": "Verify actual widest animated collision envelope plus at least 1 m total lateral clearance and at least 0.5 m vertical clearance; enlarge all paths, cover and doors if any hero needs it. Proxy is not a measured tank size. Large tank full cover must block actual relevant eye/hurtbox lines, not rely on nominal height.",
+    "spawn_rule": "Protected spawn rooms with two independent exits, no direct hostile sightline or hazard/portal access into spawn; equal role-appropriate safe travel times for symmetric control; compare attack/defense by side swap in escort.",
+    "cover_rule": "Solid readable collision; staggered full-cover pockets, no unavoidable crossfire, no dominant uncounterable sniper perch; decorative foliage, glass and VFX do not imply cover.",
+    "dynamic_rule": "Visual plus audio warning 3 s initial target, predictable state cycle, no random lethal geometry, no crush/entrapment, permanent alternatives for every critical route, same rules both teams. No buffs or new hero abilities inferred.",
+    "walkability_rule": "All objectives reachable by walking with largest tank envelope; all optional jumps and portals have a clearly signed walkable fallback; carry paths allow consent and protected unloading.",
+    "mesh_budget_starting_targets": {
+      "small_prop_triangles": [
+        300,
+        3000
+      ],
+      "large_modular_piece_triangles": [
+        1000,
+        8000
+      ],
+      "hero_landmark_triangles": [
+        15000,
+        35000
+      ],
+      "lod1_ratio": 0.5,
+      "lod2_ratio": 0.2,
+      "mobile_visible_environment_triangles": [
+        150000,
+        350000
+      ],
+      "texture_shared_sets_px": [
+        1024,
+        2048
+      ],
+      "performance": "Measure actual CPU/GPU frame times, draw calls, memory and thermal behaviour with ten heroes, VFX and network traffic; 60 FPS mobile (16.67 ms/frame) and 120 FPS high-end (8.33 ms/frame) are goals only. Revise geometry budgets after profiling."
+    },
+    "asset_naming": "MAP_<ID>_<ZONE>_<ASSET>_LOD0; separate COL_, TRG_, PIV_, VFX_ and NAV_ identifiers",
+    "output_separation": "Source .blend and source textures separate from optimised GLB exports; Godot handles gameplay/state authority; no baked-in gameplay assumptions."
+  },
+  "maps": [
+    {
+      "slot": 1,
+      "proposed_asset_id": "MAP_ATLANTIS",
+      "name": "Atlantis — The Sunken Citadel",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        128,
+        96
+      ],
+      "vertical_range_m": 28,
+      "shape": "Broken trident / crescent",
+      "mode_proposal": "Control",
+      "route_design": "Raised tidal dais; outer crescent bridge; two dry pressure-tunnel routes",
+      "signature_mechanic": "Tidal gate shortcuts and current lifts; no swimming required",
+      "cover_design": "Coral buttresses, solid stone fins, dry refuge bays, open rescue landing decks",
+      "material_direction": "Blue coral limestone / brass / glass",
+      "modular_mesh_target": 36,
+      "landmark_assets": [
+        "trident dais",
+        "tidal gate",
+        "pressure tunnel",
+        "glass dome",
+        "current lift",
+        "coral colonnade",
+        "dry refuge"
+      ],
+      "dynamic_asset_groups": [
+        "gate leaf",
+        "lift platform",
+        "current VFX",
+        "waterline panel"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 2,
+      "proposed_asset_id": "MAP_SPHINX",
+      "name": "The Awakened Sphinx",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        156,
+        104
+      ],
+      "vertical_range_m": 26,
+      "shape": "Curved winged scarab / stepped escort",
+      "mode_proposal": "Escort",
+      "route_design": "Three curved temple stages, open court bypasses and dry tomb ramps",
+      "signature_mechanic": "Escort a stone scarab; checkpoint opens alternate chamber doors",
+      "cover_design": "Staggered sandstone piers, full-height tomb walls, wide turn bays, protected payload approach",
+      "material_direction": "Ochre sandstone / gold / lapis",
+      "modular_mesh_target": 40,
+      "landmark_assets": [
+        "sphinx gate",
+        "scarab payload",
+        "obelisk court",
+        "tomb gate",
+        "ramp gallery",
+        "relic chamber",
+        "terrace",
+        "sandstone colonnade"
+      ],
+      "dynamic_asset_groups": [
+        "payload",
+        "checkpoint gates",
+        "sand curtain",
+        "lift slab"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 3,
+      "proposed_asset_id": "MAP_VEIL_MANOR",
+      "name": "Veil Manor",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        104,
+        88
+      ],
+      "vertical_range_m": 22,
+      "shape": "Offset three-storey mansion / cellar loop",
+      "mode_proposal": "Control",
+      "route_design": "Ballroom, side galleries, garden approach and cellar ramps",
+      "signature_mechanic": "Paired mirror shortcuts and opening bookcase passages; permanent stairs/ramps",
+      "cover_design": "Opaque fireplace walls, broad doors, alcoves, balcony breaks, anti-spawn sightline screens",
+      "material_direction": "Dark timber / wrought iron / violet stained glass",
+      "modular_mesh_target": 34,
+      "landmark_assets": [
+        "ballroom",
+        "grand staircase",
+        "mirror gate",
+        "library wall",
+        "garden court",
+        "cellar passage",
+        "clock balcony"
+      ],
+      "dynamic_asset_groups": [
+        "mirror portal frame",
+        "bookcase slider",
+        "stair bridge",
+        "warning lights"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 4,
+      "proposed_asset_id": "MAP_RIFT_CARNIVAL",
+      "name": "Rift Carnival",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        124,
+        120
+      ],
+      "vertical_range_m": 30,
+      "shape": "Three-lobed carnival / offset rings",
+      "mode_proposal": "Control / rotating objectives",
+      "route_design": "Big top, midway loop, side attraction courts; outer path is always walkable",
+      "signature_mechanic": "Optional cannons, ride crossings and rotating stage access",
+      "cover_design": "Solid ride bases, covered queue lanes, landing platforms, sturdy ticket kiosks; guardrails",
+      "material_direction": "Painted steel / canvas / brass / neon",
+      "modular_mesh_target": 42,
+      "landmark_assets": [
+        "big top",
+        "cannon platform",
+        "roller coaster station",
+        "carousel",
+        "trapeze gantry",
+        "midway arch",
+        "ticket kiosk",
+        "funhouse",
+        "stage"
+      ],
+      "dynamic_asset_groups": [
+        "stage rotor",
+        "ride car",
+        "cannon",
+        "trapeze carriage"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 5,
+      "proposed_asset_id": "MAP_VERDANT_MAZE",
+      "name": "Verdant Maze",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        140,
+        108
+      ],
+      "vertical_range_m": 32,
+      "shape": "Braided river / terraced jungle",
+      "mode_proposal": "Control / rotating objectives",
+      "route_design": "Three braided routes, dry bridges, canopy terraces and shrine clearings",
+      "signature_mechanic": "Bamboo gate rotations and optional waterfall/vine routes",
+      "cover_design": "Rock buttresses, thick roots, open clearings, broad dry ramps; vegetation never substitutes for collision",
+      "material_direction": "Bamboo / mossy stone / water / wood",
+      "modular_mesh_target": 38,
+      "landmark_assets": [
+        "shrine",
+        "canopy bridge",
+        "waterfall",
+        "bamboo gate",
+        "root arch",
+        "river crossing",
+        "cliff terrace",
+        "clearing"
+      ],
+      "dynamic_asset_groups": [
+        "bamboo gate leaf",
+        "vine traversal anchor",
+        "water slide VFX",
+        "canopy lift"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 6,
+      "proposed_asset_id": "MAP_GRAVEFALL",
+      "name": "Gravefall — The Cursed Fleet",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        168,
+        100
+      ],
+      "vertical_range_m": 28,
+      "shape": "Linked shipwreck decks / broken zigzag",
+      "mode_proposal": "Escort",
+      "route_design": "Quay to wreck decks to relic dock; continuous lower wharf route",
+      "signature_mechanic": "Move a cursed cargo; gangplank shortcuts open at announced docking states",
+      "cover_design": "Solid hull bulkheads, cargo blocks, wide gangways and shield staging bays; salvage sockets matched for both teams",
+      "material_direction": "Weathered wood / oxidised iron / bone / cyan lanterns",
+      "modular_mesh_target": 42,
+      "landmark_assets": [
+        "flagship wreck",
+        "cargo dock",
+        "ship ribs",
+        "chain bridge",
+        "relic crane",
+        "lower wharf",
+        "captain court",
+        "cargo payload",
+        "lighthouse",
+        "salvage yard"
+      ],
+      "dynamic_asset_groups": [
+        "gangplank",
+        "cargo cart",
+        "crane arm",
+        "tide VFX"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 7,
+      "proposed_asset_id": "MAP_STARFALL",
+      "name": "Starfall Arena",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        144,
+        144
+      ],
+      "vertical_range_m": 32,
+      "shape": "Split orbital amphitheatre / concentric arcs",
+      "mode_proposal": "Control / rotating objectives",
+      "route_design": "Outer ring, opposed spoke ramps and segmented terraces",
+      "signature_mechanic": "Announced orbital bridge shifts expose alternate routes; central ring remains accessible",
+      "cover_design": "Full-height radial walls, pillar clusters and solid relief bays break circular sightlines",
+      "material_direction": "Dark marble / gold / celestial emissive glass",
+      "modular_mesh_target": 44,
+      "landmark_assets": [
+        "celestial dais",
+        "orbital bridge",
+        "observatory arch",
+        "amphitheatre",
+        "pillar gate",
+        "star altar",
+        "outer ring",
+        "arrival terrace",
+        "meteor sculpture",
+        "score monument"
+      ],
+      "dynamic_asset_groups": [
+        "orbit bridge",
+        "signal beacon",
+        "objective platform",
+        "starfall VFX"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 8,
+      "proposed_asset_id": "MAP_OSSUARY",
+      "name": "The Ossuary Deep — The Titan’s Rest",
+      "theme_status": "selected_theme",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        128,
+        124
+      ],
+      "vertical_range_m": 38,
+      "shape": "Curving fossil spine / branching ribs",
+      "mode_proposal": "Domination",
+      "route_design": "Spine gallery, rib-side caverns and lower tunnel loop",
+      "signature_mechanic": "Announced bone bridges open side routes; safe permanent cavern paths",
+      "cover_design": "Massive ribs as full cover, wide excavation tunnels, broad fossil anchor bays; no squeeze traps",
+      "material_direction": "Ivory fossil / basalt / turquoise crystal",
+      "modular_mesh_target": 40,
+      "landmark_assets": [
+        "giant skull",
+        "spine bridge",
+        "rib vault",
+        "crystal well",
+        "lower cavern",
+        "fossil gate",
+        "excavation terrace",
+        "bone bridge",
+        "soul lantern hall",
+        "arch"
+      ],
+      "dynamic_asset_groups": [
+        "bone bridge hinge",
+        "crystal lift",
+        "gate slab",
+        "soul well VFX"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 9,
+      "proposed_asset_id": "MAP_GILDED_COLOSSUS",
+      "name": "The Gilded Colossus",
+      "theme_status": "new_contender",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        152,
+        108
+      ],
+      "vertical_range_m": 34,
+      "shape": "Offset stepped saddle / two shoulder decks",
+      "mode_proposal": "Control / rotating objectives",
+      "route_design": "Broad shoulder decks, protected belly galleries and central command chamber; permanent walkable ramps",
+      "signature_mechanic": "Armour bridges periodically dock; freight lifts give optional high-ground rotations",
+      "cover_design": "Armour plates, piston housings, broad recovery bays, safe landing decks, protected edge walls",
+      "material_direction": "Bronze / blackened steel / crimson banners / cyan reactor",
+      "modular_mesh_target": 42,
+      "landmark_assets": [
+        "colossus torso",
+        "shoulder battery",
+        "command chamber",
+        "armour bridge",
+        "freight lift",
+        "belly gallery",
+        "piston tower",
+        "landing terrace",
+        "reactor shrine"
+      ],
+      "dynamic_asset_groups": [
+        "armour bridge",
+        "freight platform",
+        "piston decoration",
+        "warning beacon"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    },
+    {
+      "slot": 10,
+      "proposed_asset_id": "MAP_FORBIDDEN_ARCHIVE",
+      "name": "The Forbidden Archive",
+      "theme_status": "new_contender",
+      "design_status": "PROPOSAL_PENDING_OWNER_REVIEW",
+      "footprint_m": [
+        136,
+        108
+      ],
+      "vertical_range_m": 30,
+      "shape": "Staggered zigzag / stacked reading courts",
+      "mode_proposal": "Control / rotating objectives",
+      "route_design": "Offset reading courts, book-stack gallery, lower ink canal promenade and upper ramps",
+      "signature_mechanic": "Announced sliding bookcase shortcuts and archive lifts; never close the last walkable route",
+      "cover_design": "Opaque bookcases, desk islands, tall stone piers, turning bays and wide archive loading alcoves",
+      "material_direction": "Mahogany / carved stone / bronze / amber and violet glass",
+      "modular_mesh_target": 40,
+      "landmark_assets": [
+        "grand reading hall",
+        "vaulted stack tower",
+        "floating tome atrium",
+        "archive lift",
+        "ink canal bridge",
+        "restricted vault",
+        "scroll gallery",
+        "observatory window"
+      ],
+      "dynamic_asset_groups": [
+        "bookcase slider",
+        "archive lift",
+        "vault door",
+        "floating book VFX"
+      ],
+      "layout_requirements": {
+        "team_spawns": 2,
+        "protected_spawn_exits_per_team_min": 2,
+        "permanent_objective_approaches_min": 2,
+        "optional_shortcut_required_for_objective": false,
+        "layout_geometry_verified": false
+      },
+      "asset_outputs": [
+        "editable .blend source",
+        "separate render meshes and collision",
+        "GLB export",
+        "LOD variants",
+        "material and texture manifest",
+        "dynamic parts with named pivots",
+        "Godot interaction scene handoff"
+      ]
+    }
+  ],
+  "production_gates": [
+    "Owner approval of 2 contenders and each detailed layout; preserve approved eight themes and all artwork.",
+    "Blender blockout with scaled largest-hero proxy; check routes, cover, turning, camera, vertical transitions and spawn sightlines.",
+    "Native engine tests: all ten hero envelopes and confirmed abilities, opposing team spawn travel, side swaps, trap/cover/portal counterplay, rescue and carry safe exit, no stuck or clipped states.",
+    "Build modular meshes with separate simplified collision, UVs, material trims, LODs, animation pivots and lighting zones; import Godot with stable IDs.",
+    "Test real 5v5 with full roster combinations, fair objective access, queue/rejoin and dynamic state sync; profile target devices.",
+    "Collect actual native screenshots, short gameplay videos, exact source commit/hash, device identification, and test outputs before production signoff."
+  ],
+  "blockers": [
+    "Exact tank collider dimensions, animation envelopes, final combat kits and timings are not available for all ten.",
+    "No native Blender modelling, engine import, performance testing, runtime capture or repository mutation executed.",
+    "Original Vellaris layout image was not re-verified; boards are provisional.",
+    "Image-rendered diagram labels are illustrative; written plan supersedes accidental generated text."
+  ]
+}
