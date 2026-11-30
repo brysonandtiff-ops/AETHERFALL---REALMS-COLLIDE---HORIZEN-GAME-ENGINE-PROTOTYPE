@@ -12,3 +12,14 @@
 /.github/CODEOWNERS @brysonandtiff-ops
 /tools/verify_visual_canon.py @brysonandtiff-ops
 /docs/architecture/ @brysonandtiff-ops
+
+# AF-MAP-CANON-001 — environment master, level review and guard
+/docs/maps/ @brysonandtiff-ops
+/art/concepts/maps/ @brysonandtiff-ops
+/art/blender/levels/ @brysonandtiff-ops
+/art/blender/maps/ @brysonandtiff-ops
+/game/assets/worlds/ @brysonandtiff-ops
+/game/scenes/levels/ @brysonandtiff-ops
+/evidence/maps/ @brysonandtiff-ops
+/tools/verify_map_canon.py @brysonandtiff-ops
+/tests/test_map_canon.py @brysonandtiff-ops
