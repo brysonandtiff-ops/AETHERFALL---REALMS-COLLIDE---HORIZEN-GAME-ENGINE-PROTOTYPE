@@ -7,7 +7,9 @@ func make_arena() -> void:
 	super.make_arena()
 	for child in get_children():
 		if child is StaticBody3D:
-			child.free()
+			# Preserve the previously verified continuous ramp and landing surfaces.
+			if not (child.name.begins_with("SpokeRamp") or child.name.begins_with("SpokeLanding")):
+				child.free()
 	var model := FIXED.instantiate() as Node3D
 	add_child(model)
 	model.hide()
@@ -16,6 +18,8 @@ func make_arena() -> void:
 func add_fixed(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mesh_node := node as MeshInstance3D
+		if str(mesh_node.name).begins_with("COL_STARFALL_SpokeRamp") or str(mesh_node.name).begins_with("COL_STARFALL_SpokeLanding"):
+			return
 		var shape := mesh_node.mesh.create_trimesh_shape()
 		if shape != null:
 			shape.backface_collision = true
