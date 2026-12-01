@@ -58,3 +58,125 @@ jobs:
             exit 1
           fi
           echo 'PASS: exact-version native Godot import/boot; no graphic, animation, device or gameplay proof'
+
+      - name: Verify actual Starfall V2e native asset imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_map_canon.py
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --script res://tests/starfall_v2e_import.gd 2>&1 | tee /tmp/starfall-v2e-import.log
+          grep -Fq 'PASS: V2e native asset import' /tmp/starfall-v2e-import.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-v2e-import.log; then
+            exit 1
+          fi
+
+      - name: Starfall exact-reference gate and native physics acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_map_canon.py
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 180 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_greybox_smoke.gd 2>&1 | tee /tmp/starfall-native.log
+          grep -Fq 'PASS: Starfall native physics routes, capture rotation, collision and recovery' /tmp/starfall-native.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-native.log; then
+            exit 1
+          fi
+
+      - name: V2 visual integration with preserved V1 physics
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_v2_visual_smoke.gd 2>&1 | tee /tmp/starfall-v2-visual.log
+          grep -Fq 'PASS: Starfall V2 visual with V1 physics routes' /tmp/starfall-v2-visual.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-v2-visual.log; then
+            exit 1
+          fi
+
+      - name: Probe isolated V2 fixed collision
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_v2_fixed_collision.gd 2>&1 | tee /tmp/starfall-v2-fixed.log
+          grep -Fq 'PASS: V2 fixed collision floor probes' /tmp/starfall-v2-fixed.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-v2-fixed.log; then
+            exit 1
+          fi
+
+      - name: Verify repaired V2 routes before graphical capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_v2_fixed_smoke.gd 2>&1 | tee /tmp/starfall-v2-routes.log
+          grep -Fq 'PASS: Starfall V2 fixed physics routes' /tmp/starfall-v2-routes.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-v2-routes.log; then
+            exit 1
+          fi
+
+      - name: Verify full V2 fixed movement and capture actual V2 viewport
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          export AF_CAPTURE_DIR="$RUNNER_TEMP/starfall-v2-evidence"
+          mkdir -p "$AF_CAPTURE_DIR"
+          xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path game --script res://tests/starfall_v2_fixed_smoke.gd -- --capture 2>&1 | tee "$AF_CAPTURE_DIR/native.log"
+          grep -Fq 'PASS: Starfall V2 fixed physics routes' "$AF_CAPTURE_DIR/native.log"
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' "$AF_CAPTURE_DIR/native.log"; then
+            exit 1
+          fi
+          test -s "$AF_CAPTURE_DIR/starfall_v2_fixed_overview.png"
+          git rev-parse HEAD > "$AF_CAPTURE_DIR/source.txt"
+          (cd "$AF_CAPTURE_DIR" && sha256sum native.log source.txt starfall_v2_fixed_overview.png > SHA256SUMS)
+      - name: Archive V2 diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: starfall-v2-fixed-evidence
+          path: ${{ runner.temp }}/starfall-v2-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Capture genuine Starfall graphical acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_map_canon.py
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          OUT="$RUNNER_TEMP/starfall-evidence"
+          mkdir -p "$OUT"
+          export AF_CAPTURE_DIR="$OUT"
+          xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path game --script res://tests/starfall_greybox_smoke.gd -- --capture 2>&1 | tee "$OUT/native-graphics.log"
+          grep -Fq 'PASS: Starfall native physics routes, capture rotation, collision and recovery' "$OUT/native-graphics.log"
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' "$OUT/native-graphics.log"; then
+            exit 1
+          fi
+          test -s "$OUT/starfall_overview.png"
+          # Decode using the existing Godot engine rather than an uninstalled FFmpeg binary.
+          cat > "$RUNNER_TEMP/verify_starfall_png.gd" <<'GDSCRIPT'
+          extends SceneTree
+
+          func _initialize() -> void:
+              var image := Image.new()
+              var path := OS.get_environment("AF_CAPTURE_DIR").path_join("starfall_overview.png")
+              if image.load(path) != OK or image.is_empty() or image.get_width() < 320 or image.get_height() < 240:
+                  printerr("FAIL: screenshot decode or dimensions")
+                  quit(1)
+                  return
+              print("PASS: screenshot decoded: ", image.get_size())
+              quit(0)
+          GDSCRIPT
+          "$GODOT" --headless --path game --script "$RUNNER_TEMP/verify_starfall_png.gd" 2>&1 | tee "$OUT/png-validation.log"
+          grep -Fq 'PASS: screenshot decoded:' "$OUT/png-validation.log"
+          printf 'source_commit=%s\nengine=Godot 4.7.2\nscope=scripted desktop graphical smoke; no device or multiplayer proof\n' "$(git rev-parse HEAD)" > "$OUT/source.txt"
+          (cd "$OUT" && sha256sum starfall_overview.png native-graphics.log png-validation.log source.txt > SHA256SUMS)
+      - name: Archive verified Starfall screenshot and logs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: starfall-native-graphics
+          path: ${{ runner.temp }}/starfall-evidence/
+          if-no-files-found: error
+          retention-days: 7
