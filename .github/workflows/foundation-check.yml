@@ -105,6 +105,30 @@ jobs:
             exit 1
           fi
 
+      - name: Verify full V2 fixed movement and capture actual V2 viewport
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          export AF_CAPTURE_DIR="$RUNNER_TEMP/starfall-v2-evidence"
+          mkdir -p "$AF_CAPTURE_DIR"
+          xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path game --script res://tests/starfall_v2_fixed_smoke.gd -- --capture 2>&1 | tee "$AF_CAPTURE_DIR/native.log"
+          grep -Fq 'PASS: Starfall V2 fixed physics routes' "$AF_CAPTURE_DIR/native.log"
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' "$AF_CAPTURE_DIR/native.log"; then
+            exit 1
+          fi
+          test -s "$AF_CAPTURE_DIR/starfall_v2_fixed_overview.png"
+          git rev-parse HEAD > "$AF_CAPTURE_DIR/source.txt"
+          (cd "$AF_CAPTURE_DIR" && sha256sum native.log source.txt starfall_v2_fixed_overview.png > SHA256SUMS)
+      - name: Archive V2 diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: starfall-v2-fixed-evidence
+          path: ${{ runner.temp }}/starfall-v2-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Capture genuine Starfall graphical acceptance
         shell: bash
         run: |
