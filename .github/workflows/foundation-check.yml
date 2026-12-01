@@ -58,3 +58,15 @@ jobs:
             exit 1
           fi
           echo 'PASS: exact-version native Godot import/boot; no graphic, animation, device or gameplay proof'
+
+      - name: Starfall exact-reference gate and native physics acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_map_canon.py
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 180 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_greybox_smoke.gd 2>&1 | tee /tmp/starfall-native.log
+          grep -Fq 'PASS: Starfall native physics routes, capture rotation, collision and recovery' /tmp/starfall-native.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-native.log; then
+            exit 1
+          fi
