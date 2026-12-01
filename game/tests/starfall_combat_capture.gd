@@ -3,6 +3,8 @@ extends SceneTree
 var arena
 var output := ""
 var failures := 0
+var frame_index := 0
+var record_video := false
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -10,6 +12,18 @@ func _initialize() -> void:
 func frames(count: int) -> void:
 	for i in range(count):
 		await physics_frame
+		if record_video and i % 4 == 0:
+			await record_frame()
+
+func record_frame() -> void:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	var file := output.path_join("frames/frame-%06d.png" % frame_index)
+	if img.is_empty() or img.save_png(file) != OK:
+		failures += 1
+		printerr("FAIL: video frame")
+	frame_index += 1
 
 func capture(label: String) -> void:
 	await process_frame
@@ -18,6 +32,8 @@ func capture(label: String) -> void:
 	if img.is_empty() or img.save_png(output.path_join(label + ".png")) != OK:
 		failures += 1
 		printerr("FAIL: capture " + label)
+	if record_video:
+		await frames(24)
 
 func run() -> void:
 	output = OS.get_environment("AF_CAPTURE_DIR")
@@ -25,6 +41,9 @@ func run() -> void:
 		quit(1)
 		return
 	DirAccess.make_dir_recursive_absolute(output)
+	record_video = OS.get_environment("AF_RECORD_VIDEO") == "1"
+	if record_video:
+		DirAccess.make_dir_recursive_absolute(output.path_join("frames"))
 	arena = load("res://scenes/levels/arenas/starfall_objective_match.tscn").instantiate()
 	root.add_child(arena)
 	arena.test_override = true
