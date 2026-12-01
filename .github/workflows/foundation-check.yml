@@ -190,16 +190,22 @@ jobs:
           set -euo pipefail
           GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
           export AF_CAPTURE_DIR="$RUNNER_TEMP/starfall-combat-evidence"
+          export AF_RECORD_VIDEO=1
+          command -v ffmpeg
+          command -v ffprobe
           mkdir -p "$AF_CAPTURE_DIR"
-          xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path game --script res://tests/starfall_combat_capture.gd 2>&1 | tee "$AF_CAPTURE_DIR/native.log"
+          xvfb-run -a timeout 240 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path game --script res://tests/starfall_combat_capture.gd 2>&1 | tee "$AF_CAPTURE_DIR/native.log"
           grep -Fq 'PASS: scripted Starfall combat viewport capture' "$AF_CAPTURE_DIR/native.log"
           if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' "$AF_CAPTURE_DIR/native.log"; then
             exit 1
           fi
-          test "$(find "$AF_CAPTURE_DIR" -name '*.png' -size +0c | wc -l)" -eq 8
+          test "$(find "$AF_CAPTURE_DIR" -maxdepth 1 -name '*.png' -size +0c | wc -l)" -eq 8
           git rev-parse HEAD > "$AF_CAPTURE_DIR/source.txt"
-          (cd "$AF_CAPTURE_DIR" && sha256sum *.png native.log source.txt > SHA256SUMS)
-      - name: Archive combat screenshot evidence
+          ffmpeg -v error -xerror -framerate 15 -i "$AF_CAPTURE_DIR/frames/frame-%06d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$AF_CAPTURE_DIR/combat.mp4"
+          python3 tools/build_starfall_evidence.py "$AF_CAPTURE_DIR"
+          rm -r "$AF_CAPTURE_DIR/frames"
+          (cd "$AF_CAPTURE_DIR" && sha256sum *.png combat.mp4 native.log source.txt manifest.json index.html > SHA256SUMS)
+      - name: Archive combat screenshot and video evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
