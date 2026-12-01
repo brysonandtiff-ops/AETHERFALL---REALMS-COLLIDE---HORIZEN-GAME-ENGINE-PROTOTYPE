@@ -2,7 +2,9 @@
 
 **Status:** Repository foundation / pre-production. This is not yet a playable game.
 
-AETHERFALL is a 3D game project intended for **Godot 4.x**, with editable character and world source art created in **Blender**. It follows the existing S.I.R.E. / HORIZON GAME ENGINE / GENESIS AI workflow; those systems are external integrations, not additional agents inside this repository.
+AETHERFALL is a 3D game project intended for **Godot 4.x**, with editable character and world source art created in **Blender**. The repository description names the intended direction: a team-based PvP game with turn-based, capture-point objectives, targeting Xbox. [`docs/game-design/GAME_VISION.md`](docs/game-design/GAME_VISION.md) still lists the core loop, cast and realms as decisions to make. It follows the existing S.I.R.E. / HORIZON GAME ENGINE / GENESIS AI workflow; those systems are external integrations, not additional agents inside this repository.
+
+**Contents:** [Open the game project](#open-the-game-project) · [Verified status](#verified-status) · [Repository map](#repository-map) · [Character and weapon naming](#character-and-weapon-naming) · [Completion truth](#completion-truth) · [Art and canon policies](#approved-art-no-silent-drift-policy)
 
 ## Open the game project
 
@@ -11,7 +13,18 @@ AETHERFALL is a 3D game project intended for **Godot 4.x**, with editable charac
 3. Run the project (F5) to see the **placeholder bootstrap screen**. It confirms only that the starter scene loads; it is **not gameplay evidence**.
 4. Run the offline structure check with `python3 tools/validate_structure.py` from the repository root.
 
-Engine target for the wider S.I.R.E. workflow: **Godot 4.7.2**, pending verification in a connected native runner. This scaffold uses basic Godot 4 syntax and has not yet been opened in that engine.
+Engine target for the wider S.I.R.E. workflow: **Godot 4.7.2**. The starter scene imports and runs headlessly in that engine (see [Verified status](#verified-status)). That shows the scaffold loads. It is not gameplay or visual proof.
+
+## Verified status
+
+| Check | Commit | Result | Date |
+| --- | --- | --- | --- |
+| GitHub Actions *AETHERFALL Source Safety and Native Godot* (SHA-256-pinned Godot 4.7.2, headless starter scene) | `b99d862` (`main`) | success | 2026-11-27 |
+| GitHub Actions *AETHERFALL Git Hygiene* | `b99d862` | success | 2026-11-27 |
+| `python3 tools/validate_structure.py` (cloud container) | `b99d862` | PASS (static only) | 2026-12-01 |
+| `python3 -m unittest discover -s tests` | `b99d862` | 172 tests OK | 2026-12-01 |
+| Official Godot 4.7.2 (`ed1daf0bf`): `--import`, then 120 headless frames of the starter scene | `b99d862` | both exit 0, no errors printed | 2026-12-01 |
+| Visuals, characters, combat, levels, saves, multiplayer, devices | — | **not implemented / not run** | — |
 
 ## Repository map
 
@@ -33,7 +46,7 @@ Blender source belongs in `art/blender/`. Exported `.glb` assets and supporting 
 ## Completion truth
 
 - **Repository structure:** populated and checkable.
-- **Main Godot scene:** starter scene exists, native engine launch not yet verified.
+- **Main Godot scene:** the starter scene imports and runs headlessly in Godot 4.7.2 (CI and a cloud container). A windowed launch and visuals are not verified.
 - **Real characters, combat, levels, saves and multiplayer:** not implemented by this scaffold.
 - **Blender/Godot screenshots and gameplay video:** not captured.
 - **Real Android/iPhone/device acceptance:** not run.
