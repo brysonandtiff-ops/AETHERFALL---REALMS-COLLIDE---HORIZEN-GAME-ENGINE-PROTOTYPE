@@ -82,6 +82,43 @@ func inspect(node: Node) -> void:
 	for child in node.get_children():
 		inspect(child)
 
+## Reversible visual-only experiment. Never modifies source assets or collision.
+func floor_offset(mesh_name: String) -> float:
+	if mesh_name.begins_with("MAP_STARFALL_OuterOrbitSegment") or mesh_name.begins_with("MAP_STARFALL_InnerOrbitSegment"):
+		return -0.04 if mesh_name.right(2).to_int() % 2 == 0 else -0.02
+	if mesh_name.begins_with("MAP_STARFALL_OuterOrbitJunction") or mesh_name.begins_with("MAP_STARFALL_InnerOrbitJunction"):
+		return -0.06
+	if mesh_name.begins_with("MAP_STARFALL_DaisSpoke"):
+		return 0.01 * (float(mesh_name.right(2).to_int()) / 3.0 + 1.0)
+	if mesh_name.begins_with("MAP_STARFALL_SpokeLanding"):
+		return -0.01
+	if mesh_name == "MAP_STARFALL_CelestialDais":
+		return 0.06
+	if mesh_name.begins_with("MAP_STARFALL_BlueSpawnProtectedExit") or mesh_name.begins_with("MAP_STARFALL_RedSpawnProtectedExit"):
+		return 0.02
+	if mesh_name in ["MAP_STARFALL_BlueSpawnDeck", "MAP_STARFALL_RedSpawnDeck"]:
+		return 0.04
+	return 0.0
+
+func collect_floor_offsets(node: Node, targets: Dictionary) -> void:
+	if node is MeshInstance3D:
+		var offset := floor_offset(str(node.name))
+		if not is_zero_approx(offset):
+			targets[node] = {"original": node.global_position, "offset": offset}
+	for child in node.get_children():
+		collect_floor_offsets(child, targets)
+
+func reset_inspection() -> void:
+	meshes = 0
+	triangle_count = 0
+	duplicate_triangles = 0
+	coincident.clear()
+	seen.clear()
+	triangle_keys.clear()
+	duplicate_pairs.clear()
+	horizontal_buckets.clear()
+	overlap_pairs.clear()
+
 func capture(name: String) -> void:
 	await process_frame
 	await RenderingServer.frame_post_draw
@@ -114,7 +151,7 @@ func run() -> void:
 	if report == null:
 		quit(1)
 		return
-	report.store_string(JSON.stringify({"visible_imported_meshes": meshes, "coincident_bounds_candidates": coincident, "triangles_checked": triangle_count, "duplicate_triangle_candidates": duplicate_triangles, "duplicate_mesh_pairs": duplicate_pairs, "horizontal_overlap_pairs": overlap_pairs}, "\t"))
+	var original_report := {"visible_imported_meshes": meshes, "coincident_bounds_candidates": coincident.duplicate(true), "triangles_checked": triangle_count, "duplicate_triangle_candidates": duplicate_triangles, "duplicate_mesh_pairs": duplicate_pairs.duplicate(true), "horizontal_overlap_pairs": overlap_pairs.duplicate(true)}
 	report.close()
 	await capture("01-shadows-on")
 	for light in lights:
@@ -130,7 +167,30 @@ func run() -> void:
 	await capture("04-depth-range")
 	arena.camera.near = original_near
 	arena.camera.far = original_far
-	await capture("05-depth-restored")
+	var targets := {}
+	collect_floor_offsets(arena.v2_visual, targets)
+	if targets.is_empty():
+		printerr("FAIL: no expected visual floor meshes")
+		quit(1)
+		return
+	for node in targets:
+		node.global_position = targets[node].original + Vector3.UP * targets[node].offset
+	await capture("05-floor-offset-candidate")
+	reset_inspection()
+	inspect(arena.v2_visual)
+	original_report["candidate"] = {"visual_meshes_adjusted": targets.size(), "horizontal_overlap_pair_count": overlap_pairs.size(), "horizontal_overlap_pairs": overlap_pairs, "triangles_checked": triangle_count, "visible_imported_meshes": meshes}
+	report = FileAccess.open(output.path_join("geometry_candidates.json"), FileAccess.WRITE)
+	if report == null:
+		quit(1)
+		return
+	report.store_string(JSON.stringify(original_report, "\t"))
+	report.close()
+	for node in targets:
+		node.global_position = targets[node].original
+		if not node.global_position.is_equal_approx(targets[node].original):
+			failures += 1
+			printerr("FAIL: visual transform restore")
+	print("Surface candidate: %d adjusted meshes; overlap pairs %d -> %d" % [targets.size(), original_report.horizontal_overlap_pairs.size(), overlap_pairs.size()])
 	if failures == 0:
 		print("PASS: Starfall controlled shadow diagnostic")
 	quit(0 if failures == 0 else 1)
