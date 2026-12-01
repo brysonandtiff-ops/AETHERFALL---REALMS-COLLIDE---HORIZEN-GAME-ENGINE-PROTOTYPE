@@ -21,6 +21,10 @@ func drive(target: Vector3) -> bool:
 		arena.test_direction = offset.limit_length(1.0)
 		await physics_frame
 	arena.test_direction = Vector2.ZERO
+	printerr("ROUTE_DIAGNOSTIC target=%s position=%s velocity=%s floor=%s" % [target, arena.pilot.position, arena.pilot.velocity, arena.pilot.is_on_floor()])
+	for index in range(arena.pilot.get_slide_collision_count()):
+		var hit: KinematicCollision3D = arena.pilot.get_slide_collision(index)
+		printerr("ROUTE_COLLISION collider=%s normal=%s" % [hit.get_collider(), hit.get_normal()])
 	return false
 
 func wait_frames(count: int) -> void:
