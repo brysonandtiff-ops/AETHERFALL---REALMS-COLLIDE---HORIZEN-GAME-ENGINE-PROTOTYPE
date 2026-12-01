@@ -26,7 +26,7 @@ Archive: `AETHERFALL_Starfall_Greybox_V1_Blender_Handoff.zip` (5344848 bytes), S
 | preview | `Starfall_Greybox_V1/Starfall_Greybox_V1_Review.png` | `e7caddf8e9cc7f252176f068dd1df375b42eb0f419ba1296c9cda1a309c10776` |
 | Model orbit | `Starfall_Greybox_V1/Starfall_Greybox_Model_Orbit.mp4` | `ffc6d45bea1b41d2f259c3267132e1a7c2e64a0b0e9cdc94471d74a827e82b40` |
 
-Original preview/video scope: VTK render of exported model (96 frames, 4 s); not native gameplay. Local archive integrity verified, not new video capture. Original three map reference SHA-256 pins: see master manifest and unchanged CANON_LOCK.json. 
+Original preview/video scope: VTK render of exported model (96 frames, 4 s); not native gameplay. Local archive integrity verified, not new video capture. Original three map reference SHA-256 pins: see master manifest and unchanged CANON_LOCK.json.
 
 ## Fresh verification — 1 December 2026 AWST
 
@@ -38,4 +38,4 @@ The tests use exported meshes and analytic/sampled clearance; they cannot prove 
 
 Full amphitheatre, edge protection and moving orbital bridges pending. Landmark envelopes noncollidable. The existing Godot source and smoke script remain on PR #62; native Starfall physics not reached.
 
-Preserve exact V1 bytes and approved art. Keep binary archive/restoration and native acceptance on the existing work orders. Before any new geometry variant: independent reference comparison, safe permanent routes, actual Blender import/save/reopen, Godot 4.7.2 actual movement/collision/objectives/recovery, largest animated hero clearance, genuine source-bound media and owner review. V2 is a separate version, not permission to replace V1 or alter canon. See master register for common blockers. 
+Preserve exact V1 bytes and approved art. Keep binary archive/restoration and native acceptance on the existing work orders. Before any new geometry variant: independent reference comparison, safe permanent routes, actual Blender import/save/reopen, Godot 4.7.2 actual movement/collision/objectives/recovery, largest animated hero clearance, genuine source-bound media and owner review. V2 is a separate version, not permission to replace V1 or alter canon. See master register for common blockers.

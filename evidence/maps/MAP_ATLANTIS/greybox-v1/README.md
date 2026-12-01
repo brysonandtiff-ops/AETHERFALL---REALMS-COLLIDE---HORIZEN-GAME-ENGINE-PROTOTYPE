@@ -26,7 +26,7 @@ Archive: `AETHERFALL_Atlantis_Greybox_V1_Blender_Handoff.zip` (5533502 bytes), S
 | preview | `Atlantis_Greybox_V1_Review.png` | `055bd9b377cd3656232ca18fd04d0a9655abf2540044c019ad6e70e2af800d42` |
 | Model orbit | `Atlantis_Greybox_Model_Orbit.mp4` | `85f2b61dfb9dc8bb1b59dab2459cb0b28f08bc845f3b423c55389a9b976e6373` |
 
-Original preview/video scope: VTK render of exported model (96 frames, 4 s); not native gameplay. Local archive integrity verified, not new video capture. Original three map reference SHA-256 pins: see master manifest and unchanged CANON_LOCK.json. 
+Original preview/video scope: VTK render of exported model (96 frames, 4 s); not native gameplay. Local archive integrity verified, not new video capture. Original three map reference SHA-256 pins: see master manifest and unchanged CANON_LOCK.json.
 
 ## Fresh verification — 1 December 2026 AWST
 
@@ -38,4 +38,4 @@ The tests use exported meshes and analytic/sampled clearance; they cannot prove 
 
 Tidal gates/current lifts are inert. Trident and dome ribs are noncollidable scale envelopes; full edge safety, waterline and hazard logic pending.
 
-Preserve exact V1 bytes and approved art. Keep binary archive/restoration and native acceptance on the existing work orders. Before any new geometry variant: independent reference comparison, safe permanent routes, actual Blender import/save/reopen, Godot 4.7.2 actual movement/collision/objectives/recovery, largest animated hero clearance, genuine source-bound media and owner review. V2 is a separate version, not permission to replace V1 or alter canon. See master register for common blockers. 
+Preserve exact V1 bytes and approved art. Keep binary archive/restoration and native acceptance on the existing work orders. Before any new geometry variant: independent reference comparison, safe permanent routes, actual Blender import/save/reopen, Godot 4.7.2 actual movement/collision/objectives/recovery, largest animated hero clearance, genuine source-bound media and owner review. V2 is a separate version, not permission to replace V1 or alter canon. See master register for common blockers.
