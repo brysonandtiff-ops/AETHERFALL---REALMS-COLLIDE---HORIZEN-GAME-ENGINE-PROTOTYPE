@@ -156,7 +156,6 @@ func run() -> void:
 	await capture("01-shadows-on")
 	for light in lights:
 		light.shadow_enabled = false
-	await capture("02-shadows-off")
 	for light in lights:
 		light.shadow_enabled = true
 	await capture("03-shadows-restored")
@@ -176,6 +175,13 @@ func run() -> void:
 	for node in targets:
 		node.global_position = targets[node].original + Vector3.UP * targets[node].offset
 	await capture("05-floor-offset-candidate")
+	# Keep the same five-image evidence contract: the second capture isolates
+	# shadow noise on the repaired geometry, not on the unmodified baseline.
+	for light in lights:
+		light.shadow_enabled = false
+	await capture("02-shadows-off")
+	for light in lights:
+		light.shadow_enabled = true
 	reset_inspection()
 	inspect(arena.v2_visual)
 	original_report["candidate"] = {"visual_meshes_adjusted": targets.size(), "horizontal_overlap_pair_count": overlap_pairs.size(), "horizontal_overlap_pairs": overlap_pairs, "triangles_checked": triangle_count, "visible_imported_meshes": meshes}
