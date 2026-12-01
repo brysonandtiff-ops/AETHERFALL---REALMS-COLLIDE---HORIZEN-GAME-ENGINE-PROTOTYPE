@@ -70,3 +70,29 @@ jobs:
           if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-native.log; then
             exit 1
           fi
+
+      - name: Capture genuine Starfall graphical acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_map_canon.py
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          OUT="$RUNNER_TEMP/starfall-evidence"
+          mkdir -p "$OUT"
+          export AF_CAPTURE_DIR="$OUT"
+          xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path game --script res://tests/starfall_greybox_smoke.gd -- --capture 2>&1 | tee "$OUT/native-graphics.log"
+          grep -Fq 'PASS: Starfall native physics routes, capture rotation, collision and recovery' "$OUT/native-graphics.log"
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' "$OUT/native-graphics.log"; then
+            exit 1
+          fi
+          test -s "$OUT/starfall_overview.png"
+          ffmpeg -v error -xerror -i "$OUT/starfall_overview.png" -frames:v 1 -f null -
+          printf 'source_commit=%s\nengine=Godot 4.7.2\nscope=scripted desktop graphical smoke; no device or multiplayer proof\n' "$(git rev-parse HEAD)" > "$OUT/source.txt"
+          (cd "$OUT" && sha256sum starfall_overview.png native-graphics.log source.txt > SHA256SUMS)
+      - name: Archive verified Starfall screenshot and logs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: starfall-native-graphics
+          path: ${{ runner.temp }}/starfall-evidence/
+          if-no-files-found: error
+          retention-days: 7
