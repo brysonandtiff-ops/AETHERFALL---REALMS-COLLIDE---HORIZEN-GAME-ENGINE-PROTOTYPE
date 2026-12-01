@@ -23,6 +23,36 @@ func _ready() -> void:
 	status.get_parent().hide()
 	combat_hud.refresh(self, 0.0)
 
+## Opt-in lighting pass for this practice scene only. Imported art and physics are untouched.
+func make_environment() -> void:
+	super.make_environment()
+	for child in get_children():
+		if child is WorldEnvironment:
+			child.environment.ambient_light_energy = 0.35
+			child.environment.ambient_light_color = Color(0.62, 0.72, 0.90)
+			child.environment.background_color = Color(0.035, 0.045, 0.08)
+		elif child is DirectionalLight3D:
+			child.light_energy = 0.75
+			child.light_color = Color(0.94, 0.91, 0.85)
+
+func refresh_markers() -> void:
+	super.refresh_markers()
+	# Replace filled overlapping discs with raised rings, leaving collision unchanged.
+	for i in range(markers.size()):
+		var marker := markers[i]
+		if not marker.mesh is TorusMesh:
+			var ring_mesh := TorusMesh.new()
+			ring_mesh.inner_radius = 4.75
+			ring_mesh.outer_radius = 5.0
+			marker.mesh = ring_mesh
+			marker.position.y = POINTS[i].y + 0.18
+		var glow := StandardMaterial3D.new()
+		glow.albedo_color = Color(1.0, 0.65, 0.12) if i == active_point else Color(0.23, 0.32, 0.45)
+		glow.emission_enabled = true
+		glow.emission = glow.albedo_color
+		glow.emission_energy_multiplier = 0.65 if i == active_point else 0.15
+		marker.material_override = glow
+
 func restart_match() -> void:
 	get_tree().reload_current_scene()
 
