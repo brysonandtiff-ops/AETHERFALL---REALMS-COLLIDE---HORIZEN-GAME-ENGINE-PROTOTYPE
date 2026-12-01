@@ -70,6 +70,17 @@ jobs:
             exit 1
           fi
 
+      - name: Verify isolated Starfall practice combat
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_practice_combat_smoke.gd 2>&1 | tee /tmp/starfall-combat.log
+          grep -Fq 'PASS: Starfall practice combat' /tmp/starfall-combat.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-combat.log; then
+            exit 1
+          fi
+
       - name: Verify actual Starfall V2e native asset imports
         shell: bash
         run: |
