@@ -5,6 +5,7 @@ const TARGET_SCORE := 3
 var match_state := "COUNTDOWN"
 var remaining := 3.0
 var result_text := ""
+var combat_hud: Control
 
 func _ready() -> void:
 	super._ready()
@@ -15,6 +16,12 @@ func _ready() -> void:
 	layer.add_child(restart)
 	restart.position = Vector2(12, 120)
 	restart.pressed.connect(restart_match)
+	var hud_layer := CanvasLayer.new()
+	add_child(hud_layer)
+	combat_hud = preload("res://scripts/ui/starfall_combat_hud.gd").new()
+	hud_layer.add_child(combat_hud)
+	status.get_parent().hide()
+	combat_hud.refresh(self, 0.0)
 
 func restart_match() -> void:
 	get_tree().reload_current_scene()
@@ -40,6 +47,10 @@ func finish_match(won: bool) -> void:
 	bot_body.velocity = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
+	advance_match(delta)
+	combat_hud.refresh(self, delta)
+
+func advance_match(delta: float) -> void:
 	if match_state == "COUNTDOWN":
 		remaining = maxf(0.0, remaining - delta)
 		status.text = "STARFALL OBJECTIVE CHALLENGE\nStarts in %d" % ceili(remaining)
