@@ -78,7 +78,37 @@ func deck(label: String, a: Vector3, b: Vector3, width: float, m: Material) -> v
 	var direction := (b - a).normalized()
 	var right := Vector3.UP.cross(direction).normalized()
 	var up := direction.cross(right).normalized()
-	# Top surface follows the exact endpoint heights. Small overlap closes seams.
+	# A flat-footed proxy catches the vertical lip of an overlapping landing box.
+	# Extend the ramp under the landing and lower that landing's exposed leading edge
+	# by using one continuous collision surface for the ramp and its flat transition.
+	if absf(a.y - b.y) > 0.001:
+		var end := b + Vector3(direction.x, 0, direction.z).normalized() * 2.0
+		var low := a
+		var high := b
+		var points := PackedVector3Array()
+		for p in [low, high, end]:
+			for side in [-1.0, 1.0]:
+				points.append(p + right * width * 0.5 * side)
+		var surface := SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for indices in [[0, 2, 1], [1, 2, 3], [2, 4, 3], [3, 4, 5]]:
+			for index in indices:
+				surface.add_vertex(points[index])
+		surface.generate_normals()
+		var mesh := surface.commit()
+		var body := StaticBody3D.new()
+		body.name = label
+		var visual := MeshInstance3D.new()
+		visual.mesh = mesh
+		visual.material_override = m
+		body.add_child(visual)
+		var collider := CollisionShape3D.new()
+		var shape := mesh.create_trimesh_shape()
+		shape.backface_collision = true
+		collider.shape = shape
+		body.add_child(collider)
+		add_child(body)
+		return
 	box(label, (a + b) * 0.5 - up * 0.3, Vector3(width, 0.6, a.distance_to(b) + 0.25), m, Basis(right, up, direction))
 
 func ring_point(radius: float, height: float, index: int) -> Vector3:
@@ -118,7 +148,7 @@ func make_arena() -> void:
 		var ramp_top := ring_point(36.5, DECK_HEIGHT, i)
 		var inner := ring_point(RADIUS_INNER, DECK_HEIGHT, i)
 		deck("SpokeRamp" + str(i), outer, ramp_top, MAIN_WIDTH, terrace_material)
-		deck("SpokeLanding" + str(i), ramp_top, inner, MAIN_WIDTH, terrace_material)
+		deck("SpokeLanding" + str(i), ramp_top + (inner - ramp_top).normalized() * 2.0, inner, MAIN_WIDTH, terrace_material)
 		deck("DaisSpoke" + str(i), inner, Vector3(0, DECK_HEIGHT, 0), INNER_WIDTH, terrace_material)
 	# Each protected spawn opens to two separate orbit junctions.
 	for side in [-1, 1]:
