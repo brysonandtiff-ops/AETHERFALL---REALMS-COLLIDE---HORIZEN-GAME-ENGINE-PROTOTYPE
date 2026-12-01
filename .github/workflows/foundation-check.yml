@@ -86,9 +86,24 @@ jobs:
             exit 1
           fi
           test -s "$OUT/starfall_overview.png"
-          ffmpeg -v error -xerror -i "$OUT/starfall_overview.png" -frames:v 1 -f null -
+          # Decode using the existing Godot engine rather than an uninstalled FFmpeg binary.
+          cat > "$RUNNER_TEMP/verify_starfall_png.gd" <<'GDSCRIPT'
+          extends SceneTree
+
+          func _initialize() -> void:
+              var image := Image.new()
+              var path := OS.get_environment("AF_CAPTURE_DIR").path_join("starfall_overview.png")
+              if image.load(path) != OK or image.is_empty() or image.get_width() < 320 or image.get_height() < 240:
+                  printerr("FAIL: screenshot decode or dimensions")
+                  quit(1)
+                  return
+              print("PASS: screenshot decoded: ", image.get_size())
+              quit(0)
+          GDSCRIPT
+          "$GODOT" --headless --path game --script "$RUNNER_TEMP/verify_starfall_png.gd" 2>&1 | tee "$OUT/png-validation.log"
+          grep -Fq 'PASS: screenshot decoded:' "$OUT/png-validation.log"
           printf 'source_commit=%s\nengine=Godot 4.7.2\nscope=scripted desktop graphical smoke; no device or multiplayer proof\n' "$(git rev-parse HEAD)" > "$OUT/source.txt"
-          (cd "$OUT" && sha256sum starfall_overview.png native-graphics.log source.txt > SHA256SUMS)
+          (cd "$OUT" && sha256sum starfall_overview.png native-graphics.log png-validation.log source.txt > SHA256SUMS)
       - name: Archive verified Starfall screenshot and logs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
