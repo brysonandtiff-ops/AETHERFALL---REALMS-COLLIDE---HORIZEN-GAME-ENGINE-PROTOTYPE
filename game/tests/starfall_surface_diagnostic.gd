@@ -6,13 +6,32 @@ var failures := 0
 var meshes := 0
 var coincident := []
 var seen := {}
+var triangle_keys := {}
+var duplicate_triangles := 0
+var triangle_count := 0
 
 func _initialize() -> void:
 	call_deferred("run")
 
+func vertex_key(v: Vector3) -> String:
+	return "%d,%d,%d" % [roundi(v.x * 10000.0), roundi(v.y * 10000.0), roundi(v.z * 10000.0)]
+
+func inspect_triangles(node: MeshInstance3D) -> void:
+	var vertices := node.mesh.get_faces()
+	for i in range(0, vertices.size() - 2, 3):
+		var keys := [vertex_key(node.global_transform * vertices[i]), vertex_key(node.global_transform * vertices[i + 1]), vertex_key(node.global_transform * vertices[i + 2])]
+		keys.sort()
+		var key := "|".join(keys)
+		triangle_count += 1
+		if triangle_keys.has(key):
+			duplicate_triangles += 1
+		else:
+			triangle_keys[key] = true
+
 func inspect(node: Node) -> void:
 	if node is MeshInstance3D and node.is_visible_in_tree() and node.mesh != null:
 		meshes += 1
+		inspect_triangles(node)
 		# Bounds and transform matches are candidates, not proof of duplicate triangles.
 		var key := str(node.global_transform) + "|" + str(node.mesh.get_aabb())
 		if seen.has(key):
@@ -54,7 +73,7 @@ func run() -> void:
 	if report == null:
 		quit(1)
 		return
-	report.store_string(JSON.stringify({"visible_imported_meshes": meshes, "coincident_bounds_candidates": coincident}, "\t"))
+	report.store_string(JSON.stringify({"visible_imported_meshes": meshes, "coincident_bounds_candidates": coincident, "triangles_checked": triangle_count, "duplicate_triangle_candidates": duplicate_triangles}, "\t"))
 	report.close()
 	await capture("01-shadows-on")
 	for light in lights:
@@ -63,6 +82,14 @@ func run() -> void:
 	for light in lights:
 		light.shadow_enabled = true
 	await capture("03-shadows-restored")
+	var original_near: float = arena.camera.near
+	var original_far: float = arena.camera.far
+	arena.camera.near = 1.0
+	arena.camera.far = 250.0
+	await capture("04-depth-range")
+	arena.camera.near = original_near
+	arena.camera.far = original_far
+	await capture("05-depth-restored")
 	if failures == 0:
 		print("PASS: Starfall controlled shadow diagnostic")
 	quit(0 if failures == 0 else 1)
