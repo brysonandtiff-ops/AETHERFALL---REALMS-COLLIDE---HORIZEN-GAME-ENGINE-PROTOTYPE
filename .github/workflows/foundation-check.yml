@@ -94,6 +94,17 @@ jobs:
             exit 1
           fi
 
+      - name: Probe isolated V2 fixed collision
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/starfall_v2_fixed_collision.gd 2>&1 | tee /tmp/starfall-v2-fixed.log
+          grep -Fq 'PASS: V2 fixed collision floor probes' /tmp/starfall-v2-fixed.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/starfall-v2-fixed.log; then
+            exit 1
+          fi
+
       - name: Capture genuine Starfall graphical acceptance
         shell: bash
         run: |
