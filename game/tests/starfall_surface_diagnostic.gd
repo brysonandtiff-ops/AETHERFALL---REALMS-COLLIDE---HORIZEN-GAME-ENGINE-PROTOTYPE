@@ -9,6 +9,38 @@ var seen := {}
 var triangle_keys := {}
 var duplicate_triangles := 0
 var triangle_count := 0
+var duplicate_pairs := {}
+var horizontal_buckets := {}
+var overlap_pairs := {}
+
+func horizontal_surface(a: Vector3, b: Vector3, c: Vector3, owner: String) -> void:
+	if absf(a.y - b.y) > 0.0001 or absf(a.y - c.y) > 0.0001:
+		return
+	var polygon := PackedVector2Array([Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(c.x, c.z)])
+	if absf((polygon[1] - polygon[0]).cross(polygon[2] - polygon[0])) < 0.0001:
+		return
+	var bounds := Rect2(polygon[0], Vector2.ZERO).expand(polygon[1]).expand(polygon[2])
+	var level := roundi(a.y * 10000.0)
+	if not horizontal_buckets.has(level):
+		horizontal_buckets[level] = []
+	for previous in horizontal_buckets[level]:
+		if not bounds.intersects(previous.bounds):
+			continue
+		var area := 0.0
+		for intersection in Geometry2D.intersect_polygons(polygon, previous.polygon):
+			var twice := 0.0
+			for i in range(intersection.size()):
+				twice += intersection[i].cross(intersection[(i + 1) % intersection.size()])
+			area += absf(twice) * 0.5
+		if area > 0.001:
+			var names := [owner, previous.owner]
+			names.sort()
+			var key := " | ".join(names)
+			var pair: Dictionary = overlap_pairs.get(key, {"triangle_pairs": 0, "overlap_area": 0.0})
+			pair.triangle_pairs += 1
+			pair.overlap_area += area
+			overlap_pairs[key] = pair
+	horizontal_buckets[level].append({"polygon": polygon, "bounds": bounds, "owner": owner})
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -19,14 +51,23 @@ func vertex_key(v: Vector3) -> String:
 func inspect_triangles(node: MeshInstance3D) -> void:
 	var vertices := node.mesh.get_faces()
 	for i in range(0, vertices.size() - 2, 3):
-		var keys := [vertex_key(node.global_transform * vertices[i]), vertex_key(node.global_transform * vertices[i + 1]), vertex_key(node.global_transform * vertices[i + 2])]
+		var a := node.global_transform * vertices[i]
+		var b := node.global_transform * vertices[i + 1]
+		var c := node.global_transform * vertices[i + 2]
+		var owner := str(node.get_path())
+		horizontal_surface(a, b, c, owner)
+		var keys := [vertex_key(a), vertex_key(b), vertex_key(c)]
 		keys.sort()
 		var key := "|".join(keys)
 		triangle_count += 1
 		if triangle_keys.has(key):
 			duplicate_triangles += 1
+			var names := [owner, triangle_keys[key]]
+			names.sort()
+			var pair := " | ".join(names)
+			duplicate_pairs[pair] = int(duplicate_pairs.get(pair, 0)) + 1
 		else:
-			triangle_keys[key] = true
+			triangle_keys[key] = owner
 
 func inspect(node: Node) -> void:
 	if node is MeshInstance3D and node.is_visible_in_tree() and node.mesh != null:
@@ -73,7 +114,7 @@ func run() -> void:
 	if report == null:
 		quit(1)
 		return
-	report.store_string(JSON.stringify({"visible_imported_meshes": meshes, "coincident_bounds_candidates": coincident, "triangles_checked": triangle_count, "duplicate_triangle_candidates": duplicate_triangles}, "\t"))
+	report.store_string(JSON.stringify({"visible_imported_meshes": meshes, "coincident_bounds_candidates": coincident, "triangles_checked": triangle_count, "duplicate_triangle_candidates": duplicate_triangles, "duplicate_mesh_pairs": duplicate_pairs, "horizontal_overlap_pairs": overlap_pairs}, "\t"))
 	report.close()
 	await capture("01-shadows-on")
 	for light in lights:
