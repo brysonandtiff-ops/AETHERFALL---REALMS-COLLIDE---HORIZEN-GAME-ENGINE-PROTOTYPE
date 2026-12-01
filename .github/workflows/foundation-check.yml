@@ -196,7 +196,7 @@ jobs:
           if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' "$AF_CAPTURE_DIR/native.log"; then
             exit 1
           fi
-          test "$(find "$AF_CAPTURE_DIR" -maxdepth 1 -name '*.png' -size +0c | wc -l)" -eq 3
+          test "$(find "$AF_CAPTURE_DIR" -maxdepth 1 -name '*.png' -size +0c | wc -l)" -eq 5
           git rev-parse HEAD > "$AF_CAPTURE_DIR/source.txt"
           (cd "$AF_CAPTURE_DIR" && sha256sum *.png geometry_candidates.json native.log source.txt > SHA256SUMS)
       - name: Archive controlled Starfall rendering diagnostic
