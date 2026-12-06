@@ -1,5 +1,22 @@
 # AETHERFALL: REALMS COLLIDE
 
+<!-- SIRE-FLEET-STATUS:BEGIN -->
+## Current status (5 Dec 2026)
+
+_This section is generated from the repository and from a cloud capture run. It replaces older status text and is not a release certificate._
+
+| Item | Status |
+|---|---|
+| Latest commit on `main` | `b99d862` (2026-11-26): Merge pull request #29 from brysonandtiff-ops/integration/sire-dev-20261127 |
+| Stack | Godot (4.0, GL Compatibility) at `game/project.godot` |
+| Open pull requests | 47. Newest: #64 2026-12-01 AF-COMBAT-001: isolated local combat rules and native checks |
+| Newer work | Some of the latest work may still be in open pull requests, not yet on this branch. |
+| Cloud capture | Godot 4.7.2 engine recording, 20 s, 4 frames (idle run, no player input) |
+| Evidence files | Owner's private Google Drive folder *S.I.R.E. Fleet Evidence 2026-12-05*; SHA-256 hashes listed in the manifest there |
+| Real-phone test (Android 17) | NOT RUN: still needs the owner's phone |
+| Release | HOLD |
+<!-- SIRE-FLEET-STATUS:END -->
+
 **Status:** Repository foundation / pre-production. This is not yet a playable game.
 
 AETHERFALL is a 3D game project intended for **Godot 4.x**, with editable character and world source art created in **Blender**. It follows the existing S.I.R.E. / HORIZON GAME ENGINE / GENESIS AI workflow; those systems are external integrations, not additional agents inside this repository.
