@@ -1,16 +1,20 @@
 extends Node3D
 ## Geometry only. Y is up, -Z is north. All walk surfaces have matching physics.
 const SAND := Color("d8b98c")
-const STONE := Color("797f83")
+const STONE := Color("718088")
+const LIMESTONE := Color("b5a48e")
 const DARK := Color("334451")
-const MOSS := Color("8b9c58")
+const MOSS := Color("7d9063")
 const GOLD := Color("d4a552")
 const RED := Color("fa513c")
 const VIOLET := Color("b366ec")
 const GREEN := Color("56e38e")
 const CYAN := Color("55daf5")
 const STOPS := {"Hub": Vector3(0,28,62), "Arena": Vector3(0,0,0), "Arch": Vector3(-32,2,0), "Rescue": Vector3(33,6,0), "A": Vector3(-36,14,-32), "B": Vector3(36,12,-32), "C": Vector3(-36,8,32), "D": Vector3(36,10,32)}
+const SURFACE_SHADER := preload("res://scenes/levels/realms/unbound_reach/reach_stone.gdshader")
+enum Surface { MASONRY, CLIFF, GROUND, ALLOY, ARMOR }
 var materials := {}
+var surface_materials := {}
 var scenery := RandomNumberGenerator.new()
 
 func material(c: Color, glow: bool = false) -> StandardMaterial3D:
@@ -25,6 +29,16 @@ func material(c: Color, glow: bool = false) -> StandardMaterial3D:
 		m.emission_energy_multiplier = 1.15
 	materials[key] = m
 	return m
+
+func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
+	var key := str(kind) + tint.to_html()
+	if not surface_materials.has(key):
+		var surface := ShaderMaterial.new()
+		surface.shader = SURFACE_SHADER
+		surface.set_shader_parameter("stone", tint)
+		surface.set_shader_parameter("surface_kind", kind)
+		surface_materials[key] = surface
+	return surface_materials[key]
 
 func piece(label: String, mesh: PrimitiveMesh, pos: Vector3, col: Color, shape: Shape3D = null, glow: bool = false) -> Node3D:
 	var view := MeshInstance3D.new()
@@ -176,13 +190,13 @@ func make_world() -> void:
 	island(east,12,20,MOSS)
 	ring(east+Vector3.UP*0.05,10.8,0.11,GREEN)
 	for s in [-1,1]:
-		box("MedicalScreen",east+Vector3(6,1.4,s*3.6),Vector3(1,2.8,4.2),STONE)
+		box("MedicalScreen",east+Vector3(6,1.4,s*3.6),Vector3(1,2.8,4.2),Color("56777a"))
 	var west: Vector3 = STOPS.Arch
 	island(west,8,20,MOSS)
 	for s in [-1,1]:
-		box("ArchPier",west+Vector3(0,2,s*5.5),Vector3(4,4,1),STONE)
+		box("ArchPier",west+Vector3(0,2,s*5.5),Vector3(4,4,1),LIMESTONE)
 	box("ArchLintel",west+Vector3(0,4.4,0),Vector3(4,0.8,12),SAND)
-	box("ShelteredWall",west+Vector3(-3,1.9,-3.9),Vector3(7.5,3.8,1.1),STONE)
+	box("ShelteredWall",west+Vector3(-3,1.9,-3.9),Vector3(7.5,3.8,1.1),LIMESTONE.darkened(0.10))
 	ring(west+Vector3(-4,2.15,1),2.05,0.1,CYAN,true)
 	for z in [-1,1]:
 		var junction := Vector3(0,0,31*z)

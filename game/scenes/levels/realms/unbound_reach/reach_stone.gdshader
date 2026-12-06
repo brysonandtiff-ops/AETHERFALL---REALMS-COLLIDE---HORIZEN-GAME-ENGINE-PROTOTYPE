@@ -1,34 +1,97 @@
 shader_type spatial;
-render_mode specular_disabled;
+
 uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
-uniform int surface_kind = 0; // 0 cut stone, 1 natural cliff, 2 planted deck, 3 alloy
-varying vec3 wp;
-varying vec3 wn;
-float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise2(vec2 p) {
-    vec2 i = floor(p); vec2 f = fract(p); f = f*f*(3.0-2.0*f);
-    return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);
+uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor.
+varying vec3 world_position;
+varying vec3 world_normal;
+varying vec3 local_position;
+varying vec3 local_normal;
+
+float hash_cell(vec2 cell) {
+    vec3 seed = fract(vec3(cell.xyx) * 0.1031);
+    seed += dot(seed, seed.yzx + 33.33);
+    return fract((seed.x + seed.y) * seed.z);
 }
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz; wn = normalize(MODEL_NORMAL_MATRIX * NORMAL); }
-void fragment() {
-    vec3 n = abs(wn);
-    vec2 uv = n.y > 0.65 ? wp.xz : (n.x > n.z ? wp.zy : wp.xy);
-    float grain = noise2(uv*3.7)*0.12 + noise2(uv*0.44)*0.20;
-    vec3 c = stone.rgb * (0.72 + grain);
-    if(surface_kind==0 || surface_kind==3) {
-        vec2 p = uv / (surface_kind==3 ? vec2(2.5,1.35) : vec2(2.15,1.05));
-        p.x += 0.5*mod(floor(p.y),2.0);
-        vec2 edge = min(fract(p), 1.0-fract(p));
-        vec2 aa = max(fwidth(p),vec2(0.002));
-        float joint = min(smoothstep(0.007,0.012+aa.x,edge.x),smoothstep(0.009,0.02+aa.y,edge.y));
-        c *= mix(0.53, 0.91 + 0.16*h(floor(p)),joint);
-    } else if(surface_kind==1) {
-        float band = sin((wp.y+noise2(wp.xz*0.28)*1.5)*2.6);
-        c *= 0.85+0.15*band;
-    } else {
-        float patch = smoothstep(0.40,0.70,noise2(wp.xz*0.62));
-        c = mix(c * vec3(0.70,0.85,0.58), vec3(0.15,0.17,0.10), patch*0.72);
+
+float surface_noise(vec2 point) {
+    vec2 tile = floor(point);
+    vec2 offset = fract(point);
+    vec2 weight = offset * offset * (3.0 - 2.0 * offset);
+    float near_edge = mix(hash_cell(tile), hash_cell(tile + vec2(1.0, 0.0)), weight.x);
+    float far_edge = mix(hash_cell(tile + vec2(0.0, 1.0)), hash_cell(tile + vec2(1.0)), weight.x);
+    return mix(near_edge, far_edge, weight.y);
+}
+
+vec2 project_face(vec3 position, vec3 normal) {
+    vec3 axis = abs(normal);
+    if (axis.y >= max(axis.x, axis.z)) {
+        return position.xz;
     }
-    ALBEDO = c;
-    ROUGHNESS = surface_kind==3 ? 0.53 : 0.91;
+    return axis.x > axis.z ? position.zy : position.xy;
+}
+
+void vertex() {
+    world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+    local_position = VERTEX;
+    local_normal = NORMAL;
+}
+
+void fragment() {
+    bool armor = surface_kind == 4;
+    vec2 uv = armor ? project_face(local_position, local_normal) : project_face(world_position, world_normal);
+    float pixel_span = max(length(dFdx(uv)), length(dFdy(uv)));
+    float grain_scale = armor ? 280.0 : 12.0;
+    float fine_detail = 1.0 - smoothstep(0.32, 0.72, pixel_span * grain_scale);
+    float grain = (surface_noise(uv * grain_scale) - 0.5) * fine_detail;
+    float wear = surface_noise(uv * (armor ? 23.0 : 1.5));
+    vec3 color = stone.rgb;
+    ROUGHNESS = 0.9;
+    SPECULAR = 0.12;
+
+    if (surface_kind == 0) {
+        vec2 course = uv / vec2(2.15, 1.02);
+        course.x += 0.5 * mod(floor(course.y), 2.0);
+        vec2 tile = fract(course);
+        vec2 edge = min(tile, 1.0 - tile);
+        float joint_distance = min(edge.x * 1.2, edge.y);
+        float feather = min(pixel_span, 0.08);
+        float face = smoothstep(0.012, 0.027 + feather, joint_distance);
+        float shoulder = face * (1.0 - smoothstep(0.035, 0.065 + feather, joint_distance));
+        float block_tone = mix(0.78, 1.13, hash_cell(floor(course)));
+        float pitting = smoothstep(0.3, 0.57, wear) * 0.13;
+        color *= mix(0.39, block_tone - pitting + grain * 0.36, face);
+        color += stone.rgb * shoulder * (0.19 - tile.y * 0.15);
+    } else if (surface_kind == 1) {
+        float fault = surface_noise(world_position.xz * 0.23);
+        float bed = (world_position.y + fault * 2.6) * 1.36;
+        float strata = smoothstep(0.20, 0.55, fract(bed));
+        float weathering = surface_noise(uv * vec2(0.26, 0.82));
+        color *= 0.56 + strata * 0.22 + weathering * 0.31 + grain * 0.20;
+        color = mix(color, color * vec3(1.24, 1.04, 0.80), smoothstep(0.52, 0.82, fault) * 0.52);
+    } else if (surface_kind == 2) {
+        float cover = smoothstep(0.19, 0.78, surface_noise(uv * 0.50) + wear * 0.20);
+        vec3 clay = color * vec3(0.63, 0.61, 0.46);
+        vec3 moss = color * vec3(0.80, 0.91, 0.69);
+        float flecks = smoothstep(0.08, 0.39, grain) * (0.46 + 0.54 * wear);
+        color = mix(clay, moss, cover) * (0.80 + wear * 0.24 + grain * 0.25);
+        color += vec3(0.095, 0.079, 0.042) * flecks;
+        ROUGHNESS = 0.97;
+    } else {
+        vec2 size = armor ? vec2(0.16, 0.105) : vec2(2.40, 1.24);
+        vec2 panel = uv / size;
+        vec2 tile = fract(panel);
+        vec2 edge = min(tile, 1.0 - tile);
+        float gap = min(edge.x, edge.y);
+        float feather = min(pixel_span / min(size.x, size.y), 0.1);
+        float face = smoothstep(0.012, 0.032 + feather, gap);
+        float rim = face * (1.0 - smoothstep(0.042, 0.085 + feather, gap));
+        float bracket = 1.0 - smoothstep(0.025, 0.04 + feather, length(edge - vec2(0.118)));
+        float brushed = surface_noise(uv * (armor ? vec2(44.0, 260.0) : vec2(2.0, 34.0)));
+        color *= mix(0.36, 0.87 + wear * 0.20 + brushed * fine_detail * 0.14 + grain * 0.12, face);
+        color += stone.rgb * (rim * 0.24 + bracket * 0.36);
+        ROUGHNESS = 0.48 + wear * 0.20;
+        SPECULAR = 0.3;
+    }
+    ALBEDO = color;
 }

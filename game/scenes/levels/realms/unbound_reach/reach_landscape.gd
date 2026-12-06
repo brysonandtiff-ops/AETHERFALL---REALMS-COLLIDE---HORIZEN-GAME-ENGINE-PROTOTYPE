@@ -1,5 +1,6 @@
 extends Node3D
 ## Visual-only seeded scenery. The static environment owns the only Sky resource.
+const Surface := preload("res://scenes/levels/realms/unbound_reach/terrain.gd").Surface
 const CLOUD_CODE := """
 shader_type spatial;
 render_mode unshaded,cull_front,depth_draw_never,fog_disabled;
@@ -21,10 +22,16 @@ var rng := RandomNumberGenerator.new()
 var groups := {}
 var meshes := {}
 
-func batch(key: String, m: Mesh, color: Color) -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.roughness = 0.92
+func batch(key: String, m: Mesh, color: Color, kind: int = -1) -> void:
+	var mat: Material
+	if kind < 0:
+		var solid := StandardMaterial3D.new()
+		solid.albedo_color = color
+		solid.roughness = 0.92
+		mat = solid
+	else:
+		var reach = get_parent()
+		mat = reach.surface_material(color, kind)
 	meshes[key] = [m,mat]
 	groups[key] = []
 
@@ -56,13 +63,14 @@ func build() -> void:
 	clouds.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(clouds)
 	var bulb := SphereMesh.new(); bulb.radial_segments=7; bulb.rings=3; bulb.height=1; bulb.radius=.5
-	batch("Cliff",facet(.50,.22,7),Color("65747c"))
-	batch("Strata",facet(.48,.38,7),Color("87969a"))
-	batch("Spur",facet(.1,.48,5),Color("758689"))
-	batch("BrokenBed",facet(.46,.37,9),Color("657955"))
+	batch("Cliff",facet(.50,.22,7),Color("687b83"),Surface.CLIFF)
+	batch("Strata",facet(.48,.38,7),Color("aaa28b"),Surface.CLIFF)
+	batch("Spur",facet(.1,.48,5),Color("7a888a"),Surface.CLIFF)
+	batch("BrokenBed",facet(.46,.37,9),Color("657955"),Surface.GROUND)
 	batch("Bark",facet(.31,.48,5),Color("584d40"))
 	batch("Canopy",bulb,Color("456447")); batch("CanopyLight",bulb,Color("73935a"))
-	batch("Goldstone",facet(.37,.50,6),Color("ac9e83")); batch("Pinnacle",facet(.01,.48,6),Color("a9bab7"))
+	batch("Goldstone",facet(.37,.50,6),Color("ac9e83"),Surface.CLIFF)
+	batch("Pinnacle",facet(.01,.48,6),Color("a9bab7"),Surface.CLIFF)
 	rng.seed = 240177
 	for i in range(18):
 		var x := (1.0 if i%2==0 else -1.0)*rng.randf_range(67.0,105.0)

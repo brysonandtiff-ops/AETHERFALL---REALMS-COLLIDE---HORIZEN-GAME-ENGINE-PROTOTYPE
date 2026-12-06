@@ -50,6 +50,15 @@ func run() -> void:
 		return
 	await ticks(40)
 	check(level.player.is_on_floor(), "Hub spawn must settle on collision")
+	var screen := level.get_node("MedicalScreen") as StaticBody3D
+	var screen_shape := (screen.get_child(0) as CollisionShape3D).shape as BoxShape3D
+	var screen_mesh := screen.get_child(1) as MeshInstance3D
+	check(screen_shape.size.is_equal_approx(Vector3(1, 2.8, 4.2)), "Medical cover retains its blockout collision")
+	check(screen_mesh.mesh is ArrayMesh and screen_mesh.get_aabb().size.is_equal_approx(screen_shape.size),
+			"Chamfered medical cover retains the collider's overall dimensions")
+	var screen_surface := screen_mesh.material_override as ShaderMaterial
+	check(screen_surface != null and screen_surface.get_shader_parameter("surface_kind") == level.Surface.ALLOY,
+			"Medical cover uses the alloy surface")
 	for title in ["PracticeMode","CustomDrills","QuickPortals"]:
 		var legend := level.get_node_or_null(title) as Label3D
 		var fits := legend != null

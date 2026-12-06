@@ -37,7 +37,6 @@ var touch_thumb: Panel
 var last_touch_view := Vector2.ZERO
 var touch_actions := {}
 var touch_layer: CanvasLayer
-var rig: Node3D
 var hub_cards: Array[Node3D] = []
 var overlay_status: Label
 var overlay_context: Label
@@ -146,13 +145,22 @@ func _build_training_actors() -> void:
 		var base := box("WardenSentry",Vector3(-11+i*21,3,-5),Vector3(1.1,1.8,0.7),RED,true)
 		sentries.append(base)
 		shard(base.position+Vector3(0,1.35,0),0.35,0.7,RED,true)
-	var arm := box("ForearmTool",Vector3(0.31,-0.25,-0.67),Vector3(0.18,0.19,0.65),Color("263b4d"),false)
-	arm.reparent(camera)
-	arm.position = Vector3(0.31,-0.26,-0.68)
-	rig = arm
-	var tip := box("Emitter",Vector3.ZERO,Vector3(0.12,0.12,0.24),CYAN,false,true)
-	tip.reparent(camera)
-	tip.position = Vector3(0.31,-0.22,-1.05)
+	var shell := CylinderMesh.new()
+	shell.radial_segments = 8
+	shell.top_radius = 0.094
+	shell.bottom_radius = 0.145
+	shell.height = 0.65
+	var arm := piece("ForearmTool", shell, Vector3.ZERO, Color("354f5c"))
+	arm.reparent(camera, false)
+	arm.position = Vector3(0.36, -0.31, -0.72)
+	arm.rotation.x = -PI / 2.0
+	var collar := drum("ForearmCollar", Vector3.ZERO, 0.104, 0.068, GOLD)
+	collar.reparent(arm, false)
+	collar.position.y = 0.252
+	var tip := shard(Vector3.ZERO, 0.071, 0.16, CYAN, true)
+	tip.name = "Emitter"
+	tip.reparent(arm, false)
+	tip.position.y = 0.322
 	courier.visible = false
 
 func _build_interface() -> void:
