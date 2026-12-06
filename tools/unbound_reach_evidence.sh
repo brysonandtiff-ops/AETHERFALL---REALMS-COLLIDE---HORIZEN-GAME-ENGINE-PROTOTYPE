@@ -3,6 +3,11 @@
 set -euo pipefail
 GODOT="${GODOT:-godot}"
 OUT="${1:?Supply a new output directory}"
+tested_commit=$(git rev-parse --verify HEAD)
+if [[ -n "${EXPECTED_TESTED_SHA:-}" && "$tested_commit" != "$EXPECTED_TESTED_SHA" ]]; then
+  echo "Expected checkout $EXPECTED_TESTED_SHA, found $tested_commit" >&2
+  exit 1
+fi
 mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 mkdir "$OUT/frames"
@@ -18,20 +23,31 @@ if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
 fi
 "$GODOT" --version | tee "$OUT/engine.txt"
 grep -q '^4\.7\.2\.stable' "$OUT/engine.txt"
-git rev-parse HEAD > "$OUT/tested-commit.txt"
-printf '%s\n' "${PR_HEAD_SHA:-$(git rev-parse HEAD)}" > "$OUT/source-head.txt"
+printf '%s\n' "$tested_commit" > "$OUT/tested-commit.txt"
+printf '%s\n' "${PR_HEAD_SHA:-$tested_commit}" > "$OUT/source-head.txt"
 printf '%s\n' 'Graphical Linux native software-rendered scripted test; NOT Android, human input or production FPS.' > "$OUT/scope.txt"
-"$GODOT" --headless --path game --editor --import --quit 2>&1 | tee "$OUT/import.log"
-timeout 75 "$GODOT" --headless --path game --script res://tests/xbox_range_test.gd 2>&1 | tee "$OUT/xbox.log"
+
+# Run from the same immutable source ZIP delivered with the evidence.
+source_dir=$(mktemp -d)
+trap 'rm -rf -- "$source_dir"' EXIT
+source_zip="$OUT/Unbound-Reach-Godot-Project.zip"
+git archive --format=zip --output="$source_zip" "$tested_commit" \
+  game docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json
+unzip -q "$source_zip" -d "$source_dir"
+project="$source_dir/game"
+export XDG_DATA_HOME="$source_dir/user-data"
+
+"$GODOT" --headless --path "$project" --editor --import --quit 2>&1 | tee "$OUT/import.log"
+timeout 75 "$GODOT" --headless --path "$project" --script res://tests/xbox_range_test.gd 2>&1 | tee "$OUT/xbox.log"
 grep -q '^XBOX_RANGE_NATIVE_PASS:' "$OUT/xbox.log"
-timeout 75 "$GODOT" --headless --path game --script res://tests/unified_startup_test.gd 2>&1 | tee "$OUT/startup.log"
+timeout 75 "$GODOT" --headless --path "$project" --script res://tests/unified_startup_test.gd 2>&1 | tee "$OUT/startup.log"
 grep -q '^AETHERFALL_UNIFIED_STARTUP_PASS:' "$OUT/startup.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/xbox.log" "$OUT/startup.log"; then exit 1; fi
-timeout 75 "$GODOT" --headless --path game --script res://tests/unbound_reach_test.gd 2>&1 | tee "$OUT/native.log"
+timeout 75 "$GODOT" --headless --path "$project" --script res://tests/unbound_reach_test.gd 2>&1 | tee "$OUT/native.log"
 grep -q '^UNBOUND_REACH_NATIVE_PASS:' "$OUT/native.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/import.log" "$OUT/native.log"; then exit 1; fi
 export AF_CAPTURE_DIR="$OUT/frames" LIBGL_ALWAYS_SOFTWARE=1
-xvfb-run -a timeout 220 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path game --script res://tests/unbound_reach_capture.gd 2>&1 | tee "$OUT/graphics.log"
+xvfb-run -a timeout 220 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/unbound_reach_capture.gd 2>&1 | tee "$OUT/graphics.log"
 grep -q '^UNBOUND_REACH_GRAPHICAL_CAPTURE:' "$OUT/graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/graphics.log"; then exit 1; fi
 for item in '015 hub' '059 arena-hit' '077 sniper' '132 support'; do read -r frame name <<< "$item"; cp "$OUT/frames/frame-$frame.png" "$OUT/$name.png"; done
@@ -47,7 +63,7 @@ PY
 # Genuine single-take title -> hub -> drills -> title demonstration from the same checkout.
 mkdir -p "$OUT/frames/unified"
 export AF_UNIFIED_CAPTURE_DIR="$OUT/frames/unified" AF_FORCE_TOUCH_UI=1
-xvfb-run -a timeout 280 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path game --script res://tests/unified_playtest_capture.gd 2>&1 | tee "$OUT/unified-graphics.log"
+xvfb-run -a timeout 280 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/unified_playtest_capture.gd 2>&1 | tee "$OUT/unified-graphics.log"
 grep -q '^AETHERFALL_UNIFIED_VISUAL_PASS:' "$OUT/unified-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/unified-graphics.log"; then exit 1; fi
 ffmpeg -v error -framerate 24 -start_number 0 -i "$OUT/frames/unified/frame-%03d.png" -frames:v 240 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/unified-startup-drills.mp4"
@@ -58,5 +74,4 @@ stream=json.load(open(sys.argv[1],encoding="utf-8"))["streams"][0]
 assert int(stream["nb_frames"])==240 and int(stream["width"])==960 and int(stream["height"])==540
 assert abs(float(stream["duration"])-10.0)<0.05
 PY
-git archive --format=zip --output="$OUT/Unbound-Reach-Godot-Project.zip" HEAD game/project.godot game/scenes/bootstrap/main.tscn game/scripts/core/startup_menu.gd game/scenes/levels/realms/unbound_reach game/tests/unbound_reach_test.gd game/tests/unbound_reach_capture.gd game/tests/xbox_range_test.gd game/tests/unified_startup_test.gd game/tests/unified_playtest_capture.gd docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)

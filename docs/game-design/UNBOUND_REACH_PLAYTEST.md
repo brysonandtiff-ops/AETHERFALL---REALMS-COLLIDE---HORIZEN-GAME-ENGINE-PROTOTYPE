@@ -12,7 +12,7 @@ Phone/tablet: left-side virtual stick or left finger controls movement; a separa
 
 ## Evidence and acceptance
 
-`GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/unique-folder` runs structure-adjacent native gamepad, startup/scene-route and original range tests; then uses a real GL Compatibility viewport to film the range and title → hub → target → escort → portal → settings → title sequence. Each artifact records the source commit and video metadata; injected controller/touch actions are synthetic and do **not** prove human hardware input. Run physical Android multitouch and USB/Bluetooth controller sessions, battery/FPS, accessibility and source-to-approved-art comparison separately. Keep integration draft until reviewed and approved.
+`GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/unique-folder` runs the native gamepad, startup/scene-route and original range tests from the committed source ZIP included in the evidence. It then films that same project in a GL Compatibility viewport through the range and title → hub → target → escort → portal → settings → title sequence. The runner uses temporary Godot user data. Each artifact records the tested commit and video metadata. Controller and touch inputs are scripted. Run physical Android multitouch and USB/Bluetooth controller sessions, battery/FPS, accessibility and source-to-approved-art comparison separately. Keep integration draft until reviewed and approved.
 
 ## Blockout contract
 | Zone | Board dimensions | What must read in play |
