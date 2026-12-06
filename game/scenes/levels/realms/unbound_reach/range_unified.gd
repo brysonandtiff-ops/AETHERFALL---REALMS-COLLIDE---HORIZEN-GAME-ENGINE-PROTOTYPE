@@ -5,9 +5,10 @@ const CYAN_GLASS := Color(0.19,0.82,1.0,0.46)
 const DRILL_TARGET := "TARGET"
 const DRILL_ESCORT := "ESCORT"
 const DRILL_PORTAL := "PORTAL"
+const PORTAL_STOPS := ["Arena", "Rescue", "Hub"]
+const HUB_ARRIVAL := Vector3(0,28.1,68)
+const PORTAL_USE_DISTANCE := 6.0
 var current_drill := "HUB"
-var portal_index := 0
-var portal_nodes := ["Arena","Rescue","Hub"]
 var dash_cooldown := 0.0
 var dash_left := 0.0
 var fire_cooldown := 0.0
@@ -293,8 +294,6 @@ func _set_mode(mode: String) -> void:
 		message("WARDEN / 01: Stay within 7 m. Hold E to shield the courier.")
 	elif mode == DRILL_TARGET:
 		message("TARGET / DASH: Move, dash with Q, aim and fire.")
-	elif mode == DRILL_PORTAL:
-		message("PORTAL HOP: E near a pad, K to return.")
 
 func activate_pedestal(index: int) -> void:
 	match index:
@@ -306,8 +305,7 @@ func activate_pedestal(index: int) -> void:
 			_set_mode(DRILL_ESCORT)
 		2:
 			_set_mode(DRILL_PORTAL)
-			warp(portal_nodes[portal_index])
-			portal_index=(portal_index+1)%portal_nodes.size()
+			warp(PORTAL_STOPS[0])
 
 func return_to_hub() -> void:
 	_clear_touch_controls()
@@ -324,19 +322,32 @@ func warp(zone: String) -> void:
 	super.warp(zone)
 	# Re-centre the player on the back of the deck to see all cards and the valley.
 	if zone == "Hub":
-		player.position = Vector3(0,28.1,68)
+		player.position = HUB_ARRIVAL
 		player.rotation.y = 0.0
 		pitch = -0.19
 		camera.rotation.x = pitch
+
+func _portal_destination() -> String:
+	if current_drill != DRILL_PORTAL:
+		return ""
+	for i in range(PORTAL_STOPS.size()):
+		var stop: String = PORTAL_STOPS[i]
+		var arrival: Vector3 = HUB_ARRIVAL if stop == "Hub" else stops[stop]
+		if player.position.distance_to(arrival) < PORTAL_USE_DISTANCE:
+			# Nearby terminals and revive holds take priority over the portal.
+			if nearest(terminals,3.4) < 0 and nearest(pods,3.0) < 0:
+				return PORTAL_STOPS[(i+1)%PORTAL_STOPS.size()]
+			return ""
+	return ""
 
 func interact() -> void:
 	var index := nearest(terminals,3.4)
 	if index >= 0:
 		activate_pedestal(index)
 		return
-	if current_drill==DRILL_PORTAL and player.position.distance_to(stops.get("Arena",Vector3.ZERO)) < 6.0:
-		portal_index = (portal_index+1)%portal_nodes.size()
-		warp(portal_nodes[portal_index])
+	var next_stop := _portal_destination()
+	if not next_stop.is_empty():
+		warp(next_stop)
 		return
 	super.interact()
 
@@ -487,11 +498,19 @@ func _physics_process(delta: float) -> void:
 	else: revive_progress = 0.0
 	overlay_status.text = "%s  ·  SHOTS %d  HITS %d  DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
 	var context: String = ("WARDEN HP %d  ·  BLOCKED %d  ·  ESCORT %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("REVIVING  %d%%" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
+	var touch_mode := is_instance_valid(touch_ui) and touch_ui.visible
+	if current_drill == DRILL_PORTAL:
+		var next_stop := _portal_destination()
+		portal_hint.text = "PORTAL HOP\nARENA / RESCUE / HUB"
+		if not next_stop.is_empty():
+			var use_label := "USE" if touch_mode else (pad.glyph("Interact") if pad.active else "E")
+			context = "%s   Portal to %s" % [use_label,next_stop]
+		elif revive_progress <= 0.0 and clock >= notice_until:
+			context = ""
 	if is_instance_valid(action_hint) and not pad.menu and not context.is_empty(): action_hint.text = context
 	overlay_context.hide()
 	# Keep separate drill status off the main player statistics at wider sizes.
 	var view_width := get_viewport().get_visible_rect().size.x
-	var touch_mode := is_instance_valid(touch_ui) and touch_ui.visible
 	# Never put keyboard hint plates under phone thumb controls or fire buttons.
 	if is_instance_valid(control_hint): control_hint.visible = not touch_mode and not pad.menu
 	if is_instance_valid(portal_hint): portal_hint.visible = not touch_mode and not pad.menu

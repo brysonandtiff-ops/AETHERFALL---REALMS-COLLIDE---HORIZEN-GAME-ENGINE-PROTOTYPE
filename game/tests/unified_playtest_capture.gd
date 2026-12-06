@@ -41,6 +41,7 @@ func run() -> void:
 	if launch == null: fail("No startup button"); return
 	var level: Node = null
 	var visited: Array[String] = []
+	var portal_hops: Array[String] = []
 	var shot_hit := false
 	var did_aim := false
 	var did_dash := false
@@ -83,7 +84,19 @@ func run() -> void:
 			130:
 				level.activate_pedestal(2)
 				visited.append(str(level.current_drill))
-			148:
+			137: button(level,JOY_BUTTON_X,true)
+			140:
+				button(level,JOY_BUTTON_X,false)
+				if level.player.position.distance_to(level.stops.Rescue) < 2.0: portal_hops.append("Rescue")
+			147: button(level,JOY_BUTTON_X,true)
+			150:
+				button(level,JOY_BUTTON_X,false)
+				if level.player.position.distance_to(level.HUB_ARRIVAL) < 2.0: portal_hops.append("Hub")
+			156: button(level,JOY_BUTTON_X,true)
+			159:
+				button(level,JOY_BUTTON_X,false)
+				if level.player.position.distance_to(level.stops.Arena) < 2.0: portal_hops.append("Arena")
+			161:
 				level.return_to_hub()
 				visited.append(str(level.current_drill))
 			164: button(level,JOY_BUTTON_START,true)
@@ -107,11 +120,11 @@ func run() -> void:
 			51: img.save_png(output.get_base_dir().path_join("02-hub.png"))
 			81: img.save_png(output.get_base_dir().path_join("03-target.png"))
 			117: img.save_png(output.get_base_dir().path_join("04-warden.png"))
-			139: img.save_png(output.get_base_dir().path_join("05-portal.png"))
+			144: img.save_png(output.get_base_dir().path_join("05-portal.png"))
 			176: img.save_png(output.get_base_dir().path_join("06-controls.png"))
 			230: img.save_png(output.get_base_dir().path_join("07-return.png"))
-	if visited != ["HUB","TARGET","ESCORT","PORTAL","HUB"] or not shot_hit or not did_aim or not did_dash or not did_escort or not saw_settings or not returned or not touch_layout_clear:
-		fail("Route=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s touch-ui=%s" % [visited,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned,touch_layout_clear])
+	if visited != ["HUB","TARGET","ESCORT","PORTAL","HUB"] or portal_hops != ["Rescue","Hub","Arena"] or not shot_hit or not did_aim or not did_dash or not did_escort or not saw_settings or not returned or not touch_layout_clear:
+		fail("Route=%s portals=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s touch-ui=%s" % [visited,portal_hops,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned,touch_layout_clear])
 		return
-	print("AETHERFALL_UNIFIED_VISUAL_PASS: 240 real Godot viewport frames; title, hub, target/ADS/fire/dash, Warden guard, portals, remapping settings, title return; software-controlled joypad, renderer=", RenderingServer.get_video_adapter_name())
+	print("AETHERFALL_UNIFIED_VISUAL_PASS: 240 real Godot viewport frames; title, hub, target/ADS/fire/dash, Warden guard, Arena -> Rescue -> Hub -> Arena, remapping settings, title return; software-controlled joypad, renderer=", RenderingServer.get_video_adapter_name())
 	quit(0)

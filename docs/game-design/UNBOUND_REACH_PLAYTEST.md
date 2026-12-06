@@ -10,6 +10,8 @@ Keyboard: WASD move, mouse look, click to fire, Shift run, Space jump, Q dash, E
 
 Phone/tablet: left-side virtual stick or left finger controls movement; a separate right finger controls look; FIRE, AIM, JUMP, DASH and USE are touch buttons. RETURN goes to the hub and TITLE goes to the startup screen. Layouts are exercised at 844×390, 390×844 and 1024×768 with scripted screen events, not a complete physical-device visual or multitouch certification. Gameplay, support and movement use the same physics scene for keyboard, logical gamepad and touch. This is a playable **blockout**, not a finished competitive map, hero model or approved final HUD.
 
+Quick Portals starts at Arena. Use the interact prompt near each arrival point to cycle through Arena, Rescue and Hub. The prompt displays the next stop and the active control. K, the controller Hub binding or touch RETURN exits the drill.
+
 ## Evidence and acceptance
 
 `GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/unique-folder` runs the native gamepad, startup/scene-route and original range tests from the committed source ZIP included in the evidence. It then films that same project in a GL Compatibility viewport through the range and title → hub → target → escort → portal → settings → title sequence. The runner uses temporary Godot user data. Each artifact records the tested commit and video metadata. Controller and touch inputs are scripted. Run physical Android multitouch and USB/Bluetooth controller sessions, battery/FPS, accessibility and source-to-approved-art comparison separately. Keep integration draft until reviewed and approved.
