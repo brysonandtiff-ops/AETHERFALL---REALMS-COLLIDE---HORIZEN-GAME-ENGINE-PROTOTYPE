@@ -11,8 +11,9 @@ _This section is generated from the repository and from a cloud capture run. It 
 | Stack | Godot (4.0, GL Compatibility) at `game/project.godot` |
 | Open pull requests | 47. Newest: #64 2026-12-01 AF-COMBAT-001: isolated local combat rules and native checks |
 | Newer work | Some of the latest work may still be in open pull requests, not yet on this branch. |
-| Cloud capture | Godot 4.7.2 engine recording, 20 s, 4 frames (idle run, no player input) |
-| Evidence files | Owner's private Google Drive folder *S.I.R.E. Fleet Evidence 2026-12-05*; SHA-256 hashes listed in the manifest there |
+| Capture source | `main` @ `b99d862070926d73d7c698399445e9c2baf273e5` (not the open pull requests) |
+| Cloud capture | Godot 4.7.2 engine recording, 20 s, 4 frames (2 distinct images; idle run, no player input). Shows import + render only, not gameplay |
+| Evidence files | Receipt with SHA-256 manifest: [`docs/evidence/FLEET_CAPTURE_2026-12-05.md`](docs/evidence/FLEET_CAPTURE_2026-12-05.md). Media are kept in the owner's private storage |
 | Real-phone test (Android 17) | NOT RUN: still needs the owner's phone |
 | Release | HOLD |
 <!-- SIRE-FLEET-STATUS:END -->
