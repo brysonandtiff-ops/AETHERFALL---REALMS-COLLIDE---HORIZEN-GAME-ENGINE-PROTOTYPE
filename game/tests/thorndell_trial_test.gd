@@ -42,6 +42,24 @@ func capture(filename: String) -> void:
 	var image := root.get_texture().get_image()
 	check(not image.is_empty() and image.save_png(folder.path_join(filename)) == OK, "Save native ThornDell capture " + filename)
 
+func check_bind_pose(level: Node) -> void:
+	var original := level.hero_scene.instantiate() as Node3D
+	original.hide()
+	root.add_child(original)
+	var original_parts := {}
+	for mesh in original.find_children("*", "MeshInstance3D", true, false):
+		original_parts[mesh.name] = original.global_transform.affine_inverse() * mesh.global_transform
+	level.motion.reset()
+	var model_space: Transform3D = level.hero.global_transform.affine_inverse()
+	var all_parts_match := true
+	for mesh in level.hero.find_children("*", "MeshInstance3D", true, false):
+		var rest: Transform3D = model_space * mesh.global_transform
+		if not rest.is_equal_approx(original_parts[mesh.name]):
+			all_parts_match = false
+			break
+	check(all_parts_match, "Runtime pivots preserve every imported mesh transform at rest")
+	original.free()
+
 func run() -> void:
 	if change_scene_to_file(TITLE) != OK:
 		quit(1)
@@ -66,11 +84,20 @@ func run() -> void:
 	check(level.hero.get_parent() == level.player and level.hero.find_children("*", "MeshInstance3D", true, false).size() == 316,
 			"All 316 real imported mesh parts are on the controllable player")
 	check(level.player.is_on_floor(), "ThornDell stands on arena collision")
+	check_bind_pose(level)
 	var start: Vector3 = level.player.position
 	press(KEY_W, true)
 	await ticks(14)
+	check(level.motion.gait.current_animation == "walk" and absf(level.motion.joints[&"ShinR"].rotation_degrees.x) > 3.0,
+			"Walking plays the gait and visibly bends the shin joint")
+	tap(KEY_F)
+	await ticks(8)
+	check(level.motion.gait.current_animation == "walk" and level.motion.gesture.current_animation == "guard",
+			"Guard plays on the upper body while ThornDell keeps stepping")
 	press(KEY_W, false)
 	check(level.player.position.z < start.z - 0.5, "Keyboard moves the imported ThornDell actor")
+	await ticks(12)
+	check(level.motion.gait.current_animation == "idle", "Gait returns to idle when movement stops")
 	var view := root.get_visible_rect().size
 	var touch := InputEventScreenTouch.new()
 	touch.index = 12
@@ -99,6 +126,7 @@ func run() -> void:
 	tap(KEY_Q)
 	await ticks(4)
 	check(level.wall.visible and level.wall.collision_layer == level.ROOT_LAYER, "Root Bulwark enables a real blocking body")
+	check(level.motion.gesture.current_animation == "root", "Root Bulwark plays its own gesture")
 	level.until_shot = 0.01
 	await ticks(4)
 	check(level.player_hp == 100.0 and "blocked" in level.last_event, "The sentry ray hits the Root Bulwark before ThornDell")
@@ -111,6 +139,7 @@ func run() -> void:
 	level.buttons[level.Action.VENOM].pressed.emit()
 	await ticks(15)
 	check(level.venom.visible and level.sentry_hp < venom_hp, "The Venom button starts a damage-over-time field in range")
+	check(level.motion.gesture.current_animation == "venom", "Venom Field plays its own gesture")
 	tap(KEY_F)
 	await ticks(3)
 	check(level.guard.visible and level.guard_left > 0.0, "Guard Aura activates through keyboard input")
@@ -127,6 +156,7 @@ func run() -> void:
 	tap(KEY_R)
 	await ticks(3)
 	check(level.sentry_hp == 75.0, "Attack ray damages a real sentry collider")
+	check(level.motion.gesture.current_animation == "attack", "Attack plays its own gesture")
 	level.until_shot = 0.01
 	await ticks(4)
 	check(level.player_hp == 80.0, "An unguarded hit applies full damage")
@@ -138,6 +168,8 @@ func run() -> void:
 	level.reset_trial()
 	await ticks(4)
 	check(not level.finished and level.sentry_hp == 100.0 and level.player_hp == 100.0, "Retry restores combatants and clears ability state")
+	check(level.motion.gait.current_animation == "idle" and level.motion.gesture.current_animation == "ready",
+			"Retry returns both animation layers to rest")
 	for i in range(5):
 		level.until_shot = 0.01
 		await ticks(3)
@@ -147,5 +179,5 @@ func run() -> void:
 	await process_frame
 	check(current_scene != null and current_scene.scene_file_path == TITLE, "Trial returns to the title")
 	if failures == 0:
-		print("THORNDELL_TRIAL_PASS: exact GLB, title route, native movement, Root cover, Venom DoT, Guard mitigation, attack, victory and retry")
+		print("THORNDELL_TRIAL_PASS: exact GLB and bind pose, layered gait and gestures, Root cover, Venom DoT, Guard mitigation, attack, victory and retry")
 	quit(0 if failures == 0 else 1)

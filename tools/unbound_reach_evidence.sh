@@ -83,4 +83,11 @@ grep -q '^THORNDELL_TRIAL_PASS:' "$OUT/thorndell-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/thorndell-graphics.log"; then exit 1; fi
 test -s "$OUT/ThornDell.png"
 test -s "$OUT/ThornDell_Abilities.png"
+mkdir "$OUT/frames/thorndell"
+AF_FORCE_TOUCH_UI=0 AF_THORNDELL_MOTION_DIR="$OUT/frames/thorndell" \
+  xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/thorndell_motion_capture.gd 2>&1 | tee "$OUT/thorndell-motion.log"
+grep -q '^THORNDELL_MOTION_CAPTURE_PASS:' "$OUT/thorndell-motion.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/thorndell-motion.log"; then exit 1; fi
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/thorndell/frame-%03d.png" -frames:v 168 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/ThornDell_Motion.mp4"
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/ThornDell_Motion.mp4")" == 168 ]]
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)

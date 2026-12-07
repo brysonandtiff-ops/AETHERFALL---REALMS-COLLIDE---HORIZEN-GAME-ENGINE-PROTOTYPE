@@ -16,6 +16,8 @@ On touch screens, drag on the left side of the arena to move and use the ability
 
 ## Source and scope
 
-The runtime GLB contains the original 26,156-triangle blockout extracted from `AF_ThornDell_GLB_candidate.zip` on `sire/official-ten-tank-roster-20261129`. Its SHA-256 is `89a8510215b9a187735afb12129a89a1880729057cca6460c6a30c973691a935`. The scene rotates the model to face the same direction as the player. The GLB has no skeleton or animation clips. The ability behaviours follow the earlier draft trial in PR #49, with provisional local tuning. Production and visual canon approval remain separate.
+The runtime GLB contains the original 26,156-triangle blockout extracted from `AF_ThornDell_GLB_candidate.zip` on `sire/official-ten-tank-roster-20261129`. Its SHA-256 is `89a8510215b9a187735afb12129a89a1880729057cca6460c6a30c973691a935`. Godot attaches the existing mesh parts to rigid pivots without editing the GLB. The walk cycle follows movement speed. Attack, Root Bulwark, Venom Field and Guard Aura animate the torso and arms independently of the legs. The source mesh has no skin weights, and the trial motion uses rigid joints. The ability behaviours follow the earlier draft trial in PR #49, with provisional local tuning. Production and visual canon approval remain separate.
 
-After importing `game/project.godot` in Godot 4.7.2, run `godot --headless --path game --fixed-fps 60 --script res://tests/thorndell_trial_test.gd` to verify the title route, imported model, movement and combat.
+After importing `game/project.godot` in Godot 4.7.2, run `godot --headless --path game --fixed-fps 60 --script res://tests/thorndell_trial_test.gd` to verify the title route, imported rest pose, layered movement and gestures, and combat.
+
+The Unbound Reach evidence runner exports `ThornDell_Motion.mp4` from a native Godot viewport. The seven-second scripted sequence shows walking, attack, Root Bulwark, Venom Field and Guard Aura.

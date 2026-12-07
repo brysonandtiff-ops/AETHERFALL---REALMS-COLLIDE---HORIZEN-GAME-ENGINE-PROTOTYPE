@@ -2,7 +2,9 @@ extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
 ## Third-person practice with the archived ThornDell blockout and trial-only tuning.
 
 enum Action { ATTACK, ROOT, VENOM, GUARD }
+const ThornDellMotion := preload("res://scripts/characters/thorndell_motion.gd")
 const START := Vector3(0.0, 0.10, 3.1)
+const MOVE_SPEED := 3.5
 const SENTRY_POSITION := Vector3(0.0, 1.20, -4.2)
 const ROOT_LAYER := 4
 const SHOT_LAYERS := 1 | ROOT_LAYER
@@ -12,6 +14,7 @@ const GUARD_REDUCTION := 0.60
 const SENTRY_PERIOD := 2.5
 const COOLDOWNS := [0.65, 4.0, 5.0, 5.0]
 const ACTION_LABELS := ["ATTACK", "ROOT", "VENOM", "GUARD"]
+const ACTION_GESTURES := [&"attack", &"root", &"venom", &"guard"]
 const KEY_LABELS := ["R", "Q", "E", "F"]
 const PAD_LABELS := ["X", "LB", "RB", "B"]
 const KEY_ACTIONS := {KEY_R: Action.ATTACK, KEY_Q: Action.ROOT, KEY_E: Action.VENOM, KEY_F: Action.GUARD}
@@ -21,6 +24,7 @@ const PAD_ACTIONS := {JOY_BUTTON_X: Action.ATTACK, JOY_BUTTON_LEFT_SHOULDER: Act
 
 var stops := STOPS
 var hero: Node3D
+var motion: ThornDellMotion
 var player: CharacterBody3D
 var camera: Camera3D
 var sentry: StaticBody3D
@@ -72,6 +76,7 @@ func _build_combatants() -> void:
 	hero.rotation.y = PI
 	player.add_child(hero)
 	add_child(player)
+	motion = ThornDellMotion.new(hero)
 	camera = Camera3D.new()
 	camera.fov = 58.0
 	camera.current = true
@@ -189,6 +194,7 @@ func reset_trial() -> void:
 	guard.hide()
 	trace.hide()
 	last_event = "Sentry charging"
+	motion.reset()
 	_update_view()
 	_update_hud()
 
@@ -248,13 +254,17 @@ func _move_player(delta: float) -> void:
 	move = move.limit_length()
 	if not move.is_zero_approx():
 		player.rotation.y = atan2(-move.x, -move.y)
-	player.velocity.x = move.x * 3.5
-	player.velocity.z = move.y * 3.5
+	player.velocity.x = move.x * MOVE_SPEED
+	player.velocity.z = move.y * MOVE_SPEED
 	if not player.is_on_floor():
 		player.velocity.y -= 21.0 * delta
 	player.move_and_slide()
 	if player.position.y < -12.0:
 		reset_trial()
+		return
+	var actual := player.get_real_velocity()
+	var speed := Vector2(actual.x, actual.z).length() if player.is_on_floor() else 0.0
+	motion.set_move_ratio(speed / MOVE_SPEED)
 
 func _update_view() -> void:
 	camera.position = player.position + Vector3(4.3, 4.4, 7.9)
@@ -312,6 +322,7 @@ func _use_action(action: Action) -> void:
 			guard_left = 2.0
 			last_event = "Guard Aura active"
 	cooldowns[action] = COOLDOWNS[action]
+	motion.play_gesture(ACTION_GESTURES[action])
 
 func _sentry_fire() -> void:
 	var origin := sentry.global_position
@@ -332,6 +343,7 @@ func _sentry_fire() -> void:
 func _finish(won: bool) -> void:
 	finished = true
 	pending.clear()
+	motion.set_move_ratio(0.0)
 	last_event = "Sentry defeated" if won else "ThornDell down"
 	if won:
 		sentry.hide()
