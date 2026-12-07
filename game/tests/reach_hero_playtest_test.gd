@@ -138,7 +138,7 @@ func run() -> void:
 	check(practice.picker.current_role == "Damage", "Controller can switch roster role")
 	await capture("Reach_050_Hero_Trials")
 	await test_roster(reach)
-	check(hero_count == 32 and model_count == 19, "All 32 slots and 19 models accounted for")
+	check(hero_count == 32 and model_count == 20, "All 32 slots and 20 models accounted for")
 	if capture_dir.is_empty():
 		check(action_count == 120, "All 120 prototype actions exercised")
 

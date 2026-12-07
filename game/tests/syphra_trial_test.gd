@@ -56,7 +56,8 @@ func open_from_partner() -> Node:
 	partner.pressed.emit()
 	await process_frame
 	await capture("Syphra_Profile")
-	check(roster.play.visible and "Open ability drill" in roster.play.text, "Model-pending Syphra has an actionable trial")
+	check(roster.play.visible and "Play trial" in roster.play.text and roster.model_pivot.get_child_count() == 1,
+			"Syphra’s V2 model is visible in the gallery and has a playable trial")
 	roster.play.pressed.emit()
 	await scene_changed
 	await ticks(9)
@@ -64,6 +65,25 @@ func open_from_partner() -> Node:
 		check(false, "Syphra opens in The Unbound Reach")
 		return null
 	return current_scene.hero_practice.trial
+
+func test_model(trial: Node) -> void:
+	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
+	check(rig != null and rig.get_bone_count() == 20, "The runtime character has the exported twenty-joint skeleton")
+	check(trial.motion != null and trial.motion.current_animation == &"Idle", "The runtime model plays its idle clip")
+	if rig == null or trial.motion == null:
+		return
+	for clip in [&"Idle", &"Stride", &"Glide", &"Perch", &"CrossSlash"]:
+		check(trial.motion.has_animation(clip), "Imported clip " + clip)
+	var wing := rig.find_bone("WingTip.L")
+	var first := rig.get_bone_pose_rotation(wing)
+	trial.motion.play(&"Glide")
+	trial.motion.advance(0.25)
+	check(first.angle_to(rig.get_bone_pose_rotation(wing)) > 0.06, "The live wing-tip joint moves in Glide")
+	trial.reset_trial()
+	trial.touch_move = Vector2(0, -0.75)
+	await ticks(8)
+	check(trial.motion.current_animation == &"Stride", "Moving triggers the stride animation")
+	trial.reset_trial()
 
 func test_sonar(trial: Node) -> void:
 	var start: Vector3 = trial.player.position
@@ -109,6 +129,8 @@ func test_mobility(trial: Node) -> void:
 	await ticks(16)
 	check(trial.cloak_left > 0.0 and trial.player.position.z < start.z - 1.9 and trial.player.position.y > start.y + 0.2,
 			"Wing-Cloak glides forward above the floor")
+	check(trial.motion.current_animation == &"Glide" and trial.hero_meshes[0].material_override == trial.cloak_material,
+			"Wing-Cloak spreads the rigged wings and activates the visible cloak material")
 	trial.until_shot = 0.01
 	await ticks(3)
 	check(trial.player_hp == trial.max_hp and "lost Syphra" in trial.last_event, "Cloak breaks sentry tracking")
@@ -118,6 +140,7 @@ func test_mobility(trial: Node) -> void:
 	key(KEY_E)
 	await ticks(6)
 	check(trial.perch_left > 0.0 and trial.player.position.y > 0.8, "Glide connects to the solid ceiling perch")
+	check(trial.motion.current_animation == &"Perch", "A real ceiling perch plays the perch clip")
 	var perch_y: float = trial.player.position.y
 	await ticks(20)
 	check(is_equal_approx(trial.player.position.y, perch_y), "Ceiling perch holds Syphra in place")
@@ -171,6 +194,7 @@ func test_combat(trial: Node) -> void:
 	key(KEY_R)
 	await ticks(4)
 	check(trial.enemy_shield == 8.0 and trial.sentry_hp == 100.0, "Twin Khopesh applies both ten-point cuts")
+	check(trial.motion.current_animation == &"CrossSlash", "A saber cast animates both rigged blades")
 	trial.reset_trial()
 	trial.player.position = Vector3(0, 0.10, 2.0)
 	await ticks(6)
@@ -212,11 +236,12 @@ func run() -> void:
 	if trial == null:
 		quit(1)
 		return
-	check(trial.character_name == "Syphra" and trial.hero.has_node("PracticeAvatar") and trial.player.is_on_floor() and
-			trial.buttons.size() == 6, "Syphra starts with a grounded practice avatar and six actions")
+	check(trial.character_name == "Syphra" and trial.hero_scene != null and trial.player.is_on_floor() and
+			trial.buttons.size() == 6, "Syphra starts with the grounded V2 model and all six actions")
+	await test_model(trial)
 	await test_sonar(trial)
 	await test_mobility(trial)
 	await test_combat(trial)
 	if failures == 0:
-		print("SYPHRA_TRIAL_PASS: partner profiles, all six actions, passive sonar through cover, perch, blocked blink, rewind expiry, and retry")
+		print("SYPHRA_TRIAL_PASS: V2 rig and five clips, partner profiles, six actions, passive sonar, perch, blocked blink, rewind expiry, and retry")
 	quit(0 if failures == 0 else 1)

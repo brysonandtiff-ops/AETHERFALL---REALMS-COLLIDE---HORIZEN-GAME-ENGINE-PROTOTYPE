@@ -113,10 +113,10 @@
   "blockers": [
     "Archive the exact supplied board and record its SHA-256.",
     "Review design identity and visually compare approved source art before modelling.",
-    "Supply or build the textured, rigged model and verify it in Godot.",
+    "Review the rigged V2 model candidate, then complete production UVs, textures, weights and LODs.",
     "Review team counterplay, controls, performance, and readability in live matches."
   ],
-  "provenance_note": "Owner-supplied concept board and in-game relationship brief. The offline trial uses the existing practice-avatar system.",
+  "provenance_note": "Owner-supplied concept board and in-game relationship brief. The offline trial uses an editable V2 Blender proposal with a tested Godot export.",
   "relationships": [
     {
       "character_id": "CHR_KRAIT",

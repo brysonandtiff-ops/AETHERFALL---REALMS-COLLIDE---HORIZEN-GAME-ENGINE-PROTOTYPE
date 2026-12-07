@@ -1,6 +1,6 @@
 # Full roster practice
 
-From Home, choose **Heroes**, pick a character and select **Play trial** or **Open ability drill**. **Practice Lab → Hero Trials** opens the same picker in the Reach. All 32 roster entries can train on the central deck. Nineteen show a 3D model. Entries with a missing model use a labelled practice avatar. The three Archive characters are available from their existing tab. **Practice Lab** also offers standalone trials for ThornDell, Lockjaw and Kumbralo.
+From Home, choose **Heroes**, pick a character and select **Play trial** or **Open ability drill**. **Practice Lab → Hero Trials** opens the same picker in the Reach. All 32 roster entries can train on the central deck. Twenty show a 3D model. Entries with a missing model use a labelled practice avatar. The three Archive characters are available from their existing tab. **Practice Lab** also offers standalone trials for ThornDell, Lockjaw and Kumbralo.
 
 Move with **WASD** or the **left stick**. Use **R / Q / E / F / G** for the ability slots. Xbox bindings are **X / LB / RB / B / D-pad up**. On touch, drag the left side of the screen to move and tap an ability. The roster shows action descriptions and passives. **Retry** (**T** or **Y**) restores the encounter. In the Reach, **Heroes** (**F2**, **Esc**, or **View**) pauses the round and opens the picker. **Back** resumes the same round. Use **LB / RB** to change role tabs in the picker. **Hub** (**K** or **Menu**) returns to the first-person stations.
 

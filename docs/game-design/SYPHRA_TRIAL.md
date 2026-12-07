@@ -2,7 +2,7 @@
 
 Syphra is a Damage Infiltrator and K.R.A.I.T.O.R.’s in-game partner. His protection gives her a lane to approach from cover. She can strip a sentry’s shield and use the beacon to return after a strike. Their hero profiles link to one another.
 
-From **Home → Heroes**, open **Damage → Syphra → Open ability drill**. You can also select her from **Practice Lab → Hero Trials** or follow **Partner · Syphra** from K.R.A.I.T.O.R.’s profile. The trial uses a labelled practice avatar while her model is pending. [Character plan](../characters/plans/CHR_Syphra.json)
+From **Home → Heroes**, open **Damage → Syphra → Play trial**. You can also select her from **Practice Lab → Hero Trials** or follow **Partner · Syphra** from K.R.A.I.T.O.R.’s profile. Both the gallery and the trial use the V2 model proposal, with idle, stride, glide, perch and cross-slash motion in the arena. [V2 model review](../../evidence/characters/CHR_Syphra/V2_REVIEW.md)
 
 | Action | Keyboard and mouse | Xbox-style input | What to test in the Reach |
 |---|---|---|---|

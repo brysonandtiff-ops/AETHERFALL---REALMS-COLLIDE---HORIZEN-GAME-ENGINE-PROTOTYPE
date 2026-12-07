@@ -38,6 +38,9 @@ var dome_left := 0.0
 var enemy_shield := SENTRY_SHIELD
 var beacon_phase := Beacon.STOWED
 var beacon_left := 0.0
+var motion: AnimationPlayer
+var cloak_material: StandardMaterial3D
+var hero_meshes: Array[Node] = []
 
 func _ready() -> void:
 	configure({"id": "CHR_Syphra", "name": "Syphra"}, KIT, "", "Damage")
@@ -46,6 +49,18 @@ func _ready() -> void:
 
 func _setup_kit() -> void:
 	super._setup_kit()
+	var actors := hero.find_children("*", "AnimationPlayer", true, false)
+	if not actors.is_empty():
+		motion = actors[0] as AnimationPlayer
+		for clip in [&"Idle", &"Stride", &"Glide", &"Perch"]:
+			if motion.has_animation(clip):
+				motion.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	hero_meshes = hero.find_children("*", "MeshInstance3D", true, false)
+	cloak_material = StandardMaterial3D.new()
+	cloak_material.albedo_color = Color(0.31, 0.36, 0.82, 0.43)
+	cloak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cloak_material.emission_enabled = true
+	cloak_material.emission = Color("555dc7")
 	perch_ledge = box("PerchLedge", PERCH, Vector3(2.42, 0.30, 2.42), Color("352449")) as StaticBody3D
 	box("PerchMarker", PERCH - Vector3.UP * 0.16, Vector3(2.00, 0.055, 2.00), ECLIPSE, false, true)
 	_billboard("GLIDE TO PERCH", PERCH + Vector3.UP * 0.39, ECLIPSE)
@@ -87,6 +102,11 @@ func _setup_kit() -> void:
 		marker.no_depth_test = true
 		marked_targets[target] = marker
 
+func set_picker_paused(paused: bool) -> void:
+	super.set_picker_paused(paused)
+	if motion:
+		motion.speed_scale = 0.0 if paused else 1.0
+
 func _billboard(words: String, point: Vector3, color: Color) -> Label3D:
 	var label := Label3D.new()
 	label.text = words
@@ -118,6 +138,9 @@ func _reset_kit() -> void:
 	_set_cloak(0.0)
 	for marker in marked_targets.values():
 		marker.hide()
+	if motion:
+		motion.stop()
+		_play_motion(&"Idle")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -172,6 +195,7 @@ func _twin_khopesh() -> bool:
 	var target := _aimed_enemy(3.55, 0.54)
 	var ambush := cloak_left > 0.0
 	_set_cloak(0.0)
+	_play_motion(&"CrossSlash")
 	if target == null:
 		last_event = "Twin Khopesh missed · close the gap"
 		return true
@@ -236,17 +260,33 @@ func _wing_cloak() -> bool:
 func _set_cloak(seconds: float) -> void:
 	cloak_left = seconds
 	blade_trail.visible = seconds > 0.0
-	for mesh in hero.find_children("*", "GeometryInstance3D", true, false):
-		mesh.transparency = 0.56 if seconds > 0.0 else 0.0
+	for mesh in hero_meshes:
+		mesh.material_override = cloak_material if seconds > 0.0 else null
 	if seconds <= 0.0:
 		perch_left = 0.0
 
 func _move_player(delta: float) -> void:
 	if perch_left > 0.0:
+		_animate_movement(0.0, delta)
 		return
 	super._move_player(delta)
 	if cloak_left > 0.0:
 		player.velocity.y = maxf(-1.15, player.velocity.y)
+
+func _animate_movement(speed: float, delta: float) -> void:
+	if motion == null:
+		super._animate_movement(speed, delta)
+	elif motion.current_animation != &"CrossSlash":
+		if perch_left > 0.0:
+			_play_motion(&"Perch")
+		elif cloak_left > 0.0:
+			_play_motion(&"Glide")
+		else:
+			_play_motion(&"Stride" if speed > 0.13 else &"Idle")
+
+func _play_motion(clip: StringName) -> void:
+	if motion and motion.current_animation != clip and motion.has_animation(clip):
+		motion.play(clip, 0.13)
 
 func _landing(point: Vector3) -> Variant:
 	if Vector2(point.x, point.z).length() >= DECK_RADIUS:

@@ -93,7 +93,7 @@ func run() -> void:
 			row += 1
 		role_index += 1
 	check(seen.size() == 32, "Roster covers the official tanks, current proposals and preserved archive")
-	check(model_count == 19, "Roster exposes all nineteen available 3D models")
+	check(model_count == 20, "Roster exposes all twenty available 3D models")
 
 	switch_role(roster, 0)
 	pick(roster, 1)

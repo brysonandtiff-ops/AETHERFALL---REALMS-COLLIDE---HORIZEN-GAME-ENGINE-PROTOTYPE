@@ -112,6 +112,7 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Syphra", "name": "Syphra", "title": "The Eclipse Bat Saboteur",
+			"mesh": "Syphra_V2.glb", "art": "V2 model proposal · rigged for the Reach trial",
 			"partner": "CHR_KRAIT", "trial": "SyphraTrial.tscn", "kit": "Damage Infiltrator · Provisional practice kit",
 			"hook": "Glide through gaps in the defense, hijack shields, and return to cover on a scarab beacon.",
 			"abilities": [
