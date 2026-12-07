@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "source_folder": "/sdcard/Meshy art",
+  "source_retained_on_phone": true,
+  "optimizer": "meshoptimizer gltfpack 0.24, attribute-aware simplification and embedded material maps resized with Pillow",
+  "dreadhull_motion": "Rigid body presentation in the practice arena",
+  "assets": [
+    {
+      "asset_id": "CHR_Dreadhull",
+      "in_game_use": "trial",
+      "source": {
+        "phone_file": "weathered shipwreck wood, bone-brine armor plates, oxidized bronze, rusted chains, glowing cyan bioluminescent lantern core, tattered purple sails, realistic PBR materia_Meshy_AI_2026-11-27_1515ec.glb",
+        "export_id": "1515ec",
+        "bytes": 285530124,
+        "sha256": "d657d807ffa9e5e0f2e6162f6485cde59c6a824dd221860644ce1cdcf9d2c078",
+        "indexed_triangles": 7648332,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "41516.jpg",
+        "sha256": "7fcd7159eac969355875358ea68c576038f2c8d9697c284702dace0ce7586bd4",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/characters/heroes/CHR_Dreadhull/Dreadhull_Trial.glb",
+        "bytes": 4536064,
+        "sha256": "8e3891c6027bc8ceb34041e37e420e0b1d05be5080692f1f50f2ea4fb8df93c7",
+        "indexed_triangles": 80636,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_Nyxara",
+      "in_game_use": "preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-28_8d983b.glb",
+        "export_id": "8d983b",
+        "bytes": 244126324,
+        "sha256": "e5cfcd6c793667043c80c7e765ed96f34fd61d4f0c74a193a1653b81a6f003c4",
+        "indexed_triangles": 6852636,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "41863.jpg",
+        "sha256": "835dee7f68ee16f268cdc8ecbdaab2e494319475ca1726f9abdefb5ebda06535",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_Nyxara.glb",
+        "bytes": 3349576,
+        "sha256": "2d94fa6ab2000056b54205baf8706810da9c3e4463a74dea7b1a07e4b240a681",
+        "indexed_triangles": 60023,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_Murkfin",
+      "in_game_use": "preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-28_b746f4.glb",
+        "export_id": "b746f4",
+        "bytes": 78315372,
+        "sha256": "8c0bf17d4099ff9867c24ba03dfa8ce814c1180b957928c69155a0d704c01fba",
+        "indexed_triangles": 1187248,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "42007.jpg",
+        "sha256": "8a001aba28848133d99662d421e20d37c748eb227c0990efad046ceac9443da9",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_Murkfin.glb",
+        "bytes": 2111296,
+        "sha256": "1261f16777a7f0e26473ef639b668e32970e979d3460446584468007a0fb6b13",
+        "indexed_triangles": 55998,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_Tidebreaker",
+      "in_game_use": "preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-28_a56667.glb",
+        "export_id": "a56667",
+        "bytes": 286342772,
+        "sha256": "11cb9fc0a10d9c15a3519989e57497cff7a9985b44846dfbe61033593dc134b4",
+        "indexed_triangles": 7710126,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "42025.jpg",
+        "sha256": "db05604c5f28273ce65151237a5fe6794a76f0916619363d9da2b73fea8e0849",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_Tidebreaker.glb",
+        "bytes": 4966132,
+        "sha256": "87871f8cbf70f32ba0101943cf35ba2d6d10e8dce0d25da1e183fd714f04db9d",
+        "indexed_triangles": 86487,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_Mawbriar",
+      "in_game_use": "preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-28_16f9df.glb",
+        "export_id": "16f9df",
+        "bytes": 286383632,
+        "sha256": "ece8e5a677a21609bd89c37de50108c63e4f920924adec830787c73b7f0575c5",
+        "indexed_triangles": 7695929,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "42023.jpg",
+        "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_Mawbriar.glb",
+        "bytes": 4897212,
+        "sha256": "366d058ac3ab55ff0d5ab1bbf8b16aeadaf01d6655738728e4e285098718bd78",
+        "indexed_triangles": 84922,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_Jesterlock",
+      "in_game_use": "preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-28_42ac70.glb",
+        "export_id": "42ac70",
+        "bytes": 178769864,
+        "sha256": "07326cc34cef7494b790170f2afb31fe702a046309967a2eda2c7a2f4dd2d910",
+        "indexed_triangles": 4415920,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "42015.jpg",
+        "sha256": "37cda9268a68babefe1aea967d0af9cec392824348cedc79bdb4552dd98fff94",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_Jesterlock.glb",
+        "bytes": 2724020,
+        "sha256": "a0e114e074d2685a99eda5a0e2534783679cd8dd5ee25426f23f50b2e0b8b1a8",
+        "indexed_triangles": 55995,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_ZulKari",
+      "in_game_use": "preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-28_9c32e6.glb",
+        "export_id": "9c32e6",
+        "bytes": 110682332,
+        "sha256": "a23468172be1611cf967202feca664e8afeb390179fa5fd4138705e2385cc2ea",
+        "indexed_triangles": 2260712,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "41976.jpg",
+        "sha256": "5833f03f7752c621b0f9183158063e4219b3c9e78c383acb9c6ec69e52cf9d2f",
+        "archived_in_project": true
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_ZulKari.glb",
+        "bytes": 2361560,
+        "sha256": "26e5db120552a7337292702283b55856ee8ff0034fe7a626ec0d709fd49ed7d5",
+        "indexed_triangles": 55998,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_Cupcake",
+      "in_game_use": "candidate_preview",
+      "source": {
+        "phone_file": "export_Meshy_AI_2026-11-29_4d5765.glb",
+        "export_id": "4d5765",
+        "bytes": 243857664,
+        "sha256": "c166f70b4ca3e3f5c6133908ba4253dd5daf2b4c70e42b45ea486e7dcd0a3f8d",
+        "indexed_triangles": 6903130,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "45188.jpg",
+        "sha256": "8d9a46e46456d9f3f0a83c4290be5264665e2f59d1a29d73e5fd863395ba018c",
+        "archived_in_project": false
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_Cupcake.glb",
+        "bytes": 3232632,
+        "sha256": "252ae4e5cef80f84f6e71e88404931f4481cf17d8ce22ee975f8685a4042847b",
+        "indexed_triangles": 57547,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    },
+    {
+      "asset_id": "CHR_BonewheelRider",
+      "in_game_use": "candidate_preview",
+      "source": {
+        "phone_file": "Pipspark riding a massive mechanical bone wheel tank, intricately detailed bone ribs, brass gears, purple glowing lanterns and specimen jars with skeletons and butterfli_Meshy_AI_2026-11-29_bedc98.glb",
+        "export_id": "bedc98",
+        "bytes": 271975756,
+        "sha256": "61605b5f19d8667359f9446e8d347b77f191e8cb38e51d891891306ee6fe3ec6",
+        "indexed_triangles": 7337730,
+        "skin_count": 0
+      },
+      "reference": {
+        "upload": "45192.jpg",
+        "sha256": "be71047ab9ec88f8e5f4bd78dead1ecdfed646affaf8f599c3d4de6a7ee05b8d",
+        "archived_in_project": false
+      },
+      "runtime": {
+        "path": "game/assets/ui/roster/models/CHR_BonewheelRider.glb",
+        "bytes": 4309140,
+        "sha256": "a54f7d100dd55d09993f36a3e04f1a43a8d4c5fae98427532db597e2e331943c",
+        "indexed_triangles": 76339,
+        "material_map_sizes": [
+          [
+            768,
+            768
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            384,
+            384
+          ]
+        ]
+      }
+    }
+  ]
+}

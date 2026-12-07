@@ -90,7 +90,7 @@ func _show_art() -> void:
 	model_pivot.rotation.y = -0.24
 	preview.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	%Reference.hide()
-	%ModelStatus.text = selected.art
+	%ModelStatus.text = selected.get("art", "Optimized Meshy export · 3D preview")
 
 func _mesh_bounds(node: Node3D, parent_transform: Transform3D) -> AABB:
 	var relative := parent_transform * node.transform

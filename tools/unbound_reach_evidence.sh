@@ -34,7 +34,7 @@ source_zip="$OUT/Unbound-Reach-Godot-Project.zip"
 git archive --format=zip --output="$source_zip" "$tested_commit" \
   game docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json \
   docs/game-design/THORNDELL_TRIAL.md docs/game-design/LOCKJAW_TRIAL.md docs/game-design/KUMBRALO_TRIAL.md \
-  docs/game-design/HERO_ROSTER.md \
+  docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
 unzip -q "$source_zip" -d "$source_dir"
 project="$source_dir/game"
@@ -123,6 +123,9 @@ for suite in hero_roster dreadhull_drill; do
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite-graphics.log"; then exit 1; fi
 done
 test -s "$OUT/Hero_Roster.png"
+test -s "$OUT/Murkfin_Roster.png"
+test -s "$OUT/Cupcake_Roster.png"
 test -s "$OUT/Dreadhull_Roster.png"
+test -s "$OUT/Dreadhull_Model.png"
 test -s "$OUT/Dreadhull_Drill.png"
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)

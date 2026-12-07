@@ -39,11 +39,13 @@ func pick(roster: Node, index: int) -> void:
 	roster.heroes.select(index)
 	roster.heroes.item_selected.emit(index)
 
-func check_model(roster: Node, character: String) -> void:
+func check_model(roster: Node, character: String, playable := true) -> void:
 	check(roster.selected.id == character and roster.model_pivot.get_child_count() == 1,
 			character + " has its own imported preview")
+	check(not roster.model_pivot.find_children("*", "MeshInstance3D", true, false).is_empty(),
+			character + " displays an actual imported mesh")
 	check(roster.get_node("%ModelPreview").visible and not roster.get_node("%Reference").visible
-			and roster.play.visible, character + " is available from the roster")
+			and roster.play.visible == playable, character + " displays the correct roster actions")
 
 func run() -> void:
 	if change_scene_to_file(TITLE) != OK:
@@ -66,7 +68,11 @@ func run() -> void:
 	check(roster.get_node("%Reference").visible and not roster.play.visible,
 			"K.R.A.I.T.O.R shows its reference and awaits a source model and kit")
 	var seen := {}
+	var model_count := 0
+	var role_index := 0
 	for role in Catalog.GROUPS:
+		switch_role(roster, role_index)
+		var row := 0
 		for hero in Catalog.GROUPS[role]:
 			check(not seen.has(hero.id), "Each hero has one roster entry")
 			seen[hero.id] = true
@@ -74,31 +80,43 @@ func run() -> void:
 			var model := Catalog.model_path(hero)
 			check(trial.is_empty() or ResourceLoader.exists(trial, "PackedScene"), "Trial opens for " + hero.name)
 			check(model.is_empty() or ResourceLoader.exists(model, "PackedScene"), "Preview imports for " + hero.name)
+			if not model.is_empty():
+				model_count += 1
+				pick(roster, row)
+				check_model(roster, hero.id, not trial.is_empty())
+			row += 1
+		role_index += 1
 	check(seen.size() == 31, "Roster covers the official tanks, current proposals and preserved archive")
+	check(model_count == 12, "Roster exposes all twelve available 3D models")
 
+	switch_role(roster, 0)
 	pick(roster, 1)
 	check_model(roster, "CHR_ThornDell")
 	await capture("Hero_Roster.png")
 	pick(roster, 7)
 	check_model(roster, "CHR_Kumbralo")
+	pick(roster, 4)
+	check_model(roster, "CHR_Murkfin", false)
+	await capture("Murkfin_Roster.png")
 	switch_role(roster, 1)
 	check_model(roster, "CHR_Lockjaw")
 	switch_role(roster, 2)
 	check(roster.selected.id == "CHR_Temporis" and not roster.play.visible
 			and roster.get_node("%Abilities").get_child_count() == 6,
 			"Support proposals expose preserved abilities without launching a trial")
+	pick(roster, 6)
+	check_model(roster, "CHR_Cupcake", false)
+	await capture("Cupcake_Roster.png")
 	switch_role(roster, 3)
 	check(roster.selected.id == "CHR_Pipspark" and not roster.play.visible, "Archive preserves older designs")
 	switch_role(roster, 0)
 	pick(roster, 3)
-	check(roster.selected.id == "CHR_Dreadhull" and roster.play.visible
-			and roster.model_pivot.get_child_count() == 0 and roster.get_node("%Reference").visible,
-			"Dreadhull shows its reference and ability drill with the model still pending")
+	check_model(roster, "CHR_Dreadhull")
 	await capture("Dreadhull_Roster.png")
 	roster.play.pressed.emit()
 	await settle()
 	check(current_scene != null and current_scene.scene_file_path.ends_with("/DreadhullDrill.tscn"),
 			"Roster launches Dreadhull's ability drill")
 	if failures == 0:
-		print("HERO_ROSTER_PASS: exact tank order, 31 unique entries, three live model previews, kit states and drill launch")
+		print("HERO_ROSTER_PASS: exact tank order, 31 unique entries, live model previews, kit states and drill launch")
 	quit(0 if failures == 0 else 1)

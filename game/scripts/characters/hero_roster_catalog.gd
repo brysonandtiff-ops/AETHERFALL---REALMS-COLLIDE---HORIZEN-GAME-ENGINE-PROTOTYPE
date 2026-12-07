@@ -28,13 +28,15 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Nyxara", "name": "Nyxara", "title": "Eclipse protector",
+			"preview": true,
 			"hook": "Use an eclipse shield to protect allies and hold a position.",
 			"kit": "Ability definitions pending",
 		},
 		{
 			"id": "CHR_Dreadhull", "name": "Dreadhull", "title": "Bonebrine Reaver",
 			"hook": "Turn reclaimed wreckage into cover with the Ossuary Dredge.",
-			"trial": "DreadhullDrill.tscn", "kit": "Playable ability drill · practice avatar",
+			"mesh": "Dreadhull_Trial.glb", "art": "Optimized Meshy export · rigid motion",
+			"trial": "DreadhullDrill.tscn", "kit": "Playable salvage kit",
 			"abilities": [
 				"R · Dredge Snare · Pull the sentry or wreckage toward you.",
 				"Q · Salvage Recall · Gather salvage, armor and health.",
@@ -46,18 +48,21 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Murkfin", "name": "Murkfin", "title": "The Deep Lurker",
+			"preview": true,
 			"hook": "Ambush enemies and deny space with an aquatic dive kit.",
 			"kit": "Proposed ability names",
 			"abilities": ["Fin Slash", "Depth Veil", "Drag Below", "Terror Lunge", "Blackwater Maw", "Passive · Gloomwake"],
 		},
 		{
 			"id": "CHR_Tidebreaker", "name": "Tidebreaker", "title": "The Tidal Bulwark",
+			"preview": true,
 			"hook": "Displace clustered foes and control lanes with a heavy reef shell.",
 			"kit": "Proposed ability names",
 			"abilities": ["Claw Sweep", "Breaker Shell", "Riptide Pull", "Harbor Crash", "Maelstrom Bastion", "Tidal Carapace"],
 		},
 		{
 			"id": "CHR_Mawbriar", "name": "MAWBROOD", "title": "Plant-spider ambusher",
+			"preview": true,
 			"hook": "Intercept enemies and deny routes with carnivorous plant traps.",
 			"kit": "Ability definitions pending",
 		},
@@ -77,12 +82,14 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Jesterlock", "name": "Jesterlock", "title": "The Chaos Guard",
+			"preview": true,
 			"hook": "Win space with visible decoys, misdirection and taunts.",
 			"kit": "Proposed ability names",
 			"abilities": ["Baton Bash", "Mirror Dummy", "Prank Pull", "Riot Waltz", "Grand Masquerade", "Trickster's Taunt"],
 		},
 		{
 			"id": "CHR_ZulKari", "name": "Zul’Kari", "title": "The Abyssal Warden",
+			"preview": true,
 			"hook": "Anchor a position through chitin armor, control and sustain.",
 			"kit": "Concept kit · ability variants pending",
 			"abilities": ["Carapace Lock", "Burrow Surge", "Rift Claw", "Abyssal Ring", "Regenerate", "Chitin Cycle"],
@@ -124,6 +131,7 @@ const GROUPS := {
 			"hook": "Close-range momentum duelist with a limited heat resource.", "kit": "Roster and kit proposal",
 			"abilities": ["Ember Arc", "Cinder Step", "Heatweave", "Backdraft", "Phoenix Waltz"]},
 		{"id": "CHR_BonewheelRider", "name": "Bonewheel Rider", "title": "Rolling disruptor",
+			"preview": true, "art": "Meshy export candidate · appearance review pending",
 			"hook": "A grinning rider perched over a giant open bone-and-gold wheel.",
 			"kit": "Approved appearance · Damage classification and kit pending review"},
 	],
@@ -157,6 +165,7 @@ const GROUPS := {
 		{"id": "CHR_Maximus", "name": "Maximus", "title": "The speedy companion",
 			"hook": "Puglier-inspired support with a treat stick and enthusiastic zoomies.", "kit": "Support role confirmed · kit pending"},
 		{"id": "CHR_Cupcake", "name": "Cupcake", "title": "Sweet Restoration",
+			"preview": true, "art": "Meshy export candidate · appearance review pending",
 			"hook": "Allies complete visible recipes through movement, damage and protection.",
 			"kit": "Living Recipe redesign proposal",
 			"abilities": ["Sprinkle Stitch", "Pocket Oven", "Marshmallow Rebound", "Frosting Runway", "Party Time! The Living Cake", "Passive · The Living Recipe"]},
@@ -174,8 +183,11 @@ const GROUPS := {
 const TRIALS := "res://scenes/characters/heroes/"
 const MODELS := "res://assets/characters/heroes/"
 const REFERENCES := "res://assets/ui/roster/"
+const PREVIEWS := "res://assets/ui/roster/models/"
 
 static func model_path(entry: Dictionary) -> String:
+	if entry.get("preview", false):
+		return PREVIEWS.path_join(entry.id + ".glb")
 	var file: String = entry.get("mesh", "")
 	return MODELS.path_join(entry.id).path_join(file) if not file.is_empty() else ""
 

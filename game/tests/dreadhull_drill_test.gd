@@ -1,6 +1,8 @@
 extends SceneTree
 
 const DRILL := "res://scenes/characters/heroes/DreadhullDrill.tscn"
+const MODEL := "res://assets/characters/heroes/CHR_Dreadhull/Dreadhull_Trial.glb"
+const MESH_SHA := "8e3891c6027bc8ceb34041e37e420e0b1d05be5080692f1f50f2ea4fb8df93c7"
 var failures := 0
 
 func _initialize() -> void:
@@ -15,16 +17,19 @@ func ticks(count: int) -> void:
 	for i in range(count):
 		await physics_frame
 
-func tap(code: Key) -> void:
-	for pressed in [true, false]:
-		var event := InputEventKey.new()
-		event.keycode = code
-		event.physical_keycode = code
-		event.pressed = pressed
-		Input.parse_input_event(event)
-		Input.flush_buffered_events()
+func key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
-func capture(level: Node3D) -> void:
+func tap(code: Key) -> void:
+	key(code, true)
+	key(code, false)
+
+func capture(level: Node3D, filename: String) -> void:
 	var folder := OS.get_environment("AF_ROSTER_CAPTURE_DIR")
 	if folder.is_empty():
 		return
@@ -32,10 +37,13 @@ func capture(level: Node3D) -> void:
 		check(false, "Drill capture needs a graphical viewport and output directory")
 		return
 	level.set_physics_process(false)
+	var offset := Vector3(2.5, 2.65, -4.7) if filename == "Dreadhull_Model.png" else Vector3(5.7, 3.75, 5.65)
+	level.camera.position = level.player.position + offset
+	level.camera.look_at(level.player.position + Vector3(0.0, 1.28, -0.35))
 	await process_frame
 	await RenderingServer.frame_post_draw
 	var frame := root.get_texture().get_image()
-	check(not frame.is_empty() and frame.save_png(folder.path_join("Dreadhull_Drill.png")) == OK,
+	check(not frame.is_empty() and frame.save_png(folder.path_join(filename)) == OK,
 			"Save Dreadhull ability capture")
 	level.set_physics_process(true)
 
@@ -47,8 +55,19 @@ func run() -> void:
 	await process_frame
 	var level := current_scene
 	await ticks(8)
-	check(level.player.is_on_floor() and level.buttons.size() == 5 and level.hero_scene == null,
-			"Drill loads the grounded practice avatar and all five action slots")
+	check(level.player.is_on_floor() and level.buttons.size() == 5,
+			"Dreadhull is grounded and loads all five action slots")
+	check(FileAccess.get_sha256(MODEL) == MESH_SHA and level.hero.get_node_or_null("OssuaryDredgeSculpt") != null,
+			"The player carries the checked phone export in the normal drill entry point")
+	await capture(level, "Dreadhull_Model.png")
+	var start: Vector3 = level.player.position
+	key(KEY_W, true)
+	await ticks(16)
+	key(KEY_W, false)
+	check(level.player.position.z < start.z - 0.5 and level.hero.position.y > 0.01,
+			"The imported sculpt follows the player and moves with the stride")
+	level.reset_trial()
+	await ticks(8)
 	tap(KEY_E)
 	await ticks(4)
 	check(level.bulwark == null and level.cooldowns[level.Action.BULWARK] == 0.0, "Cover requires salvage")
@@ -94,7 +113,7 @@ func run() -> void:
 	await ticks(8)
 	check(level.forge.visible and level.forge_time > 7.0 and level.charge == 0.0
 			and not level.forge_cover.is_empty(), "Graveyard Forge spends full charge and raises temporary cover")
-	await capture(level)
+	await capture(level, "Dreadhull_Drill.png")
 	var old_salvage: int = level.salvage
 	level.debris[3].position = level.forge.position + Vector3(1.1, 0.0, 0.1)
 	await ticks(55)

@@ -2,11 +2,13 @@
 
 Open **Hero Roster** from the title screen to browse the ten official tanks, the Damage and Support entries under development, and three archived designs. The Tank tab preserves the owner's V3 order. The roster shows named abilities where they are recorded and identifies the kits still in design. Its Damage and Support entries include proposals from the Hero Codex and later owner records.
 
-ThornDell, Lockjaw and Kumbralo have rotating previews of their imported GLBs and launch their existing arena trials. ThornDell's trial uses the archived blockout, Lockjaw uses the hound collectible conversion, and Kumbralo uses the reference-based prototype.
+ThornDell, Lockjaw, Kumbralo and Dreadhull have rotating 3D previews and playable arena trials. ThornDell uses the archived blockout, Lockjaw uses the hound collectible conversion, Kumbralo uses the reference-based prototype, and Dreadhull uses an optimized copy of the confirmed phone export.
+
+The roster also previews six other matching tank exports, plus the Cupcake and Bonewheel Rider model candidates. The Cupcake and Bonewheel Rider triangle counts match their recorded viewer screenshots. Their exact master images are pending archive and comparison. [Phone import checksums and model status](MESHY_PHONE_IMPORTS.json)
 
 ## Dreadhull ability drill
 
-Open **Tank → Dreadhull → Open ability drill**. A practice avatar uses the selected Ossuary Dredge kit against a single moveable sentry. Balance values are provisional.
+Open **Tank → Dreadhull → Play trial**. Dreadhull uses the selected Ossuary Dredge kit against a single moveable sentry. The sculpt keeps its three material maps and uses rigid movement in the trial. Balance values are provisional.
 
 | Ability | Keyboard | Xbox | Practice behaviour |
 |---|---|---|---|
@@ -21,14 +23,14 @@ Use WASD or the left stick to move. On touch, drag on the left side to move and 
 
 ## Source delivery
 
-The original Meshy exports are pending transfer into the Cloud workspace. The phone audit in the official tank branch identifies these candidate file suffixes. The winged K.R.A.I.T.O.R sculpt still needs a matching file.
+The phone's **Meshy art** folder supplied the nine optimized Meshy imports. The original files stay on the phone. The phone audit in the official tank branch identifies these additional and matched source suffixes. The winged K.R.A.I.T.O.R sculpt still needs a matching file, and the textured Kumbralo Blender source needs conversion.
 
 | Character | Candidate export suffix |
 |---|---|
 | K.R.A.I.T.O.R | `49c0e1` for the armor candidate. Winged source pending identification. |
 | ThornDell | `19a785` high-poly. The archived trial GLB is already in the project. |
 | Nyxara | `8d983b` |
-| Dreadhull | `1515ec` |
+| Dreadhull | `1515ec`, used in the playable trial |
 | Murkfin | `b746f4` |
 | Tidebreaker | `a56667` |
 | MAWBROOD | `16f9df` |
@@ -36,7 +38,7 @@ The original Meshy exports are pending transfer into the Cloud workspace. The ph
 | Jesterlock | `42ac70` |
 | Zul’Kari | `9c32e6` |
 
-Keep each character's Meshy GLB or Blender file and its textures together. A separate file named for the character makes it possible to match Damage and Support exports to their roster entries.
+Meshy export filenames, checksums and the imported triangle counts are recorded in the phone import manifest. Keep each original with its textures. [Phone import manifest](MESHY_PHONE_IMPORTS.json)
 
 ## Roster reference provenance
 
@@ -55,4 +57,4 @@ The runtime reference images preserve the original WebP bytes from the dossiers 
 
 Damage proposals come from `113f2e5` and Cupcake and Bonewheel Rider's records from `2b124da` and `28736c4`. Dreadhull follows the approved concept plan for `CHR_Dreadhull`. [Hero Codex](https://docs.google.com/document/d/13CwtJ1fQcgg9CNzsk_lMkGazleqFA7pVmj-vdxtwo4s/edit)
 
-The evidence runner verifies the roster entry point, role order, model preview imports, drill launch, combat effects and graphical captures in Godot 4.7.2.
+The evidence runner verifies the roster entry point, role order, model preview imports, drill launch, Dreadhull's rigid movement, combat effects and graphical captures in Godot 4.7.2.

@@ -1,5 +1,5 @@
 extends "res://scripts/abilities/hero_arena_trial.gd"
-## A practice avatar demonstrates the selected salvage kit while the Meshy model awaits import.
+## Dreadhull's salvage kit against a single practice sentry.
 
 enum Action { SNARE, RECALL, BULWARK, DRAG, FORGE }
 
@@ -24,17 +24,11 @@ var forge: Node3D
 var forge_time := 0.0
 var forge_reclaim := 0.0
 var forge_cover: Array[StaticBody3D] = []
+var stride := 0.0
 
 func _setup_kit() -> void:
-	var avatar := CapsuleMesh.new()
-	avatar.radius = 0.48
-	avatar.height = 1.9
-	var body := piece("PracticeAvatar", avatar, Vector3(0, 0.95, 0), Color("3d727b"))
-	body.reparent(hero, false)
-	var halo := ring(Vector3(0, 0.13, 0), 0.66, 0.038, BRINE)
+	var halo := ring(Vector3(0, 0.065, 0), 0.96, 0.038, BRINE)
 	halo.reparent(hero, false)
-	var badge := box("FacingMarker", Vector3(0, 1.18, 0.46), Vector3(0.32, 0.25, 0.1), BRINE, false, true)
-	badge.reparent(hero, false)
 	for pad in DEBRIS_STARTS:
 		var pile := Node3D.new()
 		pile.name = "Salvage"
@@ -50,6 +44,9 @@ func _setup_kit() -> void:
 	forge.name = "GraveyardForge"
 
 func _reset_kit() -> void:
+	stride = 0.0
+	hero.position.y = 0.0
+	hero.rotation.z = 0.0
 	sentry.position = SENTRY_POSITION
 	salvage = 0
 	armor = 0.0
@@ -255,9 +252,17 @@ func _tick_kit(delta: float) -> void:
 func _finish(won: bool) -> void:
 	_clear_bulwark()
 	_clear_forge()
+	hero.position.y = 0.0
+	hero.rotation.z = 0.0
 	super._finish(won)
+
+func _animate_movement(speed_ratio: float, delta: float) -> void:
+	var speed := clampf(speed_ratio, 0.0, 1.0)
+	stride = fmod(stride + speed * delta * 9.0, TAU)
+	var step := sin(stride) * speed
+	hero.position.y = move_toward(hero.position.y, absf(step) * 0.045, 0.5 * delta)
+	hero.rotation.z = move_toward(hero.rotation.z, step * 0.034, 0.45 * delta)
 
 func _update_hud() -> void:
 	super._update_hud()
 	status.text += "\nSalvage %d · Armor %d · Sunken Claim %d/%d" % [salvage, roundi(armor), roundi(charge), MAX_CHARGE]
-	controls.text += "\nAbility drill · practice avatar"
