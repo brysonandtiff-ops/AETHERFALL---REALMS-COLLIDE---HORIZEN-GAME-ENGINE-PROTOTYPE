@@ -5,6 +5,7 @@ const GROUPS := {
 	"Tank": [
 		{
 			"id": "CHR_KRAIT", "name": "K.R.A.I.T.O.R", "title": "The Sovereign Guardian",
+			"preview": true, "art": "Earlier Meshy armor · winged export pending",
 			"hook": "Dive into contested space to rescue allies.",
 			"kit": "Earlier concepts · full kit and winged form assignment pending",
 			"abilities": [
@@ -109,8 +110,10 @@ const GROUPS := {
 			],
 		},
 		{"id": "CHR_Raven", "name": "Raven", "title": "Shadow sorceress",
+			"preview": true, "art": "Meshy model candidate · trial base trimmed",
 			"hook": "Pressure sight lines with shadow sorcery.", "kit": "Ability definitions pending"},
 		{"id": "CHR_Voltex", "name": "Voltex", "title": "Electrical combat",
+			"preview": true, "art": "Meshy working model · pose and rig pending",
 			"hook": "Proposed chain attacks punish clustered enemies.", "kit": "Working design · detailed kit pending"},
 		{"id": "CHR_Rookbite", "name": "Rookbite", "title": "Heavy sniper",
 			"hook": "Establish long-range lanes with a planted firing stance.", "kit": "Working design · detailed kit pending"},
@@ -119,6 +122,7 @@ const GROUPS := {
 		{"id": "CHR_Hexmire", "name": "Hexmire", "title": "Swamp curse caster",
 			"hook": "Proposed timed curses react to enemy ability use.", "kit": "Working design · ability variant pending"},
 		{"id": "CHR_Vellaris_Bloodshield", "name": "Vellaris", "title": "Blood manipulation",
+			"preview": true, "art": "Meshy model candidate · appearance review pending",
 			"hook": "Proposed short blood-tether burst, limited by range and line of sight.",
 			"kit": "Damage kit pending · historical tank kit archived"},
 		{"id": "CHR_Solsera", "name": "Solsera", "title": "Solar archer",
@@ -137,6 +141,8 @@ const GROUPS := {
 	],
 	"Support": [
 		{"id": "CHR_Temporis", "name": "Temporis", "title": "The Chronowarden",
+			"mesh": "CHR_Temporis_Blockout_v01.glb", "faces_negative_z": true,
+			"art": "Recovered support blockout · rig pending",
 			"hook": "Rescue allies with bounded, local time recovery.", "kit": "Support design proposal",
 			"abilities": [
 				"Chrono Beam · Heal an ally and recover eligible recent damage.",
@@ -147,6 +153,8 @@ const GROUPS := {
 				"Passive · Temporal Echo · Leave a brief healing echo.",
 			]},
 		{"id": "CHR_Symbion", "name": "Symbion", "title": "The Living Bond",
+			"mesh": "CHR_Symbion_Blockout_v01.glb", "faces_negative_z": true,
+			"art": "Recovered support blockout · rig pending",
 			"hook": "Sustain and strengthen an ally through a living tether.", "kit": "Support design proposal",
 			"abilities": [
 				"Symbiotic Lash · Heal through a tether and apply regeneration.",
@@ -172,6 +180,7 @@ const GROUPS := {
 	],
 	"Archive": [
 		{"id": "CHR_Pipspark", "name": "Pipspark", "title": "Bone-curio tank design",
+			"preview": true, "art": "Meshy export candidate · appearance review pending",
 			"hook": "Owner-selected appearance preserved outside the official ten tanks.", "kit": "Historical reference · detailed kit pending"},
 		{"id": "CHR_Korvex", "name": "Korvex", "title": "Attrition and zone control",
 			"hook": "Preserved legacy character.", "kit": "Historical concept · outside the active roster"},

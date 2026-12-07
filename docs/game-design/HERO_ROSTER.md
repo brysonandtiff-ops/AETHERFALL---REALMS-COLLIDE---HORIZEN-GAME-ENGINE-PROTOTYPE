@@ -1,10 +1,10 @@
 # Aetherfall hero roster
 
-Open **Hero Roster** from the title screen to browse the ten official tanks, the Damage and Support entries under development, and three archived designs. The Tank tab preserves the owner's V3 order. The roster shows named abilities where they are recorded and identifies the kits still in design. Its Damage and Support entries include proposals from the Hero Codex and later owner records.
+Open **Hero Roster** from the title screen to browse the ten official tanks, the Damage and Support entries under development, and three archived designs. The Tank tab preserves the owner's V3 order. Every entry now opens a practice trial. The roster labels provisional kits and shows 19 rotating 3D models. [Full roster practice guide](ROSTER_PRACTICE.md)
 
 ThornDell, Lockjaw, Kumbralo and Dreadhull have rotating 3D previews and playable arena trials. ThornDell uses the archived blockout, Lockjaw uses the hound collectible conversion, Kumbralo uses the reference-based prototype, and Dreadhull uses an optimized copy of the confirmed phone export.
 
-The roster also previews six other matching tank exports, plus the Cupcake and Bonewheel Rider model candidates. The Cupcake and Bonewheel Rider triangle counts match their recorded viewer screenshots. Their exact master images are pending archive and comparison. [Phone import checksums and model status](MESHY_PHONE_IMPORTS.json)
+Other drills use the recovered Meshy models, the exact Temporis and Symbion blockouts from their support handoff, or a labelled practice avatar. Cupcake and Bonewheel Rider's source triangle counts match their recorded viewer screenshots. Their exact master images are pending archive and comparison. [Phone import checksums and model status](MESHY_PHONE_IMPORTS.json)
 
 ## Dreadhull ability drill
 
@@ -23,7 +23,7 @@ Use WASD or the left stick to move. On touch, drag on the left side to move and 
 
 ## Source delivery
 
-The phone's **Meshy art** folder supplied the nine optimized Meshy imports. The original files stay on the phone. The phone audit in the official tank branch identifies these additional and matched source suffixes. The winged K.R.A.I.T.O.R sculpt still needs a matching file, and the textured Kumbralo Blender source needs conversion.
+The phone's **Meshy art** folder supplied 14 optimized Meshy imports. The original files stay on the phone. The phone audit in the official tank branch identifies these additional and matched source suffixes. The winged K.R.A.I.T.O.R sculpt still needs a matching file, and the textured Kumbralo Blender source needs conversion.
 
 | Character | Candidate export suffix |
 |---|---|

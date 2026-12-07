@@ -34,7 +34,8 @@ source_zip="$OUT/Unbound-Reach-Godot-Project.zip"
 git archive --format=zip --output="$source_zip" "$tested_commit" \
   game docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json \
   docs/game-design/THORNDELL_TRIAL.md docs/game-design/LOCKJAW_TRIAL.md docs/game-design/KUMBRALO_TRIAL.md \
-  docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json \
+  docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json docs/game-design/ROSTER_PRACTICE.md \
+  docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
 unzip -q "$source_zip" -d "$source_dir"
 project="$source_dir/game"
@@ -58,7 +59,7 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill; do
+for suite in hero_roster dreadhull_drill roster_practice; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
@@ -116,7 +117,7 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo-graphics.log"; then ex
 test -s "$OUT/Kumbralo.png"
 test -s "$OUT/Kumbralo_Transport.png"
 test -s "$OUT/Kumbralo_Mist.png"
-for suite in hero_roster dreadhull_drill; do
+for suite in hero_roster dreadhull_drill roster_practice; do
   AF_FORCE_TOUCH_UI=0 AF_ROSTER_CAPTURE_DIR="$OUT" \
     xvfb-run -a timeout 100 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 30 --path "$project" --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite-graphics.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite-graphics.log"
@@ -128,4 +129,7 @@ test -s "$OUT/Cupcake_Roster.png"
 test -s "$OUT/Dreadhull_Roster.png"
 test -s "$OUT/Dreadhull_Model.png"
 test -s "$OUT/Dreadhull_Drill.png"
+test -s "$OUT/Tidebreaker_Practice.png"
+test -s "$OUT/Temporis_Practice.png"
+test -s "$OUT/Cupcake_Practice.png"
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)

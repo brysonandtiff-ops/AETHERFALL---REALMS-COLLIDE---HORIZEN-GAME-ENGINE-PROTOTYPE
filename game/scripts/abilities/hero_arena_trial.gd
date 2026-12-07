@@ -20,6 +20,7 @@ const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
 @export var capsule_height := 3.2
 @export var shot_height := 1.45
 @export var mitigation_label := "Guard"
+@export var return_label := "TITLE"
 @export var camera_offset := Vector3(4.3, 4.4, 7.9)
 @export var camera_focus := Vector3(0.0, 1.85, -1.6)
 @export var action_labels: Array[String] = ["ATTACK", "ROOT", "VENOM", "GUARD"]
@@ -107,7 +108,7 @@ func _build_controls() -> void:
 	navigation.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	navigation.offset_top = 14
 	navigation.offset_right = -16
-	for nav in [["RETRY", reset_trial], ["TITLE", _back_to_title]]:
+	for nav in [["RETRY", reset_trial], [return_label, _back_to_title]]:
 		var button := Button.new()
 		button.text = nav[0]
 		button.custom_minimum_size = Vector2(76, 42)
