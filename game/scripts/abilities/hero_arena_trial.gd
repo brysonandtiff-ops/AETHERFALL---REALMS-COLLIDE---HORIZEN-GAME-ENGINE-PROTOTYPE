@@ -7,11 +7,11 @@ const ROOT_LAYER := 4
 const SHOT_LAYERS := 1 | ROOT_LAYER
 const SENTRY_PERIOD := 2.5
 const SENTRY_DAMAGE := 20.0
-const KEY_LABELS := ["R", "Q", "E", "F"]
-const PAD_LABELS := ["X", "LB", "RB", "B"]
-const KEY_ACTIONS := {KEY_R: 0, KEY_Q: 1, KEY_E: 2, KEY_F: 3}
+const KEY_LABELS := ["R", "Q", "E", "F", "G"]
+const PAD_LABELS := ["X", "LB", "RB", "B", "↑"]
+const KEY_ACTIONS := {KEY_R: 0, KEY_Q: 1, KEY_E: 2, KEY_F: 3, KEY_G: 4}
 const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
-		JOY_BUTTON_RIGHT_SHOULDER: 2, JOY_BUTTON_B: 3}
+		JOY_BUTTON_RIGHT_SHOULDER: 2, JOY_BUTTON_B: 3, JOY_BUTTON_DPAD_UP: 4}
 @export var hero_scene: PackedScene
 @export var character_name := "ThornDell"
 @export var max_hp := 100.0
@@ -34,7 +34,7 @@ var trace: MeshInstance3D
 var status: Label
 var controls: Label
 var buttons: Array[Button] = []
-var cooldowns := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
+var cooldowns := PackedFloat32Array()
 var pending: Array[int] = []
 var player_hp := 100.0
 var sentry_hp := 100.0
@@ -49,6 +49,7 @@ var touch_move := Vector2.ZERO
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	cooldowns.resize(action_labels.size())
 	make_world()
 	_build_combatants()
 	trace = box("ShotTrace", Vector3.ZERO, Vector3.ONE, RED, false, true) as MeshInstance3D
@@ -69,7 +70,7 @@ func _build_combatants() -> void:
 	collider.shape = capsule
 	collider.position.y = capsule.height * 0.5
 	player.add_child(collider)
-	hero = hero_scene.instantiate() as Node3D
+	hero = hero_scene.instantiate() as Node3D if hero_scene else Node3D.new()
 	hero.name = character_name + "Model"
 	hero.rotation.y = PI
 	player.add_child(hero)
@@ -133,7 +134,7 @@ func _build_controls() -> void:
 		buttons.append(button)
 
 func _queue_action(action: int) -> void:
-	if not finished and action not in pending:
+	if not finished and action < cooldowns.size() and action not in pending:
 		pending.append(action)
 
 func reset_trial() -> void:

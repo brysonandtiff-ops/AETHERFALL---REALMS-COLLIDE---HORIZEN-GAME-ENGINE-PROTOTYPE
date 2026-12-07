@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Column" type="VBoxContainer" parent="Center"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Center/Column"]
 layout_mode = 2
@@ -77,6 +77,12 @@ custom_minimum_size = Vector2(320, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "KUMBRALO TRIAL"
+
+[node name="HeroRoster" type="Button" parent="Center/Column"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "HERO ROSTER"
 
 [node name="Instructions" type="Label" parent="Center/Column"]
 layout_mode = 2

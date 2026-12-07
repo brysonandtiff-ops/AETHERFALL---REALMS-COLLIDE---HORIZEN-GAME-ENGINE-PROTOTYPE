@@ -1,0 +1,104 @@
+extends SceneTree
+
+const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
+const TITLE := "res://scenes/bootstrap/main.tscn"
+const ROSTER := "res://scenes/ui/HeroRoster.tscn"
+const TANKS := ["CHR_KRAIT", "CHR_ThornDell", "CHR_Nyxara", "CHR_Dreadhull", "CHR_Murkfin",
+		"CHR_Tidebreaker", "CHR_Mawbriar", "CHR_Kumbralo", "CHR_Jesterlock", "CHR_ZulKari"]
+
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(condition: bool, description: String) -> void:
+	if not condition:
+		failures += 1
+		push_error(description)
+
+func settle() -> void:
+	await process_frame
+	await process_frame
+
+func capture(filename: String) -> void:
+	var folder := OS.get_environment("AF_ROSTER_CAPTURE_DIR")
+	if folder.is_empty():
+		return
+	if DisplayServer.get_name() == "headless" or not DirAccess.dir_exists_absolute(folder):
+		check(false, "Roster capture needs a graphical viewport and output directory")
+		return
+	await settle()
+	await RenderingServer.frame_post_draw
+	var frame := root.get_texture().get_image()
+	check(not frame.is_empty() and frame.save_png(folder.path_join(filename)) == OK, "Save " + filename)
+
+func switch_role(roster: Node, index: int) -> void:
+	roster.get_node("%Roles").get_child(index).pressed.emit()
+
+func pick(roster: Node, index: int) -> void:
+	roster.heroes.select(index)
+	roster.heroes.item_selected.emit(index)
+
+func check_model(roster: Node, character: String) -> void:
+	check(roster.selected.id == character and roster.model_pivot.get_child_count() == 1,
+			character + " has its own imported preview")
+	check(roster.get_node("%ModelPreview").visible and not roster.get_node("%Reference").visible
+			and roster.play.visible, character + " is available from the roster")
+
+func run() -> void:
+	if change_scene_to_file(TITLE) != OK:
+		quit(1)
+		return
+	await settle()
+	var entry := current_scene.get_node_or_null("Center/Column/HeroRoster") as Button
+	if entry == null:
+		check(false, "Title exposes Hero Roster")
+		quit(1)
+		return
+	entry.pressed.emit()
+	await settle()
+	if current_scene == null or current_scene.scene_file_path != ROSTER:
+		check(false, "Title opens the roster")
+		quit(1)
+		return
+	var roster := current_scene
+	check(roster.current_group.map(func(row): return row.id) == TANKS, "Ten tanks follow official V3 order")
+	check(roster.get_node("%Reference").visible and not roster.play.visible,
+			"K.R.A.I.T.O.R shows its reference and awaits a source model and kit")
+	var seen := {}
+	for role in Catalog.GROUPS:
+		for hero in Catalog.GROUPS[role]:
+			check(not seen.has(hero.id), "Each hero has one roster entry")
+			seen[hero.id] = true
+			var trial := Catalog.trial_path(hero)
+			var model := Catalog.model_path(hero)
+			check(trial.is_empty() or ResourceLoader.exists(trial, "PackedScene"), "Trial opens for " + hero.name)
+			check(model.is_empty() or ResourceLoader.exists(model, "PackedScene"), "Preview imports for " + hero.name)
+	check(seen.size() == 31, "Roster covers the official tanks, current proposals and preserved archive")
+
+	pick(roster, 1)
+	check_model(roster, "CHR_ThornDell")
+	await capture("Hero_Roster.png")
+	pick(roster, 7)
+	check_model(roster, "CHR_Kumbralo")
+	switch_role(roster, 1)
+	check_model(roster, "CHR_Lockjaw")
+	switch_role(roster, 2)
+	check(roster.selected.id == "CHR_Temporis" and not roster.play.visible
+			and roster.get_node("%Abilities").get_child_count() == 6,
+			"Support proposals expose preserved abilities without launching a trial")
+	switch_role(roster, 3)
+	check(roster.selected.id == "CHR_Pipspark" and not roster.play.visible, "Archive preserves older designs")
+	switch_role(roster, 0)
+	pick(roster, 3)
+	check(roster.selected.id == "CHR_Dreadhull" and roster.play.visible
+			and roster.model_pivot.get_child_count() == 0 and roster.get_node("%Reference").visible,
+			"Dreadhull shows its reference and ability drill with the model still pending")
+	await capture("Dreadhull_Roster.png")
+	roster.play.pressed.emit()
+	await settle()
+	check(current_scene != null and current_scene.scene_file_path.ends_with("/DreadhullDrill.tscn"),
+			"Roster launches Dreadhull's ability drill")
+	if failures == 0:
+		print("HERO_ROSTER_PASS: exact tank order, 31 unique entries, three live model previews, kit states and drill launch")
+	quit(0 if failures == 0 else 1)
