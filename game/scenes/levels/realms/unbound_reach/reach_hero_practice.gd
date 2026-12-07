@@ -26,7 +26,7 @@ func _show_picker() -> void:
 		reach.set_roster_modal(true)
 	picker = Roster.instantiate()
 	picker.configure_for_reach(selected_id)
-	picker.hero_chosen.connect(_choose)
+	picker.hero_chosen.connect(start_trial)
 	picker.dismissed.connect(_cancel)
 	picker_layer = CanvasLayer.new()
 	picker_layer.layer = 10
@@ -34,7 +34,7 @@ func _show_picker() -> void:
 	picker_layer.add_child(picker)
 	transition_queued = false
 
-func _choose(entry: Dictionary, role: String) -> void:
+func start_trial(entry: Dictionary, role: String) -> void:
 	if transition_queued:
 		return
 	transition_queued = true
@@ -48,12 +48,15 @@ func _start_trial(entry: Dictionary, role: String) -> void:
 			pressure = trial.sentry_enabled
 			_remove_trial()
 		else:
+			if picker == null:
+				reach.set_roster_modal(true)
 			reach.set_arena_occupied(true)
 		selected_id = entry.id
 		next.use_reach_arena(open_picker, _leave, pressure)
 		trial = next
 		add_child(trial)
-		_close_picker()
+		if picker:
+			_close_picker()
 	transition_queued = false
 
 func _cancel() -> void:

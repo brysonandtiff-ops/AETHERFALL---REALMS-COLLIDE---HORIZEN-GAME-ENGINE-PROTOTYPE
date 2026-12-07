@@ -109,7 +109,7 @@ func test_roster(reach: Node3D) -> void:
 func run() -> void:
 	change_scene_to_file("res://scenes/bootstrap/main.tscn")
 	await scene_changed
-	current_scene.get_node("Center/Column/EnterRange").pressed.emit()
+	current_scene.get_node("%EnterRange").pressed.emit()
 	await scene_changed
 	var reach := current_scene as Node3D
 	var practice: Node = reach.hero_practice

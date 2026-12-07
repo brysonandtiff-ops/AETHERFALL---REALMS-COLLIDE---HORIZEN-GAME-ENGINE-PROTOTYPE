@@ -66,7 +66,8 @@ func run() -> void:
 		return
 	await process_frame
 	await process_frame
-	var launch := current_scene.get_node_or_null("Center/Column/ThornDellTrial") as Button
+	current_scene.get_node("%LabNav").pressed.emit()
+	var launch := current_scene.get_node_or_null("%ThornDellTrial") as Button
 	if launch == null:
 		check(false, "Title exposes the ThornDell trial")
 		quit(1)

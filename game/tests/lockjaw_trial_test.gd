@@ -46,7 +46,8 @@ func run() -> void:
 		return
 	await process_frame
 	await process_frame
-	var launch := current_scene.get_node_or_null("Center/Column/LockjawTrial") as Button
+	current_scene.get_node("%LabNav").pressed.emit()
+	var launch := current_scene.get_node_or_null("%LockjawTrial") as Button
 	if launch == null:
 		check(false, "Title exposes the Lockjaw trial")
 		quit(1)

@@ -37,7 +37,7 @@ func run() -> void:
 	root.add_child(title)
 	current_scene = title
 	await process_frame
-	var launch := title.get_node_or_null("Center/Column/EnterRange") as Button
+	var launch := title.get_node_or_null("%EnterRange") as Button
 	if launch == null: fail("No startup button"); return
 	var level: Node = null
 	var visited: Array[String] = []

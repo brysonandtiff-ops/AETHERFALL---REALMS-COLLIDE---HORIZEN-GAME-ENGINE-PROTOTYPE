@@ -18,6 +18,7 @@ var current_group: Array
 var current_role := "Tank"
 var selected: Dictionary
 var embedded := false
+var in_menu := false
 var preferred_hero := ""
 var role_tabs: Dictionary = {}
 
@@ -25,9 +26,22 @@ func configure_for_reach(hero_id: String) -> void:
 	embedded = true
 	preferred_hero = hero_id
 
+func configure_for_menu() -> void:
+	embedded = true
+	in_menu = true
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if embedded:
+	if in_menu:
+		%Heading.text = "Hero Gallery"
+		%Heading.add_theme_color_override("font_color", Color("f9d9a4"))
+		%Title.hide()
+		$Layout.offset_left = 0.0
+		$Layout.offset_right = 0.0
+		$Layout.offset_top = 2.0
+		$Layout.offset_bottom = 0.0
+		$Background.hide()
+	elif embedded:
 		%Heading.text = "Hero Trials"
 		%Title.text = "Back"
 	%Title.pressed.connect(_back)
@@ -57,7 +71,25 @@ func _ready() -> void:
 			break
 	role_tabs[initial_role].button_pressed = true
 	_show_group(initial_role, initial_index)
+	resized.connect(_layout)
+	_layout()
+	visibility_changed.connect(_set_input_active)
+	_set_input_active()
 	heroes.grab_focus()
+
+func _layout() -> void:
+	var compact := size.x < 770.0
+	var narrow := size.x < 565.0
+	%Index.custom_minimum_size.x = 118.0 if narrow else (182.0 if compact else 260.0)
+	%Body.vertical = compact
+	%Artwork.custom_minimum_size.x = 0.0 if compact else 310.0
+	var art_height := clampf(size.y - 295.0, 195.0, 360.0) if in_menu else 360.0
+	%ModelPreview.custom_minimum_size.y = 218.0 if compact else art_height
+	for tab in role_tabs.values():
+		tab.custom_minimum_size.x = 68.0 if narrow else 110.0
+
+func _set_input_active() -> void:
+	set_process_unhandled_input(is_visible_in_tree())
 
 func _show_group(role: String, index := 0) -> void:
 	current_role = role
@@ -132,7 +164,7 @@ func _show_art() -> void:
 	%ModelStatus.text = selected.get("art", "Optimized Meshy export · 3D preview")
 
 func _process(delta: float) -> void:
-	if %ModelPreview.visible:
+	if %ModelPreview.is_visible_in_tree():
 		model_pivot.rotate_y(delta * 0.32)
 
 func _launch() -> void:

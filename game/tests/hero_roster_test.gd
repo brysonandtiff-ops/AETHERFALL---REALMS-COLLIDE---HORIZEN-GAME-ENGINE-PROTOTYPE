@@ -52,15 +52,19 @@ func run() -> void:
 		quit(1)
 		return
 	await settle()
-	var entry := current_scene.get_node_or_null("Center/Column/HeroRoster") as Button
+	var entry := current_scene.get_node_or_null("%HeroRoster") as Button
 	if entry == null:
 		check(false, "Title exposes Hero Roster")
 		quit(1)
 		return
 	entry.pressed.emit()
 	await settle()
+	check(current_scene.active_page == "Heroes" and current_scene.roster != null,
+			"Home opens the gallery in the command menu")
+	change_scene_to_file(ROSTER)
+	await settle()
 	if current_scene == null or current_scene.scene_file_path != ROSTER:
-		check(false, "Title opens the roster")
+		check(false, "Standalone roster still opens")
 		quit(1)
 		return
 	var roster := current_scene

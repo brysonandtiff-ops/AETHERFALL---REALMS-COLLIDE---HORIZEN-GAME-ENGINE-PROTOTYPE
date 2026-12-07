@@ -59,12 +59,18 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
 export LIBGL_ALWAYS_SOFTWARE=1
+AF_COMMAND_MENU_CAPTURE_DIR="$OUT" xvfb-run -a timeout 110 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --path "$project" --script res://tests/command_menu_test.gd 2>&1 | tee "$OUT/command-menu-graphics.log"
+grep -q '^COMMAND_MENU_PASS:' "$OUT/command-menu-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/command-menu-graphics.log"; then exit 1; fi
+for capture in Home Heroes Practice_Lab Compact; do
+  test -s "$OUT/Command_$capture.png"
+done
 AF_REACH_HERO_CAPTURE_DIR="$OUT" xvfb-run -a timeout 170 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/reach_hero_playtest_test.gd 2>&1 | tee "$OUT/reach-hero-graphics.log"
 grep -q '^REACH_HERO_PLAYTEST_PASS:' "$OUT/reach-hero-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/reach-hero-graphics.log"; then exit 1; fi

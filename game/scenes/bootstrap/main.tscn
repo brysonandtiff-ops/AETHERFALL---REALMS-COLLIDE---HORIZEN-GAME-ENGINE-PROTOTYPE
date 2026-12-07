@@ -1,6 +1,49 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/startup_menu.gd" id="1_start"]
+[ext_resource type="Theme" path="res://assets/ui/command/CommandTheme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/command/ReachVista.webp" id="3_vista"]
+[ext_resource type="Shader" path="res://assets/ui/command/reach_backdrop.gdshader" id="4_backdrop"]
+
+[sub_resource type="ShaderMaterial" id="Vista"]
+shader = ExtResource("4_backdrop")
+shader_parameter/vista = ExtResource("3_vista")
+shader_parameter/aspect = 1.7778
+
+[sub_resource type="SystemFont" id="Display"]
+font_names = PackedStringArray("Cinzel", "Georgia", "Noto Serif", "Liberation Serif")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="Stage"]
+bg_color = Color(0.05, 0.02, 0.10, 0.26)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.53, 0.36, 0.49, 0.87)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.02, 0.01, 0.03, 0.55)
+shadow_size = 16
+
+[sub_resource type="StyleBoxLine" id="Rule"]
+color = Color(0.65, 0.46, 0.39, 0.52)
+thickness = 1
+
+[sub_resource type="Environment" id="Studio"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.83, 0.80, 1, 1)
+ambient_light_energy = 0.78
+
+[sub_resource type="Gradient" id="CaptionGradient"]
+colors = PackedColorArray(0.04, 0.013, 0.079, 0, 0.04, 0.013, 0.079, 0.82)
+
+[sub_resource type="GradientTexture2D" id="CaptionFade"]
+gradient = SubResource("CaptionGradient")
+fill_to = Vector2(0, 1)
 
 [node name="AetherfallStart" type="Control"]
 layout_mode = 3
@@ -9,98 +52,400 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_start")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("Vista")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.034, 0.024, 0.075, 1)
+mouse_filter = 2
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Shell" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = 22.0
+offset_right = -42.0
+offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
 
-[node name="Column" type="VBoxContainer" parent="Center"]
+[node name="Header" type="BoxContainer" parent="Shell"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="Center/Column"]
+[node name="Brand" type="VBoxContainer" parent="Shell/Header"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.90, 1, 1)
-theme_override_font_sizes/font_size = 34
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Shell/Header/Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.59, 1)
+theme_override_fonts/font = SubResource("Display")
+theme_override_font_sizes/font_size = 37
 text = "AETHERFALL"
-horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/Column"]
+[node name="Subtitle" type="Label" parent="Shell/Header/Brand"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.76, 0.65, 0.91, 1)
-theme_override_font_sizes/font_size = 20
-text = "REALMS COLLIDE"
-horizontal_alignment = 1
-
-[node name="Stage" type="Label" parent="Center/Column"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.94, 0.95, 1)
-theme_override_font_sizes/font_size = 15
-text = "THE UNBOUND REACH  |  ROSTER PLAYTEST 0.5.0"
-horizontal_alignment = 1
-
-[node name="EnterRange" type="Button" parent="Center/Column"]
-custom_minimum_size = Vector2(320, 66)
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "ENTER HERO HUB"
-focus_mode = 2
-
-[node name="ThornDellTrial" type="Button" parent="Center/Column"]
-custom_minimum_size = Vector2(320, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "THORNDELL TRIAL"
-
-[node name="LockjawTrial" type="Button" parent="Center/Column"]
-custom_minimum_size = Vector2(320, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "LOCKJAW TRIAL"
-
-[node name="KumbraloTrial" type="Button" parent="Center/Column"]
-custom_minimum_size = Vector2(320, 54)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "KUMBRALO TRIAL"
-
-[node name="HeroRoster" type="Button" parent="Center/Column"]
-custom_minimum_size = Vector2(320, 48)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "HERO ROSTER"
-
-[node name="Instructions" type="Label" parent="Center/Column"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.81, 0.89, 1)
-theme_override_font_sizes/font_size = 14
-text = "MOVE  •  AIM  •  TARGET / DASH\nWARDEN ESCORT  •  PORTAL DRILLS"
-horizontal_alignment = 1
-
-[node name="Platform" type="Label" parent="Center/Column"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.7, 0.81, 1)
-theme_override_font_sizes/font_size = 13
-text = "KEYBOARD / MOUSE  ·  XBOX PAD  ·  TOUCH"
-horizontal_alignment = 1
-
-[node name="Disclaimer" type="Label" parent="Center/Column"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.63, 0.76, 1)
+theme_override_colors/font_color = Color(0.77, 0.66, 0.87, 1)
 theme_override_font_sizes/font_size = 12
-text = "PRE-ALPHA ENGINE PLAYTEST  •  NO FINAL HERO ART"
+text = "R E A L M S   C O L L I D E"
+
+[node name="Navigation" type="HBoxContainer" parent="Shell/Header"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="HomeNav" type="Button" parent="Shell/Header/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+text = "Home"
+
+[node name="HeroRoster" type="Button" parent="Shell/Header/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+text = "Heroes"
+
+[node name="LabNav" type="Button" parent="Shell/Header/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+text = "Practice Lab"
+
+[node name="Rule" type="HSeparator" parent="Shell"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("Rule")
+
+[node name="Pages" type="Control" parent="Shell"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Home" type="ScrollContainer" parent="Shell/Pages"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="HomeContent" type="VBoxContainer" parent="Shell/Pages/Home"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Feature" type="PanelContainer" parent="Shell/Pages/Home/HomeContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 390)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("Stage")
+
+[node name="Stage" type="Control" parent="Shell/Pages/Home/HomeContent/Feature"]
+layout_mode = 2
+clip_contents = true
+
+[node name="FeaturedViewport" type="SubViewportContainer" parent="Shell/Pages/Home/HomeContent/Feature/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.42
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="Studio" type="SubViewport" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport"]
+unique_name_in_owner = true
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(580, 380)
+render_target_update_mode = 2
+
+[node name="Environment" type="WorldEnvironment" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
+environment = SubResource("Studio")
+
+[node name="Key" type="DirectionalLight3D" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
+rotation = Vector3(-0.40, 0.56, 0)
+light_color = Color(1, 0.89, 0.82, 1)
+light_energy = 1.65
+
+[node name="Rim" type="DirectionalLight3D" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
+rotation = Vector3(-0.47, 3.50, 0)
+light_color = Color(0.61, 0.47, 1, 1)
+light_energy = 1.45
+
+[node name="PortraitCamera" type="Camera3D" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
+unique_name_in_owner = true
+projection = 1
+size = 3.7
+position = Vector3(0.12, 0.25, 6.0)
+current = true
+
+[node name="PortraitPivot" type="Node3D" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
+unique_name_in_owner = true
+
+[node name="CaptionFade" type="TextureRect" parent="Shell/Pages/Home/HomeContent/Feature/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.44
+anchor_top = 0.70
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("CaptionFade")
+expand_mode = 1
+
+[node name="FeaturedCopy" type="VBoxContainer" parent="Shell/Pages/Home/HomeContent/Feature/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 0.46
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 16.0
+offset_right = -10.0
+offset_bottom = -16.0
+alignment = 1
+theme_override_constants/separation = 11
+
+[node name="Context" type="Label" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.75, 0.51, 1)
+theme_override_font_sizes/font_size = 14
+text = "ROSTER PLAYTEST"
+
+[node name="ReachTitle" type="Label" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("Display")
+theme_override_font_sizes/font_size = 59
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_constants/outline_size = 5
+theme_override_colors/font_outline_color = Color(0.09, 0.03, 0.10, 0.85)
+text = "The Unbound\nReach"
+
+[node name="Summary" type="Label" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.79, 0.95, 1)
+theme_override_font_sizes/font_size = 18
+text = "Try all 31 hero kits in a shared arena. Switch heroes or retry without leaving the map."
+autowrap_mode = 3
+
+[node name="EnterRange" type="Button" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+custom_minimum_size = Vector2(228, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Enter Hero Hub"
+
+[node name="PortraitCaption" type="VBoxContainer" parent="Shell/Pages/Home/HomeContent/Feature/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.51
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+offset_right = -24.0
+offset_bottom = -12.0
+alignment = 1
+theme_override_constants/separation = 1
+mouse_filter = 2
+
+[node name="FeaturedName" type="Label" parent="Shell/Pages/Home/HomeContent/Feature/Stage/PortraitCaption"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("Display")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.83, 0.60, 1)
 horizontal_alignment = 1
+
+[node name="FeaturedRole" type="Label" parent="Shell/Pages/Home/HomeContent/Feature/Stage/PortraitCaption"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.86, 0.76, 0.94, 1)
+horizontal_alignment = 1
+
+[node name="HomeLinks" type="BoxContainer" parent="Shell/Pages/Home/HomeContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GalleryCard" type="PanelContainer" parent="Shell/Pages/Home/HomeContent/HomeLinks"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GalleryContent" type="HBoxContainer" parent="Shell/Pages/Home/HomeContent/HomeLinks/GalleryCard"]
+layout_mode = 2
+
+[node name="GalleryCopy" type="VBoxContainer" parent="Shell/Pages/Home/HomeContent/HomeLinks/GalleryCard/GalleryContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="GalleryTitle" type="Label" parent="Shell/Pages/Home/HomeContent/HomeLinks/GalleryCard/GalleryContent/GalleryCopy"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Display")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.97, 0.81, 0.63, 1)
+text = "Hero Gallery"
+
+[node name="GallerySummary" type="Label" parent="Shell/Pages/Home/HomeContent/HomeLinks/GalleryCard/GalleryContent/GalleryCopy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "31 kits  ·  19 imported models"
+autowrap_mode = 3
+
+[node name="BrowseHeroes" type="Button" parent="Shell/Pages/Home/HomeContent/HomeLinks/GalleryCard/GalleryContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Browse heroes"
+
+[node name="LabCard" type="PanelContainer" parent="Shell/Pages/Home/HomeContent/HomeLinks"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LabContent" type="HBoxContainer" parent="Shell/Pages/Home/HomeContent/HomeLinks/LabCard"]
+layout_mode = 2
+
+[node name="LabCopy" type="VBoxContainer" parent="Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="LabTitle" type="Label" parent="Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent/LabCopy"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Display")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.97, 0.81, 0.63, 1)
+text = "Practice Lab"
+
+[node name="LabSummary" type="Label" parent="Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent/LabCopy"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Hero trials, aim, escort and portals"
+autowrap_mode = 3
+
+[node name="BrowseDrills" type="Button" parent="Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Choose a drill"
+
+[node name="HeroesPage" type="Control" parent="Shell/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Practice" type="ScrollContainer" parent="Shell/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="LabLayout" type="VBoxContainer" parent="Shell/Pages/Practice"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 11
+
+[node name="Title" type="Label" parent="Shell/Pages/Practice/LabLayout"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Display")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.99, 0.85, 0.65, 1)
+text = "Practice Lab"
+
+[node name="Intro" type="Label" parent="Shell/Pages/Practice/LabLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.80, 0.96, 1)
+text = "Choose a drill in The Unbound Reach or start at the hub."
+autowrap_mode = 3
+
+[node name="Drills" type="GridContainer" parent="Shell/Pages/Practice/LabLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 13
+
+[node name="Hub" type="Button" parent="Shell/Pages/Practice/LabLayout"]
+unique_name_in_owner = true
+theme_type_variation = &"AccentButton"
+custom_minimum_size = Vector2(218, 47)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Enter Hero Hub"
+
+[node name="Solo" type="Label" parent="Shell/Pages/Practice/LabLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.88, 0.73, 0.58, 1)
+text = "Standalone trials"
+
+[node name="Shortcuts" type="BoxContainer" parent="Shell/Pages/Practice/LabLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ThornDellTrial" type="Button" parent="Shell/Pages/Practice/LabLayout/Shortcuts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 44)
+layout_mode = 2
+text = "ThornDell"
+
+[node name="LockjawTrial" type="Button" parent="Shell/Pages/Practice/LabLayout/Shortcuts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 44)
+layout_mode = 2
+text = "Lockjaw"
+
+[node name="KumbraloTrial" type="Button" parent="Shell/Pages/Practice/LabLayout/Shortcuts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(146, 44)
+layout_mode = 2
+text = "Kumbralo"
+
+[node name="Footer" type="Label" parent="Shell"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.65, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2

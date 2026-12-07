@@ -1,6 +1,6 @@
 # Aetherfall hero roster
 
-Open **Hero Roster** from the title screen to browse the ten official tanks, the Damage and Support entries under development, and three archived designs. The Tank tab preserves the owner's V3 order. Every entry now opens a practice trial. The roster labels provisional kits and shows 19 rotating 3D models. [Full roster practice guide](ROSTER_PRACTICE.md)
+Open **Heroes** from Home to browse the ten V3 tanks, the Damage and Support entries under development, and three archived designs. Every entry opens a trial on the Reach's shared deck. The roster labels provisional kits and shows 19 rotating 3D models. [Full roster practice guide](ROSTER_PRACTICE.md)
 
 ThornDell, Lockjaw, Kumbralo and Dreadhull have rotating 3D previews and playable arena trials. ThornDell uses the archived blockout, Lockjaw uses the hound collectible conversion, Kumbralo uses the reference-based prototype, and Dreadhull uses an optimized copy of the confirmed phone export.
 

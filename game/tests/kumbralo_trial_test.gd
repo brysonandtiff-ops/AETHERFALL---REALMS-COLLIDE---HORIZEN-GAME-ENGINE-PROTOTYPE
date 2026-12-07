@@ -140,7 +140,8 @@ func run() -> void:
 		return
 	await process_frame
 	await process_frame
-	var launch := current_scene.get_node_or_null("Center/Column/KumbraloTrial") as Button
+	current_scene.get_node("%LabNav").pressed.emit()
+	var launch := current_scene.get_node_or_null("%KumbraloTrial") as Button
 	if launch == null:
 		check(false, "Title exposes the Kumbralo trial")
 		quit(1)

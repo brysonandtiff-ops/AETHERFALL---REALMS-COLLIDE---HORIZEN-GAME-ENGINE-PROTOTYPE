@@ -23,7 +23,9 @@ class HardenedStructureTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, target)
         range_dir = Path("game/scenes/levels/realms/unbound_reach")
-        shutil.copytree(ROOT / range_dir, self.root / range_dir, dirs_exist_ok=True)
+        menu_assets = Path("game/assets/ui/command")
+        for resource_dir in (range_dir, menu_assets):
+            shutil.copytree(ROOT / resource_dir, self.root / resource_dir, dirs_exist_ok=True)
         for plan_file in (ROOT / "docs/characters/plans").glob("*.json"):
             target = self.root / plan_file.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)

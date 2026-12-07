@@ -44,6 +44,9 @@ var overlay_context: Label
 var touch_jump_was_down := false
 var touch_dash_was_down := false
 var touch_use_was_down := false
+var initial_station := -1
+var initial_hero: Dictionary = {}
+var initial_role := ""
 @onready var hero_practice = $ReachHeroPractice
 
 func _ready() -> void:
@@ -54,6 +57,10 @@ func _ready() -> void:
 	_build_lighting()
 	warp("Hub")
 	_set_mode("HUB")
+	if not initial_hero.is_empty():
+		hero_practice.start_trial(initial_hero, initial_role)
+	elif initial_station >= 0:
+		activate_pedestal(initial_station)
 
 func _build_lighting() -> void:
 	var env := ($ValleyAtmosphere as WorldEnvironment).environment

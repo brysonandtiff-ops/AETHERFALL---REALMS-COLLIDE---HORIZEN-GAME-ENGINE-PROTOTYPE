@@ -20,8 +20,8 @@ func run() -> void:
 	root.add_child(start)
 	current_scene = start
 	await process_frame
-	var enter := start.get_node_or_null("Center/Column/EnterRange") as Button
-	check(enter != null and enter.text == "ENTER HERO HUB","Startup shows a selectable Play button")
+	var enter := start.get_node_or_null("%EnterRange") as Button
+	check(enter != null and enter.text == "Enter Hero Hub","Startup shows a selectable Play button")
 	if enter == null:
 		quit(1)
 		return

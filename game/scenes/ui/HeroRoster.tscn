@@ -115,6 +115,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 16
 
 [node name="Index" type="PanelContainer" parent="Layout/Columns"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 1
@@ -152,7 +153,8 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Body" type="HBoxContainer" parent="Layout/Columns/Details/Profile/Scroll"]
+[node name="Body" type="BoxContainer" parent="Layout/Columns/Details/Profile/Scroll"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
