@@ -32,7 +32,8 @@ source_dir=$(mktemp -d)
 trap 'rm -rf -- "$source_dir"' EXIT
 source_zip="$OUT/Unbound-Reach-Godot-Project.zip"
 git archive --format=zip --output="$source_zip" "$tested_commit" \
-  game docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json
+  game docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json \
+  docs/game-design/THORNDELL_TRIAL.md
 unzip -q "$source_zip" -d "$source_dir"
 project="$source_dir/game"
 export XDG_DATA_HOME="$source_dir/user-data"
@@ -46,6 +47,9 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/xbox.log" "$OUT/startup.log"; t
 timeout 75 "$GODOT" --headless --path "$project" --script res://tests/unbound_reach_test.gd 2>&1 | tee "$OUT/native.log"
 grep -q '^UNBOUND_REACH_NATIVE_PASS:' "$OUT/native.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/import.log" "$OUT/native.log"; then exit 1; fi
+timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/thorndell_trial_test.gd 2>&1 | tee "$OUT/thorndell.log"
+grep -q '^THORNDELL_TRIAL_PASS:' "$OUT/thorndell.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/thorndell.log"; then exit 1; fi
 export AF_CAPTURE_DIR="$OUT/frames" LIBGL_ALWAYS_SOFTWARE=1
 xvfb-run -a timeout 220 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/unbound_reach_capture.gd 2>&1 | tee "$OUT/graphics.log"
 grep -q '^UNBOUND_REACH_GRAPHICAL_CAPTURE:' "$OUT/graphics.log"
@@ -74,4 +78,9 @@ stream=json.load(open(sys.argv[1],encoding="utf-8"))["streams"][0]
 assert int(stream["nb_frames"])==240 and int(stream["width"])==960 and int(stream["height"])==540
 assert abs(float(stream["duration"])-10.0)<0.05
 PY
+AF_THORNDELL_CAPTURE_DIR="$OUT" xvfb-run -a timeout 180 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 30 --path "$project" --script res://tests/thorndell_trial_test.gd 2>&1 | tee "$OUT/thorndell-graphics.log"
+grep -q '^THORNDELL_TRIAL_PASS:' "$OUT/thorndell-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/thorndell-graphics.log"; then exit 1; fi
+test -s "$OUT/ThornDell.png"
+test -s "$OUT/ThornDell_Abilities.png"
 (cd "$OUT" && sha256sum *.png *.mp4 *.txt *.zip > SHA256SUMS)
