@@ -108,6 +108,43 @@
         "Concept promoted to playable/rigged Godot character without proof"
       ]
     },
+    "CHR_Kumbralo": {
+      "approval": "owner_approved_aetherfall_concept",
+      "evidence_class": "CONCEPT_ONLY",
+      "approval_record": "cdee00f:docs/characters/MURKFIN_KUMBRALO_OWNER_MODEL_APPROVAL_2026-11-29.md",
+      "source": {
+        "path": "art/concepts/characters/CHR_Kumbralo/Kumbralo_Viewer_41996.webp",
+        "uploaded_filename": "41996.jpg",
+        "format": "WEBP",
+        "media_type": "image/webp",
+        "width": 1536,
+        "height": 1384,
+        "bytes": 95590,
+        "sha256": "3eee059988ac49f3a4ca11a4081832f6679cb5ec00451f03993cd89f27b242e0",
+        "state": "source_verified"
+      },
+      "identity": {
+        "display_name": "Kumbralo",
+        "epithet": "The Bog Titan",
+        "role_class": "tank",
+        "signature_focus": "Back-mounted mushroom colonies and keeper's harness",
+        "active_ability_names": [],
+        "passive_ability_name": null
+      },
+      "visual_lock": [
+        "Broad blue toad with a low, rounded torso and wide forefeet.",
+        "Golden eyes above a broad mouth.",
+        "Cream and amber belly with a spiral marking.",
+        "Leather harness with brass fittings.",
+        "Moss and purple mushrooms growing across the back.",
+        "Unlit surfaces in the approved viewer reference."
+      ],
+      "forbidden_drift": [
+        "Keep the squat toad proportions, four limbs and broad feet.",
+        "Preserve the amber eyes, belly spiral, moss, purple caps and harness.",
+        "Keep mushroom mist and cargo effects distinct from the underlying material palette."
+      ]
+    },
     "CHR_Dreadhull": {
       "approval": "owner_approved_aetherfall_concept",
       "evidence_class": "CONCEPT_ONLY",

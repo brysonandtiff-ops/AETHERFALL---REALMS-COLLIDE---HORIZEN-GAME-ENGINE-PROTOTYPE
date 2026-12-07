@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "AETHERFALL: REALMS COLLIDE",
-  "note": "Character IDs reserve storage only. Concept approval is not 3D/gameplay verification. Every asset currently lacks actual source/export data.",
+  "note": "Character IDs reserve storage for production assets. Concept approvals and trial exports carry their own evidence.",
   "assets": [
     {
       "id": "CHR_Vellaris_Bloodshield",
@@ -23,6 +23,16 @@
       "concept_dir": "art/concepts/characters/CHR_ThornDell",
       "source_dir": "art/blender/characters/CHR_ThornDell",
       "runtime_dir": "game/assets/characters/heroes/CHR_ThornDell"
+    },
+    {
+      "id": "CHR_Kumbralo",
+      "type": "character",
+      "role": "tank_transport_area_denial",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_approved",
+      "concept_dir": "art/concepts/characters/CHR_Kumbralo",
+      "source_dir": "art/blender/characters/CHR_Kumbralo",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Kumbralo"
     },
     {
       "id": "CHR_Lockjaw",

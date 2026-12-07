@@ -1,5 +1,5 @@
 extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
-## Common player input, sentry, and arena controls for the two hero trials.
+## Common player input, sentry, and arena controls for the hero trials.
 
 const START := Vector3(0.0, 0.10, 3.1)
 const SENTRY_POSITION := Vector3(0.0, 1.20, -4.2)
@@ -19,6 +19,7 @@ const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
 @export var capsule_radius := 0.72
 @export var capsule_height := 3.2
 @export var shot_height := 1.45
+@export var mitigation_label := "Guard"
 @export var camera_offset := Vector3(4.3, 4.4, 7.9)
 @export var camera_focus := Vector3(0.0, 1.85, -1.6)
 @export var action_labels: Array[String] = ["ATTACK", "ROOT", "VENOM", "GUARD"]
@@ -260,7 +261,7 @@ func _sentry_fire() -> void:
 	if hit.is_empty():
 		var damage := _incoming_damage(SENTRY_DAMAGE)
 		player_hp = maxf(0.0, player_hp - damage)
-		last_event = "Guard reduced the hit to %d" % damage if damage < SENTRY_DAMAGE else "Sentry hit for %d" % damage
+		last_event = "%s reduced the hit to %d" % [mitigation_label, damage] if damage < SENTRY_DAMAGE else "Sentry hit for %d" % damage
 	else:
 		last_event = _cover_message(hit["collider"])
 

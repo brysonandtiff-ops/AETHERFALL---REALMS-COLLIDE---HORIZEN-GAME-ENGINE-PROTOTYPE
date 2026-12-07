@@ -72,6 +72,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "LOCKJAW TRIAL"
 
+[node name="KumbraloTrial" type="Button" parent="Center/Column"]
+custom_minimum_size = Vector2(320, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "KUMBRALO TRIAL"
+
 [node name="Instructions" type="Label" parent="Center/Column"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.81, 0.89, 1)
