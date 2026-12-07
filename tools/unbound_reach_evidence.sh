@@ -35,6 +35,7 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   game docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json \
   docs/game-design/THORNDELL_TRIAL.md docs/game-design/LOCKJAW_TRIAL.md docs/game-design/KUMBRALO_TRIAL.md \
   docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json docs/game-design/ROSTER_PRACTICE.md \
+  docs/game-design/SYPHRA_TRIAL.md docs/characters/plans/CHR_Syphra.json \
   docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
 unzip -q "$source_zip" -d "$source_dir"
@@ -59,12 +60,17 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
 export LIBGL_ALWAYS_SOFTWARE=1
+AF_SYPHRA_CAPTURE_DIR="$OUT" xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/syphra_trial_test.gd 2>&1 | tee "$OUT/syphra-graphics.log"
+grep -q '^SYPHRA_TRIAL_PASS:' "$OUT/syphra-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/syphra-graphics.log"; then exit 1; fi
+test -s "$OUT/Syphra_Profile.png"
+test -s "$OUT/Syphra_Dominion.png"
 AF_COMMAND_MENU_CAPTURE_DIR="$OUT" xvfb-run -a timeout 110 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --path "$project" --script res://tests/command_menu_test.gd 2>&1 | tee "$OUT/command-menu-graphics.log"
 grep -q '^COMMAND_MENU_PASS:' "$OUT/command-menu-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/command-menu-graphics.log"; then exit 1; fi

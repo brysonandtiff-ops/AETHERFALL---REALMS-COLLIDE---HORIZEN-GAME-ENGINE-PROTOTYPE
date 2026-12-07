@@ -46,6 +46,7 @@ func _ready() -> void:
 		%Title.text = "Back"
 	%Title.pressed.connect(_back)
 	play.pressed.connect(_launch)
+	%Partner.pressed.connect(_show_partner)
 	heroes.item_selected.connect(_show_hero)
 	heroes.item_activated.connect(func(_index: int): _launch())
 	var group := ButtonGroup.new()
@@ -61,16 +62,7 @@ func _ready() -> void:
 	var camera: Camera3D = %PreviewCamera
 	camera.position = Vector3(1.4, 0.9, 5.4)
 	camera.look_at(Vector3.ZERO)
-	var initial_role := "Tank"
-	var initial_index := 0
-	for role in Catalog.GROUPS:
-		var index: int = Catalog.GROUPS[role].find_custom(func(entry: Dictionary): return entry.id == preferred_hero)
-		if index >= 0:
-			initial_role = role
-			initial_index = index
-			break
-	role_tabs[initial_role].button_pressed = true
-	_show_group(initial_role, initial_index)
+	_select_profile(_find_profile(preferred_hero, ["Tank", 0]))
 	resized.connect(_layout)
 	_layout()
 	visibility_changed.connect(_set_input_active)
@@ -91,6 +83,23 @@ func _layout() -> void:
 func _set_input_active() -> void:
 	set_process_unhandled_input(is_visible_in_tree())
 
+func _find_profile(hero_id: String, fallback: Array = []) -> Array:
+	for role in Catalog.GROUPS:
+		var index: int = Catalog.GROUPS[role].find_custom(func(entry: Dictionary): return entry.id == hero_id)
+		if index >= 0:
+			return [role, index]
+	return fallback
+
+func _select_profile(profile: Array) -> void:
+	role_tabs[profile[0]].set_pressed_no_signal(true)
+	_show_group(profile[0], profile[1])
+
+func _show_partner() -> void:
+	var profile := _find_profile(selected.get("partner", ""))
+	if not profile.is_empty():
+		_select_profile(profile)
+		heroes.grab_focus()
+
 func _show_group(role: String, index := 0) -> void:
 	current_role = role
 	current_group = Catalog.GROUPS[role]
@@ -107,6 +116,10 @@ func _show_hero(index: int) -> void:
 	selected = current_group[index]
 	%HeroName.text = selected.name
 	%HeroTitle.text = selected.title
+	var partner := _find_profile(selected.get("partner", ""))
+	%Partner.visible = not partner.is_empty()
+	if %Partner.visible:
+		%Partner.text = "Partner · " + Catalog.GROUPS[partner[0]][partner[1]].name
 	%Hook.text = selected.hook
 	var draft: Dictionary = Kits.KITS.get(selected.id, {})
 	%KitStatus.text = "Provisional practice kit" if not draft.is_empty() else selected.kit

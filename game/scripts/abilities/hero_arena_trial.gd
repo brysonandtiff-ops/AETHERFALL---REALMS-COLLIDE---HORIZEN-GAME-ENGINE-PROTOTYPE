@@ -365,9 +365,12 @@ func _update_hud() -> void:
 		controls.text = movement + ("  ·  Next shot %.1fs" % until_shot if sentry_enabled else "  ·  Sentry fire off")
 	for i in range(buttons.size()):
 		var ready := cooldowns[i] <= 0.0
-		var key: String = PAD_LABELS[i] if pad_active else ("Ready" if touch else KEY_LABELS[i])
+		var key := _action_hint(i, touch)
 		buttons[i].text = action_labels[i] + "\n" + (key if ready else "%.1fs" % cooldowns[i])
 		buttons[i].disabled = not ready or finished
+
+func _action_hint(index: int, touch: bool) -> String:
+	return PAD_LABELS[index] if pad_active else ("Ready" if touch else KEY_LABELS[index])
 
 func _setup_kit() -> void:
 	pass

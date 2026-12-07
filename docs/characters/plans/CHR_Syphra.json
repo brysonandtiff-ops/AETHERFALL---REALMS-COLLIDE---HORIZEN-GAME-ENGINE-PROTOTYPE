@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Syphra",
+  "display_name": "Syphra",
+  "epithet": "The Eclipse Bat Saboteur",
+  "registry_role": "damage_infiltrator",
+  "registry_concept_status": "aetherfall_design_brief",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "damage",
+    "archetype": "Egyptian bat-cryptid and sonar saboteur",
+    "one_of_one_hook": "Ceiling-perched sonar infiltrator with dual khopesh and a two-way scarab blink",
+    "silhouette_read": "Broad bat membranes, tall ears, and the paired forward-curved khopesh",
+    "gameplay_promise": "Slip past the frontline, disrupt shielding, and escape with a timed return beacon",
+    "counterplay": "Break line of sight against sonar and tether, pressure the beacon location, and step out of the blackout"
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "The supplied board shows bat-wing membranes, tall gold ears, violet hair, lapis and gold armor, and cyan sonar accents.",
+    "signature_prop": "Twin Egyptian khopesh sabers, with a hooked tether and a Scarab-Bat Beacon",
+    "palette": [
+      "Bat-wing membrane",
+      "Pharaoh gold",
+      "Lapis lazuli",
+      "Night fur",
+      "Sonar cyan",
+      "Hex magenta"
+    ],
+    "materials": [
+      "Bat membrane",
+      "Gold metal",
+      "Lapis inlay",
+      "Armor and fabric",
+      "Fur"
+    ],
+    "accessibility_notes": "Pair color with labelled health and sonar markers, textual silence feedback, and a visible dome edge. Review contrast and VFX at gameplay distance when the model arrives.",
+    "kit_status": "concept_reference_only",
+    "active_abilities": [
+      {
+        "slot": "Primary",
+        "name": "Twin Khopesh",
+        "summary": "Strike twice in close range. A stealthed attack becomes an ambush cross-slash."
+      },
+      {
+        "slot": "Q",
+        "name": "Sonar-Hex Hijack",
+        "summary": "Cast while moving to interrupt the enemy, steal shielding and prime a health node."
+      },
+      {
+        "slot": "E",
+        "name": "Eclipse Wing-Cloak",
+        "summary": "Glide in stealth or catch a ceiling perch for an ambush."
+      },
+      {
+        "slot": "Left Shift",
+        "name": "Scarab-Bat Beacon",
+        "summary": "Throw a perch beacon, blink to it, and rewind the blink within three seconds."
+      },
+      {
+        "slot": "Right mouse",
+        "name": "Khopesh Rip-Tether",
+        "summary": "Hook a visible target and pull them from position."
+      },
+      {
+        "slot": "Ultimate",
+        "name": "Eclipse Dominion",
+        "summary": "Shatter barriers and silence enemies in a sonar blackout with resetting saber dashes."
+      }
+    ],
+    "passive": {
+      "name": "Blood-Sonar Opportunist",
+      "summary": "Reveal foes below half health through cover and perch from stealth."
+    }
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Syphra/Syphra_Concept_v1.png",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The owner supplied the Syphra concept board in chat and identified Syphra as K.R.A.I.T.O.R.'s in-game partner. The original image bytes have yet to be archived."
+  },
+  "sheet_sections": {
+    "hero_portrait": "visible_in_unarchived_reference",
+    "turnaround_front": "visible_in_unarchived_reference",
+    "turnaround_side": "visible_in_unarchived_reference",
+    "turnaround_back": "visible_in_unarchived_reference",
+    "turnaround_three_quarter": "visible_in_unarchived_reference",
+    "silhouette_exploration": "visible_in_unarchived_reference",
+    "face_expressions": "visible_in_unarchived_reference",
+    "palette_swatches": "visible_in_unarchived_reference",
+    "materials_callouts": "visible_in_unarchived_reference",
+    "weapon_or_focus": "visible_in_unarchived_reference",
+    "gameplay_identity": "visible_in_unarchived_reference",
+    "ability_kit": "visible_in_unarchived_reference",
+    "vfx_motion": "visible_in_unarchived_reference",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Archive the exact supplied board and record its SHA-256.",
+    "Review design identity and visually compare approved source art before modelling.",
+    "Supply or build the textured, rigged model and verify it in Godot.",
+    "Review team counterplay, controls, performance, and readability in live matches."
+  ],
+  "provenance_note": "Owner-supplied concept board and in-game relationship brief. The offline trial uses the existing practice-avatar system.",
+  "relationships": [
+    {
+      "character_id": "CHR_KRAIT",
+      "type": "partner"
+    }
+  ]
+}

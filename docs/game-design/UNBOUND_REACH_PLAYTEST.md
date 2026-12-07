@@ -2,11 +2,13 @@
 
 Project: AETHERFALL: REALMS COLLIDE. Goal: test the game in the owner's practice range before building any competitive map. Work is under the existing HORIZON/Godot repository and its checks; no external agent or hero asset is asserted. Status: first training blockout, not final environment art. Owner's design source: the conversation's dark technical plate titled THE UNBOUND REACH / PRACTICE RANGE. Original file SHA-256: `a4d29cb7d569a93604127257cef3b3d1dc98f02d9c3e9518b95818d7b8a50109`. The Split Gate board is not a second level in this work order.
 
-## Command menu playtest 0.5.1
+## Playtest 0.5.2
 
 Open `game/project.godot` with native Godot 4.7.2 and press F5. **Home → Enter Hero Hub** starts at the hub. **Heroes** opens the roster, and **Play trial** or **Open ability drill** takes the selected hero straight to the Reach's central deck. **Practice Lab** launches any of the four stations directly and includes the standalone ThornDell, Lockjaw and Kumbralo trials. [Ability and control guide](ROSTER_PRACTICE.md)
 
 Inside the hub, open **Hero Trials** from the fourth station on the right, the HUD button, or **F2**. **Heroes** opens the picker during a trial, **Retry** refreshes the encounter and **Hub** returns to the stations. The Reach stays loaded for the entire session.
+
+Syphra joins the Damage roster. Her profile links to her partner K.R.A.I.T.O.R., and her trial adds a ceiling perch, a health node and a shielded sentry. [Syphra trial and controls](SYPHRA_TRIAL.md)
 
 The other stations offer target-and-dash, Warden escort and portal hops. `F6` on `game/scenes/levels/realms/unbound_reach/unbound_reach.tscn` loads the level directly. The menu backdrop uses a Godot capture of the Reach with title lighting, and the featured K.R.A.I.T.O.R. uses the existing imported armor candidate.
 
@@ -18,7 +20,7 @@ Quick Portals starts at Arena. Use the interact prompt near each arrival point t
 
 ## Evidence and acceptance
 
-`GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/unique-folder` runs the native menu, gamepad, startup, range and roster tests from the committed source ZIP. The menu test checks the direct drill links and captures the desktop and compact layouts. The roster integration test launches all 31 heroes in the shared arena, casts all 120 prototype actions and exercises switching, pausing, retrying, sentry fire and returning to the hub. Separate suites test the four authored encounters. The runner captures the same build in a GL Compatibility viewport and records the tested commit. Controller and touch inputs are scripted. Physical Android and USB/Bluetooth controller sessions are pending.
+`GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/unique-folder` runs the native menu, gamepad, startup, range and roster tests from the committed source ZIP. The menu test checks the direct drill links and captures the desktop and compact layouts. The roster integration test launches all 32 heroes in the shared arena, casts all 120 catalog-defined actions and exercises switching, pausing, retrying, sentry fire and returning to the hub. Dedicated suites test the five authored encounters, including Syphra’s partner links, six actions and passive reveal. The runner captures the same build in a GL Compatibility viewport and records the tested commit. Controller and touch inputs are scripted. Physical Android and USB/Bluetooth controller sessions are pending.
 
 ## Blockout contract
 | Zone | Board dimensions | What must read in play |

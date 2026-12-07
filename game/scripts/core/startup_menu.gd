@@ -24,6 +24,12 @@ var roster: Control
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	%Footer.text = "Offline playtest  ·  v%s" % ProjectSettings.get_setting("application/config/version")
+	var entries: Array = []
+	for group in Catalog.GROUPS.values():
+		entries.append_array(group)
+	var model_count := entries.filter(func(entry: Dictionary): return not Catalog.model_path(entry).is_empty()).size()
+	%Summary.text = "Try all %d hero kits in a shared arena. Switch heroes or retry without leaving the map." % entries.size()
+	%GallerySummary.text = "%d kits  ·  %d imported models" % [entries.size(), model_count]
 	for page in navigation:
 		navigation[page].pressed.connect(_show_page.bind(page))
 	enter_button.pressed.connect(_enter_range)

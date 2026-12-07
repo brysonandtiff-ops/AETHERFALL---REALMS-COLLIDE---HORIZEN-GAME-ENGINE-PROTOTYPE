@@ -4,6 +4,17 @@
   "note": "Character IDs reserve storage for production assets. Concept approvals and trial exports carry their own evidence.",
   "assets": [
     {
+      "id": "CHR_Syphra",
+      "name": "Syphra",
+      "type": "character",
+      "role": "damage_infiltrator",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Syphra",
+      "source_dir": "art/blender/characters/CHR_Syphra",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Syphra"
+    },
+    {
       "id": "CHR_Vellaris_Bloodshield",
       "type": "character",
       "role": "hero_tank",

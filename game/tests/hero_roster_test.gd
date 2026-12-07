@@ -92,7 +92,7 @@ func run() -> void:
 				check_model(roster, hero.id)
 			row += 1
 		role_index += 1
-	check(seen.size() == 31, "Roster covers the official tanks, current proposals and preserved archive")
+	check(seen.size() == 32, "Roster covers the official tanks, current proposals and preserved archive")
 	check(model_count == 19, "Roster exposes all nineteen available 3D models")
 
 	switch_role(roster, 0)
@@ -134,5 +134,5 @@ func run() -> void:
 	check(current_scene != null and current_scene.scene_file_path.ends_with("/DreadhullDrill.tscn"),
 			"Roster launches Dreadhull's ability drill")
 	if failures == 0:
-		print("HERO_ROSTER_PASS: exact tank order, 31 unique entries, live model previews, kit states and drill launch")
+		print("HERO_ROSTER_PASS: exact tank order, 32 unique entries, live model previews, kit states and drill launch")
 	quit(0 if failures == 0 else 1)

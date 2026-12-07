@@ -5,6 +5,7 @@ const GROUPS := {
 	"Tank": [
 		{
 			"id": "CHR_KRAIT", "name": "K.R.A.I.T.O.R", "title": "The Sovereign Guardian",
+			"partner": "CHR_Syphra",
 			"preview": true, "art": "Earlier Meshy armor · winged export pending",
 			"hook": "Dive into contested space to rescue allies.",
 			"kit": "Earlier concepts · full kit and winged form assignment pending",
@@ -107,6 +108,20 @@ const GROUPS := {
 				"Q · Pounce · Lunge and hit once. Cover stops the lunge.",
 				"E · Rend · Apply a short bleed.",
 				"F · Backstep · Retreat without changing facing.",
+			],
+		},
+		{
+			"id": "CHR_Syphra", "name": "Syphra", "title": "The Eclipse Bat Saboteur",
+			"partner": "CHR_KRAIT", "trial": "SyphraTrial.tscn", "kit": "Damage Infiltrator · Provisional practice kit",
+			"hook": "Glide through gaps in the defense, hijack shields, and return to cover on a scarab beacon.",
+			"abilities": [
+				"R · Twin Khopesh · Two close-range cuts. Strike from cloak for an ambush.",
+				"Q · Sonar-Hex Hijack · Silence the sentry, steal its shield and rig a nearby health node.",
+				"E · Eclipse Wing-Cloak · Stealth-glide forward or perch under the marked ledge.",
+				"Shift / F · Scarab-Bat Beacon · Throw, blink, then rewind within three seconds.",
+				"Right click / C · Khopesh Rip-Tether · Hook and pull a visible target.",
+				"G · Eclipse Dominion · Shatter the sentry's shield and silence it inside a dome. A khopesh hit resets Glide once per target inside.",
+				"Passive · Blood-Sonar Opportunist · Reveal foes below half health through cover.",
 			],
 		},
 		{"id": "CHR_Raven", "name": "Raven", "title": "Shadow sorceress",
