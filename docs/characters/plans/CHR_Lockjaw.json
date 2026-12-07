@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Lockjaw",
+  "display_name": "Lockjaw",
+  "epithet": "Skeletal melee predator",
+  "registry_role": "damage_melee_predator",
+  "registry_concept_status": "aetherfall_design_brief",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "damage",
+    "archetype": "Close-range ambusher",
+    "one_of_one_hook": "Four-legged skeletal hound that commits to a collision-bound pounce and backs out during recovery.",
+    "silhouette_read": "Low quadruped with ivory skull, crimson dorsal blades, dark armor and a chain at the jaw.",
+    "gameplay_promise": "Close the gap, deal a short burst of melee damage, then retreat.",
+    "counterplay": "Maintain distance, block the pounce with cover and punish the recovery."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "The trial uses the archived Razor hound collectible, exported without its plinth. It is prototype art.",
+    "signature_prop": "Bone jaws, dorsal blades and anchored chain",
+    "palette": [],
+    "materials": [],
+    "accessibility_notes": "Check contrast, gameplay-distance silhouette, VFX obstruction, color-blind readability, sound alternatives and safe flashes in real tests.",
+    "kit_status": "pending",
+    "active_abilities": [
+      {
+        "slot": "attack",
+        "name": "Bite",
+        "summary": "Damage an in-range opponent in front of Lockjaw."
+      },
+      {
+        "slot": "one",
+        "name": "Pounce",
+        "summary": "Close the gap and hit once on contact range. Terrain cover stops the lunge."
+      },
+      {
+        "slot": "two",
+        "name": "Rend",
+        "summary": "Apply damage and a short bleed to an enemy in melee reach."
+      },
+      {
+        "slot": "three",
+        "name": "Backstep",
+        "summary": "Retreat without changing facing."
+      }
+    ],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Lockjaw/MASTER_CONCEPT_PENDING.png",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "Damage roster proposal at 113f2e5 establishes Lockjaw and the historical Razor alias. The separate bone-rail hound collectible at 7dccc6a is the trial model source, with a native Blender material render in that branch."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner review of the trial silhouette and ability values.",
+    "Collectible-based runtime mesh uses rigid joints. Production topology, skinning and device performance are still pending."
+  ],
+  "provenance_note": "Provisional Damage hero plan. See the separate Lockjaw trial for the tested runtime implementation."
+}

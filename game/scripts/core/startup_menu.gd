@@ -2,12 +2,14 @@ extends Control
 ## Single entry point for the unified, pre-alpha practice build.
 const RANGE_SCENE := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const THORNDELL_TRIAL := "res://scenes/characters/heroes/ThornDellTrial.tscn"
+const LOCKJAW_TRIAL := "res://scenes/characters/heroes/LockjawTrial.tscn"
 @onready var enter_button: Button = $Center/Column/EnterRange
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	enter_button.pressed.connect(_enter_range)
 	$Center/Column/ThornDellTrial.pressed.connect(_enter_thorndell_trial)
+	$Center/Column/LockjawTrial.pressed.connect(_enter_lockjaw_trial)
 	enter_button.grab_focus()
 
 func _enter_range() -> void:
@@ -16,6 +18,9 @@ func _enter_range() -> void:
 
 func _enter_thorndell_trial() -> void:
 	get_tree().change_scene_to_file(THORNDELL_TRIAL)
+
+func _enter_lockjaw_trial() -> void:
+	get_tree().change_scene_to_file(LOCKJAW_TRIAL)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_START:

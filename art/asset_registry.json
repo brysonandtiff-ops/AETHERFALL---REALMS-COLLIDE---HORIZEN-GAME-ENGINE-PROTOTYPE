@@ -25,6 +25,18 @@
       "runtime_dir": "game/assets/characters/heroes/CHR_ThornDell"
     },
     {
+      "id": "CHR_Lockjaw",
+      "name": "Lockjaw",
+      "type": "character",
+      "role": "damage_melee_predator",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "legacy_alias": "Razor",
+      "concept_dir": "art/concepts/characters/CHR_Lockjaw",
+      "source_dir": "art/blender/characters/CHR_Lockjaw",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Lockjaw"
+    },
+    {
       "id": "WPN_Vellaris_Bloodshield",
       "type": "weapon",
       "role": "standalone_weapon_focus",
