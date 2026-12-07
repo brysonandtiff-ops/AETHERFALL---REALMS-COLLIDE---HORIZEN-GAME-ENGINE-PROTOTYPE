@@ -21,6 +21,7 @@ const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
 @export var shot_height := 1.45
 @export var mitigation_label := "Guard"
 @export var return_label := "TITLE"
+@export_file("*.tscn") var return_scene := "res://scenes/bootstrap/main.tscn"
 @export var camera_offset := Vector3(4.3, 4.4, 7.9)
 @export var camera_focus := Vector3(0.0, 1.85, -1.6)
 @export var action_labels: Array[String] = ["ATTACK", "ROOT", "VENOM", "GUARD"]
@@ -47,11 +48,33 @@ var pad_active := false
 var touch_index := -1
 var touch_start := Vector2.ZERO
 var touch_move := Vector2.ZERO
+var controls_layer: CanvasLayer
+var open_picker: Callable
+var return_to_hub: Callable
+var sentry_enabled := true
+
+func use_reach_arena(pick_hero: Callable, leave_arena: Callable, pressure: bool) -> void:
+	open_picker = pick_hero
+	return_to_hub = leave_arena
+	return_label = "HEROES"
+	sentry_enabled = pressure
+	for child in get_children():
+		if child.is_in_group("standalone_trial_scenery"):
+			child.free()
+
+func set_picker_paused(paused: bool) -> void:
+	set_physics_process(not paused)
+	set_process_input(not paused)
+	set_process_unhandled_input(not paused)
+	controls_layer.visible = not paused
+	_reset_touch()
+	pending.clear()
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cooldowns.resize(action_labels.size())
-	make_world()
+	if not open_picker.is_valid():
+		make_world()
 	_build_combatants()
 	trace = box("ShotTrace", Vector3.ZERO, Vector3.ONE, RED, false, true) as MeshInstance3D
 	trace.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -85,11 +108,11 @@ func _build_combatants() -> void:
 	core.reparent(sentry, false)
 
 func _build_controls() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
+	controls_layer = CanvasLayer.new()
+	add_child(controls_layer)
 	var ui := Control.new()
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(ui)
+	controls_layer.add_child(ui)
 	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var summary := VBoxContainer.new()
 	ui.add_child(summary)
@@ -102,19 +125,35 @@ func _build_controls() -> void:
 	summary.add_child(controls)
 	controls.add_theme_constant_override("outline_size", 6)
 	controls.add_theme_font_size_override("font_size", 14)
-	var navigation := HBoxContainer.new()
+	var navigation := VBoxContainer.new()
 	ui.add_child(navigation)
 	navigation.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	navigation.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	navigation.offset_top = 14
 	navigation.offset_right = -16
-	for nav in [["RETRY", reset_trial], [return_label, _back_to_title]]:
+	var nav_row := HBoxContainer.new()
+	navigation.add_child(nav_row)
+	var actions := [["Retry", "RETRY", reset_trial], ["Heroes", return_label, _back_to_title]]
+	if return_to_hub.is_valid():
+		actions.append(["Hub", "HUB", return_to_hub])
+	for nav in actions:
 		var button := Button.new()
-		button.text = nav[0]
+		button.name = nav[0]
+		button.text = nav[1]
 		button.custom_minimum_size = Vector2(76, 42)
 		button.focus_mode = Control.FOCUS_NONE
-		navigation.add_child(button)
-		button.pressed.connect(nav[1])
+		nav_row.add_child(button)
+		button.pressed.connect(nav[2])
+	if open_picker.is_valid():
+		var pressure := CheckButton.new()
+		pressure.name = "SentryFire"
+		pressure.text = "SENTRY FIRE"
+		pressure.custom_minimum_size.y = 44.0
+		pressure.size_flags_horizontal = Control.SIZE_SHRINK_END
+		pressure.focus_mode = Control.FOCUS_NONE
+		pressure.set_pressed_no_signal(sentry_enabled)
+		pressure.toggled.connect(_set_sentry_fire)
+		navigation.add_child(pressure)
 	var bottom := CenterContainer.new()
 	ui.add_child(bottom)
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -138,6 +177,11 @@ func _queue_action(action: int) -> void:
 	if not finished and action < cooldowns.size() and action not in pending:
 		pending.append(action)
 
+func _set_sentry_fire(enabled: bool) -> void:
+	sentry_enabled = enabled
+	until_shot = 2.0
+	_update_hud()
+
 func reset_trial() -> void:
 	player.position = START
 	player.rotation.y = 0.0
@@ -152,13 +196,16 @@ func reset_trial() -> void:
 	finished = false
 	sentry.show()
 	trace.hide()
-	last_event = "Sentry charging"
+	last_event = "Sentry charging" if sentry_enabled else "Ready to practice"
 	_reset_kit()
 	_update_view()
 	_update_hud()
 
 func _back_to_title() -> void:
-	get_tree().change_scene_to_file("res://scenes/bootstrap/main.tscn")
+	if open_picker.is_valid():
+		open_picker.call()
+	else:
+		get_tree().change_scene_to_file(return_scene)
 
 func _reset_touch() -> void:
 	touch_index = -1
@@ -184,6 +231,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_queue_action(KEY_ACTIONS[key])
 		elif key in [KEY_ESCAPE, KEY_F10]:
 			_back_to_title()
+		elif key == KEY_F2 and open_picker.is_valid():
+			open_picker.call()
+		elif key == KEY_K and return_to_hub.is_valid():
+			return_to_hub.call()
 		elif key == KEY_T:
 			reset_trial()
 	elif event is InputEventJoypadButton and event.pressed:
@@ -192,6 +243,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_queue_action(PAD_ACTIONS[event.button_index])
 		elif event.button_index == JOY_BUTTON_BACK:
 			_back_to_title()
+		elif event.button_index == JOY_BUTTON_START and return_to_hub.is_valid():
+			return_to_hub.call()
 		elif event.button_index == JOY_BUTTON_Y:
 			reset_trial()
 	elif event is InputEventScreenTouch:
@@ -289,10 +342,11 @@ func _physics_process(delta: float) -> void:
 		if sentry_hp > 0.0:
 			_use_action(action)
 	pending.clear()
-	until_shot -= delta
+	if sentry_enabled:
+		until_shot -= delta
 	if sentry_hp <= 0.0:
 		_finish(true)
-	elif until_shot <= 0.0:
+	elif sentry_enabled and until_shot <= 0.0:
 		until_shot = SENTRY_PERIOD
 		_sentry_fire()
 		if player_hp <= 0.0:
@@ -304,10 +358,11 @@ func _update_hud() -> void:
 	var touch := DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI") == "1"
 	if finished:
 		controls.text = "Retry to play again"
-	elif pad_active:
-		controls.text = "Left stick to move  ·  Next shot %.1fs" % until_shot
 	else:
-		controls.text = ("Drag left side to move" if touch else "WASD to move") + "  ·  Next shot %.1fs" % until_shot
+		var movement := "Drag left side to move" if touch else "WASD to move"
+		if pad_active:
+			movement = "Left stick to move"
+		controls.text = movement + ("  ·  Next shot %.1fs" % until_shot if sentry_enabled else "  ·  Sentry fire off")
 	for i in range(buttons.size()):
 		var ready := cooldowns[i] <= 0.0
 		var key: String = PAD_LABELS[i] if pad_active else ("Ready" if touch else KEY_LABELS[i])

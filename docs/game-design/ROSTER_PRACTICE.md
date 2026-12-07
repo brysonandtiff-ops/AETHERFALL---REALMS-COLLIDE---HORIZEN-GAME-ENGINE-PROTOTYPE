@@ -1,8 +1,8 @@
 # Full roster practice
 
-Open **Hero Roster**, choose a character, then select **Play trial** or **Open ability drill**. All 31 roster entries have a solo practice route. Nineteen show a 3D model. Entries with a missing model use a labelled practice avatar. The three Archive characters can be tested from their existing tab.
+From the title, choose **Enter Hero Hub → Hero Trials**. Pick a character and select **Play trial** or **Open ability drill**. All 31 roster entries can train on the Reach's central deck. Nineteen show a 3D model. Entries with a missing model use a labelled practice avatar. The three Archive characters are available from their existing tab. The title's **Hero Roster** button also offers standalone trials.
 
-Move with **WASD** or the **left stick**. Use **R / Q / E / F / G** for the ability slots. Xbox bindings are **X / LB / RB / B / D-pad up**. On touch, drag left to move and tap an ability. The roster lists actions and which abilities are passive. **T** or **Y** retries. **Esc**, **F10**, or **View** returns from a roster drill.
+Move with **WASD** or the **left stick**. Use **R / Q / E / F / G** for the ability slots. Xbox bindings are **X / LB / RB / B / D-pad up**. On touch, drag the left side of the screen to move and tap an ability. The roster shows action descriptions and passives. **Retry** (**T** or **Y**) restores the encounter. In the Reach, **Heroes** (**F2**, **Esc**, or **View**) pauses the round and opens the picker. **Back** resumes the same round. Use **LB / RB** to change role tabs in the picker. **Hub** (**K** or **Menu**) returns to the first-person stations.
 
 ## How to play the drills
 
@@ -10,6 +10,7 @@ Move with **WASD** or the **left stick**. Use **R / Q / E / F / G** for the abil
 - Damage heroes can use adjacent target echoes to test effects such as Voltex's chain attacks, then focus on the main sentry. Bombuckle's warning ring shows where his delayed blast will land.
 - Support and rescue drills have practice allies. Their shots help defeat the sentry, and the sentry also targets them. Temporis can restore recent damage once, Symbion can share a bounded amount of incoming damage, and Cupcake's oven combines two different ingredients triggered by allied actions.
 - Each trial ends when the main sentry or the player falls. Retry clears effects, allies, enemies and cooldowns.
+- Turn **Sentry Fire** off to practice casts and movement without incoming shots. It stays off as you retry or switch heroes during that visit to the arena. Turn it on again to exercise blocks, counters and healing under fire.
 
 ## Scope
 

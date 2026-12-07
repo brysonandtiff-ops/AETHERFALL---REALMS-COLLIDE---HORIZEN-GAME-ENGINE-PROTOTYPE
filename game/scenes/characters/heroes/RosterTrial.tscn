@@ -5,3 +5,4 @@
 
 [node name="RosterTrial" instance=ExtResource("1_stage")]
 script = ExtResource("2_trial")
+return_scene = "res://scenes/ui/HeroRoster.tscn"

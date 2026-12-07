@@ -26,16 +26,16 @@ fog_density = 0.0033
 
 [node name="HeroTrialStage" type="Node3D"]
 
-[node name="RangeEnvironmentDetail" type="Node" parent="."]
+[node name="RangeEnvironmentDetail" type="Node" parent="." groups=["standalone_trial_scenery"]]
 script = ExtResource("3_dress")
 
-[node name="ValleyLandscape" type="Node3D" parent="."]
+[node name="ValleyLandscape" type="Node3D" parent="." groups=["standalone_trial_scenery"]]
 script = ExtResource("4_landscape")
 
-[node name="ValleyAtmosphere" type="WorldEnvironment" parent="."]
+[node name="ValleyAtmosphere" type="WorldEnvironment" parent="." groups=["standalone_trial_scenery"]]
 environment = SubResource("Env")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["standalone_trial_scenery"]]
 rotation = Vector3(-0.93, -0.65, 0)
 light_color = Color(1, 0.92, 0.82, 1)
 light_energy = 0.76

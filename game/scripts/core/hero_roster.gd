@@ -3,8 +3,11 @@ extends Control
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const Kits := preload("res://scripts/characters/roster_kits.gd")
 const ModelBounds := preload("res://scripts/characters/model_bounds.gd")
-const Practice := preload("res://scenes/characters/heroes/RosterTrial.tscn")
+const TrialFactory := preload("res://scripts/characters/hero_trial_factory.gd")
 const TITLE := "res://scenes/bootstrap/main.tscn"
+
+signal hero_chosen(entry: Dictionary, role: String)
+signal dismissed
 
 @onready var heroes: ItemList = %Heroes
 @onready var play: Button = %Play
@@ -14,9 +17,19 @@ const TITLE := "res://scenes/bootstrap/main.tscn"
 var current_group: Array
 var current_role := "Tank"
 var selected: Dictionary
+var embedded := false
+var preferred_hero := ""
+var role_tabs: Dictionary = {}
+
+func configure_for_reach(hero_id: String) -> void:
+	embedded = true
+	preferred_hero = hero_id
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if embedded:
+		%Heading.text = "Hero Trials"
+		%Title.text = "Back"
 	%Title.pressed.connect(_back)
 	play.pressed.connect(_launch)
 	heroes.item_selected.connect(_show_hero)
@@ -30,14 +43,23 @@ func _ready() -> void:
 		tab.button_group = group
 		tab.pressed.connect(_show_group.bind(role))
 		%Roles.add_child(tab)
-		tab.button_pressed = role == "Tank"
+		role_tabs[role] = tab
 	var camera: Camera3D = %PreviewCamera
 	camera.position = Vector3(1.4, 0.9, 5.4)
 	camera.look_at(Vector3.ZERO)
-	_show_group("Tank")
+	var initial_role := "Tank"
+	var initial_index := 0
+	for role in Catalog.GROUPS:
+		var index: int = Catalog.GROUPS[role].find_custom(func(entry: Dictionary): return entry.id == preferred_hero)
+		if index >= 0:
+			initial_role = role
+			initial_index = index
+			break
+	role_tabs[initial_role].button_pressed = true
+	_show_group(initial_role, initial_index)
 	heroes.grab_focus()
 
-func _show_group(role: String) -> void:
+func _show_group(role: String, index := 0) -> void:
 	current_role = role
 	current_group = Catalog.GROUPS[role]
 	heroes.clear()
@@ -45,8 +67,9 @@ func _show_group(role: String) -> void:
 		heroes.add_item(entry.name)
 		if entry.has("trial") or Kits.KITS.has(entry.id):
 			heroes.set_item_custom_fg_color(heroes.item_count - 1, Color("ddbbf9"))
-	heroes.select(0)
-	_show_hero(0)
+	heroes.select(index)
+	heroes.ensure_current_is_visible.call_deferred()
+	_show_hero(index)
 
 func _show_hero(index: int) -> void:
 	selected = current_group[index]
@@ -113,17 +136,30 @@ func _process(delta: float) -> void:
 		model_pivot.rotate_y(delta * 0.32)
 
 func _launch() -> void:
-	var path := Catalog.trial_path(selected)
-	if not path.is_empty():
-		get_tree().change_scene_to_file(path)
-	elif Kits.KITS.has(selected.id):
-		var drill := Practice.instantiate()
-		drill.configure(selected, Kits.KITS[selected.id], Catalog.model_path(selected), current_role)
-		get_tree().change_scene_to_node(drill)
+	if embedded:
+		hero_chosen.emit(selected, current_role)
+		return
+	var trial := TrialFactory.create(selected, current_role)
+	if trial:
+		get_tree().change_scene_to_node(trial)
 
 func _back() -> void:
-	get_tree().change_scene_to_file(TITLE)
+	if embedded:
+		dismissed.emit()
+	else:
+		get_tree().change_scene_to_file(TITLE)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
 		_back()
+	elif embedded and event is InputEventJoypadButton and event.pressed:
+		if event.button_index == JOY_BUTTON_BACK:
+			_back()
+		elif event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			var roles := Catalog.GROUPS.keys()
+			var step := 1 if event.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
+			var role: String = roles[posmod(roles.find(current_role) + step, roles.size())]
+			role_tabs[role].button_pressed = true
+			_show_group(role)
+			heroes.grab_focus()

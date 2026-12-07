@@ -326,11 +326,14 @@ func message(s: String) -> void:
 	notice = s
 	notice_until = clock+2.3
 
+func terminal_prompt(index: int) -> String:
+	return ["Choose destination", "Change drone respawn delay", "Enter portal → "+DEST[destination]][index]
+
 func update_hud() -> void:
 	var ctx := ""
 	var use_key := pad.glyph("Interact") if pad.active else "E"
 	var n := nearest(terminals,3.2)
-	if n>=0: ctx = use_key+"   "+["Choose destination", "Change drone respawn delay", "Enter portal → "+DEST[destination]][n]
+	if n>=0: ctx = use_key+"   "+terminal_prompt(n)
 	elif nearest(pods,3.0)>=0: ctx = use_key+"   Revive / heal ally"
 	elif player.position.distance_to(Vector3(-36,3,1))<3.5: ctx = use_key+"   Return to Hero Hub"
 	elif clock<notice_until: ctx = notice

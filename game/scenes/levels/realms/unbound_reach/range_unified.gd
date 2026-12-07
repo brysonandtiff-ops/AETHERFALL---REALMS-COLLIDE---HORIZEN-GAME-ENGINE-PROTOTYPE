@@ -1,5 +1,5 @@
 extends "res://scenes/levels/realms/unbound_reach/range.gd"
-## AF-RANGE-002: one loaded range, three independently restartable drills.
+## AF-RANGE-002: one loaded range with drill stations and hero trials.
 ## Integrates behaviour from the mobile mechanics lab and Warden field lab without copying their scenes.
 const CYAN_GLASS := Color(0.19,0.82,1.0,0.46)
 const DRILL_TARGET := "TARGET"
@@ -8,6 +8,7 @@ const DRILL_PORTAL := "PORTAL"
 const PORTAL_STOPS := ["Arena", "Rescue", "Hub"]
 const HUB_ARRIVAL := Vector3(0,28.1,68)
 const PORTAL_USE_DISTANCE := 6.0
+const HERO_STATION := 3
 var current_drill := "HUB"
 var dash_cooldown := 0.0
 var dash_left := 0.0
@@ -43,6 +44,7 @@ var overlay_context: Label
 var touch_jump_was_down := false
 var touch_dash_was_down := false
 var touch_use_was_down := false
+@onready var hero_practice = $ReachHeroPractice
 
 func _ready() -> void:
 	super._ready()
@@ -75,7 +77,8 @@ func _rebuild_hub() -> void:
 		if child is Label3D and (str(child.text).begins_with("PRACTICE MODE") or str(child.text).begins_with("CUSTOM DRILLS") or str(child.text).begins_with("QUICK PORTALS")): child.hide()
 	var steel := Color("182d3d")
 	var edge := Color("52798c")
-	for i in range(3):
+	terminals.append(box("HeroTrialsConsole", Vector3.ZERO, Vector3(1.55,1.14,0.92), DARK))
+	for i in range(terminals.size()):
 		var c: Node3D = terminals[i]
 		var z := 55.0
 		var x := (i-1)*3.45
@@ -85,9 +88,9 @@ func _rebuild_hub() -> void:
 		glass.rotation_degrees.x = -11.0
 		hub_cards.append(glass)
 		var l := Label3D.new()
-		l.name = ["PracticeMode","CustomDrills","QuickPortals"][i]
+		l.name = ["PracticeMode","CustomDrills","QuickPortals","HeroTrialsSign"][i]
 		# Keep each diegetic legend within its own 2.62 m wide glass card.
-		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP"][i]
+		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP","HERO\nTRIALS"][i]
 		l.font_size = 40
 		l.pixel_size = 0.010
 		l.outline_size = 0
@@ -121,10 +124,14 @@ func _build_training_actors() -> void:
 	for bot in brawlers:
 		(bot.get_child(1) as MeshInstance3D).visible = false
 		var torso := box("TargetChest",bot.position,Vector3(0.95,1.20,0.45),Color("4e5e6e"),false)
-		box("Weakpoint",bot.position+Vector3(0,0.16,0.28),Vector3(0.47,0.45,0.07),RED,false,true)
+		torso.reparent(bot)
+		var core := box("Weakpoint",bot.position+Vector3(0,0.16,0.28),Vector3(0.47,0.45,0.07),RED,false,true)
+		core.reparent(bot)
 		for side in [-1.0,1.0]:
-			box("TargetArm",bot.position+Vector3(side*0.65,0.08,0),Vector3(0.27,0.96,0.34),DARK,false)
+			var arm := box("TargetArm",bot.position+Vector3(side*0.65,0.08,0),Vector3(0.27,0.96,0.34),DARK,false)
+			arm.reparent(bot)
 		var head := shard(bot.position+Vector3(0,0.66,0),0.38,0.68,CYAN,true)
+		head.reparent(bot)
 	for pod in pods:
 		(pod.get_child(1) as MeshInstance3D).visible = false
 		box("AllyChest",pod.position,Vector3(0.9,1.13,0.42),Color("2e5761"),false)
@@ -167,6 +174,17 @@ func _build_interface() -> void:
 	hud.text = ""
 	hud.position = Vector2(18,14)
 	hud.add_theme_font_size_override("font_size",15)
+	var heroes := Button.new()
+	heroes.name = "HeroTrials"
+	heroes.text = "HERO TRIALS"
+	heroes.focus_mode = Control.FOCUS_NONE
+	normal_hud.add_child(heroes)
+	heroes.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	heroes.offset_left = -151.0
+	heroes.offset_right = -16.0
+	heroes.offset_top = 76.0
+	heroes.offset_bottom = 122.0
+	heroes.pressed.connect(hero_practice.open_picker)
 	overlay_status = Label.new()
 	overlay_context = Label.new()
 	var ui := CanvasLayer.new()
@@ -314,6 +332,34 @@ func activate_pedestal(index: int) -> void:
 		2:
 			_set_mode(DRILL_PORTAL)
 			warp(PORTAL_STOPS[0])
+		HERO_STATION:
+			hero_practice.open_picker()
+
+func terminal_prompt(index: int) -> String:
+	return "Open Hero Trials" if index == HERO_STATION else super.terminal_prompt(index)
+
+func set_roster_modal(open: bool) -> void:
+	set_physics_process(not open)
+	set_process_unhandled_input(not open)
+	_clear_touch_controls()
+	pad.reset_device()
+	normal_hud.visible = not open
+	settings_panel.hide()
+	overlay_status.hide()
+	overlay_context.hide()
+	touch_ui.hide()
+	if not open:
+		camera.make_current()
+
+func set_arena_occupied(occupied: bool) -> void:
+	player.collision_layer = 0 if occupied else 1
+	player.visible = not occupied
+	for target in brawlers:
+		(target as StaticBody3D).collision_layer = 0 if occupied else 1
+		target.visible = not occupied
+	if occupied:
+		courier.hide()
+		tether.hide()
 
 func return_to_hub() -> void:
 	_clear_touch_controls()
@@ -396,6 +442,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		if e is InputEventKey: super._unhandled_input(e)
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
+		if e.physical_keycode == KEY_F2:
+			get_viewport().set_input_as_handled()
+			hero_practice.open_picker()
+			return
 		match e.physical_keycode:
 			KEY_K: return_to_hub(); return
 			KEY_F10: back_to_title(); return

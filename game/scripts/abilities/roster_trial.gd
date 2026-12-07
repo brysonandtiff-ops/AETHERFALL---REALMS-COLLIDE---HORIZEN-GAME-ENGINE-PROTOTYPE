@@ -1,7 +1,6 @@
 extends "res://scripts/abilities/hero_arena_trial.gd"
 
 const ModelBounds := preload("res://scripts/characters/model_bounds.gd")
-const ROSTER := "res://scenes/ui/HeroRoster.tscn"
 const ALLY_PADS := [Vector3(-1.9, 0.0, 2.25), Vector3(1.9, 0.0, 2.25)]
 const ECHO_PADS := [Vector3(-2.65, 0.9, -4.7), Vector3(2.65, 0.9, -4.7)]
 const ALLY_MAX := 80.0
@@ -191,9 +190,6 @@ func _finish(won: bool) -> void:
 	_clear_fixture()
 	shield_ring.hide()
 	super._finish(won)
-
-func _back_to_title() -> void:
-	get_tree().change_scene_to_file(ROSTER)
 
 func _eye() -> Vector3:
 	return player.global_position + Vector3.UP * shot_height

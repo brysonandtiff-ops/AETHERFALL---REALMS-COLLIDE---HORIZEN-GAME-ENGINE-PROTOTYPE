@@ -59,12 +59,19 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
-export AF_CAPTURE_DIR="$OUT/frames" LIBGL_ALWAYS_SOFTWARE=1
+export LIBGL_ALWAYS_SOFTWARE=1
+AF_REACH_HERO_CAPTURE_DIR="$OUT" xvfb-run -a timeout 170 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/reach_hero_playtest_test.gd 2>&1 | tee "$OUT/reach-hero-graphics.log"
+grep -q '^REACH_HERO_PLAYTEST_PASS:' "$OUT/reach-hero-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/reach-hero-graphics.log"; then exit 1; fi
+for capture in Hub Hero_Trials Lockjaw Cupcake ThornDell_Root; do
+  test -s "$OUT/Reach_050_$capture.png"
+done
+export AF_CAPTURE_DIR="$OUT/frames"
 xvfb-run -a timeout 220 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/unbound_reach_capture.gd 2>&1 | tee "$OUT/graphics.log"
 grep -q '^UNBOUND_REACH_GRAPHICAL_CAPTURE:' "$OUT/graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/graphics.log"; then exit 1; fi

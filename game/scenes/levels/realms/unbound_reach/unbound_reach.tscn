@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/range_unified.gd" id="1_range"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/arrival_marker.gd" id="2_marker"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/dressing.gd" id="3_dress"]
 [ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/reach_landscape.gd" id="4_horizon"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/reach_hero_practice.gd" id="5_hero_practice"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.23, 0.51, 0.77, 1)
@@ -29,6 +30,9 @@ fog_density = 0.0033
 
 [node name="UnboundReach" type="Node3D"]
 script = ExtResource("1_range")
+
+[node name="ReachHeroPractice" type="Node3D" parent="."]
+script = ExtResource("5_hero_practice")
 
 [node name="HubArrival" type="Marker3D" parent="."]
 position = Vector3(0, 28, 68)
