@@ -8,6 +8,8 @@ Syphra is a Damage Infiltrator and K.R.A.I.T.O.R.’s partner. Their profiles li
 
 K.R.A.I.T.O.R.’s V5 trial lets players switch between the winged armor and a first-person view with animated gauntlets. [K.R.A.I.T.O.R. trial and controls](KRAITOR_TRIAL.md)
 
+Nyxara V3 brings her silver-haired armor, eclipse shield and five-action Tank kit to the shared arena. [Nyxara trial and controls](NYXARA_TRIAL.md)
+
 Other drills use the recovered Meshy models, the exact Temporis and Symbion blockouts from their support handoff, or a labelled practice avatar. Cupcake and Bonewheel Rider's source triangle counts match their recorded viewer screenshots. Their exact master images are pending archive and comparison. [Phone import checksums and model status](MESHY_PHONE_IMPORTS.json)
 
 ## Dreadhull ability drill

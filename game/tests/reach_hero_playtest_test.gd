@@ -140,7 +140,7 @@ func run() -> void:
 	await test_roster(reach)
 	check(hero_count == 32 and model_count == 20, "All 32 slots and 20 models accounted for")
 	if capture_dir.is_empty():
-		check(action_count == 120, "All 120 prototype actions exercised")
+		check(action_count == 121, "All 121 prototype actions exercised")
 
 	press_pad(JOY_BUTTON_BACK)
 	await process_frame

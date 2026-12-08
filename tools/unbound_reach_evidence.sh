@@ -38,6 +38,8 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   docs/game-design/SYPHRA_TRIAL.md docs/characters/plans/CHR_Syphra.json \
   docs/game-design/KRAITOR_TRIAL.md docs/characters/plans/CHR_KRAIT.json docs/characters/KRAITOR_WINGED_CANON_V3.md \
   evidence/characters/CHR_KRAIT art/blender/characters/CHR_KRAIT tools/build_kraitor_v3.py tools/build_kraitor_v4.py tools/build_kraitor_v5_viewmodel.py \
+  docs/game-design/NYXARA_TRIAL.md docs/characters/plans/CHR_Nyxara.json \
+  evidence/characters/CHR_Nyxara art/blender/characters/CHR_Nyxara tools/build_nyxara_v3.py \
   evidence/characters/CHR_Syphra art/blender/characters/CHR_Syphra tools/build_syphra_v2.py tools/build_syphra_v3.py tools/build_syphra_v4.py \
   docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
@@ -63,12 +65,23 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial kraitor_trial; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial kraitor_trial nyxara_trial; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
 export LIBGL_ALWAYS_SOFTWARE=1
+mkdir "$OUT/frames/nyxara"
+AF_NYXARA_CAPTURE_DIR="$OUT" AF_NYXARA_MOTION_DIR="$OUT/frames/nyxara" \
+  xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/nyxara_trial_test.gd 2>&1 | tee "$OUT/nyxara-graphics.log"
+grep -q '^NYXARA_TRIAL_PASS:' "$OUT/nyxara-graphics.log"
+grep -q '^NYXARA_V3_MOTION_PASS:' "$OUT/nyxara-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/nyxara-graphics.log"; then exit 1; fi
+for capture in Profile Umbra_Screen Total_Eclipse; do
+  test -s "$OUT/Nyxara_$capture.png"
+done
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/nyxara/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Nyxara_V3_Reach.mp4"
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Nyxara_V3_Reach.mp4")" == 150 ]]
 mkdir "$OUT/frames/kraitor"
 AF_KRAITOR_CAPTURE_DIR="$OUT" AF_KRAITOR_MOTION_DIR="$OUT/frames/kraitor" \
   xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/kraitor_trial_test.gd 2>&1 | tee "$OUT/kraitor-graphics.log"

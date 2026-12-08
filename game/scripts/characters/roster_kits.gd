@@ -81,6 +81,13 @@ const KITS := {
 					{"kind": "field", "where": "self", "radius": 4.6, "life": 4.6, "ally_guard": 14, "slow": 0.38, "heal": 3},
 				],
 			},
+			{
+				"short": "GRASP", "name": "Void Grasp", "cd": 6.2,
+				"text": "Pull a visible enemy toward you and delay its next shot.",
+				"steps": [
+					{"kind": "move_enemy", "force": 2.3, "damage": 9, "reach": 10.0, "slow": 0.55},
+				],
+			},
 		],
 	},
 	"CHR_Murkfin": {

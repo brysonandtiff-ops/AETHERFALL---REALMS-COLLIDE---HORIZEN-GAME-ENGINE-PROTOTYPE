@@ -29,10 +29,17 @@ const GROUPS := {
 			],
 		},
 		{
-			"id": "CHR_Nyxara", "name": "Nyxara", "title": "Eclipse protector",
-			"preview": true,
-			"hook": "Use an eclipse shield to protect allies and hold a position.",
-			"kit": "Ability definitions pending",
+			"id": "CHR_Nyxara", "name": "Nyxara", "title": "The Void Sentinel",
+			"mesh": "Nyxara_V3.glb", "trial": "NyxaraTrial.tscn", "art": "V3 model proposal · rigged eclipse shield",
+			"hook": "Control a lane with an eclipse screen, ally wards and a void pull.",
+			"kit": "Tank · Provisional Reach kit",
+			"abilities": [
+				"R · Eclipse Crescent · Strike a visible enemy.",
+				"Q · Umbra Screen · Block sentry shots with a projected ward.",
+				"E · Moonward · Shield a nearby ally.",
+				"F · Total Eclipse · Ward allies and delay sentry fire in a zone.",
+				"G · Void Grasp · Pull a visible enemy toward you.",
+			],
 		},
 		{
 			"id": "CHR_Dreadhull", "name": "Dreadhull", "title": "Bonebrine Reaver",

@@ -156,6 +156,17 @@
       "concept_dir": "art/concepts/characters/CHR_KRAIT",
       "source_dir": "art/blender/characters/CHR_KRAIT",
       "runtime_dir": "game/assets/characters/heroes/CHR_KRAIT"
+    },
+    {
+      "id": "CHR_Nyxara",
+      "name": "Nyxara",
+      "type": "character",
+      "role": "tank_space_control",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Nyxara",
+      "source_dir": "art/blender/characters/CHR_Nyxara",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Nyxara"
     }
   ]
 }
