@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <!-- CI/DEV-ONLY LAUNCHER ICON: NOT CANONICAL GAME LOGO OR APPROVED ART -->
+  <rect x="0" y="0" width="192" height="192" fill="#20252e"/>
+  <rect x="11" y="11" width="170" height="170" rx="14" fill="none" stroke="#a5adbd" stroke-width="6"/>
+  <rect x="42" y="51" width="108" height="13" fill="#e6eaf1"/>
+  <rect x="42" y="87" width="108" height="13" fill="#e6eaf1"/>
+  <rect x="42" y="123" width="108" height="13" fill="#e6eaf1"/>
+  <rect x="42" y="149" width="108" height="9" fill="#aeb6c6"/>
+</svg>

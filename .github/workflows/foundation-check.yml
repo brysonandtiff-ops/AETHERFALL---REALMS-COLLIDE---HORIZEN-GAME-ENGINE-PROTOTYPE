@@ -59,6 +59,17 @@ jobs:
           fi
           echo 'PASS: exact-version native Godot import/boot; no graphic, animation, device or gameplay proof'
 
+      - name: Verify integrated Hero Hub to Starfall match navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+          timeout 90 "$GODOT" --headless --path game --fixed-fps 60 --script res://tests/unified_starfall_flow_test.gd 2>&1 | tee /tmp/unified-starfall-flow.log
+          grep -Fq 'AF_UNIFIED_STARFALL_FLOW_PASS' /tmp/unified-starfall-flow.log
+          if grep -Eiq '(^|[[:space:]])(SCRIPT ERROR|ERROR|FATAL|FAIL):' /tmp/unified-starfall-flow.log; then
+            exit 1
+          fi
+
       - name: Verify local combat state rules
         shell: bash
         run: |

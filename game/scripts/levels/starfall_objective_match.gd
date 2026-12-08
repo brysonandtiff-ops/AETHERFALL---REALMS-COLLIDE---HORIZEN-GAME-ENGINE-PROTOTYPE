@@ -6,6 +6,9 @@ var match_state := "COUNTDOWN"
 var remaining := 3.0
 var result_text := ""
 var combat_hud: Control
+const HERO_HUB_SCENE := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
+var return_button: Button
+var scene_transition_pending := false
 
 func _ready() -> void:
 	super._ready()
@@ -16,6 +19,12 @@ func _ready() -> void:
 	layer.add_child(restart)
 	restart.position = Vector2(12, 120)
 	restart.pressed.connect(restart_match)
+	return_button = Button.new()
+	return_button.name = "ReturnToHeroHub"
+	return_button.text = "HERO HUB (K)"
+	layer.add_child(return_button)
+	return_button.position = Vector2(12, 160)
+	return_button.pressed.connect(return_to_hero_hub)
 	var hud_layer := CanvasLayer.new()
 	add_child(hud_layer)
 	combat_hud = preload("res://scripts/ui/starfall_combat_hud.gd").new()
@@ -54,13 +63,32 @@ func refresh_markers() -> void:
 		marker.material_override = glow
 
 func restart_match() -> void:
-	get_tree().reload_current_scene()
+	if scene_transition_pending: return
+	scene_transition_pending = true
+	var error := get_tree().reload_current_scene()
+	if error != OK:
+		scene_transition_pending = false
+		push_error("Starfall restart failed: %s" % error)
+
+func return_to_hero_hub() -> void:
+	if scene_transition_pending: return
+	scene_transition_pending = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var error := get_tree().change_scene_to_file(HERO_HUB_SCENE)
+	if error != OK:
+		scene_transition_pending = false
+		push_error("Hero Hub return failed: %s" % error)
 
 func try_attack() -> void:
 	if match_state == "ACTIVE":
 		super.try_attack()
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if scene_transition_pending: return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_K:
+		get_viewport().set_input_as_handled()
+		return_to_hero_hub()
+		return
 	if match_state == "ACTIVE":
 		if event is InputEventKey and event.physical_keycode in [KEY_R, KEY_T]:
 			return
