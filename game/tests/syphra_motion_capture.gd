@@ -2,7 +2,7 @@ extends SceneTree
 
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
-const CLIPS := {"Idle": "Idle", "Stride": "Stride", "Glide": "Wing-Cloak", "Perch": "Ceiling perch", "CrossSlash": "Twin Khopesh"}
+const CLIPS := {"Idle": "Idle", "Stride": "Stride", "Glide": "Wing-Cloak", "Perch": "Inverted perch pose", "CrossSlash": "Twin Khopesh"}
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -39,7 +39,7 @@ func run() -> void:
 			push_error("Missing Syphra animation: " + clip)
 			quit(1)
 			return
-		label.text = "SYPHRA V3  ·  " + CLIPS[clip]
+		label.text = "SYPHRA V4  ·  " + CLIPS[clip]
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
@@ -61,5 +61,5 @@ func run() -> void:
 				return
 			frame_index += 1
 			motion.advance(1.0 / 24.0)
-	print("SYPHRA_V3_MOTION_PASS: %d native Godot frames across all five imported animations" % frame_index)
+	print("SYPHRA_V4_MOTION_PASS: %d native Godot frames across all five imported animations" % frame_index)
 	quit()

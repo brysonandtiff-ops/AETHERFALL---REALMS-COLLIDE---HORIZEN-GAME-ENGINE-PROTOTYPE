@@ -502,7 +502,7 @@ def build_rig():
     return rig, character
 
 
-def animate(rig, refine_pose=None):
+def animate(rig, refine_pose=None, root_offset=None):
     # Euler rotations are authored in each bone's local axes.
     calm = {"Spine": (.012, 0, 0), "Head": (0, 0, .025),
             "Wing.L": (.025, 0, -.04), "Wing.R": (.025, 0, .04),
@@ -550,6 +550,10 @@ def animate(rig, refine_pose=None):
                 bone.rotation_mode = "XYZ"
                 bone.rotation_euler = poses.get(bone.name, (0.0, 0.0, 0.0))
                 bone.keyframe_insert("rotation_euler", frame=frame, group=bone.name)
+            if root_offset:
+                root = rig.pose.bones["Root"]
+                root.location = root.bone.matrix_local.to_quaternion().inverted() @ root_offset(name)
+                root.keyframe_insert("location", frame=frame, group=root.name)
         rig.animation_data.action = None
         track = rig.animation_data.nla_tracks.new()
         track.name = name
@@ -557,6 +561,8 @@ def animate(rig, refine_pose=None):
         track.mute = True
     for bone in rig.pose.bones:
         bone.rotation_euler = (0.0, 0.0, 0.0)
+    if root_offset:
+        rig.pose.bones["Root"].location = (0.0, 0.0, 0.0)
 
 
 def render_views(directory, asset_name="Syphra_V2"):
@@ -610,7 +616,7 @@ def render_views(directory, asset_name="Syphra_V2"):
         bpy.ops.render.render(write_still=True)
 
 
-def main(refine_geometry=None, refine_pose=None, asset_name="Syphra_V2"):
+def main(refine_geometry=None, refine_pose=None, asset_name="Syphra_V2", root_offset=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("export", type=Path)
@@ -632,7 +638,7 @@ def main(refine_geometry=None, refine_pose=None, asset_name="Syphra_V2"):
         refine_geometry()
     rig, character = build_rig()
     character.name = asset_name
-    animate(rig, refine_pose)
+    animate(rig, refine_pose, root_offset)
     scene.frame_set(1)
     for path in (args.source, args.export):
         path.parent.mkdir(parents=True, exist_ok=True)

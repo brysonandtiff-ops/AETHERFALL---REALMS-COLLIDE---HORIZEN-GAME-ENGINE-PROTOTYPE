@@ -112,7 +112,7 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Syphra", "name": "Syphra", "title": "The Eclipse Bat Saboteur",
-			"mesh": "Syphra_V3.glb", "art": "V3 model proposal · patterned wings and scarab armor",
+			"mesh": "Syphra_V4.glb", "art": "V4 model proposal · Eclipse silk and inverted perch",
 			"partner": "CHR_KRAIT", "trial": "SyphraTrial.tscn", "kit": "Damage Infiltrator · Provisional practice kit",
 			"hook": "Glide through gaps in the defense, hijack shields, and return to cover on a scarab beacon.",
 			"abilities": [

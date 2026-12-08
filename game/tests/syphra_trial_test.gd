@@ -57,7 +57,8 @@ func open_from_partner() -> Node:
 	await process_frame
 	await capture("Syphra_Profile")
 	check(roster.play.visible and "Play trial" in roster.play.text and roster.model_pivot.get_child_count() == 1,
-			"Syphra’s V3 model is visible in the gallery and has a playable trial")
+			"Syphra’s V4 model is visible in the gallery and has a playable trial")
+	check(String(roster.selected.mesh) == "Syphra_V4.glb", "The gallery selects the V4 export")
 	roster.play.pressed.emit()
 	await scene_changed
 	await ticks(9)
@@ -67,7 +68,7 @@ func open_from_partner() -> Node:
 	return current_scene.hero_practice.trial
 
 func test_model(trial: Node) -> void:
-	check(trial.hero_scene.resource_path.ends_with("/Syphra_V3.glb"), "The trial loads the V3 export")
+	check(trial.hero_scene.resource_path.ends_with("/Syphra_V4.glb"), "The trial loads the V4 export")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	check(rig != null and rig.get_bone_count() == 20, "The runtime character has the exported twenty-joint skeleton")
 	check(trial.motion != null and trial.motion.current_animation == &"Idle", "The runtime model plays its idle clip")
@@ -76,13 +77,18 @@ func test_model(trial: Node) -> void:
 	for clip in [&"Idle", &"Stride", &"Glide", &"Perch", &"CrossSlash"]:
 		check(trial.motion.has_animation(clip), "Imported clip " + clip)
 	var membrane_texture: Texture2D
+	var membrane_normal: Texture2D
 	for instance in trial.hero_meshes:
 		for surface in range(instance.mesh.get_surface_count()):
 			var coat := instance.get_active_material(surface) as StandardMaterial3D
-			if coat and coat.resource_name == "V3 membrane":
+			if coat and coat.resource_name == "Eclipse silk":
 				membrane_texture = coat.albedo_texture
+				if coat.normal_enabled:
+					membrane_normal = coat.normal_texture
 	check(membrane_texture != null and membrane_texture.get_size() == Vector2(512, 512),
 			"The patterned wing pigment is embedded and loads from the runtime GLB")
+	check(membrane_normal != null and membrane_normal.get_size() == Vector2(512, 512),
+			"The relief normal map loads alongside the pigment")
 	var wing := rig.find_bone("WingTip.L")
 	var other_wing := rig.find_bone("WingTip.R")
 	var folded := rig.get_bone_global_pose(wing).origin.distance_to(rig.get_bone_global_pose(other_wing).origin)
@@ -157,8 +163,19 @@ func test_mobility(trial: Node) -> void:
 	var perch_y: float = trial.player.position.y
 	await ticks(20)
 	check(is_equal_approx(trial.player.position.y, perch_y), "Ceiling perch holds Syphra in place")
+	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
+	var head := rig.find_bone("Head")
+	var foot := rig.find_bone("Foot.L")
+	var ledge_bottom: float = trial.perch_ledge.global_position.y - .15
+	var ankle_height := rig.to_global(rig.get_bone_global_pose(foot).origin).y
+	var head_height := rig.to_global(rig.get_bone_global_pose(head).origin).y
+	check(ankle_height > head_height + 1.2 and ledge_bottom - ankle_height > 0.0 and
+			ledge_bottom - ankle_height < 0.28, "The inverted perch hangs with the boots just under the ledge")
+	await capture("Syphra_Perch")
 	await ticks(124)
 	check(trial.player.is_on_floor() and trial.cloak_left == 0.0, "Perch expires and drops back to the deck")
+	check(rig.get_bone_global_pose(head).origin.y > rig.get_bone_global_pose(foot).origin.y + 1.2,
+			"After landing the animation restores the upright skeleton")
 
 	trial.reset_trial()
 	await ticks(6)
@@ -250,11 +267,11 @@ func run() -> void:
 		quit(1)
 		return
 	check(trial.character_name == "Syphra" and trial.hero_scene != null and trial.player.is_on_floor() and
-			trial.buttons.size() == 6, "Syphra starts with the grounded V3 model and all six actions")
+			trial.buttons.size() == 6, "Syphra starts grounded with all six actions")
 	await test_model(trial)
 	await test_sonar(trial)
 	await test_mobility(trial)
 	await test_combat(trial)
 	if failures == 0:
-		print("SYPHRA_TRIAL_PASS: V3 embedded wing texture, folding rig, five clips, partner profiles and all abilities")
+		print("SYPHRA_TRIAL_PASS: V4 wing relief, five clips, inverted ceiling perch and landing, partner profiles and all abilities")
 	quit(0 if failures == 0 else 1)

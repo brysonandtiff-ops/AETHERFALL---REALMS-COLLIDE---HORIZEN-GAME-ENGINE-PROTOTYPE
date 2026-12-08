@@ -112,11 +112,11 @@
   "stage_evidence": {},
   "blockers": [
     "Archive the exact supplied board and record its SHA-256.",
-    "Review design identity and visually compare approved source art before modelling.",
-    "Review the rigged V3 model candidate, then finish production UVs, textures, weights and LODs.",
+    "Compare the exact source board and V4 candidate before approving the character's visual identity.",
+    "Review the rigged V4 third-person model candidate, then finish production UVs, textures, weights, first-person arms and LODs.",
     "Review team counterplay, controls, performance, and readability in live matches."
   ],
-  "provenance_note": "Owner-supplied concept board and in-game relationship brief. The offline trial uses an editable V3 Blender proposal with a tested Godot export.",
+  "provenance_note": "Owner-supplied concept board and in-game relationship brief. The offline trial uses an editable V4 Blender proposal with a Godot export.",
   "relationships": [
     {
       "character_id": "CHR_KRAIT",
