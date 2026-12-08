@@ -30,7 +30,7 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Nyxara", "name": "Nyxara", "title": "The Void Sentinel",
-			"mesh": "Nyxara_V3.glb", "trial": "NyxaraTrial.tscn", "art": "V3 model proposal · rigged eclipse shield",
+			"mesh": "Nyxara_V4.glb", "trial": "NyxaraTrial.tscn", "art": "V4 model proposal · eclipse armor and shield",
 			"hook": "Control a lane with an eclipse screen, ally wards and a void pull.",
 			"kit": "Tank · Provisional Reach kit",
 			"abilities": [

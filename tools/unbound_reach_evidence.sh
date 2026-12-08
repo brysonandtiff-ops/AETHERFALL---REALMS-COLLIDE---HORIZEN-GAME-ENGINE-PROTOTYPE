@@ -39,7 +39,7 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   docs/game-design/KRAITOR_TRIAL.md docs/characters/plans/CHR_KRAIT.json docs/characters/KRAITOR_WINGED_CANON_V3.md \
   evidence/characters/CHR_KRAIT art/blender/characters/CHR_KRAIT tools/build_kraitor_v3.py tools/build_kraitor_v4.py tools/build_kraitor_v5_viewmodel.py \
   docs/game-design/NYXARA_TRIAL.md docs/characters/plans/CHR_Nyxara.json \
-  evidence/characters/CHR_Nyxara art/blender/characters/CHR_Nyxara tools/build_nyxara_v3.py \
+  evidence/characters/CHR_Nyxara art/blender/characters/CHR_Nyxara tools/build_nyxara_v3.py tools/build_nyxara_v4.py tools/repair_armor_surface.py \
   evidence/characters/CHR_Syphra art/blender/characters/CHR_Syphra tools/build_syphra_v2.py tools/build_syphra_v3.py tools/build_syphra_v4.py \
   docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
@@ -75,13 +75,13 @@ mkdir "$OUT/frames/nyxara"
 AF_NYXARA_CAPTURE_DIR="$OUT" AF_NYXARA_MOTION_DIR="$OUT/frames/nyxara" \
   xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/nyxara_trial_test.gd 2>&1 | tee "$OUT/nyxara-graphics.log"
 grep -q '^NYXARA_TRIAL_PASS:' "$OUT/nyxara-graphics.log"
-grep -q '^NYXARA_V3_MOTION_PASS:' "$OUT/nyxara-graphics.log"
+grep -q '^NYXARA_V4_MOTION_PASS:' "$OUT/nyxara-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/nyxara-graphics.log"; then exit 1; fi
-for capture in Profile Umbra_Screen Total_Eclipse; do
+for capture in Profile Umbra_Screen Total_Eclipse Void_Grasp; do
   test -s "$OUT/Nyxara_$capture.png"
 done
-ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/nyxara/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Nyxara_V3_Reach.mp4"
-[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Nyxara_V3_Reach.mp4")" == 150 ]]
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/nyxara/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Nyxara_V4_Reach.mp4"
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Nyxara_V4_Reach.mp4")" == 150 ]]
 mkdir "$OUT/frames/kraitor"
 AF_KRAITOR_CAPTURE_DIR="$OUT" AF_KRAITOR_MOTION_DIR="$OUT/frames/kraitor" \
   xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/kraitor_trial_test.gd 2>&1 | tee "$OUT/kraitor-graphics.log"

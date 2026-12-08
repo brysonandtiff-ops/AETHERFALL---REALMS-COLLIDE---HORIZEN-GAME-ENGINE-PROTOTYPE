@@ -127,7 +127,7 @@ def distribute_skin(body):
                 groups[name].add([vertex.index], weights[name]/total, "REPLACE")
 
 
-def animate(rig):
+def animate(rig, refine_pose=None):
     def pose(step=0, cast=0, guard=0, ward=0, pull=0, turn=0):
         return {"Spine": (.05*guard + .07*pull, .085*cast + .05*ward, turn),
                 "Head": (-.035*guard, -.06*cast - .05*ward, -.44*turn),
@@ -160,6 +160,8 @@ def animate(rig):
         action = bpy.data.actions.new(name)
         rig.animation_data.action = action
         for tick, transforms in poses:
+            if refine_pose:
+                transforms = refine_pose(name, tick, transforms.copy())
             for joint in rig.pose.bones:
                 local = joint.bone.matrix_local.to_quaternion()
                 world_rotation = Euler(transforms.get(joint.name, (0, 0, 0))).to_quaternion()
@@ -175,7 +177,7 @@ def animate(rig):
         joint.rotation_euler = (0, 0, 0)
 
 
-def main():
+def main(asset_name="Nyxara_V3", refine_armor=None, refine_pose=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for output in ("source", "editable", "export"):
         parser.add_argument(output, type=Path)
@@ -201,12 +203,14 @@ def main():
     edit.to_mesh(body.data)
     edit.free()
     light_eclipse_armor(body.data.materials[0])
+    if refine_armor:
+        refine_armor(body)
     build_armature()
     distribute_skin(body)
     geometry.MESHES.append(body)
     rig, model = geometry.build_rig()
-    rig.name, model.name = "NyxaraRig", "Nyxara_V3"
-    animate(rig)
+    rig.name, model.name = "NyxaraRig", asset_name
+    animate(rig, refine_pose)
     scene.frame_set(1)
     bpy.ops.file.pack_all()
     bpy.context.preferences.filepaths.save_version = 0
@@ -222,7 +226,7 @@ def main():
     for track in rig.animation_data.nla_tracks:
         track.mute = True
     if args.renders:
-        geometry.render_views(args.renders, "Nyxara_V3")
+        geometry.render_views(args.renders, asset_name)
 
 
 if __name__ == "__main__":

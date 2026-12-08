@@ -5,10 +5,15 @@ const SCREEN_SHADER := preload("res://assets/characters/heroes/CHR_Nyxara/umbra_
 const ACTION_CLIPS: Array[StringName] = [&"EclipseCrescent", &"UmbraScreen", &"Moonward", &"TotalEclipse", &"VoidGrasp"]
 const MOVEMENT_CLIPS: Array[StringName] = [&"Idle", &"Stride"]
 const AMETHYST := Color("b590ff")
+const GRASP_TRAIL_TIME := 0.46
 
 var motion: AnimationPlayer
 var screen_material: ShaderMaterial
 var ally_wards: Array[Node3D] = []
+var grasp_path: MeshInstance3D
+var grasp_marker: MeshInstance3D
+var grasp_material: StandardMaterial3D
+var grasp_left := 0.0
 
 func _ready() -> void:
 	configure({"id": "CHR_Nyxara", "name": "Nyxara"}, Kits.KITS.CHR_Nyxara, "", "Tank")
@@ -27,14 +32,35 @@ func _setup_kit() -> void:
 		ward.reparent(ally.body, false)
 		ward.hide()
 		ally_wards.append(ward)
+	grasp_material = StandardMaterial3D.new()
+	grasp_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	grasp_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	grasp_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	grasp_path = MeshInstance3D.new()
+	grasp_path.mesh = ImmediateMesh.new()
+	grasp_path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(grasp_path)
+	grasp_marker = ring(Vector3.ZERO, 0.75, 0.046, AMETHYST) as MeshInstance3D
+	grasp_marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	grasp_marker.material_override = grasp_material
 
 func _reset_kit() -> void:
 	super._reset_kit()
 	for ward in ally_wards:
 		ward.hide()
+	_clear_grasp_trail()
 	if motion:
 		motion.stop()
 		motion.play(&"Idle")
+
+func _finish(won: bool) -> void:
+	_clear_grasp_trail()
+	super._finish(won)
+
+func _clear_grasp_trail() -> void:
+	grasp_left = 0.0
+	grasp_path.hide()
+	grasp_marker.hide()
 
 func set_picker_paused(paused: bool) -> void:
 	super.set_picker_paused(paused)
@@ -79,6 +105,41 @@ func _tick_kit(delta: float) -> void:
 		ally_wards[i].visible = allies[i].shield > 0.0
 	if fixture:
 		screen_material.set_shader_parameter("integrity", clampf(fixture_hp / float(kit.actions[1].steps[0].hp), 0.0, 1.0))
+	if grasp_left > 0.0:
+		grasp_left = maxf(0.0, grasp_left - delta)
+		grasp_path.visible = grasp_left > 0.0
+		grasp_marker.visible = grasp_path.visible
+		grasp_material.albedo_color = Color(AMETHYST, minf(0.92, grasp_left * 3.3))
+
+func _enemy_impulse(target: StaticBody3D, toward: Vector3, distance: float) -> void:
+	var start := target.position
+	super._enemy_impulse(target, toward, distance)
+	var landing := target.position
+	if distance <= 0.0 or start.distance_squared_to(landing) < 0.0036:
+		return
+	# Use the resolved endpoints, so the trail stops at any collision along the pull.
+	var height := maxf(player.position.y + 0.14, landing.y - 0.92)
+	start.y = height
+	landing.y = height
+	var travel := landing - start
+	var across := travel.normalized().cross(Vector3.UP)
+	var mesh := grasp_path.mesh as ImmediateMesh
+	mesh.clear_surfaces()
+	for side in [-1.0, 1.0]:
+		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, grasp_material)
+		for step in range(13):
+			var t := float(step) / 12.0
+			var crest := sin(t * PI)
+			var curve: Vector3 = start.lerp(landing, t) + across * side * (0.075 + 0.14 * crest) + Vector3.UP * 0.19 * crest
+			var half_width := 0.021 + 0.025 * crest
+			mesh.surface_add_vertex(curve - across * half_width)
+			mesh.surface_add_vertex(curve + across * half_width)
+		mesh.surface_end()
+	grasp_marker.position = landing
+	grasp_left = GRASP_TRAIL_TIME
+	grasp_material.albedo_color = Color(AMETHYST, 0.92)
+	grasp_path.show()
+	grasp_marker.show()
 
 func _cover_message(collider: Object) -> String:
 	var is_screen := fixture != null and collider == fixture

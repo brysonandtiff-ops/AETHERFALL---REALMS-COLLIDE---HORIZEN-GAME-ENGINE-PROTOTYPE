@@ -37,8 +37,8 @@ func open_trial() -> Node:
 	cards.select(index)
 	cards.item_selected.emit(index)
 	await process_frame
-	check(roster.selected.mesh == "Nyxara_V3.glb" and roster.model_pivot.get_child_count() == 1,
-			"Nyxara’s V3 model appears in the Tank gallery")
+	check(roster.selected.mesh == "Nyxara_V4.glb" and roster.model_pivot.get_child_count() == 1,
+			"Nyxara’s V4 model appears in the Tank gallery")
 	await screenshot("Nyxara_Profile")
 	roster.play.pressed.emit()
 	await scene_changed
@@ -107,13 +107,20 @@ func test_combat(trial: Node, rig: Skeleton3D) -> void:
 	var start: Vector3 = trial.sentry.position
 	trial.buttons[4].pressed.emit()
 	await ticks(5)
-	check(trial.sentry.position == start and trial.cooldowns[4] == 0.0, "Void Grasp is blocked by cover")
+	check(trial.sentry.position == start and trial.cooldowns[4] == 0.0 and not trial.grasp_path.visible,
+			"Cover blocks Void Grasp and its displacement trail")
 	cover.queue_free()
 	await ticks(5)
 	trial.buttons[4].pressed.emit()
 	await ticks(8)
 	check(trial.sentry.position.z > start.z + 1.9 and trial.sentry_hp == 91.0 and trial.motion.current_animation == CLIPS[4],
 			"Void Grasp pulls an exposed sentry and plays the grasp clip")
+	check(trial.grasp_path.visible and trial.grasp_path.mesh.get_surface_count() == 2 and trial.grasp_marker.visible and
+			is_equal_approx(trial.grasp_marker.position.z, trial.sentry.position.z),
+			"The two pull trails point to the sentry’s actual landing position")
+	await screenshot("Nyxara_Void_Grasp")
+	await ticks(30)
+	check(not trial.grasp_path.visible and not trial.grasp_marker.visible, "The Void Grasp trail fades away")
 	trial.reset_trial()
 	await ticks(5)
 	check(trial.sentry.position == start and trial.sentry_hp == 100.0 and trial.motion.current_animation == &"Idle" and
@@ -139,7 +146,7 @@ func record_trial(trial: Node, directory: String) -> void:
 		await ready_action(trial, action)
 		trial.until_shot = 8.0
 		trial.controls_layer.get_node("TrialHUD").hide()
-		title.text = "NYXARA V3  ·  " + names[action]
+		title.text = "NYXARA V4  ·  " + names[action]
 		trial.buttons[action].pressed.emit()
 		for sample in range(30):
 			await process_frame
@@ -154,7 +161,7 @@ func record_trial(trial: Node, directory: String) -> void:
 				return
 			frame += 1
 		check(trial.cooldowns[action] > 0.0, "Captured the actual " + names[action] + " cast")
-	print("NYXARA_V3_MOTION_PASS: %d native Reach frames across five live ability casts" % frame)
+	print("NYXARA_V4_MOTION_PASS: %d native Reach frames across five live ability casts" % frame)
 
 func run() -> void:
 	var trial := await open_trial()
@@ -162,19 +169,19 @@ func run() -> void:
 		check(false, "Nyxara opens from the Tank gallery into the shared Reach")
 		quit(1)
 		return
-	check(trial.hero_scene.resource_path.ends_with("/Nyxara_V3.glb") and trial.buttons.size() == 5,
-			"The Reach uses Nyxara V3 and exposes five action buttons")
+	check(trial.hero_scene.resource_path.ends_with("/Nyxara_V4.glb") and trial.buttons.size() == 5,
+			"The Reach uses Nyxara V4 and exposes five action buttons")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null or rig.get_bone_count() != 20 or rig.find_bone("Shield") < 0 or trial.motion == null:
 		check(false, "Nyxara imports the twenty-joint rig and separate shield joint")
 		quit(1)
 		return
 	for clip in [&"Idle", &"Stride"] + CLIPS:
-		check(trial.motion.has_animation(clip), "V3 contains " + clip)
+		check(trial.motion.has_animation(clip), "V4 contains " + clip)
 	await test_combat(trial, rig)
 	var directory := OS.get_environment("AF_NYXARA_MOTION_DIR")
 	if failures == 0 and not directory.is_empty():
 		await record_trial(trial, directory)
 	if failures == 0:
-		print("NYXARA_TRIAL_PASS: V3 eclipse rig, five live abilities, projectile interception, ally warding, cover-limited pull and retry")
+		print("NYXARA_TRIAL_PASS: V4 eclipse rig, five live abilities, projectile interception, ally warding, cover-limited pull and retry")
 	quit(0 if failures == 0 else 1)
