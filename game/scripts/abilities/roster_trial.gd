@@ -115,9 +115,7 @@ func _setup_kit() -> void:
 		for pad in ALLY_PADS:
 			_add_ally(pad)
 	for pos in ECHO_PADS:
-		var echo := box("SentryEcho", pos, Vector3(0.86, 1.8, 0.86), Color("563545")) as StaticBody3D
-		var core := box("EchoCore", Vector3(0, 0.21, 0.44), Vector3(0.4, 0.4, 0.09), RED, false, true)
-		core.reparent(echo, false)
+		var echo := make_trial_sentry("SentryEcho", pos, Vector3(0.86, 1.8, 0.86))
 		echoes.append(echo)
 
 func _add_ally(pad: Vector3) -> void:

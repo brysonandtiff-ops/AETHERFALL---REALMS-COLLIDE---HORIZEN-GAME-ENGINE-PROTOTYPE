@@ -187,7 +187,7 @@ func _launch() -> void:
 
 func _launch_bloodshield() -> void:
 	var entry := selected.duplicate()
-	entry.erase("preview")
+	entry.erase("viewmodel")
 	entry.merge({"mesh": "Reach_World.glb", "reach_rig": true, "bloodshield_loadout": true}, true)
 	_launch_trial(entry, "Tank")
 

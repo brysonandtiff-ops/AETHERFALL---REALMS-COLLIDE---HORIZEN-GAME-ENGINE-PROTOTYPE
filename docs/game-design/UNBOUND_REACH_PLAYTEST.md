@@ -2,7 +2,7 @@
 
 Project: AETHERFALL: REALMS COLLIDE. Goal: test the game in the owner's practice range before building any competitive map. Work is under the existing HORIZON/Godot repository and its checks; no external agent or hero asset is asserted. Status: first training blockout, not final environment art. Owner's design source: the conversation's dark technical plate titled THE UNBOUND REACH / PRACTICE RANGE. Original file SHA-256: `a4d29cb7d569a93604127257cef3b3d1dc98f02d9c3e9518b95818d7b8a50109`. The Split Gate board is not a second level in this work order.
 
-## Playtest 0.5.11
+## Playtest 0.5.12
 
 Open `game/project.godot` with native Godot 4.7.2 and press F5. **Home → Enter Hero Hub** starts at the hub. **Heroes** opens the roster, and **Play trial** or **Open ability drill** takes the selected hero straight to the Reach's central deck. **Practice Lab** launches any of the four stations directly and includes the standalone ThornDell, Lockjaw and Kumbralo trials. [Ability and control guide](ROSTER_PRACTICE.md)
 
@@ -13,6 +13,8 @@ Syphra’s V4 model is available in the Damage roster and on the Reach deck. Her
 K.R.A.I.T.O.R. uses the winged model proposal in the command menu, Tank roster and Reach trial. The V5 trial adds a first-person camera and animated gauntlets. [K.R.A.I.T.O.R. trial](KRAITOR_TRIAL.md)
 
 All ten roster tanks now have skinned world models, animated first-person models and camera switching. Vellaris also has a Bloodshield Tank trial on her existing profile. [Tank playtest and controls](TANK_REACH_PLAYTEST.md)
+
+All twelve Damage heroes now have a dual-view Reach trial with their own abilities. The arena and hub use moonlit slate, warm brass, a violet cloud horizon and plated practice sentries. [Damage roster and twilight Reach](DAMAGE_REACH_PLAYTEST.md)
 
 Nyxara V4 repairs the armored model, raises her shield brace and adds a Void Grasp trail that shows where an exposed enemy lands. All five actions are playable in the trial. [Nyxara trial](NYXARA_TRIAL.md)
 

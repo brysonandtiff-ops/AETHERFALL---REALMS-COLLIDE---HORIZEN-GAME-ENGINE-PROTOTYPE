@@ -9,6 +9,23 @@ const PERCH := Vector3(-4.25, 3.55, 0.6)
 const SUPPLY := Vector3(2.55, 0.08, -2.1)
 const DOME_RADIUS := 5.2
 const SENTRY_SHIELD := 28.0
+const CAST_MOTION: Dictionary[int, StringName] = {
+	Action.SONAR: &"Reach/Hijack",
+	Action.BEACON: &"Reach/Beacon",
+	Action.DOMINION: &"Reach/Dominion",
+	Action.TETHER: &"Reach/Tether",
+}
+const SPELL_POSES := {
+	&"Hijack": {"Spine": Vector3(-0.10, 0.15, -0.05), "UpperArm.R": Vector3(-0.50, 0.12, 0.20),
+		"Forearm.R": Vector3(-0.51, 0.08, 0.16)},
+	&"Beacon": {"Spine": Vector3(-0.05, -0.16, 0.08), "UpperArm.L": Vector3(-0.53, -0.20, -0.24),
+		"Forearm.L": Vector3(0.32, -0.08, -0.21)},
+	&"Dominion": {"Spine": Vector3(-0.22, 0.0, 0.0), "UpperArm.R": Vector3(-0.42, 0.19, 0.29),
+		"UpperArm.L": Vector3(-0.42, -0.19, -0.29), "Forearm.R": Vector3(-0.28, 0.0, 0.19),
+		"Forearm.L": Vector3(-0.28, 0.0, -0.19)},
+	&"Tether": {"Spine": Vector3(0.02, 0.12, -0.07), "UpperArm.R": Vector3(0.17, 0.12, 0.10),
+		"Forearm.R": Vector3(-0.68, 0.17, 0.10)},
+}
 const KIT := {
 	"color": "734fb7", "hp": 94, "speed": 4.3,
 	"actions": [
@@ -44,6 +61,7 @@ var hero_meshes: Array[Node] = []
 
 func _ready() -> void:
 	configure({"id": "CHR_Syphra", "name": "Syphra"}, KIT, "", "Damage")
+	viewmodel_actions.append(&"Cast6")
 	mitigation_label = "Stolen shield"
 	super._ready()
 
@@ -55,6 +73,7 @@ func _setup_kit() -> void:
 		for clip in [&"Idle", &"Stride", &"Glide", &"Perch"]:
 			if motion.has_animation(clip):
 				motion.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		_install_cast_motion()
 	hero_meshes = hero.find_children("*", "MeshInstance3D", true, false)
 	cloak_material = StandardMaterial3D.new()
 	cloak_material.albedo_color = Color(0.31, 0.36, 0.82, 0.43)
@@ -101,6 +120,32 @@ func _setup_kit() -> void:
 		var marker := _billboard("BLOOD SONAR", Vector3.ZERO, SONAR)
 		marker.no_depth_test = true
 		marked_targets[target] = marker
+
+func _install_cast_motion() -> void:
+	var skeleton := hero.find_child("Skeleton3D", true, false) as Skeleton3D
+	var animation_root := motion.get_node(motion.root_node)
+	var skeleton_path := String(animation_root.get_path_to(skeleton))
+	var library := AnimationLibrary.new()
+	for label: StringName in SPELL_POSES:
+		var clip := Animation.new()
+		clip.length = 0.59 if label in [&"Beacon", &"Dominion"] else 0.47
+		for bone_name: String in SPELL_POSES[label]:
+			var bone_index := skeleton.find_bone(bone_name)
+			var rest := skeleton.get_bone_rest(bone_index).basis.get_rotation_quaternion()
+			var peak := SPELL_POSES[label][bone_name] as Vector3
+			var track := clip.add_track(Animation.TYPE_ROTATION_3D)
+			clip.track_set_path(track, NodePath(skeleton_path + ":" + bone_name))
+			clip.rotation_track_insert_key(track, 0.0, rest)
+			clip.rotation_track_insert_key(track, 0.09, rest * Quaternion.from_euler(peak * -0.28))
+			clip.rotation_track_insert_key(track, 0.21, rest * Quaternion.from_euler(peak))
+			clip.rotation_track_insert_key(track, clip.length, rest)
+		library.add_animation(label, clip)
+	motion.add_animation_library(&"Reach", library)
+
+func _play_cast_motion(action: int) -> void:
+	super._play_cast_motion(action)
+	if motion and CAST_MOTION.has(action) and perch_left <= 0.0:
+		_play_model(motion, CAST_MOTION[action], true)
 
 func set_picker_paused(paused: bool) -> void:
 	super.set_picker_paused(paused)
@@ -183,6 +228,7 @@ func _use_action(action: int) -> void:
 		super._use_action(action)
 	elif cooldowns[action] <= 0.0 and _cast(action):
 		cooldowns[action] = action_cooldowns[action] if beacon_phase == Beacon.STOWED else 0.24
+		_play_cast_motion(action)
 
 func _damage(target: StaticBody3D, amount: float, use_mark := true) -> void:
 	if target == sentry and enemy_shield > 0.0:
@@ -276,7 +322,8 @@ func _move_player(delta: float) -> void:
 func _animate_movement(speed: float, delta: float) -> void:
 	if motion == null:
 		super._animate_movement(speed, delta)
-	elif motion.current_animation != &"CrossSlash":
+	elif not motion.is_playing() or (motion.current_animation != &"CrossSlash"
+			and motion.current_animation not in CAST_MOTION.values()):
 		if perch_left > 0.0:
 			_play_motion(&"Perch")
 		elif cloak_left > 0.0:

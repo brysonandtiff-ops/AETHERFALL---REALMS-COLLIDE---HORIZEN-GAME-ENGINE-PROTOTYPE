@@ -1,23 +1,6 @@
 extends Node3D
 ## Visual-only seeded scenery. The static environment owns the only Sky resource.
 const Surface := preload("res://scenes/levels/realms/unbound_reach/terrain.gd").Surface
-const CLOUD_CODE := """
-shader_type spatial;
-render_mode unshaded,cull_front,depth_draw_never,fog_disabled;
-varying vec3 direction;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.0-2.0*u);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1)),u.x),u.y);}
-float fb(vec2 p){float v=0.0;float a=0.54;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(vec2(1.70,1.11),vec2(-1.11,1.70))*p+12.6;a*=0.47;}return v;}
-void vertex(){direction=VERTEX;}
-void fragment(){vec3 d=normalize(direction);float y=d.y;
- vec3 air=mix(vec3(.54,.69,.80),vec3(.10,.28,.50),smoothstep(-.03,.79,y));
- vec2 q=d.xz/(max(abs(y),.027)+.15);
- float cloud=fb(q*3.8+vec2(11.,5.));float small=fb(q*9.+18.);
- vec3 mist=mix(vec3(.25,.40,.54),vec3(.95,.94,.88),smoothstep(.25,.73,cloud+.09*small));
- if(y<0.){air=mix(air,mist,smoothstep(.005,.14,-y));}
- else{float a=smoothstep(.44,.65,cloud+.08*small)*smoothstep(.01,.12,y);air=mix(air,mix(vec3(.60,.69,.76),vec3(.94,.92,.84),small),a*.85);}
- ALBEDO=air;}
-"""
 var rng := RandomNumberGenerator.new()
 var groups := {}
 var meshes := {}
@@ -56,21 +39,15 @@ func _ready() -> void:
 
 func build() -> void:
 	var w = get_parent()
-	var shader := Shader.new(); shader.code = CLOUD_CODE
-	var sm := ShaderMaterial.new(); sm.shader = shader
-	var globe := SphereMesh.new(); globe.height = 536.0; globe.radius = 268.0; globe.radial_segments=40; globe.rings=16
-	var clouds := MeshInstance3D.new(); clouds.name="CloudHorizon"; clouds.mesh=globe; clouds.material_override=sm
-	clouds.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(clouds)
 	var bulb := SphereMesh.new(); bulb.radial_segments=7; bulb.rings=3; bulb.height=1; bulb.radius=.5
-	batch("Cliff",facet(.50,.22,7),Color("687b83"),Surface.CLIFF)
-	batch("Strata",facet(.48,.38,7),Color("aaa28b"),Surface.CLIFF)
-	batch("Spur",facet(.1,.48,5),Color("7a888a"),Surface.CLIFF)
-	batch("BrokenBed",facet(.46,.37,9),Color("657955"),Surface.GROUND)
+	batch("Cliff",facet(.50,.22,7),Color("515477"),Surface.CLIFF)
+	batch("Strata",facet(.48,.38,7),Color("746485"),Surface.CLIFF)
+	batch("Spur",facet(.1,.48,5),Color("5a5277"),Surface.CLIFF)
+	batch("BrokenBed",facet(.46,.37,9),Color("505c5f"),Surface.GROUND)
 	batch("Bark",facet(.31,.48,5),Color("584d40"))
-	batch("Canopy",bulb,Color("456447")); batch("CanopyLight",bulb,Color("73935a"))
-	batch("Goldstone",facet(.37,.50,6),Color("ac9e83"),Surface.CLIFF)
-	batch("Pinnacle",facet(.01,.48,6),Color("a9bab7"),Surface.CLIFF)
+	batch("Canopy",bulb,Color("385057")); batch("CanopyLight",bulb,Color("516d66"))
+	batch("Goldstone",facet(.37,.50,6),Color("716487"),Surface.CLIFF)
+	batch("Pinnacle",facet(.01,.48,6),Color("757ca4"),Surface.CLIFF)
 	rng.seed = 240177
 	for i in range(18):
 		var x := (1.0 if i%2==0 else -1.0)*rng.randf_range(67.0,105.0)

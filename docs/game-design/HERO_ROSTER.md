@@ -1,6 +1,6 @@
 # Aetherfall hero roster
 
-Open **Heroes** from Home to browse the ten V3 tanks, the Damage and Support entries under development, and three archived designs. Every entry opens a trial on the Reach's shared deck. The roster labels provisional kits and shows 20 rotating 3D models. [Full roster practice guide](ROSTER_PRACTICE.md)
+Open **Heroes** from Home to browse the ten V3 tanks, the Damage and Support entries under development, and three archived designs. Every entry opens a trial on the Reach's shared deck. The roster labels provisional kits and shows 26 rotating 3D models. [Full roster practice guide](ROSTER_PRACTICE.md)
 
 All ten tanks can switch between their animated world model and a separate first-person model in the Reach. Vellaris’s profile also has a Bloodshield Tank trial using her provisional alternate kit. [Tank playtest and controls](TANK_REACH_PLAYTEST.md)
 
@@ -9,6 +9,8 @@ Syphra is a Damage Infiltrator and K.R.A.I.T.O.R.’s partner. Their profiles li
 K.R.A.I.T.O.R.’s V5 trial lets players switch between the winged armor and a first-person view with animated gauntlets. [K.R.A.I.T.O.R. trial and controls](KRAITOR_TRIAL.md)
 
 Nyxara V4 brings her repaired silver-haired armor, eclipse shield and five-action Tank kit to the shared arena. Void Grasp now marks where the target lands. [Nyxara trial and controls](NYXARA_TRIAL.md)
+
+All twelve Damage entries have rigged world and first-person models. The six new original proposals share the same Reach controls and keep their individual kits. [Damage playtest and controls](DAMAGE_REACH_PLAYTEST.md)
 
 Other drills use the recovered Meshy models, the exact Temporis and Symbion blockouts from their support handoff, or a labelled practice avatar. Cupcake and Bonewheel Rider's source triangle counts match their recorded viewer screenshots. Their exact master images are pending archive and comparison. [Phone import checksums and model status](MESHY_PHONE_IMPORTS.json)
 

@@ -22,6 +22,7 @@ static func create(entry: Dictionary, role: String) -> Node3D:
 		return null
 	trial.use_world_clips = entry.get("reach_rig", false)
 	if trial.use_world_clips and not trial.first_person_model:
-		var view_path := Catalog.MODELS.path_join(entry.id).path_join("Reach_FirstPerson.glb")
+		var view_file: String = entry.get("viewmodel", "Reach_FirstPerson.glb")
+		var view_path := Catalog.MODELS.path_join(entry.id).path_join(view_file)
 		trial.first_person_model = load(view_path) as PackedScene
 	return trial

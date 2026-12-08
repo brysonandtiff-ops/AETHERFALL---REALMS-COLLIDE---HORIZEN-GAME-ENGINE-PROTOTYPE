@@ -1,11 +1,11 @@
 extends Node3D
 ## Geometry only. Y is up, -Z is north. All walk surfaces have matching physics.
-const SAND := Color("d8b98c")
-const STONE := Color("718088")
-const LIMESTONE := Color("b5a48e")
-const DARK := Color("334451")
-const MOSS := Color("7d9063")
-const GOLD := Color("d4a552")
+const SAND := Color("707a99")
+const STONE := Color("525b79")
+const LIMESTONE := Color("9694ae")
+const DARK := Color("303953")
+const MOSS := Color("587576")
+const GOLD := Color("be9359")
 const RED := Color("fa513c")
 const VIOLET := Color("b366ec")
 const GREEN := Color("56e38e")

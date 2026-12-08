@@ -54,28 +54,12 @@ func _ready() -> void:
 	_rebuild_hub()
 	_build_training_actors()
 	_build_interface()
-	_build_lighting()
 	warp("Hub")
 	_set_mode("HUB")
 	if not initial_hero.is_empty():
 		hero_practice.start_trial(initial_hero, initial_role)
 	elif initial_station >= 0:
 		activate_pedestal(initial_station)
-
-func _build_lighting() -> void:
-	var env := ($ValleyAtmosphere as WorldEnvironment).environment
-	env.ambient_light_energy = 0.32
-	env.fog_density = 0.0042
-	env.fog_light_color = Color("b4afad")
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.glow_enabled = true
-	env.glow_intensity = 0.32
-	# Compatibility renderer cannot produce volumetric fog: retain distance fog on mobile.
-	var sun := $Sun as DirectionalLight3D
-	sun.light_color = Color("ffcd8c")
-	sun.light_energy = 1.25
-	sun.rotation_degrees = Vector3(-39,-34,0)
-	sun.directional_shadow_max_distance = 75.0
 
 func _rebuild_hub() -> void:
 	# Hide obsolete upright debug panels without removing the original physical pedestals.

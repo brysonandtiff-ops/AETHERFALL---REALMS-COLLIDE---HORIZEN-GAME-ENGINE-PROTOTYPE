@@ -22,13 +22,14 @@ var leg_rest: Array[Vector3] = []
 var gait_phase := 0.0
 
 func _setup_kit() -> void:
-	for name in LEG_NAMES:
-		var leg := hero.find_child(name, true, false) as Node3D
-		if leg == null:
-			push_error("Lockjaw import is missing leg pivot " + name)
-			continue
-		legs.append(leg)
-		leg_rest.append(leg.rotation)
+	if not world_motion:
+		for name in LEG_NAMES:
+			var leg := hero.find_child(name, true, false) as Node3D
+			if leg == null:
+				push_error("Lockjaw import is missing leg pivot " + name)
+				continue
+			legs.append(leg)
+			leg_rest.append(leg.rotation)
 	bleed_ring = ring(Vector3(0.0, 0.08, 0.0), 0.9, 0.055, Color("e84787"))
 
 func _reset_kit() -> void:
@@ -51,7 +52,7 @@ func _intended_velocity(move: Vector2) -> Vector2:
 func _can_reach(distance: float) -> bool:
 	var origin := player.global_position + Vector3.UP * shot_height
 	var aim := sentry.global_position - origin
-	var ahead := -player.global_basis.z
+	var ahead := _aim_direction()
 	return aim.length() <= distance and aim.normalized().dot(ahead) >= 0.68 \
 			and _ray(origin, sentry.global_position).get("collider") == sentry
 

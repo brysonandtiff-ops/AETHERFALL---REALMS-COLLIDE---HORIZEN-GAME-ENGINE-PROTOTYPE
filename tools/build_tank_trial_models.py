@@ -138,9 +138,8 @@ def fit_triangle_budget(obj, budget):
         obj.data.update()
 
 
-def isolate_nyxara_focus(edit, source, side):
-    # The V4 rig already isolates her shield and casting forearm.
-    bone = "Shield" if side == "Right" else "Forearm.R"
+def isolate_weighted_focus(edit, source, bone):
+    """Select the faces controlled by a prop or hand on the existing rig."""
     layer = edit.verts.layers.deform.active
     group = source.vertex_groups[bone].index
     remove = [face for face in edit.faces
@@ -148,7 +147,7 @@ def isolate_nyxara_focus(edit, source, side):
     bmesh.ops.delete(edit, geom=remove, context="FACES")
 
 
-def view_sections(source, lower, upper, crop, name):
+def view_sections(source, lower, upper, crop, name, focus_bones=None):
     minimum, maximum, front, back, bottom, top = crop
     span = upper - lower
     center = (upper + lower) * .5
@@ -160,8 +159,10 @@ def view_sections(source, lower, upper, crop, name):
         bpy.context.collection.objects.link(part)
         edit = bmesh.new()
         edit.from_mesh(mesh)
-        if name == "Nyxara":
-            isolate_nyxara_focus(edit, source, side)
+        if focus_bones:
+            isolate_weighted_focus(edit, source, focus_bones[side])
+        elif name == "Nyxara":
+            isolate_weighted_focus(edit, source, "Shield" if side == "Right" else "Forearm.R")
         else:
             initial_x = center.x + sign * minimum * span.x * .5
             final_x = center.x + sign * maximum * span.x * .5

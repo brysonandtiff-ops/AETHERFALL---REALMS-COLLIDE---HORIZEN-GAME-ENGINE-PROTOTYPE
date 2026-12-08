@@ -133,9 +133,40 @@ func _build_combatants() -> void:
 	camera.fov = 58.0
 	camera.current = true
 	add_child(camera)
-	sentry = box("PracticeSentry", SENTRY_POSITION, Vector3(1.15, 2.4, 1.1), Color("482c37")) as StaticBody3D
-	var core := box("SentryCore", Vector3(0.0, 0.34, 0.57), Vector3(0.55, 0.55, 0.12), RED, false, true)
-	core.reparent(sentry, false)
+	sentry = make_trial_sentry("PracticeSentry", SENTRY_POSITION, Vector3(1.15, 2.4, 1.1))
+
+func make_trial_sentry(label: String, location: Vector3, size: Vector3) -> StaticBody3D:
+	var body := box(label, location, size, Color("4c3742")) as StaticBody3D
+	var core_width := size.x * 0.48
+	var core := box("SentryCore", Vector3(0, size.y * 0.13, size.z * 0.51),
+			Vector3(core_width, core_width, 0.10), RED, false, true)
+	core.reparent(body, false)
+	if not open_picker.is_valid():
+		return body
+	# Keep the same box collision for every trial and replace its visible surface.
+	var chassis := body.get_child(1) as MeshInstance3D
+	chassis.hide()
+	var housing := CylinderMesh.new()
+	housing.radial_segments = 6
+	housing.top_radius = size.x * 0.34
+	housing.bottom_radius = size.x * 0.46
+	housing.height = size.y * 0.90
+	var plating := piece("SentryArmor", housing, Vector3(0, -size.y * 0.02, 0), Color("333848")) as MeshInstance3D
+	plating.material_override = surface_material(Color("485266"), Surface.ARMOR)
+	plating.reparent(body, false)
+	for level in [-0.39, 0.39]:
+		var rim := box("SentryRim", Vector3(0, size.y * level, 0),
+				Vector3(size.x * 0.86, 0.13, size.z * 0.62), Color("a07654"), false)
+		rim.reparent(body, false)
+	for side in [-1.0, 1.0]:
+		var rail := box("SentryBrace", Vector3(side * size.x * 0.35, 0.02, size.z * 0.25),
+				Vector3(size.x * 0.13, size.y * 0.79, 0.20), Color("645775"), false)
+		rail.rotation.z = side * 0.10
+		rail.reparent(body, false)
+	core.rotation.z = PI / 4.0
+	var guard := ring(core.position + Vector3.BACK * 0.045, core_width * 0.77, 0.024, Color("ff934c"), true)
+	guard.reparent(body, false)
+	return body
 
 func _build_controls() -> void:
 	controls_layer = CanvasLayer.new()

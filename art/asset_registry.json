@@ -222,6 +222,105 @@
       "concept_dir": "art/concepts/characters/CHR_ZulKari",
       "source_dir": "art/blender/characters/CHR_ZulKari",
       "runtime_dir": "game/assets/characters/heroes/CHR_ZulKari"
+    },
+    {
+      "id": "CHR_Rookbite",
+      "name": "Rookbite",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Rookbite",
+      "source_dir": "art/blender/characters/CHR_Rookbite",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Rookbite"
+    },
+    {
+      "id": "CHR_Bombuckle",
+      "name": "Bombuckle",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Bombuckle",
+      "source_dir": "art/blender/characters/CHR_Bombuckle",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Bombuckle"
+    },
+    {
+      "id": "CHR_Hexmire",
+      "name": "Hexmire",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Hexmire",
+      "source_dir": "art/blender/characters/CHR_Hexmire",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Hexmire"
+    },
+    {
+      "id": "CHR_Solsera",
+      "name": "Solsera",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Solsera",
+      "source_dir": "art/blender/characters/CHR_Solsera",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Solsera"
+    },
+    {
+      "id": "CHR_Vandalisk",
+      "name": "Vandalisk",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Vandalisk",
+      "source_dir": "art/blender/characters/CHR_Vandalisk",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Vandalisk"
+    },
+    {
+      "id": "CHR_Emberlyn",
+      "name": "Emberlyn",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Emberlyn",
+      "source_dir": "art/blender/characters/CHR_Emberlyn",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Emberlyn"
+    },
+    {
+      "id": "CHR_Raven",
+      "name": "Raven",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Raven",
+      "source_dir": "art/blender/characters/CHR_Raven",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Raven"
+    },
+    {
+      "id": "CHR_Voltex",
+      "name": "Voltex",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Voltex",
+      "source_dir": "art/blender/characters/CHR_Voltex",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Voltex"
+    },
+    {
+      "id": "CHR_BonewheelRider",
+      "name": "Bonewheel Rider",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_BonewheelRider",
+      "source_dir": "art/blender/characters/CHR_BonewheelRider",
+      "runtime_dir": "game/assets/characters/heroes/CHR_BonewheelRider"
     }
   ]
 }

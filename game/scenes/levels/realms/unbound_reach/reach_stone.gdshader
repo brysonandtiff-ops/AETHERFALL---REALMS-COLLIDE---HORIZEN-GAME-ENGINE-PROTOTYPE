@@ -50,7 +50,7 @@ void fragment() {
     SPECULAR = 0.12;
 
     if (surface_kind == 0) {
-        vec2 course = uv / vec2(2.15, 1.02);
+        vec2 course = uv / vec2(2.65, 1.46);
         course.x += 0.5 * mod(floor(course.y), 2.0);
         vec2 tile = fract(course);
         vec2 edge = min(tile, 1.0 - tile);
@@ -58,10 +58,13 @@ void fragment() {
         float feather = min(pixel_span, 0.08);
         float face = smoothstep(0.012, 0.027 + feather, joint_distance);
         float shoulder = face * (1.0 - smoothstep(0.035, 0.065 + feather, joint_distance));
-        float block_tone = mix(0.78, 1.13, hash_cell(floor(course)));
+        float block_tone = mix(0.84, 1.09, hash_cell(floor(course)));
         float pitting = smoothstep(0.3, 0.57, wear) * 0.13;
-        color *= mix(0.39, block_tone - pitting + grain * 0.36, face);
-        color += stone.rgb * shoulder * (0.19 - tile.y * 0.15);
+        float vein = sin(uv.x * 1.38 + uv.y * 7.8 + 3.1 * wear);
+        float shale = smoothstep(0.89, 0.99, vein) * fine_detail * (0.025 + 0.08 * wear);
+        color *= mix(0.55, block_tone - pitting + grain * 0.28 - shale, face);
+        color += stone.rgb * shoulder * (0.11 - tile.y * 0.08);
+        ROUGHNESS = 0.78 + wear * 0.15;
     } else if (surface_kind == 1) {
         float fault = surface_noise(world_position.xz * 0.23);
         float bed = (world_position.y + fault * 2.6) * 1.36;

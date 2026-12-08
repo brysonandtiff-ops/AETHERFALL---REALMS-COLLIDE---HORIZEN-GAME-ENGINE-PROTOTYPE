@@ -49,6 +49,12 @@ func record_cast(clip: String) -> void:
 		check(root.get_texture().get_image().save_png(file) == OK, "Save native tank clip frame")
 		frame += 1
 
+func world_action_clips(trial: Node3D, id: String) -> Array:
+	return WORLD_CLIPS.get(id, trial.viewmodel_actions)
+
+func world_walk_clip(id: String) -> StringName:
+	return &"Stride" if id == "CHR_Nyxara" else &"March"
+
 func test_views(trial: Node3D, id: String) -> void:
 	var third: AnimationPlayer = trial.hero.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var first: AnimationPlayer = trial.viewmodel_motion
@@ -84,12 +90,10 @@ func test_views(trial: Node3D, id: String) -> void:
 		var pixels := arm_view.get_texture().get_image()
 		check(pixels.get_used_rect().has_area(), id + " renders visible viewmodel pixels")
 		await capture(id + "-first-person")
-	var world_clips: Array = WORLD_CLIPS.get(id, trial.viewmodel_actions)
+	var world_clips := world_action_clips(trial, id)
 	check(first.has_animation(&"Idle") and first.has_animation(&"March"), id + " imports first-person idle and movement")
-	if id != "CHR_Nyxara":
-		check(third.has_animation(&"Idle") and third.has_animation(&"March"), id + " imports third-person idle and movement")
-	else:
-		check(third.has_animation(&"Idle") and third.has_animation(&"Stride"), id + " imports third-person idle and stride")
+	check(third.has_animation(&"Idle") and third.has_animation(world_walk_clip(id)),
+			id + " imports third-person idle and movement")
 
 	for slot in range(trial.buttons.size()):
 		if not frame_dir.is_empty():
@@ -108,7 +112,7 @@ func test_views(trial: Node3D, id: String) -> void:
 		casts += 1
 		var label: String = trial.character_name + "  ·  " + trial.action_labels[slot]
 		await record_cast(label)
-		if id == "CHR_Vellaris_Bloodshield" and slot == 1:
+		if id == "CHR_Vellaris_Bloodshield" and slot == 1 and trial.kit.get("passive", {}).get("event") == "royal_ichor":
 			trial.player_hp -= 10.0
 			var health: float = trial.player_hp
 			trial.volley = 2

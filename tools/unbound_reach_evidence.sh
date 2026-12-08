@@ -32,7 +32,10 @@ source_dir=$(mktemp -d)
 trap 'rm -rf -- "$source_dir"' EXIT
 source_zip="$OUT/Unbound-Reach-Godot-Project.zip"
 git archive --format=zip --output="$source_zip" "$tested_commit" \
-  game docs/game-design/TANK_REACH_PLAYTEST.md art/asset_registry.json docs/characters/plans \
+  game docs/game-design/TANK_REACH_PLAYTEST.md docs/game-design/DAMAGE_REACH_PLAYTEST.md \
+  docs/art/proposals/DAMAGE_REACH_MODELS.json docs/art/proposals/REACH_TWILIGHT_0_5_12.md \
+  art/blender/characters/*/Reach_Damage.blend tools/build_damage_trial_models.py \
+  art/asset_registry.json docs/characters/plans \
   art/blender/characters/*/Reach_Tank.blend tools/build_tank_trial_models.py \
   docs/game-design/UNBOUND_REACH_PLAYTEST.md docs/game-design/UNBOUND_REACH_PLAYER_HUD.json \
   docs/game-design/THORNDELL_TRIAL.md docs/game-design/LOCKJAW_TRIAL.md docs/game-design/KUMBRALO_TRIAL.md \
@@ -67,12 +70,23 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial kraitor_trial nyxara_trial tank_reach_views; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial kraitor_trial nyxara_trial tank_reach_views damage_reach_views; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
 export LIBGL_ALWAYS_SOFTWARE=1
+mkdir "$OUT/frames/damage" "$OUT/damage-views"
+AF_DAMAGE_CAPTURE_DIR="$OUT/damage-views" AF_DAMAGE_FRAME_DIR="$OUT/frames/damage" \
+  xvfb-run -a timeout 620 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 854x480 --fixed-fps 60 --path "$project" --script res://tests/damage_reach_views_test.gd 2>&1 | tee "$OUT/damage-graphics.log"
+grep -q '^DAMAGE_REACH_VIEWS_PASS: .*742 rendered frames' "$OUT/damage-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/damage-graphics.log"; then exit 1; fi
+damage_snapshots=("$OUT"/damage-views/CHR_*.png)
+[[ "${#damage_snapshots[@]}" == 24 ]]
+test -s "$OUT/damage-views/Reach_Twilight_Hub.png"
+test -s "$OUT/damage-views/Reach_Twilight_Arena.png"
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/damage/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Reach_Damage_Abilities.mp4"
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Reach_Damage_Abilities.mp4")" == 742 ]]
 mkdir "$OUT/frames/tanks" "$OUT/tank-views"
 AF_TANK_CAPTURE_DIR="$OUT/tank-views" AF_TANK_FRAME_DIR="$OUT/frames/tanks" \
   xvfb-run -a timeout 620 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 854x480 --fixed-fps 60 --path "$project" --script res://tests/tank_reach_views_test.gd 2>&1 | tee "$OUT/tank-graphics.log"

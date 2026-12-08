@@ -1,0 +1,60 @@
+{
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "source": "The six playable Reach kit records and the existing Damage roster briefs. Original model exports were not present for these six slots.",
+  "heroes": {
+    "Rookbite": {
+      "title": "Heavy sniper",
+      "silhouette": "Broad shoulder plate with a notched rook visor, split rear coat and a long anchor rifle.",
+      "focus": "Brass-and-iron anchor rifle with cyan aperture",
+      "palette": ["1f303e", "435769", "bb9060", "ffca83", "64dcd6"],
+      "scale": [1.16, 1.04, 1.04],
+      "actions": ["Anchor Round", "Brace Stock", "Pinning Shot", "Long Watch"],
+      "gestures": ["fire", "brace", "fire", "cast"]
+    },
+    "Bombuckle": {
+      "title": "Goblin artillery",
+      "silhouette": "A squat broad-armed goblin with pointed ears and twin fuse drums on a back harness.",
+      "focus": "Caged brass bomb and glowing fuse",
+      "palette": ["342535", "61734c", "aa624a", "dcb373", "fc9941"],
+      "scale": [1.05, 1.15, 0.71],
+      "actions": ["Spark Lob", "Fuse Mine", "Powder Hop", "Fuse Barrage"],
+      "gestures": ["lob", "cast", "rush", "surge"]
+    },
+    "Hexmire": {
+      "title": "Swamp curse caster",
+      "silhouette": "A long reed-green coat, tall bent cap, potion sash and a forked staff around a violet fen pearl.",
+      "focus": "Forked fen staff with suspended pearl",
+      "palette": ["24283a", "40584f", "75617a", "b3ba72", "d794ff"],
+      "scale": [0.87, 1.0, 1.08],
+      "actions": ["Fen Needle", "Swamp Hex", "Mire Patch", "Witch’s Debt"],
+      "gestures": ["fire", "cast", "haul", "surge"]
+    },
+    "Solsera": {
+      "title": "Solar archer",
+      "silhouette": "A narrow crescent crest, saffron back pennant and tall recurved bow create an archer’s vertical silhouette.",
+      "focus": "Gold recurved bow and pale cyan string",
+      "palette": ["172a42", "315578", "cd8650", "ffcf7b", "83f0ee"],
+      "scale": [0.88, 0.87, 1.04],
+      "actions": ["Sunthread", "Dawnstep", "Prism Volley", "Sunmark", "Daybreak"],
+      "gestures": ["draw", "rush", "draw", "cast", "surge"]
+    },
+    "Vandalisk": {
+      "title": "Crystal ricochet specialist",
+      "silhouette": "Faceted blue-gray armor, an offset three-crystal shoulder array and a forked reflector gauntlet.",
+      "focus": "Forked prism emitter with a suspended aqua crystal",
+      "palette": ["252840", "4b52a1", "8966c6", "d0bbf0", "70f6f3"],
+      "scale": [1.04, 0.94, 1.02],
+      "actions": ["Prism Fang", "Temporary Reflector", "Facet Shift", "Refraction", "Shatterstorm"],
+      "gestures": ["fire", "brace", "rush", "fire", "surge"]
+    },
+    "Emberlyn": {
+      "title": "Fire dancer",
+      "silhouette": "A high split collar and sweeping ember sash frame two hooked flame blades.",
+      "focus": "Paired curved flame cutters",
+      "palette": ["351f2e", "793447", "d05a4b", "ffb067", "ffd583"],
+      "scale": [0.90, 0.86, 0.98],
+      "actions": ["Ember Arc", "Cinder Step", "Heatweave", "Backdraft", "Phoenix Waltz"],
+      "gestures": ["strike", "rush", "cast", "pull", "surge"]
+    }
+  }
+}
