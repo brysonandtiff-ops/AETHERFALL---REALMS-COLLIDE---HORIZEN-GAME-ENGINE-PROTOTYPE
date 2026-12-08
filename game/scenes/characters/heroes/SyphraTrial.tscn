@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/characters/heroes/HeroTrialStage.tscn" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/abilities/syphra_trial.gd" id="2_trial"]
-[ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_Syphra/Syphra_V2.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_Syphra/Syphra_V3.glb" id="3_model"]
 
 [node name="SyphraTrial" instance=ExtResource("1_stage")]
 script = ExtResource("2_trial")

@@ -57,7 +57,7 @@ func open_from_partner() -> Node:
 	await process_frame
 	await capture("Syphra_Profile")
 	check(roster.play.visible and "Play trial" in roster.play.text and roster.model_pivot.get_child_count() == 1,
-			"Syphra’s V2 model is visible in the gallery and has a playable trial")
+			"Syphra’s V3 model is visible in the gallery and has a playable trial")
 	roster.play.pressed.emit()
 	await scene_changed
 	await ticks(9)
@@ -67,6 +67,7 @@ func open_from_partner() -> Node:
 	return current_scene.hero_practice.trial
 
 func test_model(trial: Node) -> void:
+	check(trial.hero_scene.resource_path.ends_with("/Syphra_V3.glb"), "The trial loads the V3 export")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	check(rig != null and rig.get_bone_count() == 20, "The runtime character has the exported twenty-joint skeleton")
 	check(trial.motion != null and trial.motion.current_animation == &"Idle", "The runtime model plays its idle clip")
@@ -74,11 +75,23 @@ func test_model(trial: Node) -> void:
 		return
 	for clip in [&"Idle", &"Stride", &"Glide", &"Perch", &"CrossSlash"]:
 		check(trial.motion.has_animation(clip), "Imported clip " + clip)
+	var membrane_texture: Texture2D
+	for instance in trial.hero_meshes:
+		for surface in range(instance.mesh.get_surface_count()):
+			var coat := instance.get_active_material(surface) as StandardMaterial3D
+			if coat and coat.resource_name == "V3 membrane":
+				membrane_texture = coat.albedo_texture
+	check(membrane_texture != null and membrane_texture.get_size() == Vector2(512, 512),
+			"The patterned wing pigment is embedded and loads from the runtime GLB")
 	var wing := rig.find_bone("WingTip.L")
+	var other_wing := rig.find_bone("WingTip.R")
+	var folded := rig.get_bone_global_pose(wing).origin.distance_to(rig.get_bone_global_pose(other_wing).origin)
 	var first := rig.get_bone_pose_rotation(wing)
 	trial.motion.play(&"Glide")
 	trial.motion.advance(0.25)
+	var spread := rig.get_bone_global_pose(wing).origin.distance_to(rig.get_bone_global_pose(other_wing).origin)
 	check(first.angle_to(rig.get_bone_pose_rotation(wing)) > 0.06, "The live wing-tip joint moves in Glide")
+	check(spread > folded + 0.10, "Glide spreads the wings wider than the folded idle pose")
 	trial.reset_trial()
 	trial.touch_move = Vector2(0, -0.75)
 	await ticks(8)
@@ -237,11 +250,11 @@ func run() -> void:
 		quit(1)
 		return
 	check(trial.character_name == "Syphra" and trial.hero_scene != null and trial.player.is_on_floor() and
-			trial.buttons.size() == 6, "Syphra starts with the grounded V2 model and all six actions")
+			trial.buttons.size() == 6, "Syphra starts with the grounded V3 model and all six actions")
 	await test_model(trial)
 	await test_sonar(trial)
 	await test_mobility(trial)
 	await test_combat(trial)
 	if failures == 0:
-		print("SYPHRA_TRIAL_PASS: V2 rig and five clips, partner profiles, six actions, passive sonar, perch, blocked blink, rewind expiry, and retry")
+		print("SYPHRA_TRIAL_PASS: V3 embedded wing texture, folding rig, five clips, partner profiles and all abilities")
 	quit(0 if failures == 0 else 1)

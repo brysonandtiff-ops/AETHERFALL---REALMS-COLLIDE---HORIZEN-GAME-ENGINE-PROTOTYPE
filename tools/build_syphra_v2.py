@@ -502,7 +502,7 @@ def build_rig():
     return rig, character
 
 
-def animate(rig):
+def animate(rig, refine_pose=None):
     # Euler rotations are authored in each bone's local axes.
     calm = {"Spine": (.012, 0, 0), "Head": (0, 0, .025),
             "Wing.L": (.025, 0, -.04), "Wing.R": (.025, 0, .04),
@@ -544,6 +544,8 @@ def animate(rig):
         action = bpy.data.actions.new(name)
         rig.animation_data.action = action
         for frame, poses in keys:
+            if refine_pose:
+                poses = refine_pose(rig, name, frame, poses)
             for bone in rig.pose.bones:
                 bone.rotation_mode = "XYZ"
                 bone.rotation_euler = poses.get(bone.name, (0.0, 0.0, 0.0))
@@ -557,7 +559,7 @@ def animate(rig):
         bone.rotation_euler = (0.0, 0.0, 0.0)
 
 
-def render_views(directory):
+def render_views(directory, asset_name="Syphra_V2"):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 48
@@ -604,11 +606,11 @@ def render_views(directory):
             optics.ortho_scale = 1.19
         camera.location = location
         camera.rotation_euler = (aim - camera.location).to_track_quat("-Z", "Y").to_euler()
-        scene.render.filepath = str(directory / ("Syphra_V2_" + name + ".png"))
+        scene.render.filepath = str(directory / (asset_name + "_" + name + ".png"))
         bpy.ops.render.render(write_still=True)
 
 
-def main():
+def main(refine_geometry=None, refine_pose=None, asset_name="Syphra_V2"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("export", type=Path)
@@ -626,8 +628,11 @@ def main():
     for sign, side in ((1, "L"), (-1, "R")):
         build_limbs(sign, side)
         build_wing(sign, side)
+    if refine_geometry:
+        refine_geometry()
     rig, character = build_rig()
-    animate(rig)
+    character.name = asset_name
+    animate(rig, refine_pose)
     scene.frame_set(1)
     for path in (args.source, args.export):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -644,7 +649,7 @@ def main():
     for track in rig.animation_data.nla_tracks:
         track.mute = True
     if args.renders:
-        render_views(args.renders)
+        render_views(args.renders, asset_name)
 
 
 if __name__ == "__main__":

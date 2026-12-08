@@ -39,13 +39,15 @@ func run() -> void:
 			push_error("Missing Syphra animation: " + clip)
 			quit(1)
 			return
-		label.text = "SYPHRA V2  ·  " + CLIPS[clip]
+		label.text = "SYPHRA V3  ·  " + CLIPS[clip]
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
 		var count := ceili(motion.get_animation(clip).length * 24)
 		for i in range(count):
 			var angle := 0.46 + sin(float(frame_index) / 56.0) * 0.19
+			if clip == "Perch":
+				angle += 2.18
 			var focus: Vector3 = trial.player.global_position + Vector3.UP * 0.98
 			trial.camera.global_position = focus + Vector3(5.2 * sin(angle), 0.85, -5.2 * cos(angle))
 			trial.camera.fov = 40.0
@@ -59,5 +61,5 @@ func run() -> void:
 				return
 			frame_index += 1
 			motion.advance(1.0 / 24.0)
-	print("SYPHRA_V2_MOTION_PASS: %d native Godot frames across all five imported animations" % frame_index)
+	print("SYPHRA_V3_MOTION_PASS: %d native Godot frames across all five imported animations" % frame_index)
 	quit()

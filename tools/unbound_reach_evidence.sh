@@ -36,7 +36,7 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   docs/game-design/THORNDELL_TRIAL.md docs/game-design/LOCKJAW_TRIAL.md docs/game-design/KUMBRALO_TRIAL.md \
   docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json docs/game-design/ROSTER_PRACTICE.md \
   docs/game-design/SYPHRA_TRIAL.md docs/characters/plans/CHR_Syphra.json \
-  evidence/characters/CHR_Syphra/V2_REVIEW.md art/blender/characters/CHR_Syphra/Syphra_V2.blend tools/build_syphra_v2.py \
+  evidence/characters/CHR_Syphra art/blender/characters/CHR_Syphra tools/build_syphra_v2.py tools/build_syphra_v3.py \
   docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
 unzip -q "$source_zip" -d "$source_dir"
@@ -73,13 +73,13 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/syphra-graphics.log"; then exit
 test -s "$OUT/Syphra_Profile.png"
 test -s "$OUT/Syphra_Dominion.png"
 mkdir "$OUT/frames/syphra"
-AF_SYPHRA_MOTION_DIR="$OUT/frames/syphra" xvfb-run -a timeout 175 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/syphra_v2_capture.gd 2>&1 | tee "$OUT/syphra-motion.log"
-grep -q '^SYPHRA_V2_MOTION_PASS:' "$OUT/syphra-motion.log"
+AF_SYPHRA_MOTION_DIR="$OUT/frames/syphra" xvfb-run -a timeout 175 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 24 --path "$project" --script res://tests/syphra_motion_capture.gd 2>&1 | tee "$OUT/syphra-motion.log"
+grep -q '^SYPHRA_V3_MOTION_PASS:' "$OUT/syphra-motion.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/syphra-motion.log"; then exit 1; fi
-cp "$OUT/frames/syphra/frame-000.png" "$OUT/Syphra_V2_In_Game.png"
-ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/syphra/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Syphra_V2_Motion.mp4"
+cp "$OUT/frames/syphra/frame-000.png" "$OUT/Syphra_V3_In_Game.png"
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/syphra/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Syphra_V3_Motion.mp4"
 motion_frames=("$OUT"/frames/syphra/frame-*.png)
-[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Syphra_V2_Motion.mp4")" == "${#motion_frames[@]}" ]]
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Syphra_V3_Motion.mp4")" == "${#motion_frames[@]}" ]]
 AF_COMMAND_MENU_CAPTURE_DIR="$OUT" xvfb-run -a timeout 110 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --fixed-fps 60 --path "$project" --script res://tests/command_menu_test.gd 2>&1 | tee "$OUT/command-menu-graphics.log"
 grep -q '^COMMAND_MENU_PASS:' "$OUT/command-menu-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/command-menu-graphics.log"; then exit 1; fi
