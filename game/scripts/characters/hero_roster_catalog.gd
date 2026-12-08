@@ -19,7 +19,7 @@ const GROUPS := {
 		{
 			"id": "CHR_ThornDell", "name": "ThornDell", "title": "The Venomroot",
 			"hook": "Hold a lane with roots, venom and the Root Bulwark.",
-			"mesh": "ThornDell_Trial.glb", "art": "Archived model · rigid animation",
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Rootwarden rigs · first-person trial",
 			"trial": "ThornDellTrial.tscn", "kit": "Playable arena kit",
 			"abilities": [
 				"R · Attack",
@@ -30,7 +30,7 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Nyxara", "name": "Nyxara", "title": "The Void Sentinel",
-			"mesh": "Nyxara_V4.glb", "trial": "NyxaraTrial.tscn", "art": "V4 model proposal · eclipse armor and shield",
+			"mesh": "Nyxara_V4.glb", "trial": "NyxaraTrial.tscn", "art": "V4 eclipse armor · first-person trial",
 			"hook": "Control a lane with an eclipse screen, ally wards and a void pull.",
 			"kit": "Tank · Provisional Reach kit",
 			"abilities": [
@@ -44,7 +44,7 @@ const GROUPS := {
 		{
 			"id": "CHR_Dreadhull", "name": "Dreadhull", "title": "Bonebrine Reaver",
 			"hook": "Turn reclaimed wreckage into cover with the Ossuary Dredge.",
-			"mesh": "Dreadhull_Trial.glb", "art": "Optimized Meshy export · rigid motion",
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Ossuary rigs · first-person trial",
 			"trial": "DreadhullDrill.tscn", "kit": "Playable salvage kit",
 			"abilities": [
 				"R · Dredge Snare · Pull the sentry or wreckage toward you.",
@@ -57,28 +57,28 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Murkfin", "name": "Murkfin", "title": "The Deep Lurker",
-			"preview": true,
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Meshy-based rigs · first-person trial",
 			"hook": "Ambush enemies and deny space with an aquatic dive kit.",
 			"kit": "Proposed ability names",
 			"abilities": ["Fin Slash", "Depth Veil", "Drag Below", "Terror Lunge", "Blackwater Maw", "Passive · Gloomwake"],
 		},
 		{
 			"id": "CHR_Tidebreaker", "name": "Tidebreaker", "title": "The Tidal Bulwark",
-			"preview": true,
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Meshy-based rigs · first-person trial",
 			"hook": "Displace clustered foes and control lanes with a heavy reef shell.",
 			"kit": "Proposed ability names",
 			"abilities": ["Claw Sweep", "Breaker Shell", "Riptide Pull", "Harbor Crash", "Maelstrom Bastion", "Tidal Carapace"],
 		},
 		{
 			"id": "CHR_Mawbriar", "name": "MAWBROOD", "title": "Plant-spider ambusher",
-			"preview": true,
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Meshy-based rigs · first-person trial",
 			"hook": "Intercept enemies and deny routes with carnivorous plant traps.",
 			"kit": "Ability definitions pending",
 		},
 		{
 			"id": "CHR_Kumbralo", "name": "Kumbralo", "title": "The Bog Titan",
 			"hook": "Carry two consenting allies and pressure enemies with mushroom mist.",
-			"mesh": "Kumbralo_Trial.glb", "art": "Prototype mesh · original Meshy sculpt pending",
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Rigged prototype · first-person trial",
 			"trial": "KumbraloTrial.tscn", "kit": "Playable arena kit",
 			"abilities": [
 				"R · Body Bash · Strike for 22 damage at close range.",
@@ -91,14 +91,14 @@ const GROUPS := {
 		},
 		{
 			"id": "CHR_Jesterlock", "name": "Jesterlock", "title": "The Chaos Guard",
-			"preview": true,
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Meshy-based rigs · first-person trial",
 			"hook": "Win space with visible decoys, misdirection and taunts.",
 			"kit": "Proposed ability names",
 			"abilities": ["Baton Bash", "Mirror Dummy", "Prank Pull", "Riot Waltz", "Grand Masquerade", "Trickster's Taunt"],
 		},
 		{
 			"id": "CHR_ZulKari", "name": "Zul’Kari", "title": "The Abyssal Warden",
-			"preview": true,
+			"mesh": "Reach_World.glb", "reach_rig": true, "art": "Meshy-based rigs · first-person trial",
 			"hook": "Anchor a position through chitin armor, control and sustain.",
 			"kit": "Concept kit · ability variants pending",
 			"abilities": ["Carapace Lock", "Burrow Surge", "Rift Claw", "Abyssal Ring", "Regenerate", "Chitin Cycle"],

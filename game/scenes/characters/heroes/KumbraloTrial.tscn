@@ -1,12 +1,14 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/heroes/HeroTrialStage.tscn" id="1_stage"]
 [ext_resource type="Script" path="res://scripts/abilities/kumbralo_trial.gd" id="2_trial"]
 [ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_Kumbralo/Kumbralo_Trial.glb" id="3_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_Kumbralo/Reach_FirstPerson.glb" id="4_view"]
 
 [node name="KumbraloTrial" instance=ExtResource("1_stage")]
 script = ExtResource("2_trial")
 hero_scene = ExtResource("3_model")
+first_person_model = ExtResource("4_view")
 character_name = "Kumbralo"
 max_hp = 125.0
 move_speed = 3.2

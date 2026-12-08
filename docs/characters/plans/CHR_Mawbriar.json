@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Mawbriar",
+  "display_name": "MAWBROOD",
+  "epithet": "Plant-spider ambusher",
+  "registry_role": "tank_carnivorous_area_denial",
+  "registry_concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "Carnivorous ambush tank",
+    "one_of_one_hook": "A plant-spider places mouths along an approach and draws intruders into the trap.",
+    "silhouette_read": "Arched hunting legs and clusters of red flytrap mouths over a thick vine carapace.",
+    "gameplay_promise": "Deny routes with visible traps and overgrowth.",
+    "counterplay": "Cross through cover, leave the marked trap or force it to fight away from its field."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Arched hunting legs and clusters of red flytrap mouths over a thick vine carapace.",
+    "signature_prop": "Flytrap maws and hook vines",
+    "palette": [
+      "olive",
+      "crimson",
+      "lichen gold"
+    ],
+    "materials": [
+      "vines",
+      "thorn bark",
+      "carnivorous petals"
+    ],
+    "accessibility_notes": "Action names, cooldowns and combat outcomes appear in the Reach HUD.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Mawbriar/Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The dossier viewer reference is archived separately."
+  },
+  "viewer_reference": {
+    "repo_path": "game/assets/ui/roster/CHR_Mawbriar.webp",
+    "format": "WEBP",
+    "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
+    "origin": "Official ten-tank roster dossier viewer archive"
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner visual and kit review, production deformation review and physical-device testing."
+  ],
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_Mawbriar/Reach_Tank.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_Mawbriar/Reach_World.glb",
+    "first_person_model": "game/assets/characters/heroes/CHR_Mawbriar/Reach_FirstPerson.glb",
+    "evidence": "docs/game-design/TANK_REACH_PLAYTEST.md"
+  }
+}

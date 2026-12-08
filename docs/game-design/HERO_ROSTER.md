@@ -2,7 +2,7 @@
 
 Open **Heroes** from Home to browse the ten V3 tanks, the Damage and Support entries under development, and three archived designs. Every entry opens a trial on the Reach's shared deck. The roster labels provisional kits and shows 20 rotating 3D models. [Full roster practice guide](ROSTER_PRACTICE.md)
 
-ThornDell, Lockjaw, Kumbralo and Dreadhull have rotating 3D previews and playable arena trials. ThornDell uses the archived blockout, Lockjaw uses the hound collectible conversion, Kumbralo uses the reference-based prototype, and Dreadhull uses an optimized copy of the confirmed phone export.
+All ten tanks can switch between their animated world model and a separate first-person model in the Reach. Vellaris’s profile also has a Bloodshield Tank trial using her provisional alternate kit. [Tank playtest and controls](TANK_REACH_PLAYTEST.md)
 
 Syphra is a Damage Infiltrator and K.R.A.I.T.O.R.’s partner. Their profiles link to one another. Her dedicated encounter uses her rigged V4 model proposal and tests sonar, stealth, her inverted ceiling perch, beacon movement, tethering and a blackout dome. [Syphra trial and controls](SYPHRA_TRIAL.md)
 
@@ -14,7 +14,7 @@ Other drills use the recovered Meshy models, the exact Temporis and Symbion bloc
 
 ## Dreadhull ability drill
 
-Open **Tank → Dreadhull → Play trial**. Dreadhull uses the selected Ossuary Dredge kit against a single moveable sentry. The sculpt keeps its three material maps and uses rigid movement in the trial. Balance values are provisional.
+Open **Tank → Dreadhull → Play trial**. Dreadhull uses the selected Ossuary Dredge kit against a single moveable sentry. In the Reach, the sculpt uses a skinned world rig and a separate first-person model. Balance values are provisional.
 
 | Ability | Keyboard | Xbox | Practice behaviour |
 |---|---|---|---|
@@ -63,4 +63,4 @@ The runtime reference images preserve the original WebP bytes from the dossiers 
 
 Damage proposals come from `113f2e5` and Cupcake and Bonewheel Rider's records from `2b124da` and `28736c4`. Dreadhull follows the approved concept plan for `CHR_Dreadhull`. [Hero Codex](https://docs.google.com/document/d/13CwtJ1fQcgg9CNzsk_lMkGazleqFA7pVmj-vdxtwo4s/edit)
 
-The evidence runner verifies the roster entry point, role order, model preview imports, drill launch, Dreadhull's rigid movement, combat effects and graphical captures in Godot 4.7.2.
+The evidence runner verifies the roster entry point, role order, model preview imports, drill launch, Dreadhull's standalone drill movement, combat effects and graphical captures in Godot 4.7.2.

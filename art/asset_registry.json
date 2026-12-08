@@ -167,6 +167,61 @@
       "concept_dir": "art/concepts/characters/CHR_Nyxara",
       "source_dir": "art/blender/characters/CHR_Nyxara",
       "runtime_dir": "game/assets/characters/heroes/CHR_Nyxara"
+    },
+    {
+      "id": "CHR_Murkfin",
+      "name": "Murkfin",
+      "type": "character",
+      "role": "tank_aquatic_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Murkfin",
+      "source_dir": "art/blender/characters/CHR_Murkfin",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Murkfin"
+    },
+    {
+      "id": "CHR_Tidebreaker",
+      "name": "Tidebreaker",
+      "type": "character",
+      "role": "tank_reef_displacement",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Tidebreaker",
+      "source_dir": "art/blender/characters/CHR_Tidebreaker",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Tidebreaker"
+    },
+    {
+      "id": "CHR_Mawbriar",
+      "name": "MAWBROOD",
+      "type": "character",
+      "role": "tank_carnivorous_area_denial",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Mawbriar",
+      "source_dir": "art/blender/characters/CHR_Mawbriar",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Mawbriar"
+    },
+    {
+      "id": "CHR_Jesterlock",
+      "name": "Jesterlock",
+      "type": "character",
+      "role": "tank_decoy_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Jesterlock",
+      "source_dir": "art/blender/characters/CHR_Jesterlock",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Jesterlock"
+    },
+    {
+      "id": "CHR_ZulKari",
+      "name": "Zul’Kari",
+      "type": "character",
+      "role": "tank_chitin_sustain",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_ZulKari",
+      "source_dir": "art/blender/characters/CHR_ZulKari",
+      "runtime_dir": "game/assets/characters/heroes/CHR_ZulKari"
     }
   ]
 }

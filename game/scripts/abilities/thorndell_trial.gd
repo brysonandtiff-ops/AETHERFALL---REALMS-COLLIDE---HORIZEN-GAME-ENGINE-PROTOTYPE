@@ -17,7 +17,8 @@ var venom_left := 0.0
 var guard_left := 0.0
 
 func _setup_kit() -> void:
-	motion = ThornDellMotion.new(hero)
+	if not world_motion:
+		motion = ThornDellMotion.new(hero)
 	wall = StaticBody3D.new()
 	wall.name = "RootBulwark"
 	var shape := BoxShape3D.new()
@@ -56,16 +57,17 @@ func _reset_kit() -> void:
 	wall.hide()
 	venom.hide()
 	guard.hide()
-	motion.reset()
+	if motion:
+		motion.reset()
 
 func _cast(action: int) -> bool:
 	var forward := -player.global_basis.z
 	match action:
 		Action.ATTACK:
-			var origin := player.global_position + Vector3.UP * 1.45
+			var origin := _eye()
 			var aim := sentry.global_position - origin
-			var endpoint := origin + forward * 11.0
-			if aim.length() < 11.0 and aim.normalized().dot(forward) > 0.78:
+			var endpoint := origin + _aim_direction() * 11.0
+			if aim.length() < 11.0 and aim.normalized().dot(_aim_direction()) > 0.78:
 				endpoint = sentry.global_position
 			var hit := _ray(origin, endpoint)
 			if hit.get("collider") == sentry:
@@ -90,7 +92,8 @@ func _cast(action: int) -> bool:
 			guard.show()
 			guard_left = 2.0
 			last_event = "Guard Aura active"
-	motion.play_gesture(ACTION_GESTURES[action])
+	if motion:
+		motion.play_gesture(ACTION_GESTURES[action])
 	return true
 
 func _tick_kit(delta: float) -> void:
@@ -107,7 +110,8 @@ func _tick_kit(delta: float) -> void:
 		venom.visible = venom_left > 0.0
 
 func _animate_movement(speed_ratio: float, _delta: float) -> void:
-	motion.set_move_ratio(speed_ratio)
+	if motion:
+		motion.set_move_ratio(speed_ratio)
 
 func _incoming_damage(damage: float) -> float:
 	return damage * (1.0 - GUARD_REDUCTION if guard_left > 0.0 else 1.0)

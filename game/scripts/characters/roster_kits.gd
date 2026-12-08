@@ -1060,3 +1060,29 @@ const KITS := {
 		],
 	},
 }
+
+# Alternate practice loadout from Vellaris's Bloodshield concept.
+const VELLARIS_TANK := {
+	"color": "df4b72", "hp": 150, "speed": 3.8, "allies": true,
+	"passive": {"name": "Royal Ichor", "event": "royal_ichor",
+		"text": "Recover a small amount of health when your shield absorbs damage."},
+	"actions": [
+		{"short": "LANCE", "name": "Crimson Lance", "cd": 0.75,
+			"text": "Strike a visible enemy with a blood crescent.",
+			"steps": [{"kind": "shot", "damage": 18, "reach": 12}]},
+		{"short": "BARRIER", "name": "Blood Barrier", "cd": 5.0,
+			"text": "Brace the bloodshield against frontal attacks.",
+			"steps": [{"kind": "guard", "amount": 38, "time": 2.4, "arc": true}]},
+		{"short": "RIPOSTE", "name": "Crimson Riposte", "cd": 4.8,
+			"text": "Strike, then absorb and counter the next frontal shot.",
+			"steps": [{"kind": "shot", "damage": 14, "reach": 8.5},
+				{"kind": "guard", "amount": 22, "time": 1.65, "arc": true, "counter": 18}]},
+		{"short": "PACT", "name": "Sanguine Pact", "cd": 6.5,
+			"text": "Link to a nearby ally and share part of their incoming damage.",
+			"steps": [{"kind": "ally", "type": "link", "amount": 24, "share": 0.38, "time": 4.0, "reach": 8.0}]},
+		{"short": "VEIL", "name": "Hemorrhage Veil", "cd": 8.8,
+			"text": "Open a crimson zone that harms visible foes and heals allies.",
+			"steps": [{"kind": "field", "where": "self", "radius": 3.55, "life": 3.5,
+				"period": 0.75, "damage": 9, "heal": 6}]},
+	],
+}

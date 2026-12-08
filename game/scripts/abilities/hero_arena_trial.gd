@@ -1,6 +1,10 @@
 extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
 ## Common player input, sentry, and arena controls for the hero trials.
 
+const VIEWMODEL_SCENE := preload("res://scenes/characters/heroes/TrialViewmodel.tscn")
+const FIRST_PERSON_FOV := 66.0
+const VIEW_MOVEMENT: Array[StringName] = [&"Idle", &"March"]
+
 const START := Vector3(0.0, 0.10, 3.1)
 const SENTRY_POSITION := Vector3(0.0, 1.20, -4.2)
 const ROOT_LAYER := 4
@@ -26,6 +30,24 @@ const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
 @export var camera_focus := Vector3(0.0, 1.85, -1.6)
 @export var action_labels: Array[String] = ["ATTACK", "ROOT", "VENOM", "GUARD"]
 @export var action_cooldowns: Array[float] = [0.65, 4.0, 5.0, 5.0]
+
+@export var first_person_model: PackedScene
+var use_world_clips := false
+var world_motion: AnimationPlayer
+var viewmodel_actions: Array[StringName] = [&"Cast1", &"Cast2", &"Cast3", &"Cast4", &"Cast5"]
+var viewmodel: SubViewportContainer
+var viewmodel_motion: AnimationPlayer
+var view_button: CheckButton
+var reticle: Label
+var navigation: VBoxContainer
+var trial_window: Window
+var original_scale_size: Vector2i
+var original_scale_aspect: Window.ContentScaleAspect
+var first_person := false
+var view_pitch := 0.0
+var third_person_fov := 58.0
+var look_finger := -1
+var owns_pointer := false
 
 var stops := STOPS
 var hero: Node3D
@@ -67,6 +89,11 @@ func set_picker_paused(paused: bool) -> void:
 	set_process_input(not paused)
 	set_process_unhandled_input(not paused)
 	controls_layer.visible = not paused
+	for animation in [world_motion, viewmodel_motion]:
+		if animation:
+			animation.speed_scale = 0.0 if paused else 1.0
+	if paused:
+		_release_pointer()
 	_reset_touch()
 	pending.clear()
 
@@ -76,6 +103,9 @@ func _ready() -> void:
 	if not open_picker.is_valid():
 		make_world()
 	_build_combatants()
+	if use_world_clips:
+		world_motion = hero.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		_loop_model_movement(world_motion)
 	trace = box("ShotTrace", Vector3.ZERO, Vector3.ONE, RED, false, true) as MeshInstance3D
 	trace.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_setup_kit()
@@ -126,7 +156,7 @@ func _build_controls() -> void:
 	summary.add_child(controls)
 	controls.add_theme_constant_override("outline_size", 6)
 	controls.add_theme_font_size_override("font_size", 14)
-	var navigation := VBoxContainer.new()
+	navigation = VBoxContainer.new()
 	navigation.name = "TrialNavigation"
 	ui.add_child(navigation)
 	navigation.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -175,6 +205,91 @@ func _build_controls() -> void:
 		row.add_child(button)
 		buttons.append(button)
 
+	if first_person_model:
+		_build_first_person()
+
+func _build_first_person() -> void:
+	viewmodel = VIEWMODEL_SCENE.instantiate() as SubViewportContainer
+	controls_layer.add_child(viewmodel)
+	controls_layer.move_child(viewmodel, 0)
+	var arms := first_person_model.instantiate() as Node3D
+	arms.name = "Arms"
+	viewmodel.get_node("ArmViewport").add_child(arms)
+	viewmodel_motion = arms.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	_loop_model_movement(viewmodel_motion)
+	viewmodel.resized.connect(_fit_viewmodel)
+	_fit_viewmodel()
+
+	trial_window = get_tree().root
+	trial_window.size_changed.connect(_fit_trial_layout)
+	view_button = CheckButton.new()
+	view_button.name = "CameraMode"
+	view_button.text = "FIRST PERSON"
+	view_button.custom_minimum_size.y = 44.0
+	view_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	view_button.focus_mode = Control.FOCUS_NONE
+	navigation.add_child(view_button)
+	view_button.toggled.connect(_set_first_person)
+
+	reticle = Label.new()
+	reticle.name = "AimReticle"
+	reticle.text = "+"
+	reticle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	reticle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	reticle.add_theme_font_size_override("font_size", 21)
+	reticle.add_theme_constant_override("outline_size", 5)
+	controls_layer.add_child(reticle)
+	reticle.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	reticle.hide()
+
+func _loop_model_movement(animation: AnimationPlayer) -> void:
+	if animation:
+		for clip in VIEW_MOVEMENT:
+			animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+
+func _fit_viewmodel() -> void:
+	if viewmodel.size.y > 0.0:
+		var arms := viewmodel.get_node("ArmViewport/Arms") as Node3D
+		arms.scale.x = clampf(viewmodel.size.aspect() / 1.60, 0.30, 1.0)
+
+func _set_first_person(enabled: bool) -> void:
+	if viewmodel == null or first_person == enabled:
+		return
+	if enabled:
+		original_scale_size = trial_window.content_scale_size
+		original_scale_aspect = trial_window.content_scale_aspect
+	first_person = enabled
+	view_pitch = 0.0
+	_reset_touch()
+	_release_pointer()
+	hero.visible = not enabled
+	viewmodel.visible = enabled
+	reticle.visible = enabled
+	view_button.set_pressed_no_signal(enabled)
+	var viewport := viewmodel.get_node("ArmViewport") as SubViewport
+	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if enabled else SubViewport.UPDATE_DISABLED
+	camera.fov = FIRST_PERSON_FOV if enabled else third_person_fov
+	if enabled:
+		_fit_trial_layout()
+	else:
+		_restore_trial_layout()
+	_update_view()
+	_update_hud()
+
+func _fit_trial_layout() -> void:
+	if first_person and trial_window.size.x < trial_window.size.y:
+		navigation.offset_top = 113.0
+		trial_window.content_scale_size = Vector2i(480, 820)
+		trial_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	elif first_person:
+		_restore_trial_layout()
+
+func _restore_trial_layout() -> void:
+	navigation.offset_top = 14.0
+	trial_window.content_scale_size = original_scale_size
+	trial_window.content_scale_aspect = original_scale_aspect
+
 func _queue_action(action: int) -> void:
 	if not finished and action < cooldowns.size() and action not in pending:
 		pending.append(action)
@@ -195,6 +310,11 @@ func reset_trial() -> void:
 	cooldowns.fill(0.0)
 	pending.clear()
 	_reset_touch()
+	view_pitch = 0.0
+	for animation in [world_motion, viewmodel_motion]:
+		if animation:
+			animation.stop()
+			_play_model(animation, &"Idle")
 	finished = false
 	sentry.show()
 	trace.hide()
@@ -209,23 +329,78 @@ func _back_to_title() -> void:
 	else:
 		get_tree().change_scene_to_file(return_scene)
 
+func _exit_tree() -> void:
+	_release_pointer()
+	if first_person and is_instance_valid(trial_window):
+		_restore_trial_layout()
+
+func _release_pointer() -> void:
+	if owns_pointer:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		owns_pointer = false
+
 func _reset_touch() -> void:
 	touch_index = -1
 	touch_move = Vector2.ZERO
+	look_finger = -1
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_reset_touch()
+		_release_pointer()
 		pending.clear()
 
 func _input(event: InputEvent) -> void:
+	if first_person and look_finger >= 0:
+		if event is InputEventScreenDrag and event.index == look_finger:
+			_turn_view(event.screen_relative * 0.005)
+			return
+		if event is InputEventScreenTouch and not event.pressed and event.index == look_finger:
+			look_finger = -1
 	# Finish captured drags even when the finger is released over a HUD button.
 	if event is InputEventScreenDrag and event.index == touch_index:
 		touch_move = ((event.position - touch_start) / 70.0).limit_length()
 	elif event is InputEventScreenTouch and not event.pressed and event.index == touch_index:
 		_reset_touch()
 
+func _first_person_input(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_V:
+			pad_active = false
+			_set_first_person(not first_person)
+			get_viewport().set_input_as_handled()
+			return true
+		if event.physical_keycode == KEY_ESCAPE and owns_pointer:
+			_release_pointer()
+			get_viewport().set_input_as_handled()
+			return true
+	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_RIGHT_STICK:
+		pad_active = true
+		_set_first_person(not first_person)
+		get_viewport().set_input_as_handled()
+		return true
+	if first_person:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.device != InputEvent.DEVICE_ID_EMULATION:
+			if owns_pointer:
+				_queue_action(0)
+			else:
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				owns_pointer = true
+			get_viewport().set_input_as_handled()
+			return true
+		if event is InputEventMouseMotion and owns_pointer:
+			_turn_view(event.screen_relative * 0.0025)
+			return true
+		if event is InputEventScreenTouch and event.pressed and look_finger < 0:
+			var bounds := get_viewport().get_visible_rect().size
+			if event.position.x > bounds.x * 0.53 and event.position.y > bounds.y * 0.25:
+				look_finger = event.index
+				return true
+	return false
+
 func _unhandled_input(event: InputEvent) -> void:
+	if viewmodel and _first_person_input(event):
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		pad_active = false
 		var key: Key = event.physical_keycode
@@ -256,7 +431,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			touch_index = event.index
 			touch_start = event.position
 
+func _turn_view(delta: Vector2) -> void:
+	player.rotation.y = wrapf(player.rotation.y - delta.x, -PI, PI)
+	view_pitch = clampf(view_pitch - delta.y, -1.1, 1.1)
+
 func _move_player(delta: float) -> void:
+	if first_person:
+		var pads := Input.get_connected_joypads()
+		if not pads.is_empty():
+			var stick := Vector2(Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_X), Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_Y))
+			if stick.length() > 0.18:
+				_turn_view(stick * (1.9 * delta))
+
 	var move := Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 			float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))) + touch_move
 	var joypads := Input.get_connected_joypads()
@@ -277,13 +463,28 @@ func _move_player(delta: float) -> void:
 	var actual := player.get_real_velocity()
 	var speed := Vector2(actual.x, actual.z).length() if player.is_on_floor() else 0.0
 	_animate_movement(speed / move_speed, delta)
+	for animation in [world_motion, viewmodel_motion]:
+		if animation and (not animation.is_playing() or animation.current_animation in VIEW_MOVEMENT):
+			_play_model(animation, &"March" if speed > 0.13 else &"Idle")
 
 func _intended_velocity(move: Vector2) -> Vector2:
+	if first_person:
+		return move.rotated(-player.rotation.y) * move_speed
 	if not move.is_zero_approx():
 		player.rotation.y = atan2(-move.x, -move.y)
 	return move * move_speed
 
+func _eye() -> Vector3:
+	return player.global_position + Vector3.UP * shot_height
+
+func _aim_direction() -> Vector3:
+	return Vector3.FORWARD.rotated(Vector3.RIGHT, view_pitch).rotated(Vector3.UP, player.global_rotation.y)
+
 func _update_view() -> void:
+	if first_person:
+		camera.global_position = _eye()
+		camera.look_at(camera.global_position + _aim_direction())
+		return
 	camera.position = player.position + camera_offset
 	camera.look_at(player.position + camera_focus)
 
@@ -307,6 +508,18 @@ func _show_trace(from: Vector3, to: Vector3, tint: Color) -> void:
 func _use_action(action: int) -> void:
 	if cooldowns[action] <= 0.0 and _cast(action):
 		cooldowns[action] = action_cooldowns[action]
+		_play_cast_motion(action)
+
+func _play_cast_motion(action: int) -> void:
+	for animation in [world_motion, viewmodel_motion]:
+		if animation:
+			_play_model(animation, viewmodel_actions[action], true)
+
+func _play_model(animation: AnimationPlayer, clip: StringName, restart := false) -> void:
+	if animation.current_animation != clip:
+		animation.play(clip, 0.08)
+	elif restart:
+		animation.seek(0.0, true)
 
 func _sentry_fire() -> void:
 	var origin := sentry.global_position
@@ -324,6 +537,7 @@ func _sentry_fire() -> void:
 
 func _finish(won: bool) -> void:
 	finished = true
+	_release_pointer()
 	pending.clear()
 	_animate_movement(0.0, 0.0)
 	last_event = "Sentry defeated" if won else character_name + " down"
@@ -364,6 +578,9 @@ func _update_hud() -> void:
 		var movement := "Drag left side to move" if touch else "WASD to move"
 		if pad_active:
 			movement = "Left stick to move"
+		if first_person:
+			movement += ("  ·  Right stick to aim" if pad_active else
+					"  ·  Drag right side to aim" if touch else "  ·  Click to aim")
 		controls.text = movement + ("  ·  Next shot %.1fs" % until_shot if sentry_enabled else "  ·  Sentry fire off")
 	for i in range(buttons.size()):
 		var ready := cooldowns[i] <= 0.0

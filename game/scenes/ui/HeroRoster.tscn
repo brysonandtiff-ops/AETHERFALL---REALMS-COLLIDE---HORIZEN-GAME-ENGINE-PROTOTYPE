@@ -258,3 +258,11 @@ custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Play trial"
+
+[node name="BloodshieldTrial" type="Button" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Bloodshield Tank trial"

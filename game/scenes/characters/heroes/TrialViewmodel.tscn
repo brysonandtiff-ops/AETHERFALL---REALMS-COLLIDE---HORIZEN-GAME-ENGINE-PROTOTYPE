@@ -1,6 +1,4 @@
-[gd_scene load_steps=3 format=3]
-
-[ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_KRAIT/Kraitor_V5_Viewmodel.glb" id="1_arms"]
+[gd_scene load_steps=2 format=3]
 
 [sub_resource type="Environment" id="Environment_ArmViewport"]
 ambient_light_source = 2
@@ -22,8 +20,6 @@ own_world_3d = true
 transparent_bg = true
 gui_disable_input = true
 render_target_update_mode = 0
-
-[node name="Arms" parent="ArmViewport" instance=ExtResource("1_arms")]
 
 [node name="Camera" type="Camera3D" parent="ArmViewport"]
 environment = SubResource("Environment_ArmViewport")

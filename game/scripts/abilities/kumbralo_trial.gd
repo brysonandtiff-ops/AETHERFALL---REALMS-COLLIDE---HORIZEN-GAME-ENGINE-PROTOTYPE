@@ -30,13 +30,14 @@ var arrival_shape := BoxShape3D.new()
 
 func _setup_kit() -> void:
 	arrival_shape.size = Vector3(ALLY_RADIUS * 2.0, 1.1, ALLY_RADIUS * 2.0)
-	for label in LEGS:
-		var leg := hero.find_child(label, true, false) as Node3D
-		if leg == null:
-			push_error("Missing Kumbralo limb pivot " + label)
-			continue
-		legs.append(leg)
-		rest_angles.append(leg.rotation)
+	if not world_motion:
+		for label in LEGS:
+			var leg := hero.find_child(label, true, false) as Node3D
+			if leg == null:
+				push_error("Missing Kumbralo limb pivot " + label)
+				continue
+			legs.append(leg)
+			rest_angles.append(leg.rotation)
 	mist_ring = ring(Vector3.ZERO, MIST_RADIUS, 0.055, Color("b75aac"))
 	mist_ring.name = "MushroomMist"
 	mist_ring.reparent(player, false)
@@ -114,7 +115,7 @@ func _cast(action: int) -> bool:
 		Action.BASH:
 			var origin := player.global_position + Vector3.UP * shot_height
 			var direction := sentry.global_position - origin
-			if direction.length() <= 2.9 and direction.normalized().dot(-player.global_basis.z) > 0.55 \
+			if direction.length() <= 2.9 and direction.normalized().dot(_aim_direction()) > 0.55 \
 					and _ray(origin, sentry.global_position).get("collider") == sentry:
 				sentry_hp = maxf(0.0, sentry_hp - 22.0)
 				last_event = "Body Bash hit for 22"

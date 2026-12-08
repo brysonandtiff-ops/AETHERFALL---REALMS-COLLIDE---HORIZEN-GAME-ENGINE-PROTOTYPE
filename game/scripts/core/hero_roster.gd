@@ -46,6 +46,7 @@ func _ready() -> void:
 		%Title.text = "Back"
 	%Title.pressed.connect(_back)
 	play.pressed.connect(_launch)
+	%BloodshieldTrial.pressed.connect(_launch_bloodshield)
 	%Partner.pressed.connect(_show_partner)
 	heroes.item_selected.connect(_show_hero)
 	heroes.item_activated.connect(func(_index: int): _launch())
@@ -139,6 +140,7 @@ func _show_hero(index: int) -> void:
 			_add_ability("Passive · %s · %s" % [draft.passive.name, draft.passive.text])
 	%Scroll.scroll_vertical = 0
 	play.visible = not Catalog.trial_path(selected).is_empty() or not draft.is_empty()
+	%BloodshieldTrial.visible = selected.id == "CHR_Vellaris_Bloodshield"
 	play.text = "  Open ability drill  " if Catalog.model_path(selected).is_empty() else "  Play trial  "
 	_show_art()
 
@@ -181,10 +183,19 @@ func _process(delta: float) -> void:
 		model_pivot.rotate_y(delta * 0.32)
 
 func _launch() -> void:
+	_launch_trial(selected, current_role)
+
+func _launch_bloodshield() -> void:
+	var entry := selected.duplicate()
+	entry.erase("preview")
+	entry.merge({"mesh": "Reach_World.glb", "reach_rig": true, "bloodshield_loadout": true}, true)
+	_launch_trial(entry, "Tank")
+
+func _launch_trial(entry: Dictionary, role: String) -> void:
 	if embedded:
-		hero_chosen.emit(selected, current_role)
+		hero_chosen.emit(entry, role)
 		return
-	var trial := TrialFactory.create(selected, current_role)
+	var trial := TrialFactory.create(entry, role)
 	if trial:
 		get_tree().change_scene_to_node(trial)
 

@@ -98,7 +98,7 @@ func _dredge_origin() -> Vector3:
 
 func _in_dredge_cone(target: Vector3, reach: float) -> bool:
 	var offset := target - _dredge_origin()
-	return offset.length() <= reach and offset.normalized().dot(-player.global_basis.z) >= 0.68
+	return offset.length() <= reach and offset.normalized().dot(_aim_direction()) >= 0.68
 
 func _pull_sentry(damage: float, distance: float) -> bool:
 	var target := sentry.global_position

@@ -191,10 +191,9 @@ func _finish(won: bool) -> void:
 	shield_ring.hide()
 	super._finish(won)
 
-func _eye() -> Vector3:
-	return player.global_position + Vector3.UP * shot_height
-
 func _aim_direction() -> Vector3:
+	if first_person:
+		return super._aim_direction()
 	return -player.global_basis.z
 
 func _enemies() -> Array[StaticBody3D]:
@@ -466,6 +465,7 @@ func _use_action(action: int) -> void:
 	var spell: Dictionary = kit["actions"][action]
 	if not _cast(action):
 		return
+	_play_cast_motion(action)
 	if spell.get("charges", 1) == 2:
 		if vault_charges == 0 and vault_window <= 0.0:
 			vault_charges = 1
@@ -837,9 +837,13 @@ func _incoming_damage(damage: float) -> float:
 	if shield_counter > 0.0:
 		_damage(sentry, minf(absorbed, shield_counter), false)
 		shield_counter = 0.0
+	if absorbed > 0.0 and kit.get("passive", {}).get("event") == "royal_ichor":
+		player_hp = minf(max_hp, player_hp + minf(6.0, absorbed * 0.25))
 	return damage - absorbed
 
 func _animate_movement(speed: float, delta: float) -> void:
+	if world_motion:
+		return
 	stride = fmod(stride + delta * minf(speed, 1.9) * 8.0, TAU)
 	hero.rotation.z = move_toward(hero.rotation.z, sin(stride) * minf(speed, 1.0) * 0.045, delta * 0.6)
 
