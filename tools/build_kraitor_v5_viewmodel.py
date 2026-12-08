@@ -70,6 +70,7 @@ def extract_gauntlet(source, sign, side):
     # The cropped arms have their own bones and use the V4 baked materials.
     if mesh.has_custom_normals:
         mesh.normals_split_custom_set([(0, 0, 0)] * len(mesh.loops))
+    arm.vertex_groups.clear()
     skin = arm.vertex_groups.new(name=name)
     skin.add(range(len(mesh.vertices)), 1, "REPLACE")
     return arm, name, anchor
@@ -97,7 +98,7 @@ def animate(rig):
     # X shifts the gauntlet toward the center and Y reaches down the camera axis.
     neutral = ((0, 0, 0), (0, 0, 0))
     def frame(left=(0, 0, 0), right=(0, 0, 0), pitch=(0, 0)):
-        return (left, (pitch[0], 0, 0)), (right, (pitch[1], 0, 0))
+        return ((-left[0], left[1], left[2]), (pitch[0], 0, 0)), ((-right[0], right[1], right[2]), (pitch[1], 0, 0))
 
     rest = (neutral, neutral)
     sequences = {

@@ -75,6 +75,14 @@ func exercise_kit(trial: Node, rig: Skeleton3D) -> void:
 	check(trial.motion.speed_scale == 1.0, "Closing the picker resumes the live rig")
 
 func exercise_first_person(trial: Node) -> void:
+	var arms: Node3D = trial.viewmodel.get_node("ArmViewport/Arms")
+	var arm_rig := arms.find_child("Skeleton3D", true, false) as Skeleton3D
+	if arm_rig == null or arm_rig.get_bone_count() != 2:
+		check(false, "The viewport imports exactly the two animated forearm joints")
+		return
+	var forearm := arm_rig.find_bone("Forearm.R")
+	for mesh in arms.find_children("*", "MeshInstance3D", true, false):
+		check(mesh.skin != null and mesh.skin.get_bind_count() == 2, "Each gauntlet binds to the animated forearm rig")
 	trial.reset_trial()
 	await ticks(8)
 	check(not trial.first_person and trial.hero.visible and not trial.viewmodel.visible, "New trials open in third person")
@@ -127,10 +135,15 @@ func exercise_first_person(trial: Node) -> void:
 		if action == 0:
 			trial.player.position = Vector3(0.0, 0.10, -1.8)
 		await ticks(8)
+		var resting_hand := arm_rig.get_bone_pose_position(forearm)
 		trial.buttons[action].pressed.emit()
 		await ticks(10)
 		check(trial.cooldowns[action] > 0.0 and trial.viewmodel_motion.current_animation == CLIPS[action],
 				"First-person ability triggers " + CLIPS[action])
+		if action == 0:
+			await ticks(8)
+			check(arm_rig.get_bone_pose_position(forearm).distance_to(resting_hand) > 0.10,
+					"Rift Knuckles translates the bound gauntlet joint")
 		if action == 2:
 			check(trial.allies.any(func(ally): return ally.shield > 0), "First-person Intercept grants the ally shield")
 			await screenshot("Kraitor_V5_First_Person")
@@ -188,9 +201,16 @@ func record_motion(trial: Node, directory: String) -> void:
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
+		var first_punch_frame: PackedByteArray
 		for i in range(ceili(motion.get_animation(clip).length * 24)):
 			await process_frame
 			await RenderingServer.frame_post_draw
+			if clip == &"RiftKnuckles" and i in [0, 7]:
+				var pixels: PackedByteArray = trial.viewmodel.get_node("ArmViewport").get_texture().get_image().get_data()
+				if i == 0:
+					first_punch_frame = pixels
+				else:
+					check(pixels != first_punch_frame, "The rendered gauntlet moves during Rift Knuckles")
 			if root.get_texture().get_image().save_png(directory.path_join("frame-%03d.png" % frame)) != OK:
 				check(false, "Save viewport motion frame")
 				return
