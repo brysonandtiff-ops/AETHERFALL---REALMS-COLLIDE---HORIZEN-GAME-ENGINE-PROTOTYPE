@@ -37,7 +37,7 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json docs/game-design/ROSTER_PRACTICE.md \
   docs/game-design/SYPHRA_TRIAL.md docs/characters/plans/CHR_Syphra.json \
   docs/game-design/KRAITOR_TRIAL.md docs/characters/plans/CHR_KRAIT.json docs/characters/KRAITOR_WINGED_CANON_V3.md \
-  evidence/characters/CHR_KRAIT art/blender/characters/CHR_KRAIT tools/build_kraitor_v3.py tools/build_kraitor_v4.py \
+  evidence/characters/CHR_KRAIT art/blender/characters/CHR_KRAIT tools/build_kraitor_v3.py tools/build_kraitor_v4.py tools/build_kraitor_v5_viewmodel.py \
   evidence/characters/CHR_Syphra art/blender/characters/CHR_Syphra tools/build_syphra_v2.py tools/build_syphra_v3.py tools/build_syphra_v4.py \
   docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
@@ -73,13 +73,15 @@ mkdir "$OUT/frames/kraitor"
 AF_KRAITOR_CAPTURE_DIR="$OUT" AF_KRAITOR_MOTION_DIR="$OUT/frames/kraitor" \
   xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/kraitor_trial_test.gd 2>&1 | tee "$OUT/kraitor-graphics.log"
 grep -q '^KRAITOR_TRIAL_PASS:' "$OUT/kraitor-graphics.log"
-grep -q '^KRAITOR_V4_MOTION_PASS:' "$OUT/kraitor-graphics.log"
+grep -q '^KRAITOR_V5_MOTION_PASS:' "$OUT/kraitor-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kraitor-graphics.log"; then exit 1; fi
 test -s "$OUT/Kraitor_Profile.png"
 test -s "$OUT/Kraitor_Intercept.png"
-ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/kraitor/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Kraitor_V4_Motion.mp4"
+test -s "$OUT/Kraitor_V5_First_Person.png"
+test -s "$OUT/Kraitor_V5_Portrait.png"
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/kraitor/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Kraitor_V5_Motion.mp4"
 kraitor_frames=("$OUT"/frames/kraitor/frame-*.png)
-[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Kraitor_V4_Motion.mp4")" == "${#kraitor_frames[@]}" ]]
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Kraitor_V5_Motion.mp4")" == "${#kraitor_frames[@]}" ]]
 AF_SYPHRA_CAPTURE_DIR="$OUT" xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/syphra_trial_test.gd 2>&1 | tee "$OUT/syphra-graphics.log"
 grep -q '^SYPHRA_TRIAL_PASS:' "$OUT/syphra-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/syphra-graphics.log"; then exit 1; fi

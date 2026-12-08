@@ -111,6 +111,7 @@ func _build_controls() -> void:
 	controls_layer = CanvasLayer.new()
 	add_child(controls_layer)
 	var ui := Control.new()
+	ui.name = "TrialHUD"
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	controls_layer.add_child(ui)
 	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -126,6 +127,7 @@ func _build_controls() -> void:
 	controls.add_theme_constant_override("outline_size", 6)
 	controls.add_theme_font_size_override("font_size", 14)
 	var navigation := VBoxContainer.new()
+	navigation.name = "TrialNavigation"
 	ui.add_child(navigation)
 	navigation.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	navigation.grow_horizontal = Control.GROW_DIRECTION_BEGIN

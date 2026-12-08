@@ -17,6 +17,14 @@ func ticks(count: int) -> void:
 	for i in range(count):
 		await physics_frame
 
+func key(code: Key) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = true
+	root.push_input(event)
+	event.pressed = false
+	root.push_input(event)
+
 func screenshot(name: String) -> void:
 	var directory := OS.get_environment("AF_KRAITOR_CAPTURE_DIR")
 	if directory.is_empty():
@@ -66,13 +74,103 @@ func exercise_kit(trial: Node, rig: Skeleton3D) -> void:
 	trial.set_picker_paused(false)
 	check(trial.motion.speed_scale == 1.0, "Closing the picker resumes the live rig")
 
+func exercise_first_person(trial: Node) -> void:
+	trial.reset_trial()
+	await ticks(8)
+	check(not trial.first_person and trial.hero.visible and not trial.viewmodel.visible, "New trials open in third person")
+	key(KEY_V)
+	check(trial.first_person and not trial.hero.visible and trial.viewmodel.visible and trial.reticle.visible,
+			"V switches to the gauntlets and aiming reticle")
+	check(trial.camera.global_position.is_equal_approx(trial._eye()), "The first-person camera shares the aiming origin")
+	check(trial.viewmodel.get_node("ArmViewport").find_world_3d() != trial.get_world_3d(),
+			"Gauntlets render in their own 3D world")
+
+	var touch := InputEventScreenTouch.new()
+	touch.index = 2
+	touch.position = root.get_visible_rect().size * Vector2(.76, .55)
+	touch.pressed = true
+	root.push_input(touch)
+	var drag := InputEventScreenDrag.new()
+	drag.index = touch.index
+	drag.position = touch.position
+	drag.relative = Vector2(28, -16)
+	drag.screen_relative = drag.relative
+	root.push_input(drag)
+	await ticks(2)
+	var yaw: float = trial.player.rotation.y
+	check(is_equal_approx(yaw, -0.14) and trial._aim_direction().y > 0.05, "Right-side touch drags aim in yaw and pitch")
+	var before: Vector3 = trial.player.position
+	var right: Vector3 = trial.player.global_basis.x
+	trial.touch_move = Vector2(.8, 0.0)
+	await ticks(10)
+	trial.touch_move = Vector2.ZERO
+	check((trial.player.position - before).dot(right) > 0.2 and is_equal_approx(yaw, trial.player.rotation.y),
+			"First-person strafing preserves facing")
+	touch.pressed = false
+	root.push_input(touch)
+	check(trial.look_finger == -1, "Releasing the right-side look drag clears capture")
+	if DisplayServer.get_name() != "headless":
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = root.get_visible_rect().size * 0.5
+		click.pressed = true
+		root.push_input(click, true)
+		click.pressed = false
+		root.push_input(click, true)
+		check(trial.owns_pointer and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "Clicking the arena captures the mouse")
+		key(KEY_ESCAPE)
+		check(trial.first_person and not trial.owns_pointer and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE,
+				"Escape releases mouse capture while keeping the first-person view")
+
+	for action in range(CLIPS.size()):
+		trial.reset_trial()
+		if action == 0:
+			trial.player.position = Vector3(0.0, 0.10, -1.8)
+		await ticks(8)
+		trial.buttons[action].pressed.emit()
+		await ticks(10)
+		check(trial.cooldowns[action] > 0.0 and trial.viewmodel_motion.current_animation == CLIPS[action],
+				"First-person ability triggers " + CLIPS[action])
+		if action == 2:
+			check(trial.allies.any(func(ally): return ally.shield > 0), "First-person Intercept grants the ally shield")
+			await screenshot("Kraitor_V5_First_Person")
+			if not OS.get_environment("AF_KRAITOR_CAPTURE_DIR").is_empty():
+				var desktop := root.size
+				root.size = Vector2i(390, 844)
+				await process_frame
+				await process_frame
+				check(trial.viewmodel.size.aspect() < 1.0 and trial.viewmodel.get_node("ArmViewport/Arms").scale.x < 0.65,
+						"First-person arms fit the portrait viewport")
+				await screenshot("Kraitor_V5_Portrait")
+				root.size = desktop
+				await process_frame
+
+	var remaining: float = trial.cooldowns[4]
+	var playback: float = trial.viewmodel_motion.current_animation_position
+	trial.view_button.toggled.emit(false)
+	check(not trial.first_person and trial.hero.visible and not trial.viewmodel.visible and
+			trial.cooldowns[4] == remaining and trial.viewmodel_motion.current_animation_position == playback,
+			"The camera button changes the view without resetting the active ability")
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_RIGHT_STICK
+	pad.pressed = true
+	root.push_input(pad)
+	pad.pressed = false
+	root.push_input(pad)
+	check(trial.first_person, "Right-stick click opens first person")
+	trial.set_picker_paused(true)
+	check(trial.viewmodel_motion.speed_scale == 0.0, "The picker pauses first-person motion")
+	trial.set_picker_paused(false)
+	check(trial.viewmodel_motion.speed_scale == 1.0, "Returning to the trial restores first-person motion")
+
 func record_motion(trial: Node, directory: String) -> void:
 	trial.reset_trial()
+	trial._set_first_person(true)
 	trial.set_physics_process(false)
-	trial.controls_layer.hide()
+	trial.controls_layer.get_node("TrialHUD").hide()
 	for ally in trial.allies:
 		ally.body.hide()
-	var motion: AnimationPlayer = trial.motion
+	var motion: AnimationPlayer = trial.viewmodel_motion
 	motion.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	var captions := CanvasLayer.new()
 	trial.add_child(captions)
@@ -86,16 +184,11 @@ func record_motion(trial: Node, directory: String) -> void:
 	var frame := 0
 	for clip_index in range(names.size()):
 		var clip: StringName = names[clip_index]
-		label.text = "K.R.A.I.T.O.R. V4  ·  " + titles[clip_index]
+		label.text = "K.R.A.I.T.O.R. V5  ·  " + titles[clip_index]
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
 		for i in range(ceili(motion.get_animation(clip).length * 24)):
-			var angle := lerpf(0.30, 0.81, float(clip_index) / (names.size() - 1)) + 0.07 * sin(i / 16.0)
-			var target: Vector3 = trial.player.global_position + Vector3.UP * 1.03
-			trial.camera.position = target + Vector3(4.5 * sin(angle), 0.74, -4.5 * cos(angle))
-			trial.camera.fov = 43.0
-			trial.camera.look_at(target)
 			await process_frame
 			await RenderingServer.frame_post_draw
 			if root.get_texture().get_image().save_png(directory.path_join("frame-%03d.png" % frame)) != OK:
@@ -103,7 +196,7 @@ func record_motion(trial: Node, directory: String) -> void:
 				return
 			frame += 1
 			motion.advance(1.0 / 24.0)
-	print("KRAITOR_V4_MOTION_PASS: %d native Godot frames across seven imported clips" % frame)
+	print("KRAITOR_V5_MOTION_PASS: %d first-person Godot frames across seven imported clips" % frame)
 
 func run() -> void:
 	change_scene_to_file(HOME)
@@ -124,7 +217,7 @@ func run() -> void:
 		quit(1)
 		return
 	var trial: Node = current_scene.hero_practice.trial
-	check(trial.hero_scene.resource_path.ends_with("/Kraitor_V4.glb"), "Reach uses the winged V4 export")
+	check(trial.hero_scene.resource_path.ends_with("/Kraitor_V4.glb"), "The V5 trial uses V4 for its third-person view")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null or trial.motion == null:
 		check(false, "V4 exposes the live armature and animation player")
@@ -134,11 +227,13 @@ func run() -> void:
 			"V4 imports 20 joints including the wings and split cape")
 	for name in [&"Idle", &"March"] + CLIPS:
 		check(trial.motion.has_animation(name), "GLB contains " + name)
+		check(trial.viewmodel_motion and trial.viewmodel_motion.has_animation(name), "First-person GLB contains " + name)
 	if failures == 0:
 		await exercise_kit(trial, rig)
+		await exercise_first_person(trial)
 	var directory := OS.get_environment("AF_KRAITOR_MOTION_DIR")
 	if failures == 0 and not directory.is_empty():
 		await record_motion(trial, directory)
 	if failures == 0:
-		print("KRAITOR_TRIAL_PASS: winged V4, Intercept brace, seven clips, five existing actions and Syphra profile link")
+		print("KRAITOR_TRIAL_PASS: V5 dual cameras, aim, strafe, seven synchronized clips and five abilities")
 	quit(0 if failures == 0 else 1)

@@ -6,7 +6,7 @@ const GROUPS := {
 		{
 			"id": "CHR_KRAIT", "name": "K.R.A.I.T.O.R", "title": "The Sovereign Guardian",
 			"partner": "CHR_Syphra",
-			"mesh": "Kraitor_V4.glb", "trial": "KraitorTrial.tscn", "art": "Winged V4 model proposal",
+			"mesh": "Kraitor_V4.glb", "trial": "KraitorTrial.tscn", "art": "Winged V4 · V5 first-person trial",
 			"hook": "Dive into contested space to rescue allies.",
 			"kit": "Earlier concepts · full kit and winged form assignment pending",
 			"abilities": [

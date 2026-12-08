@@ -6,7 +6,7 @@ ThornDell, Lockjaw, Kumbralo and Dreadhull have rotating 3D previews and playabl
 
 Syphra is a Damage Infiltrator and K.R.A.I.T.O.R.’s partner. Their profiles link to one another. Her dedicated encounter uses her rigged V4 model proposal and tests sonar, stealth, her inverted ceiling perch, beacon movement, tethering and a blackout dome. [Syphra trial and controls](SYPHRA_TRIAL.md)
 
-K.R.A.I.T.O.R.’s winged V4 proposal repairs the inherited armor seams and gives Vault Drive a wider wing sweep and Guardian Intercept a braced stance. [K.R.A.I.T.O.R. trial and controls](KRAITOR_TRIAL.md)
+K.R.A.I.T.O.R.’s V5 trial lets players switch between the winged armor and a first-person view with animated gauntlets. [K.R.A.I.T.O.R. trial and controls](KRAITOR_TRIAL.md)
 
 Other drills use the recovered Meshy models, the exact Temporis and Symbion blockouts from their support handoff, or a labelled practice avatar. Cupcake and Bonewheel Rider's source triangle counts match their recorded viewer screenshots. Their exact master images are pending archive and comparison. [Phone import checksums and model status](MESHY_PHONE_IMPORTS.json)
 

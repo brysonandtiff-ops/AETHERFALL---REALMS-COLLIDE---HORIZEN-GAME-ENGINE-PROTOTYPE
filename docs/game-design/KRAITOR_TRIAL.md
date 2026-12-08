@@ -1,6 +1,8 @@
 # K.R.A.I.T.O.R., the Sovereign Guardian
 
-From **Home → Heroes → Tank → K.R.A.I.T.O.R.**, choose **Play trial**. The same profile opens through **Partner · K.R.A.I.T.O.R** in Syphra’s gallery. V4 appears in the Home portrait, gallery and Reach trial as a third-person model proposal. [Owner’s winged reference](../characters/KRAITOR_WINGED_CANON_V3.md)
+From **Home → Heroes → Tank → K.R.A.I.T.O.R.**, choose **Play trial**. The same profile opens through **Partner · K.R.A.I.T.O.R** in Syphra’s gallery. V5 opens with the winged third-person model and lets you switch to the first-person gauntlets mid-trial. [Owner’s winged reference](../characters/KRAITOR_WINGED_CANON_V3.md)
+
+Press **V**, click the **right stick**, or tap **First person** to switch views. On desktop, click the arena to aim with the mouse. A second click uses Rift Knuckles, and **Esc** releases the pointer. On controller, aim with the right stick. On touch, drag on the right side to aim and on the left to move. Existing ability buttons work in both views.
 
 | Action | Keyboard | What to test |
 | --- | --- | --- |
@@ -10,4 +12,4 @@ From **Home → Heroes → Tank → K.R.A.I.T.O.R.**, choose **Play trial**. The
 | Breakthrough | F | Drive through the lane and displace a nearby enemy. |
 | Not One Left Behind | G | Link to a nearby ally and take part of their incoming damage. |
 
-The rig drives idle, march and five action animations while the existing practice kit supplies all movement and timing. The wings and cape are animated armor. The choice of where the winged look fits in the hero’s progression remains pending owner review. [Model and evidence](../../evidence/characters/CHR_KRAIT/V4_REVIEW.md)
+Both rigs drive idle, march and five action animations while the existing practice kit supplies movement and timing. The choice of where the winged look fits in the hero’s progression remains pending owner review. [Model and evidence](../../evidence/characters/CHR_KRAIT/V5_VIEWMODEL_REVIEW.md)

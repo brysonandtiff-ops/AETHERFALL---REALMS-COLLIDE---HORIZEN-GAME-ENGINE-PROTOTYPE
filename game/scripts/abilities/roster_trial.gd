@@ -194,6 +194,9 @@ func _finish(won: bool) -> void:
 func _eye() -> Vector3:
 	return player.global_position + Vector3.UP * shot_height
 
+func _aim_direction() -> Vector3:
+	return -player.global_basis.z
+
 func _enemies() -> Array[StaticBody3D]:
 	var targets: Array[StaticBody3D] = []
 	if sentry_hp > 0.0:
@@ -208,7 +211,7 @@ func _aimed_enemy(reach: float, cone: float = 0.74) -> StaticBody3D:
 	var nearest: StaticBody3D
 	for target in _enemies():
 		var offset := target.global_position - _eye()
-		var alignment := offset.normalized().dot(-player.global_basis.z)
+		var alignment := offset.normalized().dot(_aim_direction())
 		if alignment < cone or offset.length() > reach or _ray(_eye(), target.global_position).get("collider") != target:
 			continue
 		var aim_score := alignment * 20.0 - offset.length() * 0.25
@@ -267,7 +270,7 @@ func _trace_attack(step: Dictionary) -> bool:
 	if target == null and step.get("reflect", false) and fixture_kind == "reflector":
 		return _reflect_shot(step)
 	if target == null:
-		var aim := _eye() - player.global_basis.z * reach
+		var aim := _eye() + _aim_direction() * reach
 		_show_trace(_eye(), _ray(_eye(), aim).get("position", aim), tint)
 		return false
 	var amount := float(step["damage"])
@@ -571,9 +574,12 @@ func _intended_velocity(move: Vector2) -> Vector2:
 	if dash_left > 0.0:
 		return Vector2(dash.x, dash.z)
 	if stationary_left > 0.0:
-		super._intended_velocity(move)
+		_walk_velocity(move)
 		return Vector2.ZERO
-	return super._intended_velocity(move) * (haste if haste_left > 0.0 else 1.0)
+	return _walk_velocity(move) * (haste if haste_left > 0.0 else 1.0)
+
+func _walk_velocity(move: Vector2) -> Vector2:
+	return super._intended_velocity(move)
 
 func _tick_kit(delta: float) -> void:
 	clock += delta
