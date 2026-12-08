@@ -187,8 +187,8 @@
   ],
   "model_proposal": {
     "status": "PROPOSAL_PENDING_OWNER_REVIEW",
-    "editable_source": "art/blender/characters/CHR_KRAIT/Kraitor_V3.blend",
-    "runtime_model": "game/assets/characters/heroes/CHR_KRAIT/Kraitor_V3.glb",
-    "evidence": "evidence/characters/CHR_KRAIT/V3_REVIEW.md"
+    "editable_source": "art/blender/characters/CHR_KRAIT/Kraitor_V4.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_KRAIT/Kraitor_V4.glb",
+    "evidence": "evidence/characters/CHR_KRAIT/V4_REVIEW.md"
   }
 }

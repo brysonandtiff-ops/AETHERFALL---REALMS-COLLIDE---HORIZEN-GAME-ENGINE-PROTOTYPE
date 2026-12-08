@@ -221,7 +221,7 @@ def cape():
         bpy.ops.object.modifier_apply(modifier=panel.name)
 
 
-def animate(rig):
+def animate(rig, refine_pose=None):
     def pose(stride=0, attack=0, shield=0, lean=0, flare=0):
         frames = {"Chest": (lean, 0, -.12*attack), "Helmet": (-.35*lean, 0, .08*attack)}
         for side, sign in (("L", 1), ("R", -1)):
@@ -252,6 +252,8 @@ def animate(rig):
         action = bpy.data.actions.new(name)
         rig.animation_data.action = action
         for frame, transforms in keys:
+            if refine_pose:
+                transforms = refine_pose(name, frame, transforms.copy())
             for bone in rig.pose.bones:
                 rest_orientation = bone.bone.matrix_local.to_quaternion()
                 action_orientation = Euler(transforms.get(bone.name, (0, 0, 0))).to_quaternion()
@@ -267,7 +269,7 @@ def animate(rig):
         bone.rotation_euler = (0, 0, 0)
 
 
-def main():
+def main(asset_name="Kraitor_V3", refine_armor=None, refine_pose=None, refine_mesh=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for target in ("armor", "editable", "export"):
         parser.add_argument(target, type=Path)
@@ -288,13 +290,17 @@ def main():
         vertex.co = transform @ vertex.co + Vector((0, 0, -floor))
     body.matrix_world.identity()
     light_armor(body.data.materials[0])
+    if refine_armor:
+        refine_armor(body)
     add_materials()
     armor_rig(body)
     wings()
     cape()
     rig, model = geometry.build_rig()
-    rig.name, model.name = "KraitorRig", "Kraitor_V3"
-    animate(rig)
+    rig.name, model.name = "KraitorRig", asset_name
+    if refine_mesh:
+        refine_mesh(model.data)
+    animate(rig, refine_pose)
     scene.frame_set(1)
     bpy.ops.file.pack_all()
     bpy.context.preferences.filepaths.save_version = 0
@@ -310,7 +316,7 @@ def main():
     for track in rig.animation_data.nla_tracks:
         track.mute = True
     if args.renders:
-        geometry.render_views(args.renders, "Kraitor_V3")
+        geometry.render_views(args.renders, asset_name)
 
 
 if __name__ == "__main__":

@@ -26,6 +26,8 @@ func screenshot(name: String) -> void:
 
 func exercise_kit(trial: Node, rig: Skeleton3D) -> void:
 	var fan := rig.find_bone("WingFan.L")
+	var fore_left := rig.find_bone("Forearm.L")
+	var fore_right := rig.find_bone("Forearm.R")
 	for action in range(CLIPS.size()):
 		trial.reset_trial()
 		if action == 0:
@@ -33,6 +35,7 @@ func exercise_kit(trial: Node, rig: Skeleton3D) -> void:
 		await ticks(8)
 		var before: Vector3 = trial.player.position
 		var idle := rig.get_bone_pose_rotation(fan)
+		var elbow_span := rig.get_bone_global_pose(fore_left).origin.distance_to(rig.get_bone_global_pose(fore_right).origin)
 		trial.buttons[action].pressed.emit()
 		await ticks(12)
 		check(trial.motion.current_animation == CLIPS[action], "Ability triggers " + CLIPS[action])
@@ -45,6 +48,8 @@ func exercise_kit(trial: Node, rig: Skeleton3D) -> void:
 				check(idle.angle_to(rig.get_bone_pose_rotation(fan)) > 0.05, "Vault articulates the live wing fan")
 			2:
 				check(trial.allies.any(func(ally): return ally.shield > 0), "Guardian Intercept shields a practice ally")
+				var guard_span := rig.get_bone_global_pose(fore_left).origin.distance_to(rig.get_bone_global_pose(fore_right).origin)
+				check(guard_span < elbow_span - 0.05, "Guardian Intercept brings both forearms in to brace")
 				await screenshot("Kraitor_Intercept")
 			3:
 				check(trial.player.position.distance_to(before) > 1.0, "Breakthrough advances along the lane")
@@ -65,6 +70,8 @@ func record_motion(trial: Node, directory: String) -> void:
 	trial.reset_trial()
 	trial.set_physics_process(false)
 	trial.controls_layer.hide()
+	for ally in trial.allies:
+		ally.body.hide()
 	var motion: AnimationPlayer = trial.motion
 	motion.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	var captions := CanvasLayer.new()
@@ -79,7 +86,7 @@ func record_motion(trial: Node, directory: String) -> void:
 	var frame := 0
 	for clip_index in range(names.size()):
 		var clip: StringName = names[clip_index]
-		label.text = "K.R.A.I.T.O.R. V3  ·  " + titles[clip_index]
+		label.text = "K.R.A.I.T.O.R. V4  ·  " + titles[clip_index]
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
@@ -96,7 +103,7 @@ func record_motion(trial: Node, directory: String) -> void:
 				return
 			frame += 1
 			motion.advance(1.0 / 24.0)
-	print("KRAITOR_V3_MOTION_PASS: %d native Godot frames across seven imported clips" % frame)
+	print("KRAITOR_V4_MOTION_PASS: %d native Godot frames across seven imported clips" % frame)
 
 func run() -> void:
 	change_scene_to_file(HOME)
@@ -105,9 +112,9 @@ func run() -> void:
 	menu.get_node("%HeroRoster").pressed.emit()
 	await process_frame
 	var roster: Control = menu.roster
-	check(roster.selected.id == "CHR_KRAIT" and roster.selected.mesh == "Kraitor_V3.glb", "Gallery selects K.R.A.I.T.O.R. V3")
+	check(roster.selected.id == "CHR_KRAIT" and roster.selected.mesh == "Kraitor_V4.glb", "Gallery selects K.R.A.I.T.O.R. V4")
 	check(roster.model_pivot.get_child_count() == 1 and roster.get_node("%Partner").text == "Partner · Syphra",
-			"V3 gallery model and the Syphra partner link are visible")
+			"V4 gallery model and the Syphra partner link are visible")
 	await screenshot("Kraitor_Profile")
 	roster.play.pressed.emit()
 	await scene_changed
@@ -117,14 +124,14 @@ func run() -> void:
 		quit(1)
 		return
 	var trial: Node = current_scene.hero_practice.trial
-	check(trial.hero_scene.resource_path.ends_with("/Kraitor_V3.glb"), "Reach uses the winged V3 export")
+	check(trial.hero_scene.resource_path.ends_with("/Kraitor_V4.glb"), "Reach uses the winged V4 export")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null or trial.motion == null:
-		check(false, "V3 exposes the live armature and animation player")
+		check(false, "V4 exposes the live armature and animation player")
 		quit(1)
 		return
 	check(rig.get_bone_count() == 20 and rig.find_bone("WingFan.L") >= 0 and rig.find_bone("Cape.R") >= 0,
-			"V3 imports 20 joints including the wings and split cape")
+			"V4 imports 20 joints including the wings and split cape")
 	for name in [&"Idle", &"March"] + CLIPS:
 		check(trial.motion.has_animation(name), "GLB contains " + name)
 	if failures == 0:
@@ -133,5 +140,5 @@ func run() -> void:
 	if failures == 0 and not directory.is_empty():
 		await record_motion(trial, directory)
 	if failures == 0:
-		print("KRAITOR_TRIAL_PASS: winged V3, seven clips, five existing actions, retry, picker pause and Syphra profile link")
+		print("KRAITOR_TRIAL_PASS: winged V4, Intercept brace, seven clips, five existing actions and Syphra profile link")
 	quit(0 if failures == 0 else 1)
