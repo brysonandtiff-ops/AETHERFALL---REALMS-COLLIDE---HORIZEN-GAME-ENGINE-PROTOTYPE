@@ -70,8 +70,8 @@ func run() -> void:
 	var roster := current_scene
 	check(roster.current_group.map(func(row): return row.id) == TANKS, "Ten tanks follow official V3 order")
 	check_model(roster, "CHR_KRAIT")
-	check("winged export pending" in roster.get_node("%ModelStatus").text,
-			"K.R.A.I.T.O.R labels the earlier armor variant")
+	check("Winged V3" in roster.get_node("%ModelStatus").text,
+			"K.R.A.I.T.O.R labels the winged V3 proposal")
 	var seen := {}
 	var model_count := 0
 	var role_index := 0

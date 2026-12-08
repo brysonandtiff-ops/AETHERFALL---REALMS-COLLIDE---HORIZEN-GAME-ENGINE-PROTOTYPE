@@ -36,6 +36,8 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   docs/game-design/THORNDELL_TRIAL.md docs/game-design/LOCKJAW_TRIAL.md docs/game-design/KUMBRALO_TRIAL.md \
   docs/game-design/HERO_ROSTER.md docs/game-design/MESHY_PHONE_IMPORTS.json docs/game-design/ROSTER_PRACTICE.md \
   docs/game-design/SYPHRA_TRIAL.md docs/characters/plans/CHR_Syphra.json \
+  docs/game-design/KRAITOR_TRIAL.md docs/characters/plans/CHR_KRAIT.json docs/characters/KRAITOR_WINGED_CANON_V3.md \
+  evidence/characters/CHR_KRAIT art/blender/characters/CHR_KRAIT tools/build_kraitor_v3.py \
   evidence/characters/CHR_Syphra art/blender/characters/CHR_Syphra tools/build_syphra_v2.py tools/build_syphra_v3.py tools/build_syphra_v4.py \
   docs/characters/SUPPORT_BLOCKOUTS_HANDOFF_V01.md \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
@@ -61,12 +63,23 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu syphra_trial kraitor_trial; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
 export LIBGL_ALWAYS_SOFTWARE=1
+mkdir "$OUT/frames/kraitor"
+AF_KRAITOR_CAPTURE_DIR="$OUT" AF_KRAITOR_MOTION_DIR="$OUT/frames/kraitor" \
+  xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/kraitor_trial_test.gd 2>&1 | tee "$OUT/kraitor-graphics.log"
+grep -q '^KRAITOR_TRIAL_PASS:' "$OUT/kraitor-graphics.log"
+grep -q '^KRAITOR_V3_MOTION_PASS:' "$OUT/kraitor-graphics.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kraitor-graphics.log"; then exit 1; fi
+test -s "$OUT/Kraitor_Profile.png"
+test -s "$OUT/Kraitor_Intercept.png"
+ffmpeg -v error -xerror -framerate 24 -i "$OUT/frames/kraitor/frame-%03d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$OUT/Kraitor_V3_Motion.mp4"
+kraitor_frames=("$OUT"/frames/kraitor/frame-*.png)
+[[ "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT/Kraitor_V3_Motion.mp4")" == "${#kraitor_frames[@]}" ]]
 AF_SYPHRA_CAPTURE_DIR="$OUT" xvfb-run -a timeout 215 "$GODOT" --display-driver x11 --audio-driver Dummy --rendering-method gl_compatibility --resolution 960x540 --fixed-fps 60 --path "$project" --script res://tests/syphra_trial_test.gd 2>&1 | tee "$OUT/syphra-graphics.log"
 grep -q '^SYPHRA_TRIAL_PASS:' "$OUT/syphra-graphics.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/syphra-graphics.log"; then exit 1; fi
