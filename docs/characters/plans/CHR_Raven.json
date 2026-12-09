@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Raven",
+  "display_name": "Raven",
+  "epithet": "Nightpiercer",
+  "registry_role": "ranged_dps_precision_marksman",
+  "registry_concept_status": "aetherfall_design_brief",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "damage",
+    "archetype": "Nightpiercer",
+    "one_of_one_hook": "Raven one-of-one DPS proposal with unique WPN_Raven_Nightpiercer; not a shield/tank clone.",
+    "silhouette_read": "Raven proposal silhouette pending owner lock.",
+    "gameplay_promise": "Design brief only; not playable.",
+    "counterplay": "Not designed; owner review required."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Raven design brief; pending owner-approved concept art.",
+    "signature_prop": "WPN_Raven_Nightpiercer",
+    "palette": [],
+    "materials": [],
+    "accessibility_notes": "Check contrast, gameplay-distance silhouette, VFX obstruction, color-blind readability, sound alternatives and safe flashes in real tests.",
+    "kit_status": "pending",
+    "active_abilities": [],
+    "passive": {
+      "name": "TBD",
+      "summary": "Pending owner kit lock."
+    }
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Raven/CHR_Raven_proposal_pending.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "PR #4 design brief only. Exact owner concept bytes not archived; no canon claim."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner concept approval and source archive required"
+  ],
+  "provenance_note": "Plan sidecar for registry ID from DPS review PR; proposal/design-brief only.",
+  "presentation_style_lock_id": "AF-STYLE-39403-V1",
+  "presentation_style_source_sha256": "4d100d50cf0769da47cbe1b782deeb842d15a11c1c46a08f8bd5bd090fa34939"
+}
