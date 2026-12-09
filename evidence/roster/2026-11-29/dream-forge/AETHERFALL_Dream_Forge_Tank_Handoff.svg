@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1640" viewBox="0 0 1120 1640" overflow="hidden" role="img" aria-label="AETHERFALL - Tank production handoff">
+  <title>AETHERFALL - Tank production handoff</title>
+  <rect width="1120" height="1640" fill="#100C19" />
+  <rect data-name="top-band" data-layer="top-band" x="0" y="0" width="1120" height="9" rx="0" fill="#D8B979" />
+  <svg data-name="brand" data-layer="brand" x="40" y="29" width="1040" height="37" overflow="hidden">
+    <text x="0" y="25" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="25" font-weight="400" xml:space="preserve" fill="#D8B979">DREAM FORGE / S.I.R.E. / HORIZON</text>
+  </svg>
+  <svg data-name="title" data-layer="title" x="38" y="73" width="1044" height="85" overflow="hidden">
+    <text x="0" y="58" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="58" font-weight="400" xml:space="preserve" fill="#F5EFFC">AETHERFALL</text>
+  </svg>
+  <svg data-name="subtitle" data-layer="subtitle" x="40" y="150" width="1040" height="47" overflow="hidden">
+    <text x="0" y="32" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="32" font-weight="400" xml:space="preserve" fill="#8EE1E5">TANK PRODUCTION HANDOFF</text>
+  </svg>
+  <svg data-name="scope" data-layer="scope" x="40" y="196" width="1040" height="37" overflow="hidden">
+    <text x="0" y="25" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="25" font-weight="400" xml:space="preserve" fill="#BEB2D0">29 NOV 2026 | CANON AF-TANK-CANON-003</text>
+  </svg>
+  <rect data-name="header-rule" data-layer="header-rule" x="40" y="240" width="1040" height="2" rx="0" fill="#3C2B50" />
+  <svg data-name="models-value" data-layer="models-value" x="40" y="264" width="326" height="80" overflow="hidden">
+    <text x="0" y="55" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="55" font-weight="400" xml:space="preserve" fill="#8EE1E5">10/10</text>
+  </svg>
+  <svg data-name="models-label" data-layer="models-label" x="40" y="330" width="336" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">EXPORT CANDIDATES</text>
+  </svg>
+  <rect data-name="models-divider" data-layer="models-divider" x="373" y="269" width="1" height="82" rx="0" fill="#3C2B50" />
+  <svg data-name="glbs-value" data-layer="glbs-value" x="390" y="264" width="326" height="80" overflow="hidden">
+    <text x="0" y="55" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="55" font-weight="400" xml:space="preserve" fill="#D8B979">9/10</text>
+  </svg>
+  <svg data-name="glbs-label" data-layer="glbs-label" x="390" y="330" width="336" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB CANDIDATES</text>
+  </svg>
+  <rect data-name="glbs-divider" data-layer="glbs-divider" x="723" y="269" width="1" height="82" rx="0" fill="#3C2B50" />
+  <svg data-name="ready-value" data-layer="ready-value" x="740" y="264" width="326" height="80" overflow="hidden">
+    <text x="0" y="55" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="55" font-weight="400" xml:space="preserve" fill="#EAC887">0/10</text>
+  </svg>
+  <svg data-name="ready-label" data-layer="ready-label" x="740" y="330" width="336" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">GAME-READY VERIFIED</text>
+  </svg>
+  <rect data-name="table-top" data-layer="table-top" x="40" y="386" width="1040" height="2" rx="0" fill="#3C2B50" />
+  <svg data-name="col-hero" data-layer="col-hero" x="40" y="403" width="480" height="35" overflow="hidden">
+    <text x="0" y="24" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="24" font-weight="400" xml:space="preserve" fill="#D8B979">HERO / LOCKED ORDER</text>
+  </svg>
+  <svg data-name="col-id" data-layer="col-id" x="505" y="403" width="187" height="35" overflow="hidden">
+    <text x="0" y="24" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="24" font-weight="400" xml:space="preserve" fill="#D8B979">EXPORT ID</text>
+  </svg>
+  <svg data-name="col-tris" data-layer="col-tris" x="716" y="403" width="340" height="35" overflow="hidden">
+    <text x="0" y="24" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="24" font-weight="400" xml:space="preserve" fill="#D8B979">TRIANGLES</text>
+  </svg>
+  <svg data-name="row1-no" data-layer="row1-no" x="53" y="455" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">01</text>
+  </svg>
+  <svg data-name="row1-name" data-layer="row1-name" x="112" y="451" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">K.R.A.I.T.O.R</text>
+  </svg>
+  <svg data-name="row1-id" data-layer="row1-id" x="506" y="453" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">49c0e1</text>
+  </svg>
+  <svg data-name="row1-triangles" data-layer="row1-triangles" x="716" y="451" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">3,311,954</text>
+  </svg>
+  <svg data-name="row1-status" data-layer="row1-status" x="112" y="485" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB / base candidate</text>
+  </svg>
+  <rect data-name="row1-rule" data-layer="row1-rule" x="40" y="514" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row2-no" data-layer="row2-no" x="53" y="521" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">02</text>
+  </svg>
+  <svg data-name="row2-name" data-layer="row2-name" x="112" y="517" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">ThornDell</text>
+  </svg>
+  <svg data-name="row2-id" data-layer="row2-id" x="506" y="519" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">19a785</text>
+  </svg>
+  <svg data-name="row2-triangles" data-layer="row2-triangles" x="716" y="517" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">4,282,582</text>
+  </svg>
+  <svg data-name="row2-status" data-layer="row2-status" x="112" y="551" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row2-rule" data-layer="row2-rule" x="40" y="580" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row3-no" data-layer="row3-no" x="53" y="587" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">03</text>
+  </svg>
+  <svg data-name="row3-name" data-layer="row3-name" x="112" y="583" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">Nyxara</text>
+  </svg>
+  <svg data-name="row3-id" data-layer="row3-id" x="506" y="585" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">8d983b</text>
+  </svg>
+  <svg data-name="row3-triangles" data-layer="row3-triangles" x="716" y="583" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">6,852,636</text>
+  </svg>
+  <svg data-name="row3-status" data-layer="row3-status" x="112" y="617" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row3-rule" data-layer="row3-rule" x="40" y="646" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row4-no" data-layer="row4-no" x="53" y="653" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">04</text>
+  </svg>
+  <svg data-name="row4-name" data-layer="row4-name" x="112" y="649" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">Dreadhull</text>
+  </svg>
+  <svg data-name="row4-id" data-layer="row4-id" x="506" y="651" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">1515ec</text>
+  </svg>
+  <svg data-name="row4-triangles" data-layer="row4-triangles" x="716" y="649" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">7,648,332</text>
+  </svg>
+  <svg data-name="row4-status" data-layer="row4-status" x="112" y="683" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row4-rule" data-layer="row4-rule" x="40" y="712" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row5-no" data-layer="row5-no" x="53" y="719" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">05</text>
+  </svg>
+  <svg data-name="row5-name" data-layer="row5-name" x="112" y="715" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">Murkfin</text>
+  </svg>
+  <svg data-name="row5-id" data-layer="row5-id" x="506" y="717" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">b746f4</text>
+  </svg>
+  <svg data-name="row5-triangles" data-layer="row5-triangles" x="716" y="715" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">1,187,248</text>
+  </svg>
+  <svg data-name="row5-status" data-layer="row5-status" x="112" y="749" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row5-rule" data-layer="row5-rule" x="40" y="778" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row6-no" data-layer="row6-no" x="53" y="785" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">06</text>
+  </svg>
+  <svg data-name="row6-name" data-layer="row6-name" x="112" y="781" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">Tidebreaker</text>
+  </svg>
+  <svg data-name="row6-id" data-layer="row6-id" x="506" y="783" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">a56667</text>
+  </svg>
+  <svg data-name="row6-triangles" data-layer="row6-triangles" x="716" y="781" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">7,710,126</text>
+  </svg>
+  <svg data-name="row6-status" data-layer="row6-status" x="112" y="815" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row6-rule" data-layer="row6-rule" x="40" y="844" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row7-no" data-layer="row7-no" x="53" y="851" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">07</text>
+  </svg>
+  <svg data-name="row7-name" data-layer="row7-name" x="112" y="847" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">MAWBROOD</text>
+  </svg>
+  <svg data-name="row7-id" data-layer="row7-id" x="506" y="849" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">16f9df</text>
+  </svg>
+  <svg data-name="row7-triangles" data-layer="row7-triangles" x="716" y="847" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">7,695,408</text>
+  </svg>
+  <svg data-name="row7-status" data-layer="row7-status" x="112" y="881" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row7-rule" data-layer="row7-rule" x="40" y="910" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <rect data-name="row8-marker" data-layer="row8-marker" x="40" y="914" width="5" height="58" rx="0" fill="#D8B979" />
+  <svg data-name="row8-no" data-layer="row8-no" x="53" y="917" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">08</text>
+  </svg>
+  <svg data-name="row8-name" data-layer="row8-name" x="112" y="913" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#D8B979">Kumbralo</text>
+  </svg>
+  <svg data-name="row8-id" data-layer="row8-id" x="506" y="915" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">c18e7d</text>
+  </svg>
+  <svg data-name="row8-triangles" data-layer="row8-triangles" x="716" y="913" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">7,783,008</text>
+  </svg>
+  <svg data-name="row8-status" data-layer="row8-status" x="112" y="947" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">STL + BLEND candidate</text>
+  </svg>
+  <rect data-name="row8-rule" data-layer="row8-rule" x="40" y="976" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row9-no" data-layer="row9-no" x="53" y="983" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">09</text>
+  </svg>
+  <svg data-name="row9-name" data-layer="row9-name" x="112" y="979" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">Jesterlock</text>
+  </svg>
+  <svg data-name="row9-id" data-layer="row9-id" x="506" y="981" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">42ac70</text>
+  </svg>
+  <svg data-name="row9-triangles" data-layer="row9-triangles" x="716" y="979" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">4,415,920</text>
+  </svg>
+  <svg data-name="row9-status" data-layer="row9-status" x="112" y="1013" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row9-rule" data-layer="row9-rule" x="40" y="1042" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="row10-no" data-layer="row10-no" x="53" y="1049" width="52" height="32" overflow="hidden">
+    <text x="0" y="22" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="22" font-weight="400" xml:space="preserve" fill="#BEB2D0">10</text>
+  </svg>
+  <svg data-name="row10-name" data-layer="row10-name" x="112" y="1045" width="389" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">Zul’Kari</text>
+  </svg>
+  <svg data-name="row10-id" data-layer="row10-id" x="506" y="1047" width="184" height="40" overflow="hidden">
+    <text x="0" y="27" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="27" font-weight="400" xml:space="preserve" fill="#BEB2D0">9c32e6</text>
+  </svg>
+  <svg data-name="row10-triangles" data-layer="row10-triangles" x="716" y="1045" width="356" height="44" overflow="hidden">
+    <text x="0" y="30" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="30" font-weight="400" xml:space="preserve" fill="#F5EFFC">2,260,712</text>
+  </svg>
+  <svg data-name="row10-status" data-layer="row10-status" x="112" y="1079" width="884" height="31" overflow="hidden">
+    <text x="0" y="21" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="21" font-weight="400" xml:space="preserve" fill="#BEB2D0">GLB candidate</text>
+  </svg>
+  <rect data-name="row10-rule" data-layer="row10-rule" x="40" y="1108" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <rect data-name="task-panel" data-layer="task-panel" x="40" y="1138" width="1040" height="260" rx="12" fill="#21182E" />
+  <rect data-name="task-accent" data-layer="task-accent" x="40" y="1138" width="7" height="260" rx="2" fill="#D8B979" />
+  <svg data-name="task-title" data-layer="task-title" x="65" y="1157" width="984" height="48" overflow="hidden">
+    <text x="0" y="33" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="33" font-weight="400" xml:space="preserve" fill="#D8B979">NEXT GATE / KUMBRALO</text>
+  </svg>
+  <svg data-name="task-1" data-layer="task-1" x="65" y="1207" width="984" height="37" overflow="hidden">
+    <text x="0" y="25" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="25" font-weight="400" xml:space="preserve" fill="#F5EFFC">01  Verify c18e7d.blend and packed textures.</text>
+  </svg>
+  <svg data-name="task-2" data-layer="task-2" x="65" y="1247" width="984" height="37" overflow="hidden">
+    <text x="0" y="25" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="25" font-weight="400" xml:space="preserve" fill="#F5EFFC">02  Optimise a copy; preserve original STL.</text>
+  </svg>
+  <svg data-name="task-3" data-layer="task-3" x="65" y="1287" width="984" height="37" overflow="hidden">
+    <text x="0" y="25" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="25" font-weight="400" xml:space="preserve" fill="#F5EFFC">03  Rig, animate, import and test in Godot.</text>
+  </svg>
+  <svg data-name="task-block" data-layer="task-block" x="65" y="1343" width="984" height="37" overflow="hidden">
+    <text x="0" y="25" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="25" font-weight="400" xml:space="preserve" fill="#EAC887">HOLD: authenticated modelling worker missing.</text>
+  </svg>
+  <svg data-name="wing-title" data-layer="wing-title" x="40" y="1423" width="1040" height="41" overflow="hidden">
+    <text x="0" y="28" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="28" font-weight="400" xml:space="preserve" fill="#8EE1E5">FOLLOWING GATE / K.R.A.I.T.O.R</text>
+  </svg>
+  <svg data-name="wing-note" data-layer="wing-note" x="40" y="1464" width="1040" height="35" overflow="hidden">
+    <text x="0" y="24" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="24" font-weight="400" xml:space="preserve" fill="#F5EFFC">Locate winged V3 export; do not replace base.</text>
+  </svg>
+  <rect data-name="footer-rule" data-layer="footer-rule" x="40" y="1509" width="1040" height="1" rx="0" fill="#3C2B50" />
+  <svg data-name="footer-1" data-layer="footer-1" x="40" y="1524" width="1040" height="34" overflow="hidden">
+    <text x="0" y="23" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="23" font-weight="400" xml:space="preserve" fill="#BEB2D0">Last phone audit: 113 files / 28.13 GB.</text>
+  </svg>
+  <svg data-name="footer-2" data-layer="footer-2" x="40" y="1558" width="1040" height="34" overflow="hidden">
+    <text x="0" y="23" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="23" font-weight="400" xml:space="preserve" fill="#BEB2D0">PR #40 / 8b710601ec92 / source-only evidence.</text>
+  </svg>
+  <svg data-name="footer-3" data-layer="footer-3" x="40" y="1592" width="1040" height="34" overflow="hidden">
+    <text x="0" y="23" font-family="Cascadia Mono, JetBrains Mono, IBM Plex Mono, Space Mono, Consolas, monospace" font-size="23" font-weight="400" xml:space="preserve" fill="#BEB2D0">Phone offline. No native rig or gameplay claim.</text>
+  </svg>
+</svg>

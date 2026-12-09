@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "record_id": "AF-TANK-CANON-003",
+  "scope": "Owner-locked membership, order and earlier approved visual sources. Production notes are evidence-led handoff proposals, not unapproved redesigns or completed stages.",
+  "source": {
+    "upload": "image-1795895585521.jpg",
+    "format": "WEBP",
+    "width": 1152,
+    "height": 1536,
+    "bytes": 73076,
+    "sha256": "b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132",
+    "git_blob_sha1": "153a9bc5f87eb5664831fba5ec82207cf37ad07d",
+    "repo_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
+    "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+  },
+  "visual_reference": {
+    "upload": "42142.jpg",
+    "format": "WEBP",
+    "width": 1384,
+    "height": 1536,
+    "bytes": 344338,
+    "sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+    "git_blob_sha1": "5ad58eab6f574e1bc0aef73263ec526fbfe4eec2",
+    "repo_path": "evidence/roster/2026-11-29/originals/42142.webp",
+    "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+  },
+  "common_requirements": [
+    "Inspect original references; preserve all originals and ID aliases.",
+    "Formal intake and plan for unregistered heroes.",
+    "Archive actual source GLB/Blend without modifying originals; retopology, UV/PBR, LODs, rig, animation, engine import, gameplay/counterplay and device tests.",
+    "All infograms follow approved character layout plus attack/counterplay storyboards and Meshy/Forge handoff. Genuine runtime evidence required separately."
+  ],
+  "characters": [
+    {
+      "slot": 1,
+      "name": "K.R.A.I.T.O.R",
+      "whiteboard_label": "K.R.A.I.T.O.R",
+      "asset_id": "CHR_KRAIT",
+      "role": "tank",
+      "registration": "PENDING_PR_31",
+      "design_anchors": [
+        "Black graphite and crimson dragon armour",
+        "Cyan reactor and dragon-head shoulder armour",
+        "Owner-approved poster dragon mask, crimson cape and gold detailing"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": null,
+      "meshy_reported_vertices": null,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Sovereign Guardian",
+      "combat": "Mobile dive-rescue guardian; Rift Knuckles, Vault Drive and Guardian Intercept are visible/partially visible in the older source. Historical Bryskar kit also contains Breakthrough, Not One Left Behind and Selfless Momentum; current character-plan transfer of full kit and exact ascension mechanics remains pending.",
+      "kit_status": "HISTORICAL_OWNER_SELECTED_KIT_PRESERVED_CURRENT_TRANSFER_PENDING",
+      "references": [
+        "41513.jpg",
+        "41511.jpg",
+        "41509.jpg",
+        "41507.jpg",
+        "41505.jpg",
+        "42158.jpg"
+      ],
+      "sources": [
+        "PR #31 f6c908c1d948eb544a17f0663c3df0cd8827c520: docs/characters/plans/CHR_KRAIT.json",
+        "docs/characters/KRAITOR_WINGED_CANON_V3.md",
+        "PR #31: docs/characters/BRYSKAR_OWNER_SELECTED_KIT.md"
+      ],
+      "production": "Preserve earlier base screenshots and exact approved winged V3 look. No automatic flight, base/ascension assignment or ability changes. Native mesh and rig not inspected.",
+      "evidence": [
+        {
+          "filename": "41513.jpg",
+          "bytes": 90448,
+          "sha256": "d1df2d31341813ac4c68b6cad0e6f63ed6be87bd12f27897a1721e7170685287",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/K.R.A.I.T.O.R/41513.webp"
+        },
+        {
+          "filename": "41511.jpg",
+          "bytes": 49474,
+          "sha256": "a889004338023da1995a78ea7357d3d7fe4d60160747422270555c6f6432a2da",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/K.R.A.I.T.O.R/41511.webp"
+        },
+        {
+          "filename": "41509.jpg",
+          "bytes": 56490,
+          "sha256": "f7ec475ae00a14e569309cc098e30df40abf38559cb635772a01e0fc05080271",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/K.R.A.I.T.O.R/41509.webp"
+        },
+        {
+          "filename": "41507.jpg",
+          "bytes": 43210,
+          "sha256": "9f4de87b84ec14288e251cf380d83dd51ccf5e5bc23f0da44b463848d3f96198",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/K.R.A.I.T.O.R/41507.webp"
+        },
+        {
+          "filename": "41505.jpg",
+          "bytes": 67962,
+          "sha256": "9849f266408ac6b7bec4ec2a94f3bc13591e3d490259d8297f884074853b3933",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/K.R.A.I.T.O.R/41505.webp"
+        },
+        {
+          "filename": "42158.jpg",
+          "bytes": 252812,
+          "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+          "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+          "archive_member": null
+        }
+      ],
+      "winged_revision": {
+        "record_id": "AF-CHR-KRAITOR-WINGED-20261129",
+        "owner_approval_date": "2026-11-29",
+        "asset_id": "CHR_KRAIT",
+        "display_name": "K.R.A.I.T.O.R",
+        "role": "tank",
+        "approval_scope": "OWNER_APPROVED_WINGED_VISUAL_REFERENCE",
+        "source": {
+          "upload": "42158.jpg",
+          "format": "WEBP",
+          "width": 1384,
+          "height": 1536,
+          "bytes": 252812,
+          "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+          "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+          "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+        },
+        "design_anchors": [
+          "Articulated black and silver graphite dragon armour with crimson plates",
+          "Swept horned helmet and cyan Y-shaped visor",
+          "Paired dragon-head shoulders, luminous cyan chest and joint cores",
+          "Large mechanically segmented wings with alternating cyan and crimson energy blades",
+          "Clawed gauntlets, cyan forearm jets and torn crimson cape"
+        ],
+        "previous_sources_preserved": true,
+        "base_or_ascension_stage": "UNSPECIFIED_PENDING_OWNER_STAGE_DECISION",
+        "raw_mesh_verified": false,
+        "rig_verified": false,
+        "gameplay_verified": false
+      },
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_KRAIT",
+        "export_id": "49c0e1",
+        "filename": "Dark metallic mechanical mech armor with glowing neon cyan and vibrant electric blue energy lines, visor, and chest core, crimson accent plates_Meshy_AI_2026-11-28_49c0e1.glb",
+        "bytes": 141640460,
+        "triangles": 3311954,
+        "match": "NAMED_ARMOUR_CANDIDATE",
+        "notes": "New winged V3 export not identified.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 2,
+      "name": "ThornDell",
+      "whiteboard_label": "THORDELL",
+      "asset_id": "CHR_ThornDell",
+      "role": "tank",
+      "registration": "REGISTERED_MAIN",
+      "design_anchors": [
+        "Antlered ancient tree titan",
+        "Gnarled bark, moss and massive roots",
+        "Bright lime-green cores"
+      ],
+      "model_evidence_class": "LOCAL_GLB_INSPECTED_PREVIOUSLY",
+      "meshy_reported_triangles": null,
+      "meshy_reported_vertices": null,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Venomroot",
+      "combat": "Venom/root disruption; unique thorn-wrapped Root Bulwark; deny routes with poison and roots. Exact ability kit pending.",
+      "kit_status": "PENDING_NAMED_KIT",
+      "references": [
+        "CHR_Thorndell_Venomroot.glb",
+        "42169.jpg",
+        "42171.jpg"
+      ],
+      "sources": [
+        "docs/characters/plans/CHR_ThornDell.json",
+        "Pinned master ThornDell_Venomroot_APPROVED_v1.png; original concept binary still pending"
+      ],
+      "production": "Local GLB candidate header and JSON accessor counts inspected, not a native render or canonical sculpt. Retopology, root/bark fidelity, texture maps, skinning and animation still need real tests.",
+      "candidate_glb": {
+        "bytes": 374836,
+        "sha256": "89a8510215b9a187735afb12129a89a1880729057cca6460c6a30c973691a935",
+        "gltf_version": 2,
+        "meshes": 316,
+        "primitives": 316,
+        "position_accessor_count_sum": 13710,
+        "indexed_triangle_count_sum": 26156,
+        "materials": 17,
+        "images": 0,
+        "skins": 0,
+        "animations": 0,
+        "scope": "Static header/JSON/accessor inspection; not unique-vertex count or rendered scene proof."
+      },
+      "evidence": [
+        {
+          "filename": "CHR_Thorndell_Venomroot.glb",
+          "bytes": 374836,
+          "sha256": "89a8510215b9a187735afb12129a89a1880729057cca6460c6a30c973691a935",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_ThornDell_GLB_candidate.zip",
+          "archive_member": "CHR_Thorndell_Venomroot.glb"
+        },
+        {
+          "filename": "42169.jpg",
+          "repo_path": "evidence/characters/CHR_ThornDell/originals/42169.webp",
+          "bytes": 109474,
+          "sha256": "a4cb56abbea6ca3cef4175ef6a1a3e8f92e0bc43d2cc4f1ed2580da6d71179c0",
+          "git_blob_sha1": "12f0582341fc9f5b96ec33bb63a1c7acbb8bdc15",
+          "scope": "Textured external model-viewer screenshot",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+          "archive_member": null
+        },
+        {
+          "filename": "42171.jpg",
+          "repo_path": "evidence/characters/CHR_ThornDell/originals/42171.webp",
+          "bytes": 40338,
+          "sha256": "2382a0844fbec06464a38febc1eafbbc6d520fea682ff5eb20daa739610e6f35",
+          "git_blob_sha1": "5e93f1bb1dd8b47e86ef82c6babd8b55699d5dcf",
+          "scope": "Export-format menu only; not proof of completed export",
+          "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED",
+          "archive_member": null
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_ThornDell",
+        "export_id": "19a785",
+        "filename": "export_Meshy_AI_2026-11-26_19a785.glb",
+        "bytes": 176165288,
+        "triangles": 4282582,
+        "match": "PRIOR_SAMPLED_VISUAL_AUDIT_MATCH",
+        "notes": "Antlered forest titan in /sdcard/Download/AETHERFALL_Meshy_audit_20261127/samples_0.jpg; full comparison with 42169.webp pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 3,
+      "name": "Nyxara",
+      "whiteboard_label": "NYXARA",
+      "asset_id": "CHR_Nyxara",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Pale silver hair and dark violet armour",
+        "Eclipse-themed purple shield and violet magic"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_VIDEO_AND_SCREENSHOTS",
+      "meshy_reported_triangles": 6852636,
+      "meshy_reported_vertices": 4052139,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": null,
+      "combat": "Eclipse shield / protection direction from approved visual. Exact ability kit and gameplay timings not established in the reviewed source.",
+      "kit_status": "PENDING_INTAKE_AND_KIT",
+      "references": [
+        "41863.jpg",
+        "41865.mp4"
+      ],
+      "sources": [
+        "Owner Meshy statistics screenshot and viewer video; official visual poster"
+      ],
+      "production": "Preserve pale hair, violet armour and eclipse shield. Separate shield and hair/cape rig; verify original source, mesh deformation, collision and readability.",
+      "evidence": [
+        {
+          "filename": "41863.jpg",
+          "bytes": 59276,
+          "sha256": "835dee7f68ee16f268cdc8ecbdaab2e494319475ca1726f9abdefb5ebda06535",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/Nyxara/41863.webp"
+        },
+        {
+          "filename": "41865.mp4",
+          "bytes": 16172997,
+          "sha256": "e22fad15c11456bdad87a09ee7980bee51397a1fb09e067c55bc759c3dd18d9d",
+          "archive_state": "BINARY_CHECKIN_PENDING",
+          "repo_path": null,
+          "archive_member": null
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Nyxara",
+        "export_id": "8d983b",
+        "filename": "export_Meshy_AI_2026-11-28_8d983b.glb",
+        "bytes": 244126324,
+        "triangles": 6852636,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 4,
+      "name": "Dreadhull",
+      "whiteboard_label": "DREADHULL",
+      "asset_id": "CHR_Dreadhull",
+      "role": "tank",
+      "registration": "REGISTERED_MAIN",
+      "design_anchors": [
+        "Hooded bone-brine shipwreck guardian",
+        "Cyan lanterns and soul energy",
+        "Ossuary Dredge, wreck rigging, chains and torn burgundy cloth"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": 7648332,
+      "meshy_reported_vertices": 4578205,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "Bonebrine Reaver — The Cursed Salvager",
+      "combat": "Battlefield reclamation and temporary cover using Ossuary Dredge and Salvage Charge. Existing selected concept names: Dredge Snare, Salvage Recall, Reforge Bulwark, Wreckline Drag, Graveyard Forge; passive Sunken Claim. No new numerical balance or gameplay implementation inferred.",
+      "kit_status": "EXISTING_APPROVED_CONCEPT_REFERENCE_ONLY",
+      "references": [
+        "41516.jpg",
+        "41518.jpg",
+        "41520.jpg",
+        "41522.jpg",
+        "41524.jpg",
+        "41526.jpg"
+      ],
+      "sources": [
+        "PR #30 d707c94f8e711033726d156f57ded71afb1114d3: docs/characters/plans/CHR_Dreadhull.json"
+      ],
+      "production": "Preserve hood, circular bone-brine dredge, separate opposing salvage bulwark, wreck rigging and lanterns. Rig chain/weapon and cloth separately; no anchor-scythe redesign.",
+      "evidence": [
+        {
+          "filename": "41516.jpg",
+          "bytes": 105908,
+          "sha256": "7fcd7159eac969355875358ea68c576038f2c8d9697c284702dace0ce7586bd4",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+          "archive_member": "originals/Dreadhull/41516.webp"
+        },
+        {
+          "filename": "41518.jpg",
+          "bytes": 63608,
+          "sha256": "3023f8195408776e96c257b782f5a863217a0bb6448384ae9971570dae65fda2",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+          "archive_member": "originals/Dreadhull/41518.webp"
+        },
+        {
+          "filename": "41520.jpg",
+          "bytes": 85888,
+          "sha256": "072c0a9bfa6e852e1e3ded8a317863b135fa26cfe113424c78d140c0791ab5d9",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+          "archive_member": "originals/Dreadhull/41520.webp"
+        },
+        {
+          "filename": "41522.jpg",
+          "bytes": 61534,
+          "sha256": "186bfff9207eeadefca54b64b1885420eb195b89da65efb959f83d85d6d726f7",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+          "archive_member": "originals/Dreadhull/41522.webp"
+        },
+        {
+          "filename": "41524.jpg",
+          "bytes": 152402,
+          "sha256": "34a31f7c6dce8505c6940219d490c29b19c17d217e4e81e15ca646908b07f4da",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_01.zip",
+          "archive_member": "originals/Dreadhull/41524.webp"
+        },
+        {
+          "filename": "41526.jpg",
+          "bytes": 74370,
+          "sha256": "46ae3f93ba060f930fc36511b9768951048d75e19c764db7447745aa8ecb7c03",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/Dreadhull/41526.webp"
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Dreadhull",
+        "export_id": "1515ec",
+        "filename": "weathered shipwreck wood, bone-brine armor plates, oxidized bronze, rusted chains, glowing cyan bioluminescent lantern core, tattered purple sails, realistic PBR materia_Meshy_AI_2026-11-27_1515ec.glb",
+        "bytes": 285530124,
+        "triangles": 7648332,
+        "match": "EXACT_COUNT_AND_NAMED_SOURCE_MATCH",
+        "notes": "Prior sampled visual audit also identifies shipwreck armour.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 5,
+      "name": "Murkfin",
+      "whiteboard_label": "MERKFIN",
+      "asset_id": "CHR_Murkfin",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Low four-legged aquatic predator",
+        "Large tooth-lined maw",
+        "Dark scales with cyan and magenta fins"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": 1187248,
+      "meshy_reported_vertices": 688052,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Deep Lurker",
+      "combat": "Ambush/dive/area denial concept: Gloomwake passive, Fin Slash, Depth Veil, Drag Below, Terror Lunge, Blackwater Maw. The earlier concept board is a proposal, not a confirmed final kit. Avoid permanent blindness/fear loops.",
+      "kit_status": "CONCEPT_BOARD_PENDING_REVIEW",
+      "references": [
+        "42007.jpg",
+        "42005.jpg"
+      ],
+      "sources": [
+        "PR #39 model appearance approval",
+        "Murkfin_Meshy_SIRE_Forge_Production_Board.png, local concept-only handoff"
+      ],
+      "production": "Separate jaw/teeth, fins/tail, wet scale materials and dive/eruption effects. Test creature gait and collision. No ally transport.",
+      "evidence": [
+        {
+          "filename": "42007.jpg",
+          "bytes": 69582,
+          "sha256": "8a001aba28848133d99662d421e20d37c748eb227c0990efad046ceac9443da9",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+          "archive_member": "originals/Murkfin/42007.webp"
+        },
+        {
+          "filename": "42005.jpg",
+          "bytes": 53560,
+          "sha256": "30483c01cdea289d423415cdf5b67d707e85600782064acc0e9511a5701d97d8",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+          "archive_member": "originals/Murkfin/42005.webp"
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Murkfin",
+        "export_id": "b746f4",
+        "filename": "export_Meshy_AI_2026-11-28_b746f4.glb",
+        "bytes": 78315372,
+        "triangles": 1187248,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 6,
+      "name": "Tidebreaker",
+      "whiteboard_label": "TIDE BREAKER",
+      "asset_id": "CHR_Tidebreaker",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Crustacean reef titan",
+        "Large orange pincers, blue shell and cyan veins",
+        "Pink coral and barnacles"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": 7710126,
+      "meshy_reported_vertices": 4628696,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Tidal Bulwark",
+      "combat": "Reef engage/zone control concept: Tidal Carapace, Claw Sweep, Breaker Shell, Riptide Pull, Harbor Crash, Maelstrom Bastion. Remove inherited mist/swallow labels from prior board, not a transporter. Exact numbers pending.",
+      "kit_status": "CONCEPT_BOARD_PENDING_REVIEW",
+      "references": [
+        "42025.jpg",
+        "42027.jpg",
+        "42029.jpg"
+      ],
+      "sources": [
+        "Owner Meshy model and topology screenshot",
+        "41991.png concept board (local)"
+      ],
+      "production": "Separate giant pincers, walking limbs, reef growth and water effects; test creature IK, sideways gait and readable collision.",
+      "evidence": [
+        {
+          "filename": "42025.jpg",
+          "bytes": 265574,
+          "sha256": "db05604c5f28273ce65151237a5fe6794a76f0916619363d9da2b73fea8e0849",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+          "archive_member": "originals/Tidebreaker/42025.webp"
+        },
+        {
+          "filename": "42027.jpg",
+          "bytes": 151104,
+          "sha256": "837e5ff994a5c787d2a74985662014ca8b8cf28e1494bf98aab4f29dd56da3dd",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+          "archive_member": "originals/Tidebreaker/42027.webp"
+        },
+        {
+          "filename": "42029.jpg",
+          "bytes": 72196,
+          "sha256": "7d96cf27f54ff46cc7d806b7c7ea731bacab3dfd3ac2e19a21f05b4a020ff9e4",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+          "archive_member": "originals/Tidebreaker/42029.webp"
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Tidebreaker",
+        "export_id": "a56667",
+        "filename": "export_Meshy_AI_2026-11-28_a56667.glb",
+        "bytes": 286342772,
+        "triangles": 7710126,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 7,
+      "name": "MAWBROOD",
+      "whiteboard_label": "MAWBROOD",
+      "asset_id": "CHR_Mawbriar",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Carnivorous plant-spider",
+        "Wooden articulated legs, red trap blooms and vines",
+        "Cyan eyes and red/cyan glowing veins"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": 7695408,
+      "meshy_reported_vertices": 4636929,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": null,
+      "combat": "Carnivorous plant-spider interception / ambush trap direction proposed earlier. Exact kit not owner-locked; do not adopt Morphroot's previous shapeshifter kit or any regenerated board's invented abilities.",
+      "kit_status": "PENDING_FINAL_KIT",
+      "references": [
+        "42023.jpg",
+        "42043.jpg",
+        "42046.jpg"
+      ],
+      "sources": [
+        "Owner plant-spider reference and Meshy model; prior name-lock record"
+      ],
+      "production": "Preserve multi-legged wooden silhouette, carnivorous plant growth, red trap blooms and cyan eyes. Articulate legs, jaw and plant traps; do not fuse attack VFX into source mesh.",
+      "evidence": [
+        {
+          "filename": "42023.jpg",
+          "bytes": 282742,
+          "sha256": "3278ea992b465842c3076578f69a00f5f7c8dda7d080c1a65f1e977c4460d062",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+          "archive_member": "originals/MAWBROOD/42023.webp"
+        },
+        {
+          "filename": "42043.jpg",
+          "bytes": 73076,
+          "sha256": "7d3043ad995fedc88fa28396f94ed2e5bd9d6ec0f5fb108c710df276681b598c",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+          "archive_member": "originals/MAWBROOD/42043.webp"
+        },
+        {
+          "filename": "42046.jpg",
+          "bytes": 105294,
+          "sha256": "aa368ddc24944b06a233743489760b0e76b09f1f6c4bb018fac38c78af44dfb9",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+          "archive_member": "originals/MAWBROOD/42046.webp"
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Mawbriar",
+        "export_id": "16f9df",
+        "filename": "export_Meshy_AI_2026-11-28_16f9df.glb",
+        "bytes": 286383632,
+        "triangles": 7695408,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "MAWBROOD retains prior routing ID.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 8,
+      "name": "Kumbralo",
+      "whiteboard_label": "KUMBRALO",
+      "asset_id": "CHR_Kumbralo",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Broad blue toad, gold eyes and moss",
+        "Purple mushrooms and leather harness",
+        "Spiral-marked belly; poster emission distinct from raw model"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": 7783008,
+      "meshy_reported_vertices": null,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Bog Titan",
+      "combat": "Owner-directed constant close-range damaging mushroom mist and swallow/transport up to two allies for point control. Preserve ally consent/safe exit as design safeguards. Board proposes Miasma Bloom, Body Bash, Belly Barrier, Mire Slam, Gulp Transport, Toxic Overgrowth. Exact tuning still pending; no ally damage or unbounded carry.",
+      "kit_status": "OWNER_DIRECTED_CORE_MECHANICS_BOARD_VALUES_PROVISIONAL",
+      "references": [
+        "41996.jpg",
+        "41998.jpg"
+      ],
+      "sources": [
+        "PR #39 model appearance approval",
+        "41978.png concept board (local)",
+        "Explicit owner transport and mist directives"
+      ],
+      "production": "Blue toad, cream belly, purple mushrooms, moss and harness. Separate jaw/throat, passenger sockets and mist VFX; safe ejection, interrupt and exit paths. Vertex count partially obscured; do not invent exact value.",
+      "evidence": [
+        {
+          "filename": "41996.jpg",
+          "bytes": 95590,
+          "sha256": "3eee059988ac49f3a4ca11a4081832f6679cb5ec00451f03993cd89f27b242e0",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+          "archive_member": "originals/Kumbralo/41996.webp"
+        },
+        {
+          "filename": "41998.jpg",
+          "bytes": 71794,
+          "sha256": "54431e2b7ab4cd2d1da35fe285a4db7ef7a2d9a0cf516852cce0a3b4c0d9f443",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_04.zip",
+          "archive_member": "originals/Kumbralo/41998.webp"
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Kumbralo",
+        "export_id": "c18e7d",
+        "filename": "export_Meshy_AI_2026-11-28_c18e7d.stl",
+        "bytes": 389150484,
+        "triangles": 7783008,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_STL_MATCH",
+        "notes": "New phone file discovered on recheck. 84-byte header plus 50 bytes per triangle exactly equals file size. Header: Meshy glb-to-stl binary export. Only STL with this export ID in folder. Standard STL is geometry-only; textured GLB/Blend counterpart not located. Full visual comparison and source hash pending. Subsequent phone recheck found a Blender file with the same Meshy export ID; real Blender header read, full import and texture checks pending.",
+        "glb_header_valid": null,
+        "meshes": null,
+        "materials": null,
+        "images": null,
+        "skins": null,
+        "animations": null,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false,
+        "format": "binary_stl",
+        "binary_stl_header_length_valid": true,
+        "embedded_textures": false,
+        "blender_source_candidate": {
+          "filename": "export_Meshy_AI_2026-11-28_c18e7d.blend",
+          "folder": "/sdcard/Meshy art",
+          "export_id": "c18e7d",
+          "bytes": 716253786,
+          "format": "Blender",
+          "header_hex": "424c454e4445522d7634303452454e4448000000d0cef5e0fc7f000000000000",
+          "header_magic_valid": true,
+          "match": "SAME_MESHY_EXPORT_ID_AS_EXACT_COUNT_STL",
+          "full_sha256": null,
+          "import_verified": false,
+          "texture_verified": false,
+          "rig_verified": false,
+          "visual_match_final": false,
+          "game_ready": false,
+          "high_poly_archived_in_git": false,
+          "structure_inspection": {
+            "receipt_path": "evidence/roster/2026-11-29/KUMBRALO_BLEND_STRUCTURE_RECEIPT.json",
+            "record_id": "AF-KUMBRALO-BLEND-STRUCTURE-001",
+            "blocks": 1113,
+            "end_marker_and_length_match": true,
+            "sdna_record_counts": {
+              "Mesh": 1,
+              "Material": 1,
+              "Image": 3,
+              "ImagePackedFile": 3,
+              "PackedFile": 3,
+              "bArmature": 0,
+              "bAction": 0,
+              "Object": 1,
+              "bPose": 0,
+              "Bone": 0,
+              "bNodeTree": 2
+            },
+            "status": "METADATA_VERIFIED_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "slot": 9,
+      "name": "Jesterlock",
+      "whiteboard_label": "JESTERLOCK",
+      "asset_id": "CHR_Jesterlock",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Bulky stitched harlequin puppet",
+        "Magenta, purple and blue patchwork",
+        "Gold bells, X-eye grin mask and belt"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_SCREENSHOTS",
+      "meshy_reported_triangles": 4415920,
+      "meshy_reported_vertices": 2615647,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Chaos Guard",
+      "combat": "Misdirection/decoy/taunt concept: Trickster's Taunt, Baton Bash, Mirror Dummy, Prank Pull, Riot Waltz, Grand Masquerade. Decoys and control must be readable and finite. Detailed kit pending owner review; no transport.",
+      "kit_status": "CONCEPT_BOARD_PENDING_REVIEW",
+      "references": [
+        "42015.jpg",
+        "42018.jpg",
+        "41993.jpg"
+      ],
+      "sources": [
+        "Owner model/board screenshots; official roster inclusion"
+      ],
+      "production": "Stitched harlequin with X-eye mask, cap bells, straps and cloth. Separate prop/decoys, cap secondary motion and mask states.",
+      "evidence": [
+        {
+          "filename": "42015.jpg",
+          "bytes": 63384,
+          "sha256": "37cda9268a68babefe1aea967d0af9cec392824348cedc79bdb4552dd98fff94",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_05.zip",
+          "archive_member": "originals/Jesterlock/42015.webp"
+        },
+        {
+          "filename": "42018.jpg",
+          "bytes": 92344,
+          "sha256": "24eba3df1363651ae786b73879dab949ea30bee83a586aa547c8b4660d3900d8",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_06.zip",
+          "archive_member": "originals/Jesterlock/42018.webp"
+        },
+        {
+          "filename": "41993.jpg",
+          "bytes": 369564,
+          "sha256": "5f3915e9c5e834ea5e1d40d648ee92f73ed084c7b23c689056081eb83e4a74ea",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_06.zip",
+          "archive_member": "originals/Jesterlock/41993.webp"
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_Jesterlock",
+        "export_id": "42ac70",
+        "filename": "export_Meshy_AI_2026-11-28_42ac70.glb",
+        "bytes": 178769864,
+        "triangles": 4415920,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    },
+    {
+      "slot": 10,
+      "name": "Zul’Kari",
+      "whiteboard_label": "ZUL’KARI",
+      "asset_id": "CHR_ZulKari",
+      "role": "tank",
+      "registration": "INTAKE_REQUIRED",
+      "design_anchors": [
+        "Curved layered purple chitin",
+        "Cyan and teal bioluminescence",
+        "Mantis-like claws and insectoid body"
+      ],
+      "model_evidence_class": "EXTERNAL_MODEL_VIEWER_VIDEO_AND_SCREENSHOTS",
+      "meshy_reported_triangles": 2260712,
+      "meshy_reported_vertices": 1347802,
+      "owner_visual_approved": true,
+      "production_verified": false,
+      "gameplay_verified": false,
+      "title": "The Abyssal Warden",
+      "combat": "Chitin armoured anchor/control/sustain concept. Existing board names Chitin Cycle, Carapace Lock, Burrow Surge, Rift Claw, Abyssal Ring, Regenerate; early board had different ultimate presentation. Preserve both sources; final kit and numbers require reconciliation, not a production pass.",
+      "kit_status": "CONCEPT_REFERENCES_REQUIRE_RECONCILIATION",
+      "references": [
+        "41976.jpg",
+        "41969.jpg",
+        "41945.png",
+        "41974.mp4"
+      ],
+      "sources": [
+        "PR #37 model appearance approval",
+        "41945.png later concept board"
+      ],
+      "production": "Preserve purple chitin, cyan bioluminescence and curved mantis claws. Multi-limb rig, burrow and claw animation; verify actual mesh/LOD/rig, disregard unverified '100%' and engine-ready text on illustration.",
+      "evidence": [
+        {
+          "filename": "41976.jpg",
+          "bytes": 96020,
+          "sha256": "5833f03f7752c621b0f9183158063e4219b3c9e78c383acb9c6ec69e52cf9d2f",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/ZulKari/41976.webp"
+        },
+        {
+          "filename": "41969.jpg",
+          "bytes": 58098,
+          "sha256": "47dbc0692b7b27526e278fec22d12b4daf39b9d283aeb4336152493a05e08219",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_02.zip",
+          "archive_member": "originals/ZulKari/41969.webp"
+        },
+        {
+          "filename": "41945.png",
+          "bytes": 377362,
+          "sha256": "b937508ab8d3f354a97d3f890f30bf4b411eb46c9f16d5f998b6b06c83eef41d",
+          "archive_state": "EXACT_ORIGINAL_IN_VERIFIED_GIT_ZIP",
+          "repo_path": "evidence/roster/2026-11-29/reference_archives/AF_Tank_Canon_Refs_03.zip",
+          "archive_member": "originals/ZulKari/41945.webp"
+        },
+        {
+          "filename": "41974.mp4",
+          "bytes": 19424685,
+          "sha256": "e2d2ba43596e5e4e498994fb8c7826f26bbf45d749dc974bb25b931e04329495",
+          "archive_state": "BINARY_CHECKIN_PENDING",
+          "repo_path": null,
+          "archive_member": null
+        }
+      ],
+      "phone_meshy_candidate": {
+        "asset_id": "CHR_ZulKari",
+        "export_id": "9c32e6",
+        "filename": "export_Meshy_AI_2026-11-28_9c32e6.glb",
+        "bytes": 110682332,
+        "triangles": 2260712,
+        "match": "EXACT_REPORTED_TRIANGLE_COUNT_MATCH",
+        "notes": "Full visual comparison pending.",
+        "glb_header_valid": true,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "skins": 0,
+        "animations": 0,
+        "raw_sha256": null,
+        "high_poly_archived_in_git": false,
+        "visual_match_final": false,
+        "game_ready": false
+      }
+    }
+  ],
+  "phone_audit_path": "evidence/roster/2026-11-29/MESHY_PHONE_EXPORT_AUDIT.json"
+}

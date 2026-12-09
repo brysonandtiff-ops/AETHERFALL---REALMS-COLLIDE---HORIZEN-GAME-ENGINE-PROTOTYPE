@@ -1,0 +1,61 @@
+{
+  "record_id": "AF-KUMBRALO-BLEND-STRUCTURE-001",
+  "date": "2026-11-29",
+  "source_sha": "8b710601ec92329337d683ea4e10a7a111b2b859",
+  "executor": "ChatGPT read-only preflight on authorised Android file access; not a launched independent S.I.R.E. worker",
+  "asset_id": "CHR_Kumbralo",
+  "source_path": "/sdcard/Meshy art/export_Meshy_AI_2026-11-28_c18e7d.blend",
+  "source_bytes": 716253786,
+  "source_header": "BLENDER-v404",
+  "block_scan": {
+    "blocks": 1113,
+    "end_marker_present": true,
+    "end_offset": 716253786,
+    "counts": {
+      "REND": 1,
+      "GLOB": 1,
+      "WM": 1,
+      "DATA": 1078,
+      "WS": 11,
+      "SN": 11,
+      "SC": 1,
+      "OB": 1,
+      "ME": 1,
+      "WO": 1,
+      "MA": 1,
+      "IM": 3,
+      "DNA1": 1,
+      "ENDB": 1
+    },
+    "selected_payload_bytes": {
+      "ME": 1712,
+      "MA": 392,
+      "IM": 4800,
+      "AR": 0,
+      "AC": 0,
+      "OB": 1160,
+      "DATA": 716071762
+    }
+  },
+  "sdna_record_counts": {
+    "Mesh": 1,
+    "Material": 1,
+    "Image": 3,
+    "ImagePackedFile": 3,
+    "PackedFile": 3,
+    "bArmature": 0,
+    "bAction": 0,
+    "Object": 1,
+    "bPose": 0,
+    "Bone": 0,
+    "bNodeTree": 2
+  },
+  "method": "Read 12-byte header; bounded 24-byte block-header walk with payload seeks, verify lengths within file, parse at most 2 MiB of DNA1 schema; count records by SDNA type. Completed through ENDB at exact file end.",
+  "scope": "Structural metadata only. Packed image records suggest embedded image data; no image decoding, linkage or content verification. No full source hash, Blender import, mesh geometry, skinning, animation, visual comparison or engine verification.",
+  "source_file_modified": false,
+  "model_production_started": false,
+  "game_ready": false,
+  "worker_connected": false,
+  "full_sha256": null,
+  "native_blender_import": "NOT_RUN"
+}

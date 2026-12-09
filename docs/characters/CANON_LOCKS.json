@@ -45,15 +45,10 @@
       "identity": {
         "display_name": "Vellaris",
         "epithet": "The Bloodshield",
-        "role_class": "tank",
-        "signature_focus": "regal gold and crimson bloodshield",
-        "active_ability_names": [
-          "Blood Barrier",
-          "Crimson Riposte",
-          "Sanguine Pact",
-          "Hemorrhage Veil"
-        ],
-        "passive_ability_name": "Royal Ichor"
+        "role_class": "damage",
+        "signature_focus": "Offensive blood manipulation; final offensive focus and kit pending owner approval.",
+        "active_ability_names": [],
+        "passive_ability_name": null
       },
       "visual_lock": [
         "Same distinct regal vampiric-elven female face, pointed ears and red eyes",
@@ -67,9 +62,16 @@
         "Generic male knight, hood, face or hairstyle replacement",
         "Removal of bloodshield, crimson spikes, crimson cape or regal motif",
         "Red-black-purple-gold palette arbitrarily swapped",
-        "Named ability kit or frontline tank/protection/sustain identity changed",
+        "Do not restore the historic tank role or tank kit. The current owner-approved role is Damage with offensive blood manipulation; the new kit and any design changes require separate owner approval.",
         "Replacement reference or generated variation silently approved"
-      ]
+      ],
+      "current_owner_role_revision": {
+        "record_id": "AF-VELLARIS-DAMAGE-20261129",
+        "role_class": "damage",
+        "owner_approved_direction": "Bends blood to hurt enemies; blood-bending inspired gameplay with original execution. Detailed kit and any redesign pending owner approval.",
+        "historical_role_record": "docs/characters/history/VELLARIS_TANK_DESIGN_V1.json",
+        "original_art_unchanged": true
+      }
     },
     "CHR_ThornDell": {
       "approval": "owner_approved_aetherfall_concept",
@@ -170,5 +172,77 @@
     "new_id": "CHR_Corvex",
     "existing_id": "CHR_Korvex",
     "state": "requires_explicit_owner_identity_resolution"
+  },
+  "tank_roster_lock": {
+    "record_id": "AF-TANK-CANON-003",
+    "owner_authorization_required": true,
+    "count": 10,
+    "roster_path": "docs/characters/OFFICIAL_TANK_ROSTER.json",
+    "source_path": "evidence/roster/2026-11-29/originals/42142.webp",
+    "source_sha256": "516d994b36a5f60bb4cbed7157b5dc0f7539b3ce73153b77b712febc07f6ef2d",
+    "active_ids": [
+      "CHR_KRAIT",
+      "CHR_ThornDell",
+      "CHR_Nyxara",
+      "CHR_Dreadhull",
+      "CHR_Murkfin",
+      "CHR_Tidebreaker",
+      "CHR_Mawbriar",
+      "CHR_Kumbralo",
+      "CHR_Jesterlock",
+      "CHR_ZulKari"
+    ],
+    "display_names": [
+      "K.R.A.I.T.O.R",
+      "ThornDell",
+      "Nyxara",
+      "Dreadhull",
+      "Murkfin",
+      "Tidebreaker",
+      "MAWBROOD",
+      "Kumbralo",
+      "Jesterlock",
+      "Zul’Kari"
+    ],
+    "role_overrides": {
+      "Vellaris": "damage",
+      "Maximus": "support",
+      "Korvex": "excluded"
+    },
+    "visual_scope": "EXACT_POSTER_AND_MEMBERSHIP_NOT_NATIVE_PROOF",
+    "order_source_path": "evidence/roster/2026-11-29/originals/image-1795895585521.webp",
+    "order_source_sha256": "b4321c3ffc6ac224fcd05dfe440fe525efcfd98132330e1e49e1a119a2c04132",
+    "model_dossier_path": "docs/characters/TANK_MODEL_DOSSIERS.json"
+  },
+  "kraitor_winged_visual_revision": {
+    "record_id": "AF-CHR-KRAITOR-WINGED-20261129",
+    "owner_approval_date": "2026-11-29",
+    "asset_id": "CHR_KRAIT",
+    "display_name": "K.R.A.I.T.O.R",
+    "role": "tank",
+    "approval_scope": "OWNER_APPROVED_WINGED_VISUAL_REFERENCE",
+    "source": {
+      "upload": "42158.jpg",
+      "format": "WEBP",
+      "width": 1384,
+      "height": 1536,
+      "bytes": 252812,
+      "sha256": "733a3ebd364907662dd4d6b70ca6f721d3929cf447622828ce5a34dcbc84726e",
+      "git_blob_sha1": "1dcf16c15e878dd7f8b772a30bb4ff74cc815deb",
+      "repo_path": "evidence/characters/CHR_KRAIT/originals/42158.webp",
+      "archive_state": "EXACT_ORIGINAL_GIT_ARCHIVED"
+    },
+    "design_anchors": [
+      "Articulated black and silver graphite dragon armour with crimson plates",
+      "Swept horned helmet and cyan Y-shaped visor",
+      "Paired dragon-head shoulders, luminous cyan chest and joint cores",
+      "Large mechanically segmented wings with alternating cyan and crimson energy blades",
+      "Clawed gauntlets, cyan forearm jets and torn crimson cape"
+    ],
+    "previous_sources_preserved": true,
+    "base_or_ascension_stage": "UNSPECIFIED_PENDING_OWNER_STAGE_DECISION",
+    "raw_mesh_verified": false,
+    "rig_verified": false,
+    "gameplay_verified": false
   }
 }

@@ -6,12 +6,14 @@
     {
       "id": "CHR_Vellaris_Bloodshield",
       "type": "character",
-      "role": "hero_tank",
+      "role": "hero_damage_blood_manipulation",
       "status": "reserved_no_source",
       "concept_status": "aetherfall_approved",
       "concept_dir": "art/concepts/characters/CHR_Vellaris_Bloodshield",
       "source_dir": "art/blender/characters/CHR_Vellaris_Bloodshield",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Vellaris_Bloodshield"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Vellaris_Bloodshield",
+      "current_roster_status": "DAMAGE_NOT_TANK",
+      "active_tank_roster": false
     },
     {
       "id": "CHR_ThornDell",
@@ -22,7 +24,8 @@
       "legacy_alias": "Thorndell",
       "concept_dir": "art/concepts/characters/CHR_ThornDell",
       "source_dir": "art/blender/characters/CHR_ThornDell",
-      "runtime_dir": "game/assets/characters/heroes/CHR_ThornDell"
+      "runtime_dir": "game/assets/characters/heroes/CHR_ThornDell",
+      "active_tank_roster": true
     },
     {
       "id": "WPN_Vellaris_Bloodshield",
@@ -42,7 +45,9 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Korvex",
       "source_dir": "art/blender/characters/CHR_Korvex",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Korvex"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Korvex",
+      "active_tank_roster": false,
+      "current_roster_status": "EXCLUDED_FROM_ACTIVE_TANK_ROSTER_PRESERVE_HISTORY"
     },
     {
       "id": "CHR_Dreadhull",
@@ -52,7 +57,8 @@
       "concept_status": "aetherfall_approved",
       "concept_dir": "art/concepts/characters/CHR_Dreadhull",
       "source_dir": "art/blender/characters/CHR_Dreadhull",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Dreadhull"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Dreadhull",
+      "active_tank_roster": true
     },
     {
       "id": "CHR_Morrigan",
@@ -62,7 +68,8 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Morrigan",
       "source_dir": "art/blender/characters/CHR_Morrigan",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Morrigan"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Morrigan",
+      "active_tank_roster": false
     },
     {
       "id": "CHR_Pixi",
@@ -72,7 +79,8 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Pixi",
       "source_dir": "art/blender/characters/CHR_Pixi",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Pixi"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Pixi",
+      "active_tank_roster": false
     },
     {
       "id": "CHR_Noxis",
@@ -82,7 +90,8 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Noxis",
       "source_dir": "art/blender/characters/CHR_Noxis",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Noxis"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Noxis",
+      "active_tank_roster": false
     },
     {
       "id": "CHR_Orion",
@@ -92,7 +101,8 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Orion",
       "source_dir": "art/blender/characters/CHR_Orion",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Orion"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Orion",
+      "active_tank_roster": false
     },
     {
       "id": "CHR_Temporis",
@@ -102,7 +112,8 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Temporis",
       "source_dir": "art/blender/characters/CHR_Temporis",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Temporis"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Temporis",
+      "active_tank_roster": false
     },
     {
       "id": "CHR_Symbion",
@@ -112,7 +123,8 @@
       "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
       "concept_dir": "art/concepts/characters/CHR_Symbion",
       "source_dir": "art/blender/characters/CHR_Symbion",
-      "runtime_dir": "game/assets/characters/heroes/CHR_Symbion"
+      "runtime_dir": "game/assets/characters/heroes/CHR_Symbion",
+      "active_tank_roster": false
     }
   ]
 }
