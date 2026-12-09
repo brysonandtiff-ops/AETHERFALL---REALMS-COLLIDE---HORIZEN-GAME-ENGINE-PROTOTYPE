@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "register_id": "AF-OWNER-SCULPT-LOCK-20261129",
+  "owner_instruction": "Canonically lock these two distinct owner-selected visual designs in permanent repository documentation without altering previous characters.",
+  "evidence_class": "OWNER_SELECTED_VISUAL_SCREENSHOTS_ONLY",
+  "archival_status": "ORIGINAL_SCREENSHOT_BYTES_AVAILABLE_IN_CONVERSATION_NOT_YET_COMMITTED_TO_GITHUB",
+  "format_warning": "All six uploads use .jpg aliases but the actual magic-format is WEBP; do not rename, crop or re-encode masters without approval.",
+  "screenshot_items": [
+    {
+      "filename": "45233.jpg",
+      "design": "Cupcake",
+      "kind": "topology_generation_info",
+      "sha256": "e630f9f77b22a32820ac464e59ff12ecc0c697927645bdd9efcc816abbffc42e",
+      "bytes": 51572,
+      "detected_format": "WEBP",
+      "media_type": "image/webp",
+      "width": 1384,
+      "height": 1536,
+      "repository_binary_status": "NOT_COMMITTED_IN_GIT"
+    },
+    {
+      "filename": "45236.jpg",
+      "design": "Cupcake",
+      "kind": "viewer_model",
+      "sha256": "40ec8f4f6509b615fbf03fffe780480384fde19677f6dde743aa21ea9b485cdb",
+      "bytes": 80842,
+      "detected_format": "WEBP",
+      "media_type": "image/webp",
+      "width": 1384,
+      "height": 1536,
+      "repository_binary_status": "NOT_COMMITTED_IN_GIT"
+    },
+    {
+      "filename": "45188.jpg",
+      "design": "Cupcake",
+      "kind": "selected_visual_master_screenshot",
+      "sha256": "8d9a46e46456d9f3f0a83c4290be5264665e2f59d1a29d73e5fd863395ba018c",
+      "bytes": 276416,
+      "detected_format": "WEBP",
+      "media_type": "image/webp",
+      "width": 1107,
+      "height": 1536,
+      "repository_binary_status": "NOT_COMMITTED_IN_GIT"
+    },
+    {
+      "filename": "45226.jpg",
+      "design": "Bonewheel Rider",
+      "kind": "topology_generation_info",
+      "sha256": "adee6f4c7d47dc313e53363e265df531c21d208cd0f08a62106d1a53556ce25f",
+      "bytes": 68624,
+      "detected_format": "WEBP",
+      "media_type": "image/webp",
+      "width": 1384,
+      "height": 1536,
+      "repository_binary_status": "NOT_COMMITTED_IN_GIT"
+    },
+    {
+      "filename": "45224.jpg",
+      "design": "Bonewheel Rider",
+      "kind": "viewer_model",
+      "sha256": "19329a30de889fa6345e32e6bfa3dbbc4399f62272da9b17f3bfba07c7c96610",
+      "bytes": 145204,
+      "detected_format": "WEBP",
+      "media_type": "image/webp",
+      "width": 1384,
+      "height": 1536,
+      "repository_binary_status": "NOT_COMMITTED_IN_GIT"
+    },
+    {
+      "filename": "45192.jpg",
+      "design": "Bonewheel Rider",
+      "kind": "selected_visual_master_screenshot",
+      "sha256": "be71047ab9ec88f8e5f4bd78dead1ecdfed646affaf8f599c3d4de6a7ee05b8d",
+      "bytes": 228532,
+      "detected_format": "WEBP",
+      "media_type": "image/webp",
+      "width": 1384,
+      "height": 1536,
+      "repository_binary_status": "NOT_COMMITTED_IN_GIT"
+    }
+  ],
+  "mesh_statistics_displayed_in_Meshy_7_1": [
+    {
+      "design": "Cupcake",
+      "screenshot": "45233.jpg",
+      "topology": "Triangle",
+      "faces_ui": 6903130,
+      "vertices_ui": 4028813
+    },
+    {
+      "design": "Bonewheel Rider",
+      "screenshot": "45226.jpg",
+      "topology": "Triangle",
+      "faces_ui": 7337730,
+      "vertices_ui": 4422276
+    }
+  ],
+  "limitations": {
+    "glb_source_available": false,
+    "blender_rig_verified": false,
+    "retopology_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "original_screenshot_bytes_committed_in_repo": false
+  },
+  "ids": [
+    "CHR_Cupcake",
+    "CHR_BonewheelRider"
+  ],
+  "name_disclaimer": "Bonewheel Rider is a provisional registry display name; user has locked exact visual appearance, not explicitly specified a final public hero name. Do not auto-map to PipSpark or Maximus."
+}

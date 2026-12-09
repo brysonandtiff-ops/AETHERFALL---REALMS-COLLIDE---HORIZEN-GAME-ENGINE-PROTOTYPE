@@ -152,6 +152,88 @@
         "Do not replace the six named kit abilities/passive or change tank role; the earlier Kraken ideas are not part of this approved source.",
         "Never present concept art as a verified 3D model, animation, gameplay or engine render."
       ]
+    },
+    "CHR_Cupcake": {
+      "approval": "owner_approved_aetherfall_concept",
+      "evidence_class": "CONCEPT_ONLY",
+      "approval_scope": "OWNER_SELECTED_EXACT_VISUAL_APPEARANCE_ONLY; actual Meshy GLB and production stages absent",
+      "source": {
+        "path": "art/concepts/characters/CHR_Cupcake/CHR_Cupcake_OWNER_SELECTED_20261129.webp",
+        "uploaded_filename": "45188.jpg",
+        "format": "WEBP",
+        "media_type": "image/webp",
+        "width": 1107,
+        "height": 1536,
+        "bytes": 276416,
+        "sha256": "8d9a46e46456d9f3f0a83c4290be5264665e2f59d1a29d73e5fd863395ba018c",
+        "state": "pending_binary_checkin"
+      },
+      "identity": {
+        "display_name": "Cupcake",
+        "epithet": "The Heartbrew Confectioner",
+        "role_class": "support",
+        "signature_focus": "Pink glowing heart-shaped magical potion flask",
+        "active_ability_names": [],
+        "passive_ability_name": null
+      },
+      "visual_lock": [
+        "Tall pink twin-volume ponytail, extravagant tiered heart-trim confectioner dress and potion-flask spell focus",
+        "Heart-shaped potion flask and heart-emblem confectioner attire",
+        "Original palette: hot pink, rose, white, black, antique gold",
+        "Materials: ruffled white lace, pink satin fabric, black corset fabric, gold metallic trim, glass flask",
+        "Pink glowing heart-shaped magical potion flask",
+        "Preserve this exact owner-selected pink-haired confectioner model appearance; do not replace with a literal cupcake creature",
+        "Preserve every visible item, shape and costume detail as in exact owner-selected screenshots; back/side geometry not proven by source images."
+      ],
+      "forbidden_drift": [
+        "No generic hero or franchise-character substitution",
+        "No silent change of face, ears, hair, silhouette or unique focus",
+        "No arbitrary colour, costume, accessory or weapon replacement",
+        "No promotion to a verified rig/model/Godot scene from Meshy screenshots alone",
+        "No modifying previously approved characters or aliases"
+      ],
+      "evidence_manifest": "docs/characters/OWNER_SELECTED_MESHY_SCREENSHOTS_2026-11-29.json"
+    },
+    "CHR_BonewheelRider": {
+      "approval": "owner_approved_aetherfall_concept",
+      "evidence_class": "CONCEPT_ONLY",
+      "approval_scope": "OWNER_SELECTED_EXACT_VISUAL_APPEARANCE_ONLY; actual Meshy GLB and production stages absent",
+      "source": {
+        "path": "art/concepts/characters/CHR_BonewheelRider/CHR_BonewheelRider_OWNER_SELECTED_20261129.webp",
+        "uploaded_filename": "45192.jpg",
+        "format": "WEBP",
+        "media_type": "image/webp",
+        "width": 1384,
+        "height": 1536,
+        "bytes": 228532,
+        "sha256": "be71047ab9ec88f8e5f4bd78dead1ecdfed646affaf8f599c3d4de6a7ee05b8d",
+        "state": "pending_binary_checkin"
+      },
+      "identity": {
+        "display_name": "Bonewheel Rider",
+        "epithet": "The Grinning Bonewheel Rider",
+        "role_class": "damage",
+        "signature_focus": "Large ornate bone-rimmed rolling wheel with glass specimen vials and purple energy core",
+        "active_ability_names": [],
+        "passive_ability_name": null
+      },
+      "visual_lock": [
+        "Small fuzzy white/lavender oversized-eared grinning rider visibly perched ABOVE a massive bone-and-gold rolling mechanism, with specimen lanterns and crimson scarf",
+        "Huge ivory bone-rimmed brass-and-violet wheel with exposed rider",
+        "Original palette: violet, lavender-white, crimson, antique gold, ivory",
+        "Materials: soft two-tone fur, aged brass, bone/rib mechanisms, torn crimson cloth, purple emissive glass",
+        "Large ornate bone-rimmed rolling wheel with glass specimen vials and purple energy core",
+        "Owner-selected design is wheel-rider creature, not hamster inside spherical mech; do not substitute previous PipSpark or Maximus concepts without explicit identity decision",
+        "Preserve every visible item, shape and costume detail as in exact owner-selected screenshots; back/side geometry not proven by source images."
+      ],
+      "forbidden_drift": [
+        "No generic hero or franchise-character substitution",
+        "No silent change of face, ears, hair, silhouette or unique focus",
+        "No arbitrary colour, costume, accessory or weapon replacement",
+        "No promotion to a verified rig/model/Godot scene from Meshy screenshots alone",
+        "No modifying previously approved characters or aliases"
+      ],
+      "evidence_manifest": "docs/characters/OWNER_SELECTED_MESHY_SCREENSHOTS_2026-11-29.json"
     }
   },
   "alternate_references": {

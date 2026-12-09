@@ -21,6 +21,8 @@ class VisualCanonTests(unittest.TestCase):
             "docs/characters/plans/CHR_Vellaris_Bloodshield.json",
             "docs/characters/plans/CHR_ThornDell.json",
             "docs/characters/plans/CHR_Dreadhull.json",
+            "docs/characters/plans/CHR_Cupcake.json",
+            "docs/characters/plans/CHR_BonewheelRider.json",
             "art/asset_registry.json",
         ]
         for rel in paths:
@@ -71,6 +73,16 @@ class VisualCanonTests(unittest.TestCase):
             d["locked_characters"]["CHR_Unregistered"] = d["locked_characters"]["CHR_Vellaris_Bloodshield"]
         self.change("docs/characters/CANON_LOCKS.json", add)
         self.rejected("Unregistered/unapproved extra visual lock")
+
+    def test_cupcake_visual_prop_cannot_be_silently_replaced(self):
+        self.change("docs/characters/plans/CHR_Cupcake.json",
+                    lambda d: d["design"].update(signature_prop="Generic healing wand"))
+        self.rejected("Approved character extra lock identity/review incomplete")
+
+    def test_bonewheel_visual_source_sha_cannot_be_swapped_in_plan(self):
+        self.change("docs/characters/plans/CHR_BonewheelRider.json",
+                    lambda d: d["concept_reference"].update(sha256="a" * 64))
+        self.rejected("Approved character extra lock not linked to plan")
 
     def test_original_webp_filename_and_format_are_pinned(self):
         self.change("docs/characters/CANON_LOCKS.json",
