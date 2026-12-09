@@ -1,7 +1,7 @@
 # AETHERFALL — START BUILDING HERE
 
-**Project:** AETHERFALL: REALMS COLLIDE  
-**Current product truth:** Pre-production source scaffold. `game/project.godot` boots a placeholder scene. **No playable combat, finished heroes, online game, or real-device release is verified.**  
+**Project:** AETHERFALL: REALMS COLLIDE
+**Current product truth:** Pre-production source scaffold. `game/project.godot` boots a placeholder scene. **No playable combat, finished heroes, online game, or real-device release is verified.**
 **Source of truth:** [docs/production/WORK_QUEUE.json](docs/production/WORK_QUEUE.json) (task status and dependencies), [docs/production/MASTER_BUILD_ROADMAP.md](docs/production/MASTER_BUILD_ROADMAP.md) (human build order).
 
 ## Three actions to take first

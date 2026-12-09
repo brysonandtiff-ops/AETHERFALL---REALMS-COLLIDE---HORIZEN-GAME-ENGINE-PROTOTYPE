@@ -1,7 +1,7 @@
 # AETHERFALL — PROFESSIONAL AAA STUDIO REPOSITORY ARCHITECTURE
 
-**Status:** A reviewable Godot 4.x studio structure, not a claim to match Blizzard's private source repositories or to have Unreal runtime code.  
-**Approved engine boundary:** native `game/project.godot` remains the executable project; `Blender` is the source-art DCC.  
+**Status:** A reviewable Godot 4.x studio structure, not a claim to match Blizzard's private source repositories or to have Unreal runtime code.
+**Approved engine boundary:** native `game/project.godot` remains the executable project; `Blender` is the source-art DCC.
 **Machine contract:** `studio/layout_manifest.json` + `config/toolchain.json` + `tools/validate_studio_layout.py`.
 
 ## Research-backed comparison

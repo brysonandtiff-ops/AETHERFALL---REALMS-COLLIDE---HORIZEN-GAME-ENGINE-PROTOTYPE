@@ -1,7 +1,7 @@
 # AETHERFALL production command centre
 
-**Start here:** [../../BUILD_HERE.md](../../BUILD_HERE.md).  
-**Authoritative task queue:** `WORK_QUEUE.json` (IDs, dependencies, status, acceptance and evidence).  
+**Start here:** [../../BUILD_HERE.md](../../BUILD_HERE.md).
+**Authoritative task queue:** `WORK_QUEUE.json` (IDs, dependencies, status, acceptance and evidence).
 **Human build order:** [MASTER_BUILD_ROADMAP.md](MASTER_BUILD_ROADMAP.md).
 
 Read [the source and review hardening guide](../security/REPO_HARDENING.md), [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md), [TEST_MATRIX.md](TEST_MATRIX.md), [DECISIONS_AND_RISKS.md](DECISIONS_AND_RISKS.md), [HANDOFF_AND_RECOVERY.md](HANDOFF_AND_RECOVERY.md) and [RELEASE_AND_OPERATIONS.md](RELEASE_AND_OPERATIONS.md) to understand every gate.

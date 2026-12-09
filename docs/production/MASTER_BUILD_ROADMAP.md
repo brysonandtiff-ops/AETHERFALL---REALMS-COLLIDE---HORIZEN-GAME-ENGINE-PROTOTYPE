@@ -1,8 +1,8 @@
 # AETHERFALL — MASTER BUILD ROADMAP
 
-**Project:** AETHERFALL: REALMS COLLIDE  
-**Plan status:** Production path documented; gameplay and multiplayer are not yet implemented.  
-**Owner:** Project owner; only authorised S.I.R.E. / HORIZON / GENESIS workflows and connected contributors may execute.  
+**Project:** AETHERFALL: REALMS COLLIDE
+**Plan status:** Production path documented; gameplay and multiplayer are not yet implemented.
+**Owner:** Project owner; only authorised S.I.R.E. / HORIZON / GENESIS workflows and connected contributors may execute.
 **Execution system:** `docs/production/WORK_QUEUE.json` defines all named work packages and dependency status. Query with `python3 tools/production_queue.py --next`. This document explains *why* and *how*.
 
 ## Non-negotiable operating cycle
@@ -52,10 +52,10 @@ Each work order records: project; goal/ID; authorised executor; requirement/inpu
 
 ## Hard-failure policy — no silent stopping, no bypassing
 
-**Failed check:** stop promotion, repair same task, retest and log cause.  
-**Blocked by approval/asset/tool:** mark BLOCKED with specific reason, preserve state, pick independent next task; do not fabricate substitute art.  
-**Security/rights/payment/engine/locked-canon issue:** halt the affected change and request the actual owner decision.  
-**Review not merged:** production/main does not receive it; continue safe branch/test work with its limitations clearly stated.  
+**Failed check:** stop promotion, repair same task, retest and log cause.
+**Blocked by approval/asset/tool:** mark BLOCKED with specific reason, preserve state, pick independent next task; do not fabricate substitute art.
+**Security/rights/payment/engine/locked-canon issue:** halt the affected change and request the actual owner decision.
+**Review not merged:** production/main does not receive it; continue safe branch/test work with its limitations clearly stated.
 **Release gate missing:** no deployment or public gameplay claims.
 
 ## Current truth

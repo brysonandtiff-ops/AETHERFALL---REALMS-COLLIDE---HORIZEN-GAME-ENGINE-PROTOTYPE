@@ -1,8 +1,8 @@
 # AETHERFALL — Competitive hero-shooter file-tree research
 
-**Research date:** 2026-11-26  
-**Project:** AETHERFALL: REALMS COLLIDE  
-**Executor:** authorised repository contributor using the connected GitHub integration  
+**Research date:** 2026-11-26
+**Project:** AETHERFALL: REALMS COLLIDE
+**Executor:** authorised repository contributor using the connected GitHub integration
 **Scope:** Publicly observable *installed-game* files and published engine guidance, not proprietary developer source trees. No game files were downloaded or copied.
 
 ## External observations — confirmed vs unknown
