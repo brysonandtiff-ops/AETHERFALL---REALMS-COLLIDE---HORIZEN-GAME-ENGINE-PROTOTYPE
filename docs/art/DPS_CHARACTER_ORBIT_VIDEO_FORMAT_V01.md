@@ -1,6 +1,6 @@
 # AETHERFALL — DPS character orbit presentation format V01
 
-**Reference authority:** Owner-supplied `40051.mp4` (Temporis) and `40052.mp4` (Symbion), 26 November 2026.  
+**Reference authority:** Owner-supplied `40051.mp4` (Temporis) and `40052.mp4` (Symbion), 26 November 2026.
 **Scope:** Character review and presentation videos only. This is **not** gameplay evidence, engine screenshots, an art-lock approval, or a claim that meshes are checked into the repository.
 
 ## Frame contract

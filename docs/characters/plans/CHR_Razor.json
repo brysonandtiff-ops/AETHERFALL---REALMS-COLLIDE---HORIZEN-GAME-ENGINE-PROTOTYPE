@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Razor",
+  "display_name": "Razor",
+  "epithet": "Rift Talons",
+  "registry_role": "hero_dps_proposal",
+  "registry_concept_status": "proposal_pending_owner_review",
+  "standard": "VELLARIS_V1_PLUS",
+  "presentation_style_lock_id": "AF-STYLE-39403-V1",
+  "presentation_style_source_sha256": "4d100d50cf0769da47cbe1b782deeb842d15a11c1c46a08f8bd5bd090fa34939",
+  "identity": {
+    "role_class": "dps",
+    "archetype": "Rift Talons",
+    "one_of_one_hook": "Close-range rift claw DPS proposal \u2014 unique talons, not a shield clone.",
+    "silhouette_read": "Agile dual-talon striker silhouette (proposal).",
+    "gameplay_promise": "Proposal only \u2014 not playable.",
+    "counterplay": "Not designed; proposal pending owner review."
+  },
+  "design": {
+    "owner_status": "proposal_pending_owner_review",
+    "visual_identity": "Agile dual-talon striker silhouette (proposal).",
+    "signature_prop": "WPN_Razor_RiftTalons",
+    "palette": [],
+    "materials": [],
+    "accessibility_notes": "Pending owner review.",
+    "kit_status": "proposal_only",
+    "active_abilities": [],
+    "passive": {
+      "name": "TBD",
+      "summary": "Proposal only."
+    }
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Razor/README.md",
+    "archive_status": "proposal_notes_only",
+    "sha256": null,
+    "origin_note": "DPS V0.1 proposal from PR #4; not owner-approved canon. Do not treat as locked art."
+  },
+  "sheet_sections": {},
+  "section_waivers": [
+    "proposal_incomplete_sheet"
+  ],
+  "gates": {
+    "visual_canon": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "engine": "NOT_VERIFIED",
+    "phone": "NOT_VERIFIED"
+  },
+  "blockers": [
+    "Owner review required before any canon claim"
+  ],
+  "stage_evidence": {},
+  "provenance_note": "Created during conflict-repair CI fix so registry IDs have matching plans; not an approval."
+}
