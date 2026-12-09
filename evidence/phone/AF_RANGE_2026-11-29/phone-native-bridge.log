@@ -1,0 +1,25 @@
+Godot Engine v4.7.stable.termux - https://godotengine.org
+
+AF_RANGE_STATE READY / WARDEN / ally 100
+AF_TEST PASS boots at ready state
+AF_TEST PASS moving target practice lane constructed
+AF_TEST PASS target practice counts destruction
+AF_TEST PASS practice target respawns after cooldown
+AF_TEST PASS target drill score resets
+AF_TEST PASS physical W input moves player
+AF_TEST PASS native player collision on bridge approach
+AF_RANGE_STATE RUNNING / WARDEN / ally 100
+AF_TEST PASS F starts the escort
+AF_RANGE_STATE LOST / WARDEN / ally 0
+AF_TEST PASS unprotected escort can lose
+AF_RANGE_STATE READY / WARDEN / ally 100
+AF_TEST PASS replay resets actors and encounter
+AF_TEST PASS saved checkpoint restores
+AF_TEST PASS support rig selection
+AF_TEST PASS tank rig selection
+AF_RANGE_STATE RUNNING / WARDEN / ally 100
+AF_RANGE_STATE WON / WARDEN / ally 86
+AF_TEST PASS following and guarding rescues ally
+AF_RANGE_STATE READY / WARDEN / ally 100
+AF_TEST PASS fall returns to checkpoint
+AF_RANGE_RESULT PASS
