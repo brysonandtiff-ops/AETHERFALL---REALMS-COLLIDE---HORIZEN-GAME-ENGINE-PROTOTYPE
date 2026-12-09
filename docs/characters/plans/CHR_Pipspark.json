@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Pipspark",
+  "display_name": "Pipspark",
+  "epithet": "The Laughing Comet",
+  "registry_role": "hero_tank_mobile_protection_disruption",
+  "registry_concept_status": "aetherfall_approved",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "Mobile protection and crowd-control tank",
+    "one_of_one_hook": "Cute bone-curio collector rolls through a transforming fossil hoop and protects allies in rib-cage carnival domes, mixing bouncy charm with surprising museum-macabre tricks",
+    "silhouette_read": "Large swept orange-pink ears, round plushlike body, aviator goggles, golden bone hoop and rattling relic vials",
+    "gameplay_promise": "Engage with trick hoops, hold space via protective domes, peel with snares and draw enemy attention with comic disruption",
+    "counterplay": "Visible hoop telegraphs; dome has a finite health budget/duration; traps can be avoided or destroyed; limit repeated displacement"
+  },
+  "design": {
+    "owner_status": "owner_approved_concept_identity",
+    "visual_identity": "Owner-selected Pipspark tank bone/taxidermy revision, cute lavender fur, warm ears, gold hoop, bone relics, spooky carnival; absolutely no cupcakes Exact latest image approved as source master; no edits or substitutions.",
+    "signature_prop": "Transforming bone-and-crystal Trick Hoop, preserved butterfly/relic vials and antlered-skull curio",
+    "palette": [
+      "lavender fur",
+      "orange-pink ear feathering",
+      "violet crystal",
+      "bone ivory",
+      "antique gold",
+      "magenta cloth",
+      "cyan ice"
+    ],
+    "materials": [
+      "fur",
+      "leather",
+      "bone",
+      "gold metal",
+      "crystal",
+      "preserved taxidermy relics"
+    ],
+    "accessibility_notes": "Do not rely on magenta alone for friend/enemy dome; provide outline/icons and audio alternatives; test telegraphs in actual third-person camera; avoid excessive flashes",
+    "kit_status": "owner_selected_concept_unbalanced",
+    "active_abilities": [
+      {
+        "name": "Bone Hoop",
+        "input": "Q",
+        "function": "Roll/charge, knock back and leave short slowing bone trail",
+        "counterplay": "Anticipation and traversable path"
+      },
+      {
+        "name": "Taxidermy Dome",
+        "input": "E",
+        "function": "Deploy rib-like protective team dome with damage mitigation",
+        "counterplay": "Finite uptime and breakable shield"
+      },
+      {
+        "name": "Snare Trap",
+        "input": "Shift",
+        "function": "Throw a hoop that snares/slows and draws nearby enemies briefly",
+        "counterplay": "Visible object, avoidable, short control window"
+      },
+      {
+        "name": "Giggle Pulse",
+        "input": "RMB",
+        "function": "Nearby taunt-like disruption and brief damage reduction, avoiding forced target mechanics without balance tests",
+        "counterplay": "Short range and telegraph"
+      },
+      {
+        "name": "Carnival Reliquary",
+        "input": "Ultimate",
+        "function": "Large rib-and-trophy carnival zone that shelters allies and disrupts enemies",
+        "counterplay": "High-visibility placement and finite duration"
+      }
+    ],
+    "passive": {
+      "name": "Relic Armour",
+      "function": "Earn temporary defensive stacks by protecting allies and picking up trick tags; stack cap and decay to be balanced"
+    }
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Pipspark/Pipspark_Tank_Bone_Curios_v1.png",
+    "archive_status": "visible_in_unarchived_reference",
+    "sha256": "2745ab476e5b4add94adf87b29cc340d663c02057e2e25003bb13a0d452031cb",
+    "origin_note": "Exact owner-selected latest 1448x1086 PNG locked 2026-11-29, SHA-256 2745ab476e5b4add94adf87b29cc340d663c02057e2e25003bb13a0d452031cb, 3272433 bytes. Original remains available in conversation; no binary check-in has occurred. Any adjustment must be new proposal, never edit original.",
+    "bytes": 3272433,
+    "source_revision": "PINNED_EXACT_OWNER_MASTER_2026-11-29"
+  },
+  "sheet_sections": {
+    "hero_portrait": "visible_in_unarchived_reference",
+    "turnaround_front": "visible_in_unarchived_reference",
+    "turnaround_side": "visible_in_unarchived_reference",
+    "turnaround_back": "visible_in_unarchived_reference",
+    "turnaround_three_quarter": "visible_in_unarchived_reference",
+    "silhouette_exploration": "visible_in_unarchived_reference",
+    "face_expressions": "visible_in_unarchived_reference",
+    "palette_swatches": "visible_in_unarchived_reference",
+    "materials_callouts": "visible_in_unarchived_reference",
+    "weapon_or_focus": "visible_in_unarchived_reference",
+    "gameplay_identity": "visible_in_unarchived_reference",
+    "ability_kit": "visible_in_unarchived_reference",
+    "vfx_motion": "visible_in_unarchived_reference",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": true,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Commit byte-identical original PNG and verify pinned SHA-256",
+    "Inspect incidental generated expression details against the owner's no-cupcakes rule without modifying this exact master; any corrections must be separately owner-approved new image version.",
+    "Complete original-versus-candidate human art comparison and source/archive gates",
+    "Native Blender/Godot/gameplay/mobile proof and balance tests are not present"
+  ],
+  "provenance_note": "Owner-approved tank identity and bone-curio art direction; concept only, no runtime or 3D proof."
+}
