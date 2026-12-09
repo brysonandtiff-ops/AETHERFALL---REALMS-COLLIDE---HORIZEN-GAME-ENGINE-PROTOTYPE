@@ -32,6 +32,8 @@ service-account.json
 service_account.json
 # Generated packages only; actual .glb is tracked when approved
 build/
+!pipeline/build/
+!pipeline/build/.gitkeep
 dist/
 *.apk
 *.aab
