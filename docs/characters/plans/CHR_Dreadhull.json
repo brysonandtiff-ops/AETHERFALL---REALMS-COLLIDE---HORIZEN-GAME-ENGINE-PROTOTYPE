@@ -3,7 +3,7 @@
   "project": "AETHERFALL: REALMS COLLIDE",
   "character_id": "CHR_Dreadhull",
   "display_name": "Dreadhull",
-  "epithet": "Bonebrine Reaver — The Cursed Salvager",
+  "epithet": "Bonebrine Reaver \u2014 The Cursed Salvager",
   "registry_role": "tank_denial_disruption",
   "registry_concept_status": "aetherfall_approved",
   "standard": "VELLARIS_V1_PLUS",
@@ -110,5 +110,7 @@
     "Complete missing palette swatches, motion/audio, technical handoff, accessibility and full concept-package review; no independent visual roster comparison is claimed.",
     "Do not claim Blender/Godot/gameplay/device evidence without genuine captures."
   ],
-  "provenance_note": "Explicit owner-approved concept only; original image unchanged. Not a model, rig, playable character or native runtime evidence."
+  "provenance_note": "Explicit owner-approved concept only; original image unchanged. Not a model, rig, playable character or native runtime evidence.",
+  "presentation_style_lock_id": "AF-STYLE-39403-V1",
+  "presentation_style_source_sha256": "4d100d50cf0769da47cbe1b782deeb842d15a11c1c46a08f8bd5bd090fa34939"
 }
