@@ -1,7 +1,7 @@
 # AETHERFALL — Tank visual references and owner decisions
 
-**Date:** 26 November 2026  
-**Evidence class:** DESIGN REFERENCE / OWNER DIRECTION, not native-engine or gameplay verification.  
+**Date:** 26 November 2026
+**Evidence class:** DESIGN REFERENCE / OWNER DIRECTION, not native-engine or gameplay verification.
 **Sources:** Owner-supplied concept boards, hand-written notes and separate model-preview renders; see [media manifest](../art/MEDIA_INTAKE_2026-11-26.json).
 
 ## ThornDell — The Venomroot (CHR_ThornDell)

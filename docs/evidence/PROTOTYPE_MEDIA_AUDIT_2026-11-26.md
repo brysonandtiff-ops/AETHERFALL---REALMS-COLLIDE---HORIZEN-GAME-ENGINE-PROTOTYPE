@@ -1,8 +1,8 @@
 # AETHERFALL — User-supplied prototype preview evidence audit
 
-**Date:** 26 November 2026 (Australia/Perth)  
-**Reviewer:** ChatGPT (file-format and frame inspection only)  
-**Classification:** PROVIDED MEDIA / VISUAL BLOCKOUT PREVIEW; not native-engine/model-source/gameplay verification.  
+**Date:** 26 November 2026 (Australia/Perth)
+**Reviewer:** ChatGPT (file-format and frame inspection only)
+**Classification:** PROVIDED MEDIA / VISUAL BLOCKOUT PREVIEW; not native-engine/model-source/gameplay verification.
 **Repository main at inspection:** `a600e72f9ed7638d0dddce59123e855c511a84a1`.
 
 | Source | What was directly inspected | What cannot be claimed |
