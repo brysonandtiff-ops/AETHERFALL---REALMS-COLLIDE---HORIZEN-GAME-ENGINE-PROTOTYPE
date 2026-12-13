@@ -33,6 +33,8 @@ func switch_camera() -> void:
 	view.clear_motion()
 
 enum Phase { LOBBY, READY, LIVE, PAUSE, RESULT }
+var fly_in := false
+var outro := 0.
 var phase := Phase.LOBBY
 var previous := Phase.LOBBY
 var camera := Camera3D.new()
@@ -68,6 +70,7 @@ func _ready() -> void:
 	configure_pad()
 	rng.randomize()
 	build_crossing()
+	add_child(preload("procession.gd").new())
 	add_child(camera)
 	camera.far = 380.
 	camera.make_current()
@@ -148,6 +151,8 @@ func begin() -> void:
 	camera.fov = 74.
 	view.clear_motion()
 	countdown = 3.
+	fly_in = not Display.reduced
+	outro = 0.
 	phase = Phase.READY
 	menu.hide()
 	hud.show()
@@ -198,7 +203,8 @@ func _finish() -> void:
 	view.hide()
 	player.body.show()
 	sound("Victory" if clock.winner==0 else "Defeat")
-	_preview(0.)
+	outro = 0.
+	_fanfare(0.)
 	menu.summary(true)
 
 func _notification(what: int) -> void:
@@ -229,6 +235,11 @@ func _input(event: InputEvent) -> void:
 			if phase==Phase.PAUSE: resume_play()
 			elif cancel: menu.home()
 			elif phase==Phase.LOBBY: deploy()
+		return
+	if phase==Phase.READY and fly_in and (event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed and not hud.pause_rect.has_point(event.position))):
+		fly_in = false
+		_update_camera(0.)
+		get_viewport().set_input_as_handled()
 		return
 	if start or (event is InputEventKey and cancel):
 		pause_play()
@@ -383,7 +394,34 @@ func _update_camera(delta: float) -> void:
 		camera.position = camera.position.lerp(target,shoulder_distance)
 		player.body.visible = camera.position.distance_to(player.eye())>1.28
 
+func _arrival() -> void:
+	# Spend only the first two seconds of the existing countdown on the fly-in.
+	var t := smoothstep(1.,3.,countdown)
+	if t<=0.:
+		fly_in = false
+		return
+	var start := player.eye()
+	var side := signf(start.z)
+	var sky := Vector3(8.*side,13.,side*13.)
+	camera.position = start.lerp(sky,t)+Vector3(0.,sin(t*PI)*2.,0.)
+	var face := camera.quaternion
+	camera.look_at(Vector3.UP*1.6)
+	camera.quaternion = face.slerp(camera.quaternion,t)
+	camera.fov = 74.-t*16.
+	view.hide()
+	player.body.show()
+
+func _fanfare(delta: float) -> void:
+	if not Display.reduced: outro += delta
+	var a := (1. if clock.winner==0 else -1.)*(.65+.16*sin(outro*.43))
+	camera.position = Vector3(sin(a)*16.,7.7+1.7*exp(-outro),cos(a)*16.)
+	camera.look_at(Vector3(-4.,1.2,2.))
+	camera.fov = 52.
+
 func _physics_process(delta: float) -> void:
+	if phase==Phase.RESULT:
+		_fanfare(delta)
+		return
 	if phase==Phase.LOBBY:
 		_preview(delta)
 		return
@@ -407,5 +445,6 @@ func _physics_process(delta: float) -> void:
 			return
 	else: return
 	_update_camera(delta)
+	if phase==Phase.READY and fly_in: _arrival()
 	update_ward(clock,delta)
 	hud.refresh()

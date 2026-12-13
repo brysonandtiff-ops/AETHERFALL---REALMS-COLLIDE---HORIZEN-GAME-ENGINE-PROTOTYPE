@@ -51,6 +51,23 @@ func _pool(point: Vector3, tint: Color, reach: float) -> void:
 	add_child(glow)
 	glow.position = point
 
+func scatter_garden(anchor: Vector3, radius: float, out: Array) -> void:
+	for i in 24:
+		var a := (i+.5)*TAU/24.
+		# Keep the four bridge entrances clear.
+		if minf(absf(cos(a)),absf(sin(a)))<.36: continue
+		var pos := anchor+Vector3(cos(a),0,sin(a))*(radius-.53+sin(4.3*i)*.32)
+		var frame := Basis(UP,a*7.).scaled(Vector3.ONE*(.68+.21*cos(i*2.2)))
+		out.append(Transform3D(frame,pos))
+
+func plant(transforms: Array) -> void:
+	const Settings := preload("res://scripts/ui/reach_display.gd")
+	if Settings.graphics==Settings.Graphics.PERFORMANCE: return
+	var petals := ShaderMaterial.new()
+	petals.shader = preload("reach_blossom.gdshader")
+	petals.set_shader_parameter("motion",0. if Settings.reduced else 1.)
+	preload("reach_clusters.gd").place(self,"RimOrchids",Parts.mesh("Waterlily"),transforms,petals,46.,false)
+
 func furnish(world) -> void:
 	for side: int in [-1,1]:
 		_pool(Vector3(side*5.9,29.35,62),Color("ff9144"),5.6)
@@ -79,8 +96,10 @@ func furnish(world) -> void:
 		_place("Reliquary",pier+UP*(2.62+i%3*.6),.9)
 		_place("Nightbloom",world.STOPS.Rescue+radial*10.05,1.49,angle)
 		_place("Nightbloom",world.STOPS.Rescue+radial*10.21+radial.cross(UP)*1.09,.91,angle)
+	var flowers := []
 	for key in world.LOOKOUT_COLORS:
 		var p: Vector3 = world.STOPS[key]
+		scatter_garden(p,5.4,flowers)
 		var out := Vector3(signf(p.x),0,signf(p.z)).normalized()
 		for side: int in [-1,1]:
 			_place("Reliquary",p+out*4.61+out.cross(UP)*side*2.88,1.13)
@@ -90,6 +109,7 @@ func furnish(world) -> void:
 			continue
 		for side: int in [-1,1]:
 			_place("Reliquary",span.frame*Vector3(side*(span.width*.5+.032),.16,0),.53)
+	plant(flowers)
 	_bake(true)
 
 func command_hall() -> void:

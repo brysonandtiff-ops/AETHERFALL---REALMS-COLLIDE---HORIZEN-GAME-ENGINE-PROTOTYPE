@@ -14,3 +14,6 @@ Tanks defend threatened supports, damage heroes pursue weak targets and back off
 
 ## 0.5.27 • Nine match heroes
 Murkfin pulls targets into his current and attacks with a lunge and a pulsing undertow. Tidebreaker uses shell protection, Riptide and a forceful charge before shielding nearby allies. Lockjaw pounces, inflicts a three-second wound, retreats and gains speed with Hunt. These provisional match adaptations use the heroes' original first-person and world GLBs. For four-action rigs the ultimate reuses a gesture with a separate release colour, duration and sound. Syphra uses her trial's dedicated Hijack, Tether and Dominion motions.
+
+## 0.5.28 • Procession
+A flyover runs during the existing three-second countdown. Enter, the controller accept button, a click or tap skips the shot. Reduced motion starts at the player's eye. Look for wind in the garden blossoms, gold-stitched banners at the sanctuary and a rosette above each court column. Lower detail settings omit the extra flowers. Vesper and March are original, synchronised music layers. The percussion rises during combat and overtime. The music switch controls both.

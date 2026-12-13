@@ -83,12 +83,12 @@ func refresh() -> void:
 		if i==4: skills[i].charge_fraction = hero.charge*.01
 		skills[i].refresh(Fighter.SPELLS[id][i],hint,hero.cooldown[i])
 		skills[i].modulate = Color(.67,.62,.78) if (i==4 and hero.charge<100.) or (i>0 and hero.silence>0.) else Color.WHITE
-		skills[i].visible = hero.hp>0.
+		skills[i].visible = hero.hp>0. and not game.fly_in
 	sight.clear()
 	for other in game.fighters:
 		if other==hero or other.hp<=0.: continue
 		if game.clear_line(game.camera.position,other.chest()): sight.append(other)
-	marked = game.aim_target(hero,game.aim_ray(),Fighter.REACH[id],hero.role=="Support") if hero.hp>0. else null
+	marked = game.aim_target(hero,game.aim_ray(),Fighter.REACH[id],hero.role=="Support") if hero.hp>0. and not game.fly_in else null
 	queue_redraw()
 
 func _text(p: Vector2, text: String, px: int, color := CREAM, face := false) -> void:
@@ -266,6 +266,10 @@ func _edge_light() -> void:
 
 func _draw() -> void:
 	if not hero: return
+	if game.phase==game.Phase.READY and game.fly_in:
+		_text(center-Vector2(0,25),"STARFALL CROSSING",23 if tight else 38,GOLD,true)
+		_text(center+Vector2(0,22),"CONTROL     /     "+str(ceili(game.countdown))+"     /     "+("Tap to skip" if mobile else ("A to skip" if game.pad_hints else "Enter to skip")),16)
+		return
 	_edge_light()
 	_actors()
 	_score()

@@ -156,6 +156,25 @@ func build_crossing() -> void:
 	for span in spans:
 		for side in [-1,1]:
 			city._place("Reliquary",span.frame*Vector3(side*span.width*.5,.25,0),.61)
+	var blossoms := []
+	var banners := []
+	for team in 2:
+		var start := home(team)
+		var z := signf(start.z)
+		for side in [-1,1]:
+			city.scatter_garden(wing(side,team),GARDEN,blossoms)
+			var arch := start+Vector3(4.45*side,0,z*6.)
+			var frame := Basis(Vector3.UP,0. if team==1 else PI).scaled(Vector3(1.58,3.75,1.))
+			banners.append(Transform3D(frame,arch+Vector3(0,5.45,-z*.55)))
+			for n in 3:
+				var p := start+Vector3(side*(6.2+n*2.1),-4.+n*1.6,z*(11.+n*2.8))
+				city._place("Belfry",p,1.+n*.24)
+			var flank := Vector3(7.34*side,0,z*7.34)
+			city._place("Rosette",flank+Vector3.UP*7.23,.58,atan2(-side,-z))
+			var drop := Basis(Vector3.UP,atan2(-side,-z)).scaled(Vector3(1.34,2.8,.98))
+			banners.append(Transform3D(drop,flank+Vector3(-side*.55,5.71,-z*.55)))
+	city.plant(blossoms)
+	detail._instances("Banners",Parts.mesh("Drape"),banners,detail._animated(preload("../reach_brocade.gdshader")))
 	city._bake(true)
 	add_child(court_light)
 	court_light.setup(self)

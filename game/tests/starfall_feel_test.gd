@@ -11,6 +11,7 @@ func run() -> void:
 	for button in game.controls.values(): seen[button] = true
 	check(seen.size()==game.controls.size(),"No colliding match bindings")
 	game.phase = game.Phase.LIVE
+	game.fly_in = false
 	var hero = game.player
 	game.first_person = false
 	for f in game.fighters:

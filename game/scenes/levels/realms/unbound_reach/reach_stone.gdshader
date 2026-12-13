@@ -265,6 +265,14 @@ void fragment() {
     }
     bool pavement = surface_kind == 0 || surface_kind == 2 || surface_kind >= 5;
     if (pavement && world_normal.y > .6) {
+        // A desaturated water line collects in low seams. Exposed inlay
+        // catches a tighter amber edge. Reuse the sampled wear and ORM.
+        float oxide = smoothstep(.54,.84,wear + .13*grain) * (1.-metal_inlay);
+        ALBEDO *= mix(vec3(1.),vec3(.73,.90,.87),oxide*.65);
+        float burnish = metal_inlay * (.84 + .15*grain);
+        ROUGHNESS = mix(ROUGHNESS,.19,burnish);
+        EMISSION += vec3(.16,.065,.012)*burnish;
+        AO *= 1.-.14*oxide*(1.-finish.r);
         // Pearl streaks on polished stone follow the reflected sky direction.
         // Pooling breaks up the reflection and brings back the dry stone grain.
         vec3 mirror = mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL);
