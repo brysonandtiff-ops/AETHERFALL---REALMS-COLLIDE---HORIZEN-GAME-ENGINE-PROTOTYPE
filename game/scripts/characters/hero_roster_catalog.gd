@@ -246,6 +246,12 @@ const MODELS := "res://assets/characters/heroes/"
 const REFERENCES := "res://assets/ui/roster/"
 const PREVIEWS := "res://assets/ui/roster/models/"
 
+static func bloodshield_tank(entry: Dictionary) -> Dictionary:
+	var tank := entry.duplicate()
+	tank.erase("viewmodel")
+	tank.merge({"mesh":"Reach_World.glb","reach_rig":true,"bloodshield_loadout":true},true)
+	return tank
+
 static func model_path(entry: Dictionary) -> String:
 	if entry.get("preview", false):
 		return PREVIEWS.path_join(entry.id + ".glb")

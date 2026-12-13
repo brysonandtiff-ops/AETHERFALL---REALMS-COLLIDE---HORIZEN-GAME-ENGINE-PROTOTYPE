@@ -50,6 +50,15 @@ const Display := preload("res://scripts/ui/reach_display.gd")
 const TrialHUD := preload("res://scripts/ui/trial_hud.gd")
 const ActionButton := preload("res://scripts/ui/action_button.gd")
 const TrialResult := preload("res://scripts/ui/trial_result.gd")
+const Journal := preload("res://scripts/characters/trial_journal.gd")
+var journal: Journal
+var mastery_key := ""
+var mastery := {}
+var initial_seals: Array
+var bloodshield_loadout := false
+var timed_run := false
+var elapsed := 0.0
+var cast_count := 0
 var hud: TrialHUD
 var result: TrialResult
 var options: HBoxContainer
@@ -85,6 +94,7 @@ var touch_move := Vector2.ZERO
 var controls_layer: CanvasLayer
 var open_picker: Callable
 var return_to_hub: Callable
+var advance_trial: Callable
 var sentry_enabled := true
 
 func use_reach_arena(pick_hero: Callable, leave_arena: Callable, pressure: bool) -> void:
@@ -165,6 +175,8 @@ func _build_controls() -> void:
 	hud = TrialHUD.new()
 	controls_layer.add_child(hud)
 	hud.setup(self)
+	journal = get_node("/root/ReachDisplay").journal
+	mastery_key = Journal.BLOODSHIELD if bloodshield_loadout else hud.hero_id
 	status = Label.new()
 	controls = Label.new()
 	controls.add_theme_color_override("font_color",Color("dbc9f5"))
@@ -288,6 +300,8 @@ func _queue_action(action: int) -> void:
 		pending.append(action)
 
 func _set_sentry_fire(enabled: bool) -> void:
+	if not enabled:
+		timed_run = false
 	sentry_enabled = enabled
 	if pressure_toggle:
 		pressure_toggle.set_pressed_no_signal(enabled)
@@ -296,7 +310,20 @@ func _set_sentry_fire(enabled: bool) -> void:
 		last_event = "Sentry charging" if enabled else "Ready to practice"
 	_update_hud()
 
+func _refresh_mastery() -> void:
+	mastery = journal.summary(mastery_key)
+	for i in buttons.size():
+		var button := buttons[i] as ActionButton
+		button.practised = action_labels[i] in journal.records.get(mastery_key,{}).get("casts",[])
+		button.queue_redraw()
+	hud.queue_redraw()
+
 func reset_trial() -> void:
+	elapsed = 0.
+	cast_count = 0
+	timed_run = sentry_enabled
+	_refresh_mastery()
+	initial_seals = mastery.seals.duplicate()
 	for pulse in get_children():
 		if pulse is ReachCast:
 			pulse.queue_free()
@@ -544,6 +571,10 @@ func _use_action(action: int) -> void:
 		_play_cast_motion(action)
 
 func _play_cast_motion(action: int) -> void:
+	# All kits reach this hook after the cast is accepted, including repeat casts.
+	cast_count += 1
+	if journal.learn(mastery_key,action_labels[action]):
+		_refresh_mastery()
 	var effect := ReachCast.new()
 	add_child(effect)
 	effect.release(self,action)
@@ -596,8 +627,23 @@ func _finish(won: bool) -> void:
 		choices[return_label.capitalize()] = _back_to_title
 	if return_to_hub.is_valid():
 		choices["Hub"] = return_to_hub
+	if won and advance_trial.is_valid():
+		var candidate := journal.next_trial(mastery_key)
+		if not candidate.is_empty():
+			choices["Next trial"] = advance_trial.bind(candidate.entry,candidate.role)
 	var stats := "Health   %d / %d     ·     Sentry   %d HP" % [maxi(0,ceili(player_hp)),max_hp,maxi(0,ceili(sentry_hp))]
-	result.present(won,character_name,stats,hud.portrait,choices)
+	var ms := maxi(1,roundi(elapsed*1000.))
+	var record := false
+	if won:
+		record = journal.win(mastery_key,ms if timed_run else 0)
+	_refresh_mastery()
+	var gained := []
+	for i in 3:
+		gained.append(mastery.seals[i] and not initial_seals[i])
+	var review := {"summary":mastery,"gained":gained,"record":record,
+			"casts":cast_count,"time":Journal.clock(ms),"timed":timed_run}
+	var title := character_name + (" · Bloodshield Tank" if bloodshield_loadout else "")
+	result.present(won,title,stats,hud.portrait,choices,review)
 	pending.clear()
 	_animate_movement(0.0, 0.0)
 	var outcome := &"Victory" if won else &"Defeat"
@@ -610,6 +656,7 @@ func _finish(won: bool) -> void:
 func _physics_process(delta: float) -> void:
 	if finished:
 		return
+	elapsed += delta
 	if first_person:
 		_poll_first_person_pad(delta)
 		viewmodel.local_motion = Vector2.ZERO

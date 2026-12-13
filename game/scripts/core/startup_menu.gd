@@ -98,7 +98,8 @@ func _ready() -> void:
 		entries.append_array(group)
 
 	%Summary.text = "Choose from %d heroes. Learn their abilities and take on the trials of the floating citadel." % entries.size()
-	%GallerySummary.text = "%d heroes  ·  Explore abilities" % entries.size()
+	var journal = get_node("/root/ReachDisplay").journal
+	%GallerySummary.text = "%d heroes  ·  %d/%d seals" % [entries.size(),journal.total_seals(),journal.actions.size()*3]
 	_add_preferences()
 	var stage := %FeaturedViewport.get_parent()
 	stage.add_child(frame)

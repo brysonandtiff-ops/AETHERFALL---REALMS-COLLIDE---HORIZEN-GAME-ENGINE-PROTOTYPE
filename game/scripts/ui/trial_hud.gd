@@ -3,6 +3,7 @@ extends Control
 const Hall := preload("res://scripts/ui/hall_style.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
+const Journal := preload("res://scripts/characters/trial_journal.gd")
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const GOLD := Color("ffda96")
 const CYAN := Color("8eefff")
@@ -61,7 +62,7 @@ func layout() -> void:
 	nav.size = nav.get_combined_minimum_size()
 	var top: float = pad.y + (slot.y + 5 if narrow else 0)
 	var text_width := w if narrow else minf(465,w-nav.size.x-12)
-	objective = Rect2(pad.x,top,text_width,94 if short else (113 if narrow else 107))
+	objective = Rect2(pad.x,top,text_width,116 if short else (132 if narrow else 129))
 	nav.position = Vector2(pad.x + w-nav.size.x,objective.end.y+6 if narrow else pad.y)
 	var font_size := 14 if text_width < 430 or short else 16
 	for label in [trial.status,trial.controls]:
@@ -69,8 +70,8 @@ func layout() -> void:
 	trial.status.add_theme_font_size_override("font_size",font_size)
 	trial.controls.add_theme_font_size_override("font_size",11 if text_width < 370 else (12 if text_width < 430 else 14))
 	trial.status.position = objective.position+Vector2(10,29)
-	trial.status.size = Vector2(text_width-20,objective.size.y-54)
-	trial.controls.position = Vector2(pad.x+10,objective.end.y-24)
+	trial.status.size = Vector2(text_width-20,objective.size.y-76)
+	trial.controls.position = Vector2(pad.x+10,objective.end.y-46)
 	trial.controls.size = Vector2(text_width-20,22)
 	queue_redraw()
 
@@ -81,11 +82,11 @@ func _process(delta: float) -> void:
 	# under the player's finger when a new event arrives.
 	if not stacked:
 		var lines := clampi(trial.status.get_line_count(),1,3)
-		var height: float = 55. + lines*(trial.status.get_line_height()+3.)
+		var height: float = 77. + lines*(trial.status.get_line_height()+3.)
 		if not is_equal_approx(height,objective.size.y):
 			objective.size.y = height
-			trial.status.size.y = height-54.
-			trial.controls.position.y = objective.end.y-24.
+			trial.status.size.y = height-76.
+			trial.controls.position.y = objective.end.y-46.
 			queue_redraw()
 	var hp := clampf(trial.player_hp/trial.max_hp,0.,1.)
 	var active := impact > 0 or trailing_hp > hp
@@ -102,6 +103,32 @@ func _process(delta: float) -> void:
 		queue_redraw()
 	previous_hp = hp
 
+func _draw_mastery(font: Font) -> void:
+	var info: Dictionary = trial.mastery
+	if info.is_empty():
+		return
+	var start := Vector2(objective.position.x+11,objective.end.y-14)
+	var width := objective.size.x-22.
+	draw_line(start-Vector2(0,10),start+Vector2(width,-10),Color("81599a87"))
+	var title := "%d/%d   ·   " % [info.known,info.total]
+	if info.unsaved:
+		title += "Session only"
+	elif not info.next.is_empty():
+		title += "Try " + info.next.capitalize()
+	elif not info.seals[1]:
+		title += "Defeat the sentry"
+	elif not info.seals[2]:
+		title += "Win with fire on"
+	else:
+		title += "All seals earned"
+	var state := "Free practice"
+	if trial.timed_run:
+		state = "Timed  " + Journal.clock(roundi(trial.elapsed*1000.)).left(-1)
+	elif trial.sentry_enabled:
+		state = "Retry to time"
+	draw_string(font,start+Vector2(0,5),title,HORIZONTAL_ALIGNMENT_LEFT,width-104,14,GOLD)
+	draw_string(font,start+Vector2(0,5),state,HORIZONTAL_ALIGNMENT_RIGHT,width,14,CYAN)
+
 func _draw() -> void:
 	if not trial or vitals.size.x <= 0:
 		return
@@ -116,6 +143,7 @@ func _draw() -> void:
 					[red,clear,clear,red])
 	Trim.panel(self,objective,Trim.VIOLET)
 	Trim.panel(self,vitals,CYAN)
+	_draw_mastery(font)
 	Trim.meter(self,Rect2(objective.position+Vector2(11,23),Vector2(objective.size.x-22,3)),
 			trial.sentry_hp/100.,Color("ff796a"),5)
 	var face := vitals.size.y-10

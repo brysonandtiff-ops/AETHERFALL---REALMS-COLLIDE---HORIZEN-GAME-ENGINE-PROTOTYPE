@@ -1,5 +1,10 @@
 extends Control
 
+const Journal := preload("res://scripts/characters/trial_journal.gd")
+const MasteryStrip := preload("res://scripts/ui/mastery_strip.gd")
+var progress := MasteryStrip.new()
+var alternate := MasteryStrip.new()
+@onready var journal: Journal = get_node("/root/ReachDisplay").journal
 const Hall := preload("res://scripts/ui/hall_style.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
@@ -96,6 +101,12 @@ func _ready() -> void:
 	%Scroll.follow_focus = true
 	%Scroll.focus_mode = FOCUS_ALL
 	var info := %Abilities.get_parent()
+	progress.name = "HeroMastery"
+	alternate.name = "BloodshieldMastery"
+	info.add_child(progress)
+	info.add_child(alternate)
+	info.move_child(progress,0)
+	info.move_child(alternate,1)
 	info.move_child(%ModelStatus,info.get_child_count()-1)
 	info.move_child(%KitStatus,info.get_child_count()-1)
 	%KitStatus.add_theme_font_size_override("font_size",14)
@@ -241,7 +252,9 @@ func _show_group(role: String, index := 0) -> void:
 	current_group = Catalog.GROUPS[role]
 	heroes.clear()
 	for entry in current_group:
-		heroes.add_item(entry.name,Runes.portrait(entry.id,role))
+		var earned: int = journal.summary(entry.id).count
+		var marks := "   " + "✦".repeat(earned) if earned else ""
+		heroes.add_item(entry.name+marks,Runes.portrait(entry.id,role))
 		if entry.has("trial") or Kits.KITS.has(entry.id):
 			heroes.set_item_custom_fg_color(heroes.item_count - 1, Color("ddbbf9"))
 	heroes.select(index)
@@ -250,6 +263,10 @@ func _show_group(role: String, index := 0) -> void:
 
 func _show_hero(index: int) -> void:
 	selected = current_group[index]
+	progress.update_record(journal.summary(selected.id),"DAMAGE" if selected.id=="CHR_Vellaris_Bloodshield" else "MASTERY")
+	alternate.visible = selected.id=="CHR_Vellaris_Bloodshield"
+	if alternate.visible:
+		alternate.update_record(journal.summary(Journal.BLOODSHIELD),"TANK")
 	%HeroName.text = selected.name
 	%HeroTitle.text = selected.title
 	var partner := _find_profile(selected.get("partner", ""))
@@ -285,19 +302,12 @@ func _add_ability(content: String) -> void:
 	var row := HBoxContainer.new()
 	var icon := TextureRect.new()
 	var slot := %Abilities.get_child_count()
-	var actions: Array = Kits.KITS.get(selected.id,{}).get("actions",[])
-	var special := {
-		"CHR_Syphra":["KHOPESH","SONAR","GLIDE","BEACON","TETHER","DOMINION"],
-		"CHR_Lockjaw":["BITE","POUNCE","REND","BACKSTEP"],
-		"CHR_Dreadhull":["SNARE","RECALL","BULWARK","DRAG","FORGE"],
-		"CHR_Kumbralo":["BASH","BARRIER","CARRY","RELEASE"],
-		"CHR_ThornDell":["ATTACK","ROOT","VENOM","GUARD"],
-	}
-	var keys: Array = special.get(selected.id,[])
-	var short: String = actions[slot].short if slot < actions.size() else (keys[slot] if slot < keys.size() else "crystal")
+	var keys: Array = journal.actions.get(selected.id,[])
 	var live_slot := slot
 	if selected.id == "CHR_Syphra" and slot in [4,5]:
 		live_slot = 9-slot
+	var short: String = keys[live_slot] if live_slot < keys.size() else "crystal"
+	var learned: bool = short in journal.records.get(selected.id,{}).get("casts",[])
 	if content.count(" · ") >= 2 and not content.begins_with("Passive"):
 		var description := content.split(" · ",true,1)[1]
 		if OS.get_environment("AF_FORCE_TOUCH_UI") == "1" or DisplayServer.is_touchscreen_available():
@@ -312,7 +322,7 @@ func _add_ability(content: String) -> void:
 	var split_at := content.rfind(" · ")
 	if split_at > 0:
 		var header := Label.new()
-		header.text = content.left(split_at)
+		header.text = content.left(split_at) + ("   ·   Used" if learned else "")
 		header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		header.add_theme_color_override("font_color",Color("ffe391") if content.begins_with("Ultimate") else Color("b4eaff"))
 		header.add_theme_font_size_override("font_size",17)
@@ -387,10 +397,7 @@ func _launch() -> void:
 	_launch_trial(selected, current_role)
 
 func _launch_bloodshield() -> void:
-	var entry := selected.duplicate()
-	entry.erase("viewmodel")
-	entry.merge({"mesh": "Reach_World.glb", "reach_rig": true, "bloodshield_loadout": true}, true)
-	_launch_trial(entry, "Tank")
+	_launch_trial(Catalog.bloodshield_tank(selected), "Tank")
 
 func _launch_trial(entry: Dictionary, role: String) -> void:
 	if embedded:

@@ -20,6 +20,7 @@ static func create(entry: Dictionary, role: String) -> Node3D:
 		trial.configure(entry, kit, model_path, role)
 	else:
 		return null
+	trial.bloodshield_loadout = tank_loadout
 	trial.use_world_clips = entry.get("reach_rig", false)
 	if trial.use_world_clips and not trial.first_person_model:
 		var view_file: String = entry.get("viewmodel", "Reach_FirstPerson.glb")

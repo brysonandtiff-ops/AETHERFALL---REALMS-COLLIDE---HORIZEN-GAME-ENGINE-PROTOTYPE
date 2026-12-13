@@ -5,7 +5,7 @@ const Hall := preload("res://scripts/ui/hall_style.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 var retry: Button
 
-func present(won: bool, title: String, detail: String, portrait: Texture2D, actions: Dictionary) -> void:
+func present(won: bool, title: String, detail: String, portrait: Texture2D, actions: Dictionary, review := {}) -> void:
 	name = "TrialResult"
 	color = Color("070410c9")
 	get_node("/root/ReachDisplay").cue("Victory" if won else "Defeat",-13.0)
@@ -42,6 +42,20 @@ func present(won: bool, title: String, detail: String, portrait: Texture2D, acti
 		box.add_child(label)
 	for label in [heading,box.get_child(2),box.get_child(3)]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if not review.is_empty():
+		var strip := preload("res://scripts/ui/mastery_strip.gd").new()
+		strip.name = "TrialReview"
+		var count: int = review.gained.count(true)
+		var header := "MASTERY"
+		strip.new_best = review.record
+		var mode := "Sentry fire" if review.timed else "Free practice"
+		var casts := "%d cast%s" % [review.casts,"s" if review.casts != 1 else ""]
+		var caption := "%s   ·   %s   ·   %s" % [mode,review.time,casts]
+		if count > 0:
+			var award := "%d new seal%s" % [count,"s" if count != 1 else ""]
+			caption = "%s   ·   %s   ·   %s" % [award,casts,mode if review.record else review.time]
+		strip.update_record(review.summary,header,caption,review.gained)
+		box.add_child(strip)
 	var row := BoxContainer.new()
 	box.add_child(row)
 	for caption in actions:
@@ -64,6 +78,8 @@ func present(won: bool, title: String, detail: String, portrait: Texture2D, acti
 		center.offset_right = -Display.inset.z
 		center.offset_bottom = -Display.inset.w
 		row.vertical = narrow and not short
+		box.add_theme_constant_override("separation",4 if short else 9)
+		crest.visible = not short or review.is_empty()
 		crest.custom_minimum_size.y = 60 if short else 128
 		heading.add_theme_font_size_override("font_size",38 if short or narrow else 54)
 		panel.custom_minimum_size.x = 310 if narrow else 490

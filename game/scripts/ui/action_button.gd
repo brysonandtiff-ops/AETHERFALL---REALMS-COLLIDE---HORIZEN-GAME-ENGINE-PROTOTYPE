@@ -11,6 +11,7 @@ var hint := ""
 var remaining := 0.0
 var duration := 0.0
 var ultimate := false
+var practised := false
 var highlight := 0.0
 
 func setup(hero: String, token: String, slot: int, seconds: float) -> void:
@@ -64,6 +65,11 @@ func _draw() -> void:
 		draw_string(font, Vector2(0,center.y+5),"%.1f" % (ceilf(remaining*10)/10), HORIZONTAL_ALIGNMENT_CENTER,size.x,17)
 	elif ultimate:
 		draw_arc(center,radius,0,TAU,48,GOLD,1.5,true)
+	if practised:
+		var p := Vector2(size.x-11,11)
+		draw_circle(p,7.,Color("120725"))
+		draw_circle(p,7.,Color("c99657"),false,1.,true)
+		draw_polyline([p+Vector2(-3,0),p+Vector2(-1,2.4),p+Vector2(3,-3)],GOLD,1.8,true)
 	var font_size := 15
 	while font_size > 9 and font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x > size.x-4:
 		font_size -= 1

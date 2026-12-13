@@ -1,6 +1,7 @@
 extends Node
 ## One scale policy across menus, drills and both cameras.
 const Hall := preload("res://scripts/ui/hall_style.gd")
+var journal := preload("res://scripts/characters/trial_journal.gd").new()
 const FILE := "user://reach_display.cfg"
 static var scale_factor := 1.0
 static var contrast := false
@@ -9,6 +10,9 @@ static var bloom := true
 static var inset := Vector4.ZERO
 
 func _ready() -> void:
+	# Custom SceneTree test runners must never grant progress in a player's profile.
+	if get_tree().get_script() == null:
+		journal.open_profile()
 	# Some Godot desktop builds ship keyboard-only accept and cancel events.
 	for action in [&"ui_accept",&"ui_cancel"]:
 		var event := InputEventJoypadButton.new()

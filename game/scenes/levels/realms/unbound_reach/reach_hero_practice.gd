@@ -53,6 +53,7 @@ func _start_trial(entry: Dictionary, role: String) -> void:
 			reach.set_arena_occupied(true)
 		selected_id = entry.id
 		next.use_reach_arena(open_picker, _leave, pressure)
+		next.advance_trial = start_trial
 		trial = next
 		add_child(trial)
 		if picker:
