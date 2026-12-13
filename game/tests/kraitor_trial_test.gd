@@ -93,11 +93,48 @@ func exercise_first_person(trial: Node) -> void:
 	check(trial.viewmodel.get_node("ArmViewport").find_world_3d() != trial.get_world_3d(),
 			"Gauntlets render in their own 3D world")
 
+	await ticks(3)
+	check(trial.reticle.aimed and trial.reticle.primary_ready, "Center ray detects the visible sentry")
+	trial._turn_view(Vector2(0.0, -0.9))
+	await ticks(2)
+	check(not trial.reticle.aimed, "Looking above the target clears the gold sight")
+	trial.reset_trial()
+	var rt := InputEventJoypadMotion.new()
+	rt.axis = JOY_AXIS_TRIGGER_RIGHT
+	rt.axis_value = 0.95
+	root.push_input(rt)
+	await ticks(3)
+	check(trial.cooldowns[0] == 0 and trial.reticle.primary_ready and trial.reticle.hit_left == 0,
+			"Out-of-range RT attempts keep Knuckles ready without a hit marker")
+	rt.axis_value = trial.trial_pad.settings["RT threshold"] * 0.8
+	root.push_input(rt)
+	rt.axis_value = 1.0
+	root.push_input(rt)
+	check(trial.pending.is_empty(), "Trigger jitter does not repeat a cast")
+	rt.axis_value = 0.0
+	root.push_input(rt)
+	rt.axis_value = 1.0
+	root.push_input(rt)
+	check(trial.pending.has(0), "A released trigger can fire again")
+	trial.player.position.z = -1.8
+	await ticks(3)
+	check(trial.cooldowns[0] > 0 and not trial.reticle.primary_ready and trial.reticle.hit_left > 0,
+			"Close-range RT confirms a hit and dims the reticle")
+	trial.reset_trial()
 	var touch := InputEventScreenTouch.new()
 	touch.index = 2
 	touch.position = root.get_visible_rect().size * Vector2(.76, .55)
 	touch.pressed = true
 	root.push_input(touch)
+	var left := InputEventScreenTouch.new()
+	left.position = root.get_visible_rect().size * Vector2(.24, .55)
+	left.index = 1
+	left.pressed = true
+	root.push_input(left, true)
+	check(trial.touch_index == 1, "Move finger can join an active look drag")
+	left.pressed = false
+	root.push_input(left, true)
+	check(trial.touch_index == -1 and trial.look_finger == 2, "Move release keeps look active")
 	var drag := InputEventScreenDrag.new()
 	drag.index = touch.index
 	drag.position = touch.position
@@ -114,8 +151,13 @@ func exercise_first_person(trial: Node) -> void:
 	trial.touch_move = Vector2.ZERO
 	check((trial.player.position - before).dot(right) > 0.2 and is_equal_approx(yaw, trial.player.rotation.y),
 			"First-person strafing preserves facing")
+	left.pressed = true
+	root.push_input(left, true)
 	touch.pressed = false
 	root.push_input(touch)
+	check(trial.touch_index == 1, "Releasing aim leaves movement active")
+	left.pressed = false
+	root.push_input(left, true)
 	check(trial.look_finger == -1, "Releasing the right-side look drag clears capture")
 	if DisplayServer.get_name() != "headless":
 		var click := InputEventMouseButton.new()
@@ -137,7 +179,11 @@ func exercise_first_person(trial: Node) -> void:
 		await ticks(8)
 		var resting_hand := arm_rig.get_bone_pose_position(forearm)
 		trial.buttons[action].pressed.emit()
-		await ticks(10)
+		await ticks(3)
+		if action == 0:
+			check(trial.reticle.hit_left > 0 and trial.viewmodel.cast_kick > 0, "A damaging punch confirms impact and kicks the model")
+			check(trial.camera.global_position.is_equal_approx(trial._eye()), "Kick leaves the aiming camera steady")
+		await ticks(7)
 		check(trial.cooldowns[action] > 0.0 and trial.viewmodel_motion.current_animation == CLIPS[action],
 				"First-person ability triggers " + CLIPS[action])
 		if action == 0:
@@ -152,7 +198,8 @@ func exercise_first_person(trial: Node) -> void:
 				root.size = Vector2i(390, 844)
 				await process_frame
 				await process_frame
-				check(trial.viewmodel.size.aspect() < 1.0 and trial.viewmodel.get_node("ArmViewport/Arms").scale.x < 0.65,
+				check(trial.viewmodel.size.aspect() < 1.0 and arms.scale.is_equal_approx(trial.viewmodel.resting_pose.basis.get_scale())
+						and trial.viewmodel.model_camera.position.z > 0.0,
 						"First-person arms fit the portrait viewport")
 				await screenshot("Kraitor_V5_Portrait")
 				root.size = desktop

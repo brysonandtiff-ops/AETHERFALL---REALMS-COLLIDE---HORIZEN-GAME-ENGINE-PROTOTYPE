@@ -457,6 +457,15 @@ func _cast(action: int) -> bool:
 	last_event = spell["name"] if succeeded else spell["name"] + " · no clear target or safe space"
 	return succeeded
 
+func _live_target(body: Object) -> bool:
+	return super._live_target(body) or echo_hp.get(body, 0.0) > 0.0
+
+func _enemy_health() -> float:
+	var total := sentry_hp
+	for target in echo_hp:
+		total += float(echo_hp[target])
+	return total
+
 func _use_action(action: int) -> void:
 	if cooldowns[action] > 0.0:
 		return

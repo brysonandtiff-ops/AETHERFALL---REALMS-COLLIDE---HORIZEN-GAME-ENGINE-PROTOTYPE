@@ -223,6 +223,9 @@ func _cast(action: int) -> bool:
 		Action.TETHER: return _rip_tether()
 	return false
 
+func _enemy_health() -> float:
+	return super._enemy_health() + enemy_shield
+
 func _use_action(action: int) -> void:
 	if action != Action.BEACON:
 		super._use_action(action)

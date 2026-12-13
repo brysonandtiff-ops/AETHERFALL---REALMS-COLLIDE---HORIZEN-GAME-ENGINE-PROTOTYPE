@@ -109,6 +109,11 @@ func test_views(trial: Node3D, id: String) -> void:
 		check(trial.cooldowns[slot] > 0.0 and first.current_animation == first_clip
 				and third.current_animation == world_clip, "%s action %d plays in both rigs: %s" %
 				[id, slot + 1, trial.last_event])
+		check(trial.reticle.primary_ready == (trial.cooldowns[0] <= 0.0),
+				"%s slot %d keeps the reticle in sync with the primary cooldown" % [id, slot + 1])
+		check(trial.camera.global_position.is_equal_approx(trial._eye()) and
+				(-trial.camera.global_basis.z).is_equal_approx(trial._aim_direction()),
+				"%s slot %d keeps the camera on the aim ray" % [id, slot + 1])
 		casts += 1
 		var label: String = trial.character_name + "  ·  " + trial.action_labels[slot]
 		await record_cast(label)
@@ -124,8 +129,11 @@ func test_views(trial: Node3D, id: String) -> void:
 			id + " Retry clears the cast and keeps the selected view")
 	trial.touch_move = Vector2(0.65, 0)
 	await ticks(10)
+	check(trial.viewmodel.local_motion.x > 0.0, id + " strafe drives model motion")
 	check(first.current_animation == &"March", id + " movement plays the first-person walk animation")
 	trial.set_picker_paused(true)
+	check(trial.viewmodel.local_motion.is_zero_approx() and trial.viewmodel.turn_sway.is_zero_approx()
+			and trial.reticle.hit_left == 0 and trial.pending.is_empty(), id + " picker clears motion and feedback")
 	check(is_zero_approx(first.speed_scale) and is_zero_approx(third.speed_scale), id + " picker pauses both rigs")
 	trial.set_picker_paused(false)
 	press_pad(JOY_BUTTON_RIGHT_STICK)

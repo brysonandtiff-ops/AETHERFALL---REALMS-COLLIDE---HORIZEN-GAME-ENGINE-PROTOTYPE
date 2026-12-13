@@ -35,10 +35,15 @@ const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
 var use_world_clips := false
 var world_motion: AnimationPlayer
 var viewmodel_actions: Array[StringName] = [&"Cast1", &"Cast2", &"Cast3", &"Cast4", &"Cast5"]
-var viewmodel: SubViewportContainer
+const Viewmodel := preload("res://scripts/abilities/trial_viewmodel.gd")
+const Reticle := preload("res://scripts/abilities/trial_reticle.gd")
+const RangePad := preload("res://scenes/levels/realms/unbound_reach/range_pad.gd")
+var trial_pad := RangePad.new()
+var trigger_down := false
+var viewmodel: Viewmodel
 var viewmodel_motion: AnimationPlayer
 var view_button: CheckButton
-var reticle: Label
+var reticle: Reticle
 var navigation: VBoxContainer
 var trial_window: Window
 var original_scale_size: Vector2i
@@ -57,6 +62,7 @@ var sentry: StaticBody3D
 var trace: MeshInstance3D
 var status: Label
 var controls: Label
+var action_grid: GridContainer
 var buttons: Array[Button] = []
 var cooldowns := PackedFloat32Array()
 var pending: Array[int] = []
@@ -94,7 +100,7 @@ func set_picker_paused(paused: bool) -> void:
 			animation.speed_scale = 0.0 if paused else 1.0
 	if paused:
 		_release_pointer()
-	_reset_touch()
+	_reset_controls()
 	pending.clear()
 
 func _ready() -> void:
@@ -223,9 +229,11 @@ func _build_controls() -> void:
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	bottom.offset_top = -76.0
 	bottom.offset_bottom = -12.0
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bottom.add_child(row)
+	action_grid = GridContainer.new()
+	action_grid.columns = action_labels.size()
+	action_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bottom.add_child(action_grid)
 	for i in range(action_labels.size()):
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(76.0, 54.0)
@@ -233,23 +241,19 @@ func _build_controls() -> void:
 		button.add_theme_font_size_override("font_size", 14)
 		button.name = action_labels[i].capitalize()
 		button.pressed.connect(_queue_action.bind(i))
-		row.add_child(button)
+		action_grid.add_child(button)
 		buttons.append(button)
 
 	if first_person_model:
 		_build_first_person()
 
 func _build_first_person() -> void:
-	viewmodel = VIEWMODEL_SCENE.instantiate() as SubViewportContainer
+	viewmodel = VIEWMODEL_SCENE.instantiate() as Viewmodel
 	controls_layer.add_child(viewmodel)
 	controls_layer.move_child(viewmodel, 0)
-	var arms := first_person_model.instantiate() as Node3D
-	arms.name = "Arms"
-	viewmodel.get_node("ArmViewport").add_child(arms)
-	viewmodel_motion = arms.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	trial_pad.load_profile()
+	viewmodel_motion = viewmodel.mount(first_person_model)
 	_loop_model_movement(viewmodel_motion)
-	viewmodel.resized.connect(_fit_viewmodel)
-	_fit_viewmodel()
 
 	trial_window = get_tree().root
 	trial_window.size_changed.connect(_fit_trial_layout)
@@ -262,16 +266,11 @@ func _build_first_person() -> void:
 	navigation.add_child(view_button)
 	view_button.toggled.connect(_set_first_person)
 
-	reticle = Label.new()
+	reticle = Reticle.new()
 	reticle.name = "AimReticle"
-	reticle.text = "+"
-	reticle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	reticle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	reticle.add_theme_font_size_override("font_size", 21)
-	reticle.add_theme_constant_override("outline_size", 5)
 	controls_layer.add_child(reticle)
-	reticle.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	reticle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	reticle.hide()
 
 func _loop_model_movement(animation: AnimationPlayer) -> void:
@@ -279,10 +278,15 @@ func _loop_model_movement(animation: AnimationPlayer) -> void:
 		for clip in VIEW_MOVEMENT:
 			animation.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 
-func _fit_viewmodel() -> void:
-	if viewmodel.size.y > 0.0:
-		var arms := viewmodel.get_node("ArmViewport/Arms") as Node3D
-		arms.scale.x = clampf(viewmodel.size.aspect() / 1.60, 0.30, 1.0)
+func _live_target(body: Object) -> bool:
+	return body == sentry and sentry_hp > 0.0
+
+func _enemy_health() -> float:
+	return sentry_hp
+
+func _update_sight() -> void:
+	var hit := _ray(_eye(), _eye() + _aim_direction() * 100.0)
+	reticle.update_sight(not finished and _live_target(hit.get("collider")), not finished and cooldowns[0] <= 0.0)
 
 func _set_first_person(enabled: bool) -> void:
 	if viewmodel == null or first_person == enabled:
@@ -291,8 +295,9 @@ func _set_first_person(enabled: bool) -> void:
 		original_scale_size = trial_window.content_scale_size
 		original_scale_aspect = trial_window.content_scale_aspect
 	first_person = enabled
+	pending.clear()
 	view_pitch = 0.0
-	_reset_touch()
+	_reset_controls()
 	_release_pointer()
 	hero.visible = not enabled
 	viewmodel.visible = enabled
@@ -310,13 +315,15 @@ func _set_first_person(enabled: bool) -> void:
 
 func _fit_trial_layout() -> void:
 	if first_person and trial_window.size.x < trial_window.size.y:
-		navigation.offset_top = 113.0
+		action_grid.columns = 3 if action_labels.size() > 5 else action_labels.size()
+		navigation.offset_top = 166.0
 		trial_window.content_scale_size = Vector2i(480, 820)
 		trial_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	elif first_person:
 		_restore_trial_layout()
 
 func _restore_trial_layout() -> void:
+	action_grid.columns = action_labels.size()
 	navigation.offset_top = 14.0
 	trial_window.content_scale_size = original_scale_size
 	trial_window.content_scale_aspect = original_scale_aspect
@@ -328,6 +335,8 @@ func _queue_action(action: int) -> void:
 func _set_sentry_fire(enabled: bool) -> void:
 	sentry_enabled = enabled
 	until_shot = 2.0
+	if last_event in ["Sentry charging", "Ready to practice"]:
+		last_event = "Sentry charging" if enabled else "Ready to practice"
 	_update_hud()
 
 func reset_trial() -> void:
@@ -340,7 +349,7 @@ func reset_trial() -> void:
 	trace_left = 0.0
 	cooldowns.fill(0.0)
 	pending.clear()
-	_reset_touch()
+	_reset_controls()
 	view_pitch = 0.0
 	for animation in [world_motion, viewmodel_motion]:
 		if animation:
@@ -370,14 +379,19 @@ func _release_pointer() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		owns_pointer = false
 
-func _reset_touch() -> void:
+func _reset_controls() -> void:
+	trigger_down = false
+	trial_pad.clear_state()
+	if viewmodel:
+		viewmodel.clear_motion()
+		reticle.reset_sight()
 	touch_index = -1
 	touch_move = Vector2.ZERO
 	look_finger = -1
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-		_reset_touch()
+		_reset_controls()
 		_release_pointer()
 		pending.clear()
 
@@ -386,13 +400,14 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventScreenDrag and event.index == look_finger:
 			_turn_view(event.screen_relative * 0.005)
 			return
-		if event is InputEventScreenTouch and not event.pressed and event.index == look_finger:
+		if event is InputEventScreenTouch and (not event.pressed or event.canceled) and event.index == look_finger:
 			look_finger = -1
 	# Finish captured drags even when the finger is released over a HUD button.
 	if event is InputEventScreenDrag and event.index == touch_index:
 		touch_move = ((event.position - touch_start) / 70.0).limit_length()
-	elif event is InputEventScreenTouch and not event.pressed and event.index == touch_index:
-		_reset_touch()
+	elif event is InputEventScreenTouch and (not event.pressed or event.canceled) and event.index == touch_index:
+		touch_index = -1
+		touch_move = Vector2.ZERO
 
 func _first_person_input(event: InputEvent) -> bool:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -410,8 +425,18 @@ func _first_person_input(event: InputEvent) -> bool:
 		_set_first_person(not first_person)
 		get_viewport().set_input_as_handled()
 		return true
-	if first_person:
+	if first_person and not finished:
+		if event is InputEventJoypadMotion and event.axis == JOY_AXIS_TRIGGER_RIGHT:
+			var threshold: float = trial_pad.settings["RT threshold"]
+			if event.axis_value < threshold * 0.65:
+				trigger_down = false
+			elif not trigger_down and event.axis_value >= threshold:
+				trigger_down = true
+				pad_active = true
+				_queue_action(0)
+			return true
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and event.device != InputEvent.DEVICE_ID_EMULATION:
+			pad_active = false
 			if owns_pointer:
 				_queue_action(0)
 			else:
@@ -425,6 +450,7 @@ func _first_person_input(event: InputEvent) -> bool:
 		if event is InputEventScreenTouch and event.pressed and look_finger < 0:
 			var bounds := get_viewport().get_visible_rect().size
 			if event.position.x > bounds.x * 0.53 and event.position.y > bounds.y * 0.25:
+				pad_active = false
 				look_finger = event.index
 				return true
 	return false
@@ -463,25 +489,36 @@ func _unhandled_input(event: InputEvent) -> void:
 			touch_start = event.position
 
 func _turn_view(delta: Vector2) -> void:
+	viewmodel.turn(delta)
 	player.rotation.y = wrapf(player.rotation.y - delta.x, -PI, PI)
 	view_pitch = clampf(view_pitch - delta.y, -1.1, 1.1)
 
-func _move_player(delta: float) -> void:
-	if first_person:
-		var pads := Input.get_connected_joypads()
-		if not pads.is_empty():
-			var stick := Vector2(Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_X), Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_Y))
-			if stick.length() > 0.18:
-				_turn_view(stick * (1.9 * delta))
+func _poll_first_person_pad(delta: float) -> void:
+	var joypads := Input.get_connected_joypads()
+	if joypads.is_empty():
+		trial_pad.axes.fill(0.0)
+		return
+	for axis in range(4):
+		trial_pad.axes[axis] = Input.get_joy_axis(joypads[0], axis)
+	var look := trial_pad.look()
+	if not look.is_zero_approx() or not trial_pad.move().is_zero_approx():
+		pad_active = true
+	var rates := Vector2(trial_pad.settings["Horizontal speed"], trial_pad.settings["Vertical speed"])
+	_turn_view(look * rates * (PI / 180.0) * delta)
 
+func _move_player(delta: float) -> void:
 	var move := Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 			float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))) + touch_move
-	var joypads := Input.get_connected_joypads()
-	if not joypads.is_empty():
-		var stick := Vector2(Input.get_joy_axis(joypads[0], JOY_AXIS_LEFT_X), Input.get_joy_axis(joypads[0], JOY_AXIS_LEFT_Y))
-		if stick.length() > 0.2:
-			pad_active = true
-			move += stick
+	if first_person:
+		move += trial_pad.move()
+		viewmodel.local_motion = move.limit_length()
+	else:
+		var joypads := Input.get_connected_joypads()
+		if not joypads.is_empty():
+			var stick := Vector2(Input.get_joy_axis(joypads[0], JOY_AXIS_LEFT_X), Input.get_joy_axis(joypads[0], JOY_AXIS_LEFT_Y))
+			if stick.length() > 0.2:
+				pad_active = true
+				move += stick
 	var velocity := _intended_velocity(move.limit_length())
 	player.velocity.x = velocity.x
 	player.velocity.z = velocity.y
@@ -542,6 +579,8 @@ func _use_action(action: int) -> void:
 		_play_cast_motion(action)
 
 func _play_cast_motion(action: int) -> void:
+	if first_person:
+		viewmodel.kick(action == 0)
 	for animation in [world_motion, viewmodel_motion]:
 		if animation:
 			_play_model(animation, viewmodel_actions[action], true)
@@ -578,12 +617,17 @@ func _finish(won: bool) -> void:
 func _physics_process(delta: float) -> void:
 	if finished:
 		return
+	if first_person:
+		_poll_first_person_pad(delta)
+		viewmodel.local_motion = Vector2.ZERO
 	_move_player(delta)
-	_update_view()
+	if not first_person:
+		_update_view()
 	for i in range(cooldowns.size()):
 		cooldowns[i] = maxf(0.0, cooldowns[i] - delta)
 	trace_left = maxf(0.0, trace_left - delta)
 	trace.visible = trace_left > 0.0
+	var before := _enemy_health() if first_person else 0.0
 	_tick_kit(delta)
 	for action in pending:
 		if sentry_hp > 0.0:
@@ -598,6 +642,11 @@ func _physics_process(delta: float) -> void:
 		_sentry_fire()
 		if player_hp <= 0.0:
 			_finish(false)
+	if first_person:
+		_update_view()
+		_update_sight()
+		if _enemy_health() < before:
+			reticle.confirm_hit()
 	_update_hud()
 
 func _update_hud() -> void:
@@ -620,6 +669,8 @@ func _update_hud() -> void:
 		buttons[i].disabled = not ready or finished
 
 func _action_hint(index: int, touch: bool) -> String:
+	if first_person and index == 0 and pad_active:
+		return "RT / X"
 	return PAD_LABELS[index] if pad_active else ("Ready" if touch else KEY_LABELS[index])
 
 func _setup_kit() -> void:

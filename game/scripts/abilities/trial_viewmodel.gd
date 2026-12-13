@@ -26,8 +26,8 @@ func fit_camera() -> void:
 	if size.y <= 0.0:
 		return
 	# Back the lens away in portrait while keeping the hands low in the frame.
-	var framing := clampf(size.aspect() / 1.47, 0.32, 1.0)
-	model_camera.position = Vector3(0.0, 0.39 * (1.0 - framing), 0.54 * (1.0 / framing - 1.0))
+	var framing := clampf(size.aspect() / 1.47, 0.41, 1.0)
+	model_camera.position = Vector3(0.0, 0.65 * (1.0 - framing), 0.54 * (1.0 / framing - 1.0))
 
 func turn(delta: Vector2) -> void:
 	turn_sway = (turn_sway - delta * 0.32).clamp(-MAX_LOOK_SWAY, MAX_LOOK_SWAY)
@@ -47,7 +47,8 @@ func _process(delta: float) -> void:
 	var blend := 1.0 - exp(-FOLLOW_RATE * delta)
 	turn_sway *= exp(-8.0 * delta)
 	cast_kick *= exp(-10.0 * delta)
-	var offsets := Vector3(turn_sway.x - local_motion.x * 0.021, -turn_sway.y, cast_kick)
+	var offsets := Vector3(turn_sway.x - local_motion.x * 0.021,
+			-turn_sway.y - absf(local_motion.y) * 0.012, cast_kick + local_motion.y * 0.016)
 	var pose := resting_pose
 	pose.origin += offsets
 	pose.basis = pose.basis.rotated(Vector3.BACK, 0.50 * turn_sway.x - 0.023 * local_motion.x)

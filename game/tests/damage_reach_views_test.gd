@@ -37,7 +37,7 @@ func check_live_effects(trial: Node3D, id: String) -> void:
 			await ticks(5)
 			check(trial.bleed_left > 0.0 and trial.sentry_hp < 63.0, "Rend applies damage and a real bleed")
 		"CHR_Syphra":
-			check(trial.enemy_shield == 8.0, "Twin Khopesh lands two cuts in first person")
+			check(trial.enemy_shield == 8.0 and trial.reticle.hit_left > 0.0, "Twin Khopesh lands two cuts in first person")
 			trial.buttons[1].pressed.emit()
 			await ticks(5)
 			check(trial.enemy_shield == 0.0 and trial.shield > 0.0 and trial.lock_left > 0.0,
