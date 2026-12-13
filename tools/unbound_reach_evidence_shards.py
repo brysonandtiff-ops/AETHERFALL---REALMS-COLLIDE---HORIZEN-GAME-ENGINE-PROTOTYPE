@@ -28,6 +28,7 @@ SOURCE_ZIP = 'Unbound-Reach-Godot-Project.zip'
 ERROR = re.compile(r'(SCRIPT ERROR|ERROR|FATAL):')
 SCOPE = 'Native Godot 4.7.2 Linux software-rendered scripted capture; not physical-device, human-input, production-FPS or release acceptance.'
 HEADLESS = {
+    'capture_audio_shutdown': 'CAPTURE_AUDIO_SHUTDOWN_PASS:',
     'xbox': 'XBOX_RANGE_NATIVE_PASS:', 'startup': 'AETHERFALL_UNIFIED_STARTUP_PASS:',
     'native': 'UNBOUND_REACH_NATIVE_PASS:', 'thorndell': 'THORNDELL_TRIAL_PASS:',
     'lockjaw': 'LOCKJAW_TRIAL_PASS:', 'kumbralo': 'KUMBRALO_TRIAL_PASS:',
@@ -82,7 +83,7 @@ def plan() -> list[dict]:
             images = [f'{low}-views/{hero}-third-person.png', f'{low}-views/{hero}-first-person.png']
             if role == 'Damage' and hero == 'CHR_Lockjaw': images += ['damage-views/Reach_Twilight_Hub.png']
             if role == 'Damage' and hero == 'CHR_Syphra': images += ['damage-views/Reach_Twilight_Arena.png']
-            op = operation(low + '_reach_views_test', 620, '854x480', 60,
+            op = operation(low + '_reach_views_test', capture_budget(target)['operation_seconds'], '854x480', 60,
                  {f'AF_{role.upper()}_CAPTURE_DIR': low + '-views', f'AF_{role.upper()}_FRAME_DIR': 'frames/' + low},
                  images, [f'{role.upper()}_REACH_VIEWS_SHARD_PASS: hero={hero} casts={casts} rendered_frames={casts * 14}'],
                  film(role + '_' + hero + '.mp4', 'frames/' + low, casts * 14),
@@ -167,6 +168,12 @@ SECONDARY_BUDGET_UNITS = {
 def capture_budget(target_id: str) -> dict:
     hero_targets = {role.lower()+'-'+hero for role, cases in load_cases().items() for hero in cases}
     if target_id in hero_targets:
+        if target_id == 'damage-CHR_Syphra':
+            # Run49126520744 saved all84 frames by about529s; completion was
+            # not reached by620s. Thirty required waits follow the last frame.
+            # 529+30*(170/18)+120 projects933s;960s keeps a20min job margin.
+            return dict(operation_seconds=960, job_minutes=20, observed_hero_group=True,
+                        measured_tail_exception=True)
         return dict(operation_seconds=620, job_minutes=14, observed_hero_group=True)
     require(target_id in SECONDARY_BUDGET_UNITS, 'Unknown capture budget')
     units = SECONDARY_BUDGET_UNITS[target_id]
@@ -359,7 +366,7 @@ def seal_prepared(folder: Path) -> None:
       scope=SCOPE,source_artifact_name='aetherfall-source-'+tested,
       run_id=os.getenv('GITHUB_RUN_ID'),native_artifacts=[f for f in file_manifest(folder) if f['path']!=SOURCE_ZIP]))
     read_prepared(folder)
-    print('AETHERFALL_PREPARED_SOURCE_PASS: 27 native suites; shared immutable source archive',flush=True)
+    print(f'AETHERFALL_PREPARED_SOURCE_PASS: {len(HEADLESS)} native suites; shared immutable source archive',flush=True)
 
 def run_logged(command: list[str], path: Path, env: dict) -> None:
     print('CAPTURE_STAGE_START '+path.name,flush=True); started=time.monotonic()
@@ -471,7 +478,7 @@ def collect(source: Path, lanes: Path, out: Path) -> None:
         require(len(images)==89 and len(videos)==8,'Original complete media coverage required')
         summary.update(state='COMPLETE_PASS',tested_commit=prepared['tested_commit'],source_head=prepared['source_head'],
           source_ref_sha256=source_ref,source_artifact=prepared['source_artifact_name'],source_artifact_id=os.getenv('SOURCE_ARTIFACT_ID'),
-          groups=len(expected),headless_suites=27,damage_casts=53,damage_frames=742,tank_casts=52,tank_frames=728,
+          groups=len(expected),headless_suites=len(HEADLESS),damage_casts=53,damage_frames=742,tank_casts=52,tank_frames=728,
           screenshots=images,videos=videos,group_receipts=receipts,artifacts=file_manifest(out,exclude=('collection.json',)))
     except Exception as exc:
         summary['error']=f'{type(exc).__name__}: {exc}';raise

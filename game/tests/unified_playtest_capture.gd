@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
 ## Exact-source Godot viewport evidence. All controller/menu actions are scripted.
 ## This recording is not a device screenshot or physical joypad session.
 
@@ -125,6 +127,9 @@ func run() -> void:
 			230: img.save_png(output.get_base_dir().path_join("07-return.png"))
 	if visited != ["HUB","TARGET","ESCORT","PORTAL","HUB"] or portal_hops != ["Rescue","Hub","Arena"] or not shot_hit or not did_aim or not did_dash or not did_escort or not saw_settings or not returned or not touch_layout_clear:
 		fail("Route=%s portals=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s touch-ui=%s" % [visited,portal_hops,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned,touch_layout_clear])
+		return
+	if not (await Shutdown.drain(self)):
+		fail("Audio playback did not drain before capture shutdown")
 		return
 	print("AETHERFALL_UNIFIED_VISUAL_PASS: 240 real Godot viewport frames; title, hub, target/ADS/fire/dash, Warden guard, Arena -> Rescue -> Hub -> Arena, remapping settings, title return; software-controlled joypad, renderer=", RenderingServer.get_video_adapter_name())
 	quit(0)

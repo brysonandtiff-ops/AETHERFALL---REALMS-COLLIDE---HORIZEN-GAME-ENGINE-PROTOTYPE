@@ -248,6 +248,22 @@ func record_motion(trial: Node, directory: String) -> void:
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
+		if clip_index == 0:
+			# The motion-only phase has just shown a WHEN_VISIBLE SubViewport.
+			# Finish its first draws before saving frame zero; manual playback
+			# keeps the first pose unchanged throughout this readiness wait.
+			for ready_frame in range(2):
+				await process_frame
+				await RenderingServer.frame_post_draw
+			var arm_viewport: SubViewport = trial.viewmodel.get_node("ArmViewport")
+			var initial_arms: Image = arm_viewport.get_texture().get_image()
+			check(arm_viewport.transparent_bg and initial_arms != null and not initial_arms.is_empty()
+					and initial_arms.get_used_rect().has_area(),
+					"The gauntlets render before the first saved motion frame")
+			check(motion.current_animation == clip and is_zero_approx(motion.current_animation_position),
+					"Capture readiness holds the first clip at time zero")
+			if failures > 0:
+				return
 		var first_punch_frame: PackedByteArray
 		for i in range(ceili(motion.get_animation(clip).length * 24)):
 			await process_frame

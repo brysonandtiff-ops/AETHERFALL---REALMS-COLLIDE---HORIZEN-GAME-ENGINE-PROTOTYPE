@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const HOME := "res://scenes/bootstrap/main.tscn"
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const CAPTURE_DIR := "AF_COMMAND_MENU_CAPTURE_DIR"
@@ -133,6 +135,8 @@ func run() -> void:
 				menu.get_node("%EnterRange").get_global_rect().end.x <= menu.size.x,
 				"Narrow layout stacks navigation and keeps the launch button onscreen")
 		await frame("Command_Compact")
+	var audio_drained := await Shutdown.drain(self)
+	check(audio_drained, "Audio playback drained before test shutdown")
 	if failures == 0:
 		if phase.is_empty():
 			print("COMMAND_MENU_PASS: Home, Heroes, selected hero in the Reach, four Lab routes, and compact layout")

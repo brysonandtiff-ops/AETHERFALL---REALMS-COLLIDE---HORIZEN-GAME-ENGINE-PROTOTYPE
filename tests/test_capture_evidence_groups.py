@@ -61,7 +61,14 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         self.assertEqual((len(cases['Tank']),sum(cases['Tank'].values())),(11,52))
         self.assertEqual(sum(len(o['images']) for t in plan for o in t['operations']),89)
         self.assertEqual(sum(bool(o['video']) for t in plan if not t.get('role') for o in t['operations'])+2,8)
-        self.assertEqual(len(groups.HEADLESS),27)
+        self.assertEqual(len(groups.HEADLESS),28)
+
+    def test_audio_shutdown_regression_is_required_by_preparation(self):
+        self.assertEqual(groups.HEADLESS['capture_audio_shutdown'],'CAPTURE_AUDIO_SHUTDOWN_PASS:')
+        shell=(groups.ROOT/'tools/unbound_reach_evidence.sh').read_text()
+        self.assertIn('res://tests/capture_audio_shutdown_test.gd',shell)
+        self.assertIn('"$OUT/capture_audio_shutdown.log"',shell)
+        self.assertIn("if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):'",shell)
 
     def test_sequential_touch_ui_contract_is_preserved(self):
         targets={t['id']:t for t in groups.plan()}
@@ -254,7 +261,9 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
             self.assertEqual(row['job_timeout'],budget['job_minutes'])
             self.assertLessEqual(row['job_timeout'],50)
             self.assertGreater(row['job_timeout'],0)
-            if row['target'].startswith(('tank-CHR_','damage-CHR_','command-')):
+            if row['target']=='damage-CHR_Syphra':
+                self.assertEqual(row['job_timeout'],20)
+            elif row['target'].startswith(('tank-CHR_','damage-CHR_','command-')):
                 self.assertEqual(row['job_timeout'],14)
         self.assertEqual(groups.capture_budget('range-interactions')['job_minutes'],45)
         self.assertEqual(groups.capture_budget('unified-startup')['job_minutes'],50)
@@ -291,7 +300,8 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
     def test_capture_budget_changes_cannot_expand_hero_or_total_work_silently(self):
         hero=[target for target in groups.plan() if target.get('role')]
         self.assertEqual(len(hero),23)
-        self.assertTrue(all(t['operations'][0]['timeout']==620 for t in hero))
+        self.assertEqual({t['id']:t['operations'][0]['timeout'] for t in hero
+                          if t['operations'][0]['timeout']!=620},{'damage-CHR_Syphra':960})
         self.assertEqual(sum(t['casts'] for t in hero if t['role']=='Damage'),53)
         self.assertEqual(sum(t['casts'] for t in hero if t['role']=='Tank'),52)
         workflow=(ROOT/'.github/workflows/foundation-check.yml').read_text()
@@ -299,6 +309,21 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         self.assertIn('timeout-minutes: '+chr(36)+'{{ matrix.job_timeout }}',workflow)
         self.assertNotIn('retention-days: 14',workflow)
         self.assertIn('test "'+chr(36)+'CAPTURE_RESULT" = success',workflow)
+
+    def test_syphra_tail_exception_changes_no_other_hero_budget_or_contract(self):
+        heroes=[target for target in groups.plan() if target.get('role')]
+        for target in heroes:
+            with self.subTest(target=target['id']):
+                budget=groups.capture_budget(target['id'])
+                expected=(960,20) if target['id']=='damage-CHR_Syphra' else (620,14)
+                self.assertEqual((budget['operation_seconds'],budget['job_minutes']),expected)
+                self.assertEqual(target['operations'][0]['timeout'],expected[0])
+                self.assertEqual(target['operations'][0]['video']['count'],target['casts']*14)
+        syphra=next(t for t in heroes if t['id']=='damage-CHR_Syphra')
+        self.assertEqual(syphra['casts'],6)
+        self.assertEqual(syphra['operations'][0]['resolution'],'854x480')
+        self.assertEqual(syphra['operations'][0]['fps'],60)
+        self.assertIn('casts=6 rendered_frames=84',syphra['operations'][0]['markers'][0])
 
 if __name__=='__main__':
     unittest.main()

@@ -86,6 +86,9 @@ for suite in starfall_match starfall_alpha starfall_kit starfall_team starfall_f
   grep -Eq "^${suite^^}_PASS([ :]|$)" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
+timeout 75 "$GODOT" --headless --audio-driver Dummy --path "$project" --fixed-fps 60 --script res://tests/capture_audio_shutdown_test.gd 2>&1 | tee "$OUT/capture_audio_shutdown.log"
+grep -q '^CAPTURE_AUDIO_SHUTDOWN_PASS:' "$OUT/capture_audio_shutdown.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/capture_audio_shutdown.log"; then exit 1; fi
 if [[ "$MODE" == prepare ]]; then
   python3 tools/unbound_reach_evidence_shards.py seal-prepared "$OUT"
   exit 0

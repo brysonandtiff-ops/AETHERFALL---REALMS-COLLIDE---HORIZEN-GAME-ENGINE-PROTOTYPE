@@ -1,12 +1,14 @@
 # Secondary capture phases — 13 December 2026
 
+> Historical design and pre-publication verification for the 53-group source later published as 8d275f984abbc2d89d1269702ebfd2e615efff02. Its completed hosted run passed 49/53 graphical groups and failed the final gate. The [current lifecycle follow-up](CAPTURE_GROUPS_2026-12-13.md) records the three audio teardown failures, Kraitor frame-0 readiness, the Syphra-only 960-second/20-minute budget exception and the added 28th native suite. Statements below about unchanged hero budgets, 27 native suites, an unchanged shell and pending publication describe the original 8d275 design, not the later follow-up.
+
 ## What happened and what is repaired
 
 [Hosted run 49118565452](https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/actions/runs/49118565452) tested head e9236e062c2fd7a3a05d4e370bb5e1b21a0714ce through merge cfa408298c949243100cddd41dfe3d290507e637. Head and merge share tree 05ef8bc1c0fb106f9a84c41f53f3ee29ea3790b9. Its 23 hero groups passed; all 8 combined secondary groups hit existing operation caps of 100–220 seconds, and the final gate failed. All imports succeeded. Roster's first gallery operation also completed before its later drill operation timed out. This was not a claim that the whole game had passed rendering.
 
 The failed range capture retained 19 actual consecutive frames, 0–18. Their ZIP modification times run from 14:20:54Z to 14:23:44Z: 18 intervals in 170 seconds, about 9.44 seconds per 960×540 software-rendered frame. ZIP times have two-second precision. Projecting that initial rate gives 1700 seconds for 180 frames and 2266.7 seconds for 240 frames, before setup. Scenes differ; these are scheduling projections, not measured complete-clip timings or device performance.
 
-The repair makes **53 semantic capture groups**. It separates independent reset-based tests and complete imported animation recordings. Continuous scripted movies retain their original full timelines, simulation/render state, frame waits, input sequence and final assertions. No draw suppression, shader-time substitution, frame-window replay, time acceleration, resolution reduction or fabricated frame is used. The original full local shell and all unfiltered test order/markers remain unchanged.
+The repair makes **53 semantic capture groups**. It separates independent reset-based tests and complete imported animation recordings. Continuous scripted movies retain their original full timelines, simulation/render state, frame waits, input sequence and final assertions. The secondary-phase repair adds no draw suppression, shader-time substitution, frame-window replay, time acceleration, resolution reduction or fabricated frame. The pre-existing hero warm-up render-loop behavior is unchanged. The original full local shell and all unfiltered test order/markers remain unchanged.
 
 ## Phase coverage
 

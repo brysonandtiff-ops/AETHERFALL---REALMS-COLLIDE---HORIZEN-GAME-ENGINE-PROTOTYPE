@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const TITLE := "res://scenes/bootstrap/main.tscn"
 const TRIAL := "res://scenes/characters/heroes/ThornDellTrial.tscn"
 const MODEL := "res://assets/characters/heroes/CHR_ThornDell/ThornDell_Trial.glb"
@@ -179,6 +181,8 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	check(current_scene != null and current_scene.scene_file_path == TITLE, "Trial returns to the title")
+	var audio_drained := await Shutdown.drain(self)
+	check(audio_drained, "Audio playback drained before test shutdown")
 	if failures == 0:
 		print("THORNDELL_TRIAL_PASS: exact GLB and bind pose, layered gait and gestures, Root cover, Venom DoT, Guard mitigation, attack, victory and retry")
 	quit(0 if failures == 0 else 1)
