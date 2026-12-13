@@ -1,0 +1,750 @@
+{
+  "schema": "aetherfall-media-bootstrap-verification-v1",
+  "recorded_at_utc": "2026-12-13T18:15:37.477394+00:00",
+  "source_identity": {
+    "baseline_commit": "bcd06e5ed20b5896e38407b9166c4060d32e8bb5",
+    "baseline_tree": "67491b7e5791e7725a544e6a4b48a8cf83126935",
+    "candidate_code": {
+      ".github/workflows/foundation-check.yml": {
+        "bytes": 8277,
+        "sha256": "2a92eb4ccf4ecf9e41355379a4cf3582c3472661bb6ffa18625fe932168371aa",
+        "git_blob": "46767ed90f1e3d85fa6a25b4f87622d03d0b7fdf",
+        "mode": "100644"
+      },
+      "tools/unbound_reach_evidence.sh": {
+        "bytes": 18501,
+        "sha256": "2c4bac39420e7c9f8d1153bc16b902aac3ff726528b4a7ce8b384fc0e9e9b4fc",
+        "git_blob": "ffa7faca703993ddc70c9202146ed48abe56da3e",
+        "mode": "100644"
+      },
+      "tools/ensure_native_media_tools.py": {
+        "bytes": 8732,
+        "sha256": "4413999d0593cc1c605900aa57f55fa08c159110e688c79a22077ec61c57e6c9",
+        "git_blob": "411fffec71022babe23f3399deb0704a65d55112",
+        "mode": "100644"
+      },
+      "tests/test_native_media_bootstrap.py": {
+        "bytes": 12856,
+        "sha256": "163c24d174e5341207d5662e4d06976b03fd5ce031501fbde872f1fa823c7c09",
+        "git_blob": "695907869f30ab5ca06a3ba119d7bc52c43d8ca0",
+        "mode": "100644"
+      }
+    },
+    "identity_scope": "Candidate commit is assigned only by subsequent guarded publication; code hashes identify exactly what these local checks executed."
+  },
+  "work_order": {
+    "project": "AETHERFALL / existing PR67",
+    "goal": "Remove the unrelated vendor APT-server dependency from FFmpeg setup while retaining signed Ubuntu package validation and strict media acceptance.",
+    "executor": "Authorised existing local agent/tools; subsequent existing public hosted workflow only after independent review.",
+    "status": "LOCAL_SOURCE_CHECKS_PASS; HOSTED_INSTALL_AND_GRAPHICAL_ACCEPTANCE_PENDING",
+    "completion_criteria": "Reviewed exact-source publication, successful actual hosted dependency setup, all53 graphical groups and complete strict collector acceptance."
+  },
+  "historical_failure": {
+    "run_id": 49142404307,
+    "job_id": 151171578873,
+    "run_url": "https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/actions/runs/49142404307",
+    "job_url": "https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/actions/runs/49142404307/job/151171578873",
+    "head": "bcd06e5ed20b5896e38407b9166c4060d32e8bb5",
+    "merge": "203c8ed199a6a3b5a520a76c8a88f0a0d12e5046",
+    "tree": "67491b7e5791e7725a544e6a4b48a8cf83126935",
+    "group": "unified-startup",
+    "runner": "Ubuntu26.04.1 / image20261129.15.1 / ubuntu-latest",
+    "failed_at_utc": "2026-12-13T17:49:46Z",
+    "exit_code": 100,
+    "cause": "Unrestricted apt-get update attempted the unrelated packages.microsoft.com Ubuntu26/resolute InRelease endpoint and received HTTP403 before Godot or capture ran.",
+    "security_scope": "APT also emitted its unavailable-signature diagnostic after the retrieval failure. This is not proof that a downloaded archive signature was malicious or invalid.",
+    "source": {
+      "path": "deep_followup/aetherfall/title_teardown_hosted_ci/logs/unified-startup.log",
+      "bytes": 23203,
+      "sha256": "c4d5a392d7ceb39433cf3f88d727643f4ce6f5dd5b2f9c3869a28b31fcdae2d6"
+    },
+    "group_graphical_execution": false,
+    "group_media": 0
+  },
+  "implementation": {
+    "caller_count": 3,
+    "helper": "tools/ensure_native_media_tools.py",
+    "original_sources_or_keyring_edited": false,
+    "install_policy": "Only when tools are missing AND GITHUB_ACTIONS=true AND RUNNER_ENVIRONMENT=github-hosted AND actual os-release is Ubuntu.",
+    "existing_tools_policy": "Resolve and actually execute both ffmpeg -version and ffprobe -version; broken or missing tools fail.",
+    "source_policy": "Validate the existing modern Ubuntu Deb822 source/keyring; copy exact source bytes to a private directory; reject unrecognised/trust-weakening source fields or non-Ubuntu URIs.",
+    "apt_scope": "Both update and install receive the same copied sourcelist, empty sourceparts, private index directory and disabled binary package caches.",
+    "trust_policy": "Existing schemes and Signed-By bytes/keyring are preserved. No TLS/authentication/signature override, global source edit or ignored command failure is added. Actual APT remains responsible for cryptographic signature validation.",
+    "failure_policy": "Update uses --error-on=any; install and tool checks are check=True. A failed command is not reported ready. Source/keyring before/after bytes must remain equal.",
+    "temporary_directory_scope": "Public source copy/private package lists remain on the disposable runner until disposal; no original system package source is changed."
+  },
+  "local_checks": {
+    "full_python": {
+      "tests": 227,
+      "passed": 227,
+      "included_new_tests": 21,
+      "existing_tests": 206
+    },
+    "focused": {
+      "tests": 21,
+      "passed": 21,
+      "scope": "Temporary source/keyring data and command stand-ins; two negative cases use actual child-process exit100. No package install or signing test."
+    },
+    "baseline_new_contract": {
+      "scope": "Baseline wiring contract only; not an APT installation or native engine test. Exact bcd callers fail the newly introduced regression because they have zero shared-helper calls.",
+      "base_commit": "bcd06e5ed20b5896e38407b9166c4060d32e8bb5",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_native_media_bootstrap.NativeMediaBootstrapTests.test_all_three_bootstrap_sites_use_the_shared_helper"
+      ],
+      "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/baseline_contract/source",
+      "exit_code": 1,
+      "expected_failure": true,
+      "elapsed_seconds": 0.115,
+      "files": [
+        {
+          "path": ".github/workflows/foundation-check.yml",
+          "sha256": "4d2639f72785b27b00626daa6f008a833a72048252d90565f65c17f9598f6c62",
+          "scope": "actual bcd baseline caller"
+        },
+        {
+          "path": "tools/unbound_reach_evidence.sh",
+          "sha256": "830556252c7213a285c1f587db814121f5f2adb5f1c0c8d215a7e4b562bf8ec2",
+          "scope": "actual bcd baseline caller"
+        },
+        {
+          "path": "tools/ensure_native_media_tools.py",
+          "sha256": "4413999d0593cc1c605900aa57f55fa08c159110e688c79a22077ec61c57e6c9",
+          "scope": "introduced regression/helper used only by the test"
+        },
+        {
+          "path": "tests/test_native_media_bootstrap.py",
+          "sha256": "163c24d174e5341207d5662e4d06976b03fd5ce031501fbde872f1fa823c7c09",
+          "scope": "introduced regression/helper used only by the test"
+        }
+      ],
+      "log_sha256": "ec34eacaa50353bdc44320a17e0d2975c7283b15a0927fb0957664ca488aa454"
+    },
+    "structure_pass": true,
+    "bash_harness_pass": true,
+    "workflow_shell_blocks_passed": 11,
+    "actual_local_media_tools_pass": true,
+    "actual_local_missing_tool_refusal_exit": 2,
+    "native_engine_runs": 0,
+    "graphical_runs": 0,
+    "package_installations": 0,
+    "commands": [
+      {
+        "name": "python-full",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 2.148,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/python-full.log",
+        "log_sha256": "9bfcec5326c799f05fab8169017d7bcc2168caa997214b38aec8f98f6ce5f97a"
+      },
+      {
+        "name": "structure",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tools/validate_structure.py"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.135,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/structure.log",
+        "log_sha256": "3117ca272e1fe41f241ab0b5a9b807990439daf2848a9e35363e792bf429c5a2"
+      },
+      {
+        "name": "bash-harness",
+        "command": [
+          "bash",
+          "-n",
+          "tools/unbound_reach_evidence.sh"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.009,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/bash-harness.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "workflow-shell-1",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.002,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-1.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "3bd274524891dd06884aa31cd96538c2f58a7621811eb446d9acf71b35b7f960"
+      },
+      {
+        "name": "workflow-shell-2",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.002,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-2.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "a66b8f178d020ef6bfbcc8acf88c601828ddceb38cdd22c61aef2bdb2aa0d57c"
+      },
+      {
+        "name": "workflow-shell-3",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.001,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-3.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "9850aa94858e3905cd40e49855da7579a9ff711308a6f307229e27c931c6c7e7"
+      },
+      {
+        "name": "workflow-shell-4",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.001,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-4.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "d2c83a3a6a1ae8881781a153c80c450c7dfd008bd40f69a180e57b2af14b40e1"
+      },
+      {
+        "name": "workflow-shell-5",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.001,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-5.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "dd128f35613062754548204a32f04e1103a2f2fcc866eff6604d86dd0d066fd8"
+      },
+      {
+        "name": "workflow-shell-6",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.002,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-6.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "bd6a55e03f082250e0ff55211ff2f4aed2c85d52e93ac7ca4cf328f6453980d0"
+      },
+      {
+        "name": "workflow-shell-7",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.001,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-7.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "14a78ab1955d951ab6ace75dfc0d1e6589983ec8fc88e397936b9fbc227918d7"
+      },
+      {
+        "name": "workflow-shell-8",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.002,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-8.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "899da1f0818416d695e6bcc9bdb22ef3777ec2d29b98c5262398e77fb9579c2f"
+      },
+      {
+        "name": "workflow-shell-9",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.001,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-9.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "af21ca836ac4ad140108453a96f7d78950c10888bb93ef30242f8144f0460f25"
+      },
+      {
+        "name": "workflow-shell-10",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.002,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-10.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "fb23962f7e143a7d7d1bea4ed177e2cf4f2df6dd95ef0b173049b8c130c05a67"
+      },
+      {
+        "name": "workflow-shell-11",
+        "command": [
+          "bash",
+          "-n"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.002,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-11.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdin_sha256": "9183255f28c8c9e128fd3a4a2eda35d8a5239ba140726d6285153d49cda82f9f"
+      },
+      {
+        "name": "real-local-existing-tools",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tools/ensure_native_media_tools.py"
+        ],
+        "exit_code": 0,
+        "expected_exit": 0,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.131,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/real-local-existing-tools.log",
+        "log_sha256": "4939a5a70a031bb94b4c179054e24e93c95f3022b6a74724fe10a9f7499b0d6e"
+      },
+      {
+        "name": "real-local-missing-tools-rejection",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "tools/ensure_native_media_tools.py"
+        ],
+        "exit_code": 2,
+        "expected_exit": 2,
+        "expected_outcome": true,
+        "elapsed_seconds": 0.031,
+        "log": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/real-local-missing-tools-rejection.log",
+        "log_sha256": "8cd351026dd06053f3de0185c05f645d1d8866e9ddb40091fb300b1cbfb3526c"
+      }
+    ],
+    "runtime_python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "apt_uri_fixture": {
+    "receipt": {
+      "path": "deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture_receipt.json",
+      "bytes": 19389,
+      "sha256": "1f7668970af7828325f64a3c7d3aa2f544e3049561e7ce08ef5e6533b86d8724"
+    },
+    "apt_version": "apt 3.0.3 (amd64)",
+    "host_os": "Debian13/trixie; not hosted Ubuntu26",
+    "scope": "Actual APT parser, documented --print-uris mode with generated source fixtures/isolated empty dpkg status. No package installation or download, no signature or hosted-setup claim. Protected host config content was unavailable and witnessed by metadata only.",
+    "records": [
+      {
+        "name": "baseline_unrestricted_fixture",
+        "command": [
+          "apt-get",
+          "-o",
+          "Dir::Etc::sourcelist=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/ubuntu.sources",
+          "-o",
+          "Dir::Etc::sourceparts=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/with_vendor",
+          "-o",
+          "Dir::State::lists=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/lists",
+          "-o",
+          "Dir::State::status=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/status",
+          "-o",
+          "Dir::Cache::pkgcache=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/cache/pkgcache.bin",
+          "-o",
+          "Dir::Cache::srcpkgcache=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/cache/srcpkgcache.bin",
+          "-o",
+          "Dir::Cache::archives=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/archives",
+          "-o",
+          "Dir::Log=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/logs",
+          "--error-on=any",
+          "--print-uris",
+          "update"
+        ],
+        "exit_code": 0,
+        "stdout": "'https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease' packages.microsoft.com_ubuntu_26.04_prod_dists_resolute_InRelease 0 \n'https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/main/binary-amd64/Packages.xz' packages.microsoft.com_ubuntu_26.04_prod_dists_resolute_main_binary-amd64_Packages 0 \n'https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/main/binary-all/Packages.xz' packages.microsoft.com_ubuntu_26.04_prod_dists_resolute_main_binary-all_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/InRelease' security.ubuntu.com_ubuntu_dists_resolute-security_InRelease 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/main/binary-amd64/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_main_binary-amd64_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/main/binary-all/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_main_binary-all_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/universe/binary-amd64/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_universe_binary-amd64_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/universe/binary-all/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_universe_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease' archive.ubuntu.com_ubuntu_dists_resolute_InRelease 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/InRelease' archive.ubuntu.com_ubuntu_dists_resolute-updates_InRelease 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/main/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_main_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/main/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_main_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/universe/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_universe_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/universe/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_universe_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/main/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_main_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/main/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_main_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/universe/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_universe_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/universe/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_universe_binary-all_Packages 0 \n",
+        "stderr": "W: Unable to read /etc/apt/apt.conf.d/80-applied-apt-retries - open (13: Permission denied)\n",
+        "hosts": [
+          "archive.ubuntu.com",
+          "packages.microsoft.com",
+          "security.ubuntu.com"
+        ],
+        "uri_count": 18
+      },
+      {
+        "name": "scoped_official_fixture",
+        "command": [
+          "apt-get",
+          "-o",
+          "Dir::Etc::sourcelist=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/ubuntu.sources",
+          "-o",
+          "Dir::Etc::sourceparts=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/empty_parts",
+          "-o",
+          "Dir::State::lists=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/lists",
+          "-o",
+          "Dir::State::status=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/status",
+          "-o",
+          "Dir::Cache::pkgcache=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/cache/pkgcache.bin",
+          "-o",
+          "Dir::Cache::srcpkgcache=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/cache/srcpkgcache.bin",
+          "-o",
+          "Dir::Cache::archives=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/archives",
+          "-o",
+          "Dir::Log=/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/runner_bootstrap_diagnosis/apt_uri_fixture/logs",
+          "--error-on=any",
+          "--print-uris",
+          "update"
+        ],
+        "exit_code": 0,
+        "stdout": "'https://security.ubuntu.com/ubuntu/dists/resolute-security/InRelease' security.ubuntu.com_ubuntu_dists_resolute-security_InRelease 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/main/binary-amd64/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_main_binary-amd64_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/main/binary-all/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_main_binary-all_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/universe/binary-amd64/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_universe_binary-amd64_Packages 0 \n'https://security.ubuntu.com/ubuntu/dists/resolute-security/universe/binary-all/Packages.xz' security.ubuntu.com_ubuntu_dists_resolute-security_universe_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/InRelease' archive.ubuntu.com_ubuntu_dists_resolute_InRelease 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/InRelease' archive.ubuntu.com_ubuntu_dists_resolute-updates_InRelease 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/main/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_main_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/main/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_main_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/universe/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_universe_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute/universe/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute_universe_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/main/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_main_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/main/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_main_binary-all_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/universe/binary-amd64/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_universe_binary-amd64_Packages 0 \n'https://archive.ubuntu.com/ubuntu/dists/resolute-updates/universe/binary-all/Packages.xz' archive.ubuntu.com_ubuntu_dists_resolute-updates_universe_binary-all_Packages 0 \n",
+        "stderr": "W: Unable to read /etc/apt/apt.conf.d/80-applied-apt-retries - open (13: Permission denied)\n",
+        "hosts": [
+          "archive.ubuntu.com",
+          "security.ubuntu.com"
+        ],
+        "uri_count": 15
+      }
+    ],
+    "original_apt_config_lists_and_dpkg_status_unchanged": true,
+    "fixtures": {
+      "apt_uri_fixture/ubuntu.sources": "Types: deb\nURIs: https://archive.ubuntu.com/ubuntu\nSuites: resolute resolute-updates\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n\nTypes: deb\nURIs: https://security.ubuntu.com/ubuntu\nSuites: resolute-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n",
+      "apt_uri_fixture/with_vendor/microsoft.list": "deb https://packages.microsoft.com/ubuntu/26.04/prod resolute main\n"
+    },
+    "warning": "The real APT parser reported an unreadable protected host config file; preserved below. The fixture proves requested source URI selection only, not download/install/signature validation or complete host-config inspection."
+  },
+  "preservation": {
+    "base_leaf_paths_checked": 825,
+    "base_game_leaf_paths_checked": 402,
+    "tracked_bytes_modes_absences_restored": true,
+    "raw_full_before_after_witness_receipt": {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/receipt.json",
+      "bytes": 465716,
+      "sha256": "1295ad3201c87c187aa3735adf42730a713307319ec40a80d6aa61095332ff70"
+    },
+    "donor_before": {
+      "head": "bcd06e5ed20b5896e38407b9166c4060d32e8bb5",
+      "status": "",
+      "index": {
+        "exists": true,
+        "bytes": 103814,
+        "sha256": "c8d2c0c318c6e376ec0dac3deb63939b828310e8084594a0072a6c827a6f2c86",
+        "git_blob": "a53f2d645a98691e413a9c92952ac19db31d69c6",
+        "mode": 420
+      }
+    },
+    "donor_after": {
+      "head": "bcd06e5ed20b5896e38407b9166c4060d32e8bb5",
+      "status": "",
+      "index": {
+        "exists": true,
+        "bytes": 103814,
+        "sha256": "c8d2c0c318c6e376ec0dac3deb63939b828310e8084594a0072a6c827a6f2c86",
+        "git_blob": "a53f2d645a98691e413a9c92952ac19db31d69c6",
+        "mode": 420
+      }
+    },
+    "full_witness_equal": true,
+    "candidate_created_without_asset_copy": true
+  },
+  "invariants": {
+    "modified_existing_paths": [
+      ".github/workflows/foundation-check.yml",
+      "tools/unbound_reach_evidence.sh"
+    ],
+    "new_executable_logic_paths": [
+      "tools/ensure_native_media_tools.py",
+      "tests/test_native_media_bootstrap.py"
+    ],
+    "game_gd_scene_project_assets_changed": false,
+    "capture_plan_groups": 53,
+    "required_pngs": 89,
+    "raw_video_clips": 29,
+    "final_video_outputs": 8,
+    "raw_video_frames": 2538,
+    "plan_or_budget_changes": false,
+    "engine_or_runner_label_changes": false,
+    "native_suite_changes": false,
+    "strict_capture_or_final_gate_changes": false,
+    "original_workflow_harness_diff": {
+      ".github/workflows/foundation-check.yml": "--- a/.github/workflows/foundation-check.yml\n+++ b/.github/workflows/foundation-check.yml\n@@ -104,10 +104,7 @@\n         mkdir -p /tmp/aetherfall-godot\n         unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot\n         chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64\n-        if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then\n-          sudo apt-get -qq update\n-          sudo apt-get -qq install -y --no-install-recommends ffmpeg\n-        fi\n+        python3 tools/ensure_native_media_tools.py\n     - name: Capture this bounded group with all native assertions\n       env:\n         GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64\n@@ -163,10 +160,7 @@\n         merge-multiple: false\n     - name: Prepare media verification tools on this disposable runner\n       run: |\n-        if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then\n-          sudo apt-get -qq update\n-          sudo apt-get -qq install -y --no-install-recommends ffmpeg\n-        fi\n+        python3 tools/ensure_native_media_tools.py\n     - name: Verify all coverage and assemble genuine captured clips\n       env:\n         EXPECTED_TESTED_SHA: ${{ github.sha }}\n",
+      "tools/unbound_reach_evidence.sh": "--- a/tools/unbound_reach_evidence.sh\n+++ b/tools/unbound_reach_evidence.sh\n@@ -17,16 +17,9 @@\n mkdir \"$OUT\"\n OUT=$(cd \"$OUT\" && pwd)\n mkdir \"$OUT/frames\"\n-# Do not install software on a developer's computer. Only the disposable Linux runner is provisioned.\n-if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then\n-  if [[ \"${GITHUB_ACTIONS:-}\" == true && \"${RUNNER_ENVIRONMENT:-}\" == github-hosted ]]; then\n-    sudo apt-get -qq update\n-    sudo apt-get -qq install -y --no-install-recommends ffmpeg\n-  else\n-    echo 'FFmpeg with ffprobe is required for the film; install it before running this local capture.' >&2\n-    exit 2\n-  fi\n-fi\n+# The shared helper installs only on disposable hosted Ubuntu, using its signed sources.\n+python3 tools/ensure_native_media_tools.py\n+\n \"$GODOT\" --version | tee \"$OUT/engine.txt\"\n grep -q '^4\\.7\\.2\\.stable' \"$OUT/engine.txt\"\n printf '%s\\n' \"$tested_commit\" > \"$OUT/tested-commit.txt\"\n"
+    },
+    "unchanged_capture_runner": {
+      "path": "tools/unbound_reach_evidence_shards.py",
+      "git_blob": "810c5fa56e937b3758b70b98a504bc13a4404a42",
+      "sha256": "39a6912b26cc1cf74b56a14724f91d1e52a5021cec330b67061d9f0a529a94d2"
+    }
+  },
+  "retained_failed_attempts": {
+    "focused_01": {
+      "recorded_at_utc": "2026-12-13T18:05:10.278181+00:00",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_media_bootstrap.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/source",
+      "exit_code": 1,
+      "seconds": 0.073,
+      "raw_log": "combined.log",
+      "log_sha256": "720fab6712b16b670852c8f42f0e2172aae373745447ef78ce60dc5b968072b3",
+      "source_hashes": {
+        "tools/ensure_native_media_tools.py": "4413999d0593cc1c605900aa57f55fa08c159110e688c79a22077ec61c57e6c9",
+        "tools/unbound_reach_evidence.sh": "2c4bac39420e7c9f8d1153bc16b902aac3ff726528b4a7ce8b384fc0e9e9b4fc",
+        "tests/test_native_media_bootstrap.py": "281818341ece9f0273a07173be2bdafde6f544b1a5369438d10ccdc64383c139",
+        ".github/workflows/foundation-check.yml": "2a92eb4ccf4ecf9e41355379a4cf3582c3472661bb6ffa18625fe932168371aa"
+      },
+      "scope": "Unit source/command fixtures and real deliberately failing child processes, not actual Ubuntu package installation."
+    },
+    "focused_01_scope": "Test harness method named run accidentally shadowed unittest.TestCase.run; failed before cases. Fixed by renaming the stub run_command; final21 and full227 are separate receipts.",
+    "apt_fixture_initial": {
+      "status": "FAILED_BEFORE_APT_EXECUTION",
+      "error_type": "FileNotFoundError",
+      "missing_path": "/var/lib/dpkg/status",
+      "cause": "This execution container exposes APT but has no system dpkg status file. The witness is corrected to record absence, and the URI-only parser fixture gets its own empty status file.",
+      "apt_commands_executed": 0,
+      "package_or_host_config_changes": 0
+    },
+    "apt_fixture_second": {
+      "status": "FAILED_BEFORE_APT_EXECUTION",
+      "error_type": "PermissionError",
+      "path": "/etc/apt/apt.conf.d/80-applied-apt-retries",
+      "cause": "Host apt configuration includes an unreadable protected file. A bounded stat witness records unavailable hashes without exposing or modifying configuration.",
+      "apt_commands_executed": 0
+    },
+    "baseline_contract_failure": {
+      "scope": "Baseline wiring contract only; not an APT installation or native engine test. Exact bcd callers fail the newly introduced regression because they have zero shared-helper calls.",
+      "base_commit": "bcd06e5ed20b5896e38407b9166c4060d32e8bb5",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_native_media_bootstrap.NativeMediaBootstrapTests.test_all_three_bootstrap_sites_use_the_shared_helper"
+      ],
+      "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/baseline_contract/source",
+      "exit_code": 1,
+      "expected_failure": true,
+      "elapsed_seconds": 0.115,
+      "files": [
+        {
+          "path": ".github/workflows/foundation-check.yml",
+          "sha256": "4d2639f72785b27b00626daa6f008a833a72048252d90565f65c17f9598f6c62",
+          "scope": "actual bcd baseline caller"
+        },
+        {
+          "path": "tools/unbound_reach_evidence.sh",
+          "sha256": "830556252c7213a285c1f587db814121f5f2adb5f1c0c8d215a7e4b562bf8ec2",
+          "scope": "actual bcd baseline caller"
+        },
+        {
+          "path": "tools/ensure_native_media_tools.py",
+          "sha256": "4413999d0593cc1c605900aa57f55fa08c159110e688c79a22077ec61c57e6c9",
+          "scope": "introduced regression/helper used only by the test"
+        },
+        {
+          "path": "tests/test_native_media_bootstrap.py",
+          "sha256": "163c24d174e5341207d5662e4d06976b03fd5ce031501fbde872f1fa823c7c09",
+          "scope": "introduced regression/helper used only by the test"
+        }
+      ],
+      "log_sha256": "ec34eacaa50353bdc44320a17e0d2975c7283b15a0927fb0957664ca488aa454"
+    }
+  },
+  "raw_text_logs": [
+    {
+      "path": "deep_followup/aetherfall/title_teardown_hosted_ci/logs/unified-startup.log",
+      "bytes": 23203,
+      "sha256": "c4d5a392d7ceb39433cf3f88d727643f4ce6f5dd5b2f9c3869a28b31fcdae2d6",
+      "text": "\ufeff2026-12-13T17:49:27.8321770Z Current runner version: '2.338.2'\n2026-12-13T17:49:27.8375348Z ##[group]Runner Image Provisioner\n2026-12-13T17:49:27.8376171Z Hosted Compute Agent\n2026-12-13T17:49:27.8376811Z Version: 20261111.635\n2026-12-13T17:49:27.8377434Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed\n2026-12-13T17:49:27.8378187Z Build Date: 2026-11-11T01:49:01Z\n2026-12-13T17:49:27.8378867Z Worker ID: {365e1982-1bac-4a56-9f38-695ab935b342}\n2026-12-13T17:49:27.8379538Z Region: us-east-1\n2026-12-13T17:49:27.8380108Z Cloud: AWS\n2026-12-13T17:49:27.8380620Z ##[endgroup]\n2026-12-13T17:49:27.8382034Z ##[group]Operating System\n2026-12-13T17:49:27.8382637Z Ubuntu\n2026-12-13T17:49:27.8383461Z 26.04.1\n2026-12-13T17:49:27.8383962Z LTS\n2026-12-13T17:49:27.8384472Z ##[endgroup]\n2026-12-13T17:49:27.8385039Z ##[group]Runner Image\n2026-12-13T17:49:27.8385636Z Image: ubuntu-26.04\n2026-12-13T17:49:27.8386214Z Version: 20261129.15.1\n2026-12-13T17:49:27.8387453Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md\n2026-12-13T17:49:27.8389019Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15\n2026-12-13T17:49:27.8389953Z ##[endgroup]\n2026-12-13T17:49:27.8391053Z ##[group]GITHUB_TOKEN Permissions\n2026-12-13T17:49:27.8393589Z Contents: read\n2026-12-13T17:49:27.8394197Z Metadata: read\n2026-12-13T17:49:27.8394763Z ##[endgroup]\n2026-12-13T17:49:27.8397003Z Secret source: Actions\n2026-12-13T17:49:27.8397956Z Cache mode: write\n2026-12-13T17:49:27.8398656Z Prepare workflow directory\n2026-12-13T17:49:27.8739144Z Prepare all required actions\n2026-12-13T17:49:27.8815965Z Getting action download info\n2026-12-13T17:49:28.0256155Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)\n2026-12-13T17:49:29.6513731Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)\n2026-12-13T17:49:29.7687647Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)\n2026-12-13T17:49:30.0418103Z Complete job name: native-capture-groups (unified-startup)\n2026-12-13T17:49:30.1229981Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\n2026-12-13T17:49:30.1231576Z with:\n2026-12-13T17:49:30.1232374Z   persist-credentials: false\n2026-12-13T17:49:30.1233803Z   sparse-checkout: tools\ngame/tests/reach_capture_cases.json\n\n2026-12-13T17:49:30.1235094Z   sparse-checkout-cone-mode: false\n2026-12-13T17:49:30.1236631Z   repository: brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:30.1244073Z   token: ***\n2026-12-13T17:49:30.1244890Z   ssh-strict: true\n2026-12-13T17:49:30.1245713Z   ssh-user: git\n2026-12-13T17:49:30.1246506Z   clean: true\n2026-12-13T17:49:30.1247346Z   fetch-depth: 1\n2026-12-13T17:49:30.1248174Z   fetch-tags: false\n2026-12-13T17:49:30.1249012Z   show-progress: true\n2026-12-13T17:49:30.1249841Z   lfs: false\n2026-12-13T17:49:30.1250620Z   submodules: false\n2026-12-13T17:49:30.1251448Z   set-safe-directory: true\n2026-12-13T17:49:30.1252356Z   allow-unsafe-pr-checkout: false\n2026-12-13T17:49:30.1253834Z ##[endgroup]\n2026-12-13T17:49:32.1515076Z Syncing repository: brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:32.1516621Z ##[group]Getting Git version info\n2026-12-13T17:49:32.1517381Z Working directory is '/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE'\n2026-12-13T17:49:32.1518655Z [command]/usr/bin/git version\n2026-12-13T17:49:32.1518996Z git version 2.56.1\n2026-12-13T17:49:32.1523208Z ##[endgroup]\n2026-12-13T17:49:32.1530972Z Temporarily overriding HOME='/home/runner/work/_temp/216540c0-dfea-435a-9b0e-aebb2d147efe' before making global git config changes\n2026-12-13T17:49:32.1532243Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-13T17:49:32.1535965Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:32.1610666Z Deleting the contents of '/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE'\n2026-12-13T17:49:32.1612458Z ##[group]Determining repository object format\n2026-12-13T17:49:32.1613964Z ##[endgroup]\n2026-12-13T17:49:32.1614750Z ##[group]Initializing the repository\n2026-12-13T17:49:32.1618277Z [command]/usr/bin/git init /home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:32.2634369Z hint: Using 'master' as the name for the initial branch. This default branch name\n2026-12-13T17:49:32.2635073Z hint: will change to \"main\" in Git 3.0. To configure the initial branch name\n2026-12-13T17:49:32.2635631Z hint: to use in all of your new repositories, which will suppress this warning,\n2026-12-13T17:49:32.2636041Z hint: call:\n2026-12-13T17:49:32.2636291Z hint:\n2026-12-13T17:49:32.2636693Z hint: \tgit config --global init.defaultBranch <name>\n2026-12-13T17:49:32.2637050Z hint:\n2026-12-13T17:49:32.2637411Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n2026-12-13T17:49:32.2637914Z hint: 'development'. The just-created branch can be renamed via this command:\n2026-12-13T17:49:32.2638311Z hint:\n2026-12-13T17:49:32.2638579Z hint: \tgit branch -m <name>\n2026-12-13T17:49:32.2638873Z hint:\n2026-12-13T17:49:32.2639240Z hint: Disable this message with \"git config set advice.defaultBranchName false\"\n2026-12-13T17:49:32.2653217Z Initialized empty Git repository in /home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git/\n2026-12-13T17:49:32.2662534Z [command]/usr/bin/git remote add origin https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:32.2716550Z ##[endgroup]\n2026-12-13T17:49:32.2717305Z ##[group]Disabling automatic garbage collection\n2026-12-13T17:49:32.2719666Z [command]/usr/bin/git config --local gc.auto 0\n2026-12-13T17:49:32.2742254Z ##[endgroup]\n2026-12-13T17:49:32.2743431Z ##[group]Setting up auth\n2026-12-13T17:49:32.2744016Z Removing SSH command configuration\n2026-12-13T17:49:32.2747105Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-13T17:49:32.2770411Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-13T17:49:32.6397110Z Removing HTTP extra header\n2026-12-13T17:49:32.6402246Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-13T17:49:32.6428347Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-13T17:49:32.6603133Z Removing includeIf entries pointing to credentials config files\n2026-12-13T17:49:32.6608183Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-13T17:49:32.6630590Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-13T17:49:32.6807613Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***\n2026-12-13T17:49:32.6836714Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git.path /home/runner/work/_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:32.6856717Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:32.6880011Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:32.6900260Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:32.6918465Z ##[endgroup]\n2026-12-13T17:49:32.6918974Z ##[group]Fetching the repository\n2026-12-13T17:49:32.6923912Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +203c8ed199a6a3b5a520a76c8a88f0a0d12e5046:refs/remotes/pull/67/merge\n2026-12-13T17:49:32.9703937Z From https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:32.9704565Z  * [new ref]         203c8ed199a6a3b5a520a76c8a88f0a0d12e5046 -> pull/67/merge\n2026-12-13T17:49:32.9707214Z ##[endgroup]\n2026-12-13T17:49:32.9707700Z ##[group]Determining the checkout info\n2026-12-13T17:49:32.9708353Z ##[endgroup]\n2026-12-13T17:49:32.9708914Z ##[group]Setting up sparse checkout\n2026-12-13T17:49:32.9712456Z [command]/usr/bin/git config core.sparseCheckout true\n2026-12-13T17:49:32.9759403Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout\n2026-12-13T17:49:32.9777053Z .git/info/sparse-checkout\n2026-12-13T17:49:32.9783608Z ##[endgroup]\n2026-12-13T17:49:32.9784118Z ##[group]Checking out the ref\n2026-12-13T17:49:32.9788562Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/67/merge\n2026-12-13T17:49:33.2581111Z Note: switching to 'refs/remotes/pull/67/merge'.\n2026-12-13T17:49:33.2581480Z \n2026-12-13T17:49:33.2581760Z You are in 'detached HEAD' state. You can look around, make experimental\n2026-12-13T17:49:33.2582873Z changes and commit them, and you can discard any commits you make in this\n2026-12-13T17:49:33.2583603Z state without impacting any branches by switching back to a branch.\n2026-12-13T17:49:33.2583996Z \n2026-12-13T17:49:33.2584220Z If you want to create a new branch to retain commits you create, you may\n2026-12-13T17:49:33.2584733Z do so (now or later) by using -c with the switch command. Example:\n2026-12-13T17:49:33.2585052Z \n2026-12-13T17:49:33.2585193Z   git switch -c <new-branch-name>\n2026-12-13T17:49:33.2585407Z \n2026-12-13T17:49:33.2585610Z Or undo this operation with:\n2026-12-13T17:49:33.2585813Z \n2026-12-13T17:49:33.2586361Z   git switch -\n2026-12-13T17:49:33.2586580Z \n2026-12-13T17:49:33.2586828Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-13T17:49:33.2587078Z \n2026-12-13T17:49:33.2587375Z HEAD is now at 203c8ed Merge bcd06e5ed20b5896e38407b9166c4060d32e8bb5 into 045b544fa435be370dea2582ddf661f9549c1ba2\n2026-12-13T17:49:33.2595843Z ##[endgroup]\n2026-12-13T17:49:33.2641824Z [command]/usr/bin/git log -1 --format=%H\n2026-12-13T17:49:33.2661179Z 203c8ed199a6a3b5a520a76c8a88f0a0d12e5046\n2026-12-13T17:49:33.2671029Z ##[group]Removing auth\n2026-12-13T17:49:33.2671348Z Removing SSH command configuration\n2026-12-13T17:49:33.2671751Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-13T17:49:33.2694456Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-13T17:49:33.2887369Z Removing HTTP extra header\n2026-12-13T17:49:33.2891587Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-13T17:49:33.2913554Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-13T17:49:33.3090398Z Removing includeIf entries pointing to credentials config files\n2026-12-13T17:49:33.3093313Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-13T17:49:33.3111989Z includeif.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git.path\n2026-12-13T17:49:33.3113454Z includeif.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git/worktrees/*.path\n2026-12-13T17:49:33.3114360Z includeif.gitdir:/github/workspace/.git.path\n2026-12-13T17:49:33.3114813Z includeif.gitdir:/github/workspace/.git/worktrees/*.path\n2026-12-13T17:49:33.3118869Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git.path\n2026-12-13T17:49:33.3134055Z /home/runner/work/_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:33.3140883Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git.path \\/home\\/runner\\/work\\/_temp\\/git\\-credentials\\-85740741\\-5eb4\\-4cb8\\-8f6a\\-c8a3c5507d5c\\.config\n2026-12-13T17:49:33.3164528Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git/worktrees/*.path\n2026-12-13T17:49:33.3182146Z /home/runner/work/_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:33.3188575Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/.git/worktrees/*.path \\/home\\/runner\\/work\\/_temp\\/git\\-credentials\\-85740741\\-5eb4\\-4cb8\\-8f6a\\-c8a3c5507d5c\\.config\n2026-12-13T17:49:33.3208658Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path\n2026-12-13T17:49:33.3223782Z /github/runner_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:33.3227916Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \\/github\\/runner_temp\\/git\\-credentials\\-85740741\\-5eb4\\-4cb8\\-8f6a\\-c8a3c5507d5c\\.config\n2026-12-13T17:49:33.3251342Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path\n2026-12-13T17:49:33.3270587Z /github/runner_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config\n2026-12-13T17:49:33.3276739Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \\/github\\/runner_temp\\/git\\-credentials\\-85740741\\-5eb4\\-4cb8\\-8f6a\\-c8a3c5507d5c\\.config\n2026-12-13T17:49:33.3299414Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-13T17:49:33.3473014Z Removing credentials config '/home/runner/work/_temp/git-credentials-85740741-5eb4-4cb8-8f6a-c8a3c5507d5c.config'\n2026-12-13T17:49:33.3480597Z ##[endgroup]\n2026-12-13T17:49:33.3695147Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093\n2026-12-13T17:49:33.3695547Z with:\n2026-12-13T17:49:33.3695880Z   name: aetherfall-source-203c8ed199a6a3b5a520a76c8a88f0a0d12e5046\n2026-12-13T17:49:33.3696227Z   path: /home/runner/work/_temp/aetherfall-source\n2026-12-13T17:49:33.3696556Z   merge-multiple: false\n2026-12-13T17:49:33.3696943Z   repository: brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:33.3697478Z   run-id: 49142404307\n2026-12-13T17:49:33.3697704Z ##[endgroup]\n2026-12-13T17:49:33.4885694Z Downloading single artifact\n2026-12-13T17:49:33.5048182Z (node:2459) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n2026-12-13T17:49:33.5048799Z (Use `node --trace-deprecation ...` to show where the warning was created)\n2026-12-13T17:49:33.6450941Z Preparing to download the following artifacts:\n2026-12-13T17:49:33.6451984Z - aetherfall-source-203c8ed199a6a3b5a520a76c8a88f0a0d12e5046 (ID: 16688600439, Size: 267767574, Expected Digest: sha256:3ec0255f6fa0a35ce3514a703d8ed59ef4ba031859cedd38e6541a88f87b210a)\n2026-12-13T17:49:33.8219872Z Redirecting to blob download url: https://productionresultssa11.blob.core.windows.net/actions-results/fc56de1f-4a5f-880c-bf38-9f2e4f695778/workflow-job-run-f5b655ce-4e84-53f1-9eff-168fad577406/artifacts/444d4f89857cf97da177d04913107d9ff0f50f0b0259f2fd50fc066f5345abeb.zip\n2026-12-13T17:49:33.8221204Z Starting download of artifact to: /home/runner/work/_temp/aetherfall-source\n2026-12-13T17:49:33.9343832Z (node:2459) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.\n2026-12-13T17:49:36.4818261Z SHA256 digest of downloaded artifact is 3ec0255f6fa0a35ce3514a703d8ed59ef4ba031859cedd38e6541a88f87b210a\n2026-12-13T17:49:36.4818791Z Artifact download completed successfully.\n2026-12-13T17:49:36.4819116Z Total of 1 artifact(s) downloaded\n2026-12-13T17:49:36.4822682Z Download artifact has finished successfully\n2026-12-13T17:49:36.4939717Z ##[group]Run set -euo pipefail\n2026-12-13T17:49:36.4940049Z \u001b[36;1mset -euo pipefail\u001b[0m\n2026-12-13T17:49:36.4940369Z \u001b[36;1mcurl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \\\u001b[0m\n2026-12-13T17:49:36.4940709Z \u001b[36;1m  -o /tmp/aetherfall-godot.zip \\\u001b[0m\n2026-12-13T17:49:36.4941136Z \u001b[36;1m  'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'\u001b[0m\n2026-12-13T17:49:36.4941763Z \u001b[36;1mecho 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/aetherfall-godot.zip' | sha256sum --check\u001b[0m\n2026-12-13T17:49:36.4942180Z \u001b[36;1mmkdir -p /tmp/aetherfall-godot\u001b[0m\n2026-12-13T17:49:36.4942460Z \u001b[36;1munzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot\u001b[0m\n2026-12-13T17:49:36.4943058Z \u001b[36;1mchmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64\u001b[0m\n2026-12-13T17:49:36.4943413Z \u001b[36;1mif ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then\u001b[0m\n2026-12-13T17:49:36.4943771Z \u001b[36;1m  sudo apt-get -qq update\u001b[0m\n2026-12-13T17:49:36.4944036Z \u001b[36;1m  sudo apt-get -qq install -y --no-install-recommends ffmpeg\u001b[0m\n2026-12-13T17:49:36.4944285Z \u001b[36;1mfi\u001b[0m\n2026-12-13T17:49:36.4966069Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-13T17:49:36.4966338Z ##[endgroup]\n2026-12-13T17:49:37.3342183Z /tmp/aetherfall-godot.zip: OK\n2026-12-13T17:49:46.3336918Z E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden [IP: 13.107.246.40 443]\n2026-12-13T17:49:46.3337548Z E: The repository 'https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease' is no longer signed.\n2026-12-13T17:49:46.3361677Z ##[error]Process completed with exit code 100.\n2026-12-13T17:49:46.3446379Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n2026-12-13T17:49:46.3446727Z with:\n2026-12-13T17:49:46.3447054Z   name: aetherfall-capture-203c8ed199a6a3b5a520a76c8a88f0a0d12e5046-unified-startup\n2026-12-13T17:49:46.3447523Z   path: /home/runner/work/_temp/capture-output\n2026-12-13T17:49:46.3447810Z   if-no-files-found: warn\n2026-12-13T17:49:46.3448069Z   retention-days: 1\n2026-12-13T17:49:46.3448296Z   compression-level: 6\n2026-12-13T17:49:46.3448602Z   overwrite: false\n2026-12-13T17:49:46.3448846Z   include-hidden-files: false\n2026-12-13T17:49:46.3449094Z ##[endgroup]\n2026-12-13T17:49:46.4715819Z (node:2638) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n2026-12-13T17:49:46.4716706Z (Use `node --trace-deprecation ...` to show where the warning was created)\n2026-12-13T17:49:46.4740251Z ##[warning]No files were found with the provided path: /home/runner/work/_temp/capture-output. No artifacts will be uploaded.\n2026-12-13T17:49:46.4877715Z Post job cleanup.\n2026-12-13T17:49:46.5508930Z [command]/usr/bin/git version\n2026-12-13T17:49:46.5538530Z git version 2.56.1\n2026-12-13T17:49:46.5561140Z Temporarily overriding HOME='/home/runner/work/_temp/3dcff9d3-83e4-497d-bde2-2c550fa2b61a' before making global git config changes\n2026-12-13T17:49:46.5561969Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-13T17:49:46.5564753Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE\n2026-12-13T17:49:46.5588196Z Removing SSH command configuration\n2026-12-13T17:49:46.5592648Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-13T17:49:46.5617484Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-13T17:49:46.5799694Z Removing HTTP extra header\n2026-12-13T17:49:46.5803271Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-13T17:49:46.5825784Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-13T17:49:46.5996805Z Removing includeIf entries pointing to credentials config files\n2026-12-13T17:49:46.6000743Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-13T17:49:46.6022582Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-13T17:49:46.6332082Z Cleaning up orphan processes\n2026-12-13T17:49:46.6590358Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/baseline_contract/combined.log",
+      "bytes": 933,
+      "sha256": "ec34eacaa50353bdc44320a17e0d2975c7283b15a0927fb0957664ca488aa454",
+      "text": "test_all_three_bootstrap_sites_use_the_shared_helper (test_native_media_bootstrap.NativeMediaBootstrapTests.test_all_three_bootstrap_sites_use_the_shared_helper) ... FAIL\n\n======================================================================\nFAIL: test_all_three_bootstrap_sites_use_the_shared_helper (test_native_media_bootstrap.NativeMediaBootstrapTests.test_all_three_bootstrap_sites_use_the_shared_helper)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/execution/baseline_contract/source/tests/test_native_media_bootstrap.py\", line 249, in test_all_three_bootstrap_sites_use_the_shared_helper\n    self.assertEqual(workflow.count(command), 2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/focused_01/combined.log",
+      "bytes": 2276,
+      "sha256": "720fab6712b16b670852c8f42f0e2172aae373745447ef78ce60dc5b968072b3",
+      "text": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/__main__.py\", line 18, in <module>\n    main(module=None)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py\", line 105, in __init__\n    self.runTests()\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/main.py\", line 281, in runTests\n    self.result = testRunner.run(self.test)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/runner.py\", line 240, in run\n    test(result)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py\", line 84, in __call__\n    return self.run(*args, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py\", line 122, in run\n    test(result)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py\", line 84, in __call__\n    return self.run(*args, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py\", line 122, in run\n    test(result)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py\", line 84, in __call__\n    return self.run(*args, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py\", line 122, in run\n    test(result)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py\", line 690, in __call__\n    return self.run(*args, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/media_bootstrap_followup/source/tests/test_native_media_bootstrap.py\", line 46, in run\n    self.calls.append((command, kwargs))\n    ^^^^^^^^^^\nAttributeError: 'NativeMediaBootstrapTests' object has no attribute 'calls'\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/focused_02/combined.log",
+      "bytes": 3435,
+      "sha256": "d29e793a0d29eb260a6259d6e29cdd8293038ed3ec092b2f0147bfc73435e347",
+      "text": "test_all_three_bootstrap_sites_use_the_shared_helper (test_native_media_bootstrap.NativeMediaBootstrapTests.test_all_three_bootstrap_sites_use_the_shared_helper) ... ok\ntest_broken_existing_binary_is_not_accepted (test_native_media_bootstrap.NativeMediaBootstrapTests.test_broken_existing_binary_is_not_accepted) ... ok\ntest_cli_preserves_dependency_failure_code (test_native_media_bootstrap.NativeMediaBootstrapTests.test_cli_preserves_dependency_failure_code) ... Media bootstrap command failed with exit 100\nok\ntest_empty_or_disabled_sources_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_empty_or_disabled_sources_rejected) ... ok\ntest_existing_http_mirror_and_continuations_preserved (test_native_media_bootstrap.NativeMediaBootstrapTests.test_existing_http_mirror_and_continuations_preserved) ... ok\ntest_existing_tools_work_locally_without_sources_or_install (test_native_media_bootstrap.NativeMediaBootstrapTests.test_existing_tools_work_locally_without_sources_or_install) ... ok\ntest_install_failure_is_not_reported_ready (test_native_media_bootstrap.NativeMediaBootstrapTests.test_install_failure_is_not_reported_ready) ... ok\ntest_invalid_deb822_fields_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_invalid_deb822_fields_rejected) ... ok\ntest_missing_or_ambiguous_os_identity_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_or_ambiguous_os_identity_rejected) ... ok\ntest_missing_or_empty_keyring_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_or_empty_keyring_rejected) ... ok\ntest_missing_sources_rejected_before_apt (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_sources_rejected_before_apt) ... ok\ntest_missing_tool_after_successful_install_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_tool_after_successful_install_rejected) ... ok\ntest_missing_tools_never_install_on_local_or_self_hosted (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_tools_never_install_on_local_or_self_hosted) ... ok\ntest_non_ubuntu_runner_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_non_ubuntu_runner_rejected) ... ok\ntest_original_source_or_keyring_changes_fail_closed (test_native_media_bootstrap.NativeMediaBootstrapTests.test_original_source_or_keyring_changes_fail_closed) ... ok\ntest_scoped_update_and_install_preserve_source_and_keyring (test_native_media_bootstrap.NativeMediaBootstrapTests.test_scoped_update_and_install_preserve_source_and_keyring) ... ok\ntest_trust_weakening_and_unknown_fields_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_trust_weakening_and_unknown_fields_rejected) ... ok\ntest_update_failure_prevents_install_and_readiness (test_native_media_bootstrap.NativeMediaBootstrapTests.test_update_failure_prevents_install_and_readiness) ... ok\ntest_vendor_and_deceptive_uris_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_vendor_and_deceptive_uris_rejected) ... ok\ntest_wrong_or_multiple_signing_keys_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_wrong_or_multiple_signing_keys_rejected) ... ok\ntest_wrong_suite_and_missing_universe_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_wrong_suite_and_missing_universe_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.027s\n\nOK\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/bash-harness.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/python-full.log",
+      "bytes": 31393,
+      "sha256": "9bfcec5326c799f05fab8169017d7bcc2168caa997214b38aec8f98f6ce5f97a",
+      "text": "{\n  \"check\": \"AETHERFALL_SPEC_OR_INTEGRITY_ONLY\",\n  \"errors\": [\n    \"native engine + independent LAW-108 signature + real owner-phone evidence required; offline validator cannot certify\"\n  ],\n  \"gameplay_certified\": false,\n  \"native_certified\": false,\n  \"release_certified\": false,\n  \"result\": \"BLOCKED\"\n}\nBLOCKED: missing/unreadable source screenshot: 40174.jpg; missing/unreadable source screenshot: 40166.jpg; missing/unreadable source screenshot: 40168.jpg; missing/unreadable source screenshot: 40170.jpg; missing/unreadable source screenshot: 40149.jpg; missing/unreadable source screenshot: 40151.jpg; missing/unreadable source screenshot: 40136.jpg; missing/unreadable source screenshot: 40132.jpg\nMETADATA_VALIDATED_ONLY \u2014 no raw 3D or gameplay proof\ntest_1p_cannot_borrow_other_heros_glb (test_blender_handoff.BlenderHandoffTests.test_1p_cannot_borrow_other_heros_glb) ... ok\ntest_1p_identical_3p_not_accepted (test_blender_handoff.BlenderHandoffTests.test_1p_identical_3p_not_accepted) ... ok\ntest_bad_production_status_type_fails_closed (test_blender_handoff.BlenderHandoffTests.test_bad_production_status_type_fails_closed) ... ok\ntest_bad_stage_type_fails_closed (test_blender_handoff.BlenderHandoffTests.test_bad_stage_type_fails_closed) ... ok\ntest_bool_schema_version_rejected (test_blender_handoff.BlenderHandoffTests.test_bool_schema_version_rejected) ... ok\ntest_empty_animation_clip_rejected (test_blender_handoff.BlenderHandoffTests.test_empty_animation_clip_rejected) ... ok\ntest_gameplay_requires_video (test_blender_handoff.BlenderHandoffTests.test_gameplay_requires_video) ... ok\ntest_glb_declared_length_mismatch_rejected (test_blender_handoff.BlenderHandoffTests.test_glb_declared_length_mismatch_rejected) ... ok\ntest_glb_wrong_header_rejected (test_blender_handoff.BlenderHandoffTests.test_glb_wrong_header_rejected) ... ok\ntest_honestly_formatted_synthetic_game_ready_static_pass (test_blender_handoff.BlenderHandoffTests.test_honestly_formatted_synthetic_game_ready_static_pass) ... ok\ntest_incomplete_mesh_metrics_rejected (test_blender_handoff.BlenderHandoffTests.test_incomplete_mesh_metrics_rejected) ... ok\ntest_invalid_fbx_raw_source_rejected (test_blender_handoff.BlenderHandoffTests.test_invalid_fbx_raw_source_rejected) ... ok\ntest_lod_out_of_order_rejected (test_blender_handoff.BlenderHandoffTests.test_lod_out_of_order_rejected) ... ok\ntest_malformed_plan_reference_does_not_crash (test_blender_handoff.BlenderHandoffTests.test_malformed_plan_reference_does_not_crash) ... ok\ntest_malformed_stage_does_not_crash_game_ready (test_blender_handoff.BlenderHandoffTests.test_malformed_stage_does_not_crash_game_ready) ... ok\ntest_missing_approval_gate_blocks_promotion (test_blender_handoff.BlenderHandoffTests.test_missing_approval_gate_blocks_promotion) ... ok\ntest_missing_plan_rejected (test_blender_handoff.BlenderHandoffTests.test_missing_plan_rejected) ... ok\ntest_no_manifests_does_not_assert_model (test_blender_handoff.BlenderHandoffTests.test_no_manifests_does_not_assert_model) ... ok\ntest_no_source_commit_with_pass_rejected (test_blender_handoff.BlenderHandoffTests.test_no_source_commit_with_pass_rejected) ... ok\ntest_nonapproved_legacy_char_cannot_promote (test_blender_handoff.BlenderHandoffTests.test_nonapproved_legacy_char_cannot_promote) ... ok\ntest_other_heros_evidence_rejected (test_blender_handoff.BlenderHandoffTests.test_other_heros_evidence_rejected) ... ok\ntest_oversized_manifest_rejected (test_blender_handoff.BlenderHandoffTests.test_oversized_manifest_rejected) ... ok\ntest_owner_approval_without_matching_review_receipt_rejected (test_blender_handoff.BlenderHandoffTests.test_owner_approval_without_matching_review_receipt_rejected) ... ok\ntest_raw_source_outside_scoped_folder_rejected (test_blender_handoff.BlenderHandoffTests.test_raw_source_outside_scoped_folder_rejected) ... ok\ntest_ready_cannot_already_assert_approved (test_blender_handoff.BlenderHandoffTests.test_ready_cannot_already_assert_approved) ... ok\ntest_ready_requires_pending_owner_review (test_blender_handoff.BlenderHandoffTests.test_ready_requires_pending_owner_review) ... ok\ntest_reference_inconsistent_with_immutable_lock_rejected (test_blender_handoff.BlenderHandoffTests.test_reference_inconsistent_with_immutable_lock_rejected) ... ok\ntest_reference_inconsistent_with_plan_rejected (test_blender_handoff.BlenderHandoffTests.test_reference_inconsistent_with_plan_rejected) ... ok\ntest_stage_binary_disguised_as_png_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_binary_disguised_as_png_rejected) ... ok\ntest_stage_no_evidence_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_no_evidence_rejected) ... ok\ntest_stage_order_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_order_rejected) ... ok\ntest_stage_path_traversal_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_path_traversal_rejected) ... ok\ntest_stage_source_commit_mismatch (test_blender_handoff.BlenderHandoffTests.test_stage_source_commit_mismatch) ... ok\ntest_stage_tool_type_mismatch (test_blender_handoff.BlenderHandoffTests.test_stage_tool_type_mismatch) ... ok\ntest_symlinked_parent_asset_rejected (test_blender_handoff.BlenderHandoffTests.test_symlinked_parent_asset_rejected) ... ok\ntest_unarchived_source_blocks_promotion (test_blender_handoff.BlenderHandoffTests.test_unarchived_source_blocks_promotion) ... ok\ntest_unregistered_hero_rejected (test_blender_handoff.BlenderHandoffTests.test_unregistered_hero_rejected) ... ok\ntest_unverified_registered_manifest_allowed (test_blender_handoff.BlenderHandoffTests.test_unverified_registered_manifest_allowed) ... ok\ntest_wrong_identity_rejected (test_blender_handoff.BlenderHandoffTests.test_wrong_identity_rejected) ... ok\ntest_art_root_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_art_root_glb_is_rejected) ... ok\ntest_case_changed_extension_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_case_changed_extension_is_rejected) ... ok\ntest_missing_registry_does_not_allow_raw (test_blender_raw_archive.RawSculptArchivePathTests.test_missing_registry_does_not_allow_raw) ... ok\ntest_noncharacter_raw_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_noncharacter_raw_glb_is_rejected) ... ok\ntest_registered_raw_glb_is_allowed (test_blender_raw_archive.RawSculptArchivePathTests.test_registered_raw_glb_is_allowed) ... ok\ntest_symlinked_raw_source_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_symlinked_raw_source_rejected) ... ok\ntest_unregistered_hero_raw_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_unregistered_hero_raw_glb_is_rejected) ... ok\ntest_wrong_folder_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_wrong_folder_glb_is_rejected) ... ok\ntest_a_missing_semantic_phase_cannot_be_replaced_by_other_passes (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_a_missing_semantic_phase_cannot_be_replaced_by_other_passes) ... ok\ntest_all_six_secondary_movie_frame_contracts_are_intact (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_all_six_secondary_movie_frame_contracts_are_intact) ... ok\ntest_async_failure_and_shard_callers_are_awaited (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_async_failure_and_shard_callers_are_awaited) ... ok\ntest_audio_shutdown_regression_is_required_by_preparation (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_audio_shutdown_regression_is_required_by_preparation) ... ok\ntest_capture_budget_changes_cannot_expand_hero_or_total_work_silently (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_capture_budget_changes_cannot_expand_hero_or_total_work_silently) ... ok\ntest_collector_rejects_duplicate_groups (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_collector_rejects_duplicate_groups) ... ok\ntest_collector_rejects_missing_groups_and_records_incomplete (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_collector_rejects_missing_groups_and_records_incomplete) ... ok\ntest_dynamic_motion_requires_native_count_marker (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_dynamic_motion_requires_native_count_marker) ... ok\ntest_every_graphical_exit_awaits_audio_teardown (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_every_graphical_exit_awaits_audio_teardown) ... ok\ntest_every_semantic_phase_is_mandatory_and_has_its_own_marker (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_every_semantic_phase_is_mandatory_and_has_its_own_marker) ... ok\ntest_failed_or_inconsistent_lane_never_becomes_pass (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_failed_or_inconsistent_lane_never_becomes_pass) ... ok\ntest_full_or_wrong_phase_markers_cannot_stand_in_for_the_required_phase (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_full_or_wrong_phase_markers_cannot_stand_in_for_the_required_phase) ... ok\ntest_invalid_png_fails_before_external_decoder (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_invalid_png_fails_before_external_decoder) ... ok\ntest_lane_requires_same_source_and_unchanged_files (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_lane_requires_same_source_and_unchanged_files) ... ok\ntest_matrix_prioritizes_long_jobs_without_mutating_canonical_plan (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_matrix_prioritizes_long_jobs_without_mutating_canonical_plan) ... ok\ntest_missing_or_reduced_hero_case_is_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_missing_or_reduced_hero_case_is_rejected) ... ok\ntest_native_markers_cannot_be_substrings_or_wrong_prefixes (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_native_markers_cannot_be_substrings_or_wrong_prefixes) ... ok\ntest_omitted_native_receipt_is_not_accepted (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_omitted_native_receipt_is_not_accepted) ... ok\ntest_original_full_media_and_action_coverage_is_explicit (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_original_full_media_and_action_coverage_is_explicit) ... ok\ntest_prepared_archive_and_all_native_logs_are_bound (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_prepared_archive_and_all_native_logs_are_bound) ... ok\ntest_rendered_frame_count_cannot_omit_raw_frames (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_rendered_frame_count_cannot_omit_raw_frames) ... ok\ntest_resealed_log_with_error_is_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_resealed_log_with_error_is_rejected) ... ok\ntest_scheduling_is_bounded_and_matches_every_capture_target (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_scheduling_is_bounded_and_matches_every_capture_target) ... ok\ntest_sequential_touch_ui_contract_is_preserved (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_sequential_touch_ui_contract_is_preserved) ... ok\ntest_syphra_tail_exception_changes_no_other_hero_budget_or_contract (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_syphra_tail_exception_changes_no_other_hero_budget_or_contract) ... ok\ntest_traversal_and_symlink_paths_are_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_traversal_and_symlink_paths_are_rejected) ... ok\ntest_unknown_group_cannot_launch_engine (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_unknown_group_cannot_launch_engine) ... ok\ntest_unknown_nonpositive_and_excessive_budgets_fail_closed (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_unknown_nonpositive_and_excessive_budgets_fail_closed) ... ok\ntest_video_frame_resolution_and_duration_must_all_match (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_video_frame_resolution_and_duration_must_all_match) ... ok\ntest_workflow_expected_sha_must_match_archive (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_workflow_expected_sha_must_match_archive) ... ok\ntest_wrong_source_zip_commit_is_rejected_even_with_resealed_hash (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_wrong_source_zip_commit_is_rejected_even_with_resealed_hash) ... ok\ntest_zero_exit_media_decoder_error_is_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_zero_exit_media_decoder_error_is_rejected) ... ok\ntest_zip_slip_and_zip_symlink_are_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_zip_slip_and_zip_symlink_are_rejected) ... ok\ntest_bad_origin_fails (test_git_preflight.GitPreflightTests.test_bad_origin_fails) ... ok\ntest_canon_change_requires_review (test_git_preflight.GitPreflightTests.test_canon_change_requires_review) ... ok\ntest_ci_detached_head_is_ok (test_git_preflight.GitPreflightTests.test_ci_detached_head_is_ok) ... ok\ntest_clean_new_script_passes (test_git_preflight.GitPreflightTests.test_clean_new_script_passes) ... ok\ntest_conflict_markers_fail (test_git_preflight.GitPreflightTests.test_conflict_markers_fail) ... ok\ntest_dirty_tree_fails (test_git_preflight.GitPreflightTests.test_dirty_tree_fails) ... ok\ntest_doctor_does_not_invent_approval (test_git_preflight.GitPreflightTests.test_doctor_does_not_invent_approval) ... ok\ntest_gitkeep_removal_allows_new_model (test_git_preflight.GitPreflightTests.test_gitkeep_removal_allows_new_model) ... ok\ntest_incomplete_merge_blocks (test_git_preflight.GitPreflightTests.test_incomplete_merge_blocks) ... ok\ntest_invalid_base_fails (test_git_preflight.GitPreflightTests.test_invalid_base_fails) ... ok\ntest_missing_base_fails (test_git_preflight.GitPreflightTests.test_missing_base_fails) ... ok\ntest_original_art_delete_fails (test_git_preflight.GitPreflightTests.test_original_art_delete_fails) ... ok\ntest_protected_scene_delete_fails (test_git_preflight.GitPreflightTests.test_protected_scene_delete_fails) ... ok\ntest_sha_mismatch_fails (test_git_preflight.GitPreflightTests.test_sha_mismatch_fails) ... ok\ntest_ssh_remote_accepted (test_git_preflight.GitPreflightTests.test_ssh_remote_accepted) ... ok\ntest_token_pattern_fails_without_leaking_token (test_git_preflight.GitPreflightTests.test_token_pattern_fails_without_leaking_token) ... ok\ntest_trailing_whitespace_fails (test_git_preflight.GitPreflightTests.test_trailing_whitespace_fails) ... ok\ntest_untracked_file_fails (test_git_preflight.GitPreflightTests.test_untracked_file_fails) ... ok\ntest_art_source_separation_fails (test_hardening.HardenedStructureTests.test_art_source_separation_fails) ... ok\ntest_candidate_concept_approval_forgery_fails (test_hardening.HardenedStructureTests.test_candidate_concept_approval_forgery_fails) ... ok\ntest_case_collision_fails (test_hardening.HardenedStructureTests.test_case_collision_fails) ... ok\ntest_character_role_forgery_fails (test_hardening.HardenedStructureTests.test_character_role_forgery_fails) ... ok\ntest_corrupted_master_source_hash_fails (test_hardening.HardenedStructureTests.test_corrupted_master_source_hash_fails) ... ok\ntest_duplicate_id_case_insensitive_fails (test_hardening.HardenedStructureTests.test_duplicate_id_case_insensitive_fails) ... ok\ntest_duplicate_unique_hook_fails (test_hardening.HardenedStructureTests.test_duplicate_unique_hook_fails) ... ok\ntest_escape_main_scene_fails (test_hardening.HardenedStructureTests.test_escape_main_scene_fails) ... ok\ntest_large_binary_without_policy_fails (test_hardening.HardenedStructureTests.test_large_binary_without_policy_fails) ... ok\ntest_large_webp_without_policy_fails (test_hardening.HardenedStructureTests.test_large_webp_without_policy_fails) ... ok\ntest_master_image_cannot_arrive_unreviewed (test_hardening.HardenedStructureTests.test_master_image_cannot_arrive_unreviewed) ... ok\ntest_missing_character_plan_fails (test_hardening.HardenedStructureTests.test_missing_character_plan_fails) ... ok\ntest_missing_external_resource_fails (test_hardening.HardenedStructureTests.test_missing_external_resource_fails) ... ok\ntest_missing_first_level_fails (test_hardening.HardenedStructureTests.test_missing_first_level_fails) ... ok\ntest_positive_layout_and_legacy_hold (test_hardening.HardenedStructureTests.test_positive_layout_and_legacy_hold) ... ok\ntest_registry_traversal_fails (test_hardening.HardenedStructureTests.test_registry_traversal_fails) ... ok\ntest_secret_env_fails (test_hardening.HardenedStructureTests.test_secret_env_fails) ... ok\ntest_signing_key_fails (test_hardening.HardenedStructureTests.test_signing_key_fails) ... ok\ntest_skipped_godot_gate_fails (test_hardening.HardenedStructureTests.test_skipped_godot_gate_fails) ... ok\ntest_symlink_fails (test_hardening.HardenedStructureTests.test_symlink_fails) ... ok\ntest_unarchived_reference_cannot_fake_section_verification (test_hardening.HardenedStructureTests.test_unarchived_reference_cannot_fake_section_verification) ... ok\ntest_undocumented_waiver_fails (test_hardening.HardenedStructureTests.test_undocumented_waiver_fails) ... ok\ntest_unregistered_character_folder_fails (test_hardening.HardenedStructureTests.test_unregistered_character_folder_fails) ... ok\ntest_unverified_source_deletion_claim_fails (test_hardening.HardenedStructureTests.test_unverified_source_deletion_claim_fails) ... ok\ntest_unverified_status_fails (test_hardening.HardenedStructureTests.test_unverified_status_fails) ... ok\ntest_all_asset_families_must_be_covered (test_infographic_policy.InfographicPolicyTests.test_all_asset_families_must_be_covered) ... ok\ntest_complete_unapproved_policy_is_accepted_as_metadata (test_infographic_policy.InfographicPolicyTests.test_complete_unapproved_policy_is_accepted_as_metadata) ... ok\ntest_generated_concept_cannot_claim_runtime_proof (test_infographic_policy.InfographicPolicyTests.test_generated_concept_cannot_claim_runtime_proof) ... ok\ntest_missing_policy_is_not_a_pass (test_infographic_policy.InfographicPolicyTests.test_missing_policy_is_not_a_pass) ... ok\ntest_owner_approval_flag_cannot_be_removed (test_infographic_policy.InfographicPolicyTests.test_owner_approval_flag_cannot_be_removed) ... ok\ntest_reference_hash_cannot_silently_change (test_infographic_policy.InfographicPolicyTests.test_reference_hash_cannot_silently_change) ... ok\ntest_template_cannot_forge_native_engine_proof (test_infographic_policy.InfographicPolicyTests.test_template_cannot_forge_native_engine_proof) ... ok\ntest_template_cannot_self_approve (test_infographic_policy.InfographicPolicyTests.test_template_cannot_self_approve) ... ok\ntest_weapon_panel_cannot_be_removed (test_infographic_policy.InfographicPolicyTests.test_weapon_panel_cannot_be_removed) ... ok\ntest_all_three_bootstrap_sites_use_the_shared_helper (test_native_media_bootstrap.NativeMediaBootstrapTests.test_all_three_bootstrap_sites_use_the_shared_helper) ... ok\ntest_broken_existing_binary_is_not_accepted (test_native_media_bootstrap.NativeMediaBootstrapTests.test_broken_existing_binary_is_not_accepted) ... ok\ntest_cli_preserves_dependency_failure_code (test_native_media_bootstrap.NativeMediaBootstrapTests.test_cli_preserves_dependency_failure_code) ... Media bootstrap command failed with exit 100\nok\ntest_empty_or_disabled_sources_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_empty_or_disabled_sources_rejected) ... ok\ntest_existing_http_mirror_and_continuations_preserved (test_native_media_bootstrap.NativeMediaBootstrapTests.test_existing_http_mirror_and_continuations_preserved) ... ok\ntest_existing_tools_work_locally_without_sources_or_install (test_native_media_bootstrap.NativeMediaBootstrapTests.test_existing_tools_work_locally_without_sources_or_install) ... ok\ntest_install_failure_is_not_reported_ready (test_native_media_bootstrap.NativeMediaBootstrapTests.test_install_failure_is_not_reported_ready) ... ok\ntest_invalid_deb822_fields_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_invalid_deb822_fields_rejected) ... ok\ntest_missing_or_ambiguous_os_identity_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_or_ambiguous_os_identity_rejected) ... ok\ntest_missing_or_empty_keyring_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_or_empty_keyring_rejected) ... ok\ntest_missing_sources_rejected_before_apt (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_sources_rejected_before_apt) ... ok\ntest_missing_tool_after_successful_install_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_tool_after_successful_install_rejected) ... ok\ntest_missing_tools_never_install_on_local_or_self_hosted (test_native_media_bootstrap.NativeMediaBootstrapTests.test_missing_tools_never_install_on_local_or_self_hosted) ... ok\ntest_non_ubuntu_runner_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_non_ubuntu_runner_rejected) ... ok\ntest_original_source_or_keyring_changes_fail_closed (test_native_media_bootstrap.NativeMediaBootstrapTests.test_original_source_or_keyring_changes_fail_closed) ... ok\ntest_scoped_update_and_install_preserve_source_and_keyring (test_native_media_bootstrap.NativeMediaBootstrapTests.test_scoped_update_and_install_preserve_source_and_keyring) ... ok\ntest_trust_weakening_and_unknown_fields_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_trust_weakening_and_unknown_fields_rejected) ... ok\ntest_update_failure_prevents_install_and_readiness (test_native_media_bootstrap.NativeMediaBootstrapTests.test_update_failure_prevents_install_and_readiness) ... ok\ntest_vendor_and_deceptive_uris_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_vendor_and_deceptive_uris_rejected) ... ok\ntest_wrong_or_multiple_signing_keys_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_wrong_or_multiple_signing_keys_rejected) ... ok\ntest_wrong_suite_and_missing_universe_rejected (test_native_media_bootstrap.NativeMediaBootstrapTests.test_wrong_suite_and_missing_universe_rejected) ... ok\ntest_ability_passes_as_not_implemented_fixture (test_production_contract.ContractTests.test_ability_passes_as_not_implemented_fixture) ... ok\ntest_ability_rejects_client_damage_auth (test_production_contract.ContractTests.test_ability_rejects_client_damage_auth) ... ok\ntest_ability_rejects_double_commit_allowed (test_production_contract.ContractTests.test_ability_rejects_double_commit_allowed) ... ok\ntest_ability_rejects_missing_telegraph_caption (test_production_contract.ContractTests.test_ability_rejects_missing_telegraph_caption) ... ok\ntest_ability_rejects_zero_active (test_production_contract.ContractTests.test_ability_rejects_zero_active) ... ok\ntest_bad_lod_fraction_type_is_rejected_not_crash (test_production_contract.ContractTests.test_bad_lod_fraction_type_is_rejected_not_crash) ... ok\ntest_integrity_detects_case_collision (test_production_contract.ContractTests.test_integrity_detects_case_collision) ... ok\ntest_integrity_detects_mismatch (test_production_contract.ContractTests.test_integrity_detects_mismatch) ... ok\ntest_integrity_happy_path (test_production_contract.ContractTests.test_integrity_happy_path) ... ok\ntest_missing_locomotion_states_rejected (test_production_contract.ContractTests.test_missing_locomotion_states_rejected) ... ok\ntest_path_refuses_windows_drive_absolute_and_symlink_style (test_production_contract.ContractTests.test_path_refuses_windows_drive_absolute_and_symlink_style) ... ok\ntest_rejects_1p_reusing_3p (test_production_contract.ContractTests.test_rejects_1p_reusing_3p) ... ok\ntest_rejects_bad_orientation (test_production_contract.ContractTests.test_rejects_bad_orientation) ... ok\ntest_rejects_doubled_sockets (test_production_contract.ContractTests.test_rejects_doubled_sockets) ... ok\ntest_rejects_fake_blender_evidence (test_production_contract.ContractTests.test_rejects_fake_blender_evidence) ... ok\ntest_rejects_traversal (test_production_contract.ContractTests.test_rejects_traversal) ... ok\ntest_rejects_unverified_promotion (test_production_contract.ContractTests.test_rejects_unverified_promotion) ... ok\ntest_rejects_vfx_as_collision (test_production_contract.ContractTests.test_rejects_vfx_as_collision) ... ok\ntest_rejects_visual_canonless_name (test_production_contract.ContractTests.test_rejects_visual_canonless_name) ... ok\ntest_release_gate_always_needs_external_proof (test_production_contract.ContractTests.test_release_gate_always_needs_external_proof) ... ok\ntest_rig_proof_cannot_be_faked_in_spec (test_production_contract.ContractTests.test_rig_proof_cannot_be_faked_in_spec) ... ok\ntest_spec_only_rejects_false_signed_receipt (test_production_contract.ContractTests.test_spec_only_rejects_false_signed_receipt) ... ok\ntest_spec_passes_structurally_only (test_production_contract.ContractTests.test_spec_passes_structurally_only) ... ok\ntest_canon_override_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_canon_override_rejected) ... ok\ntest_cli_missing_files_blocked (test_raw_sculpt_intake.OwnerSculptSealTests.test_cli_missing_files_blocked) ... ok\ntest_duplicate_screenshot_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_duplicate_screenshot_rejected) ... ok\ntest_eight_exact_screens (test_raw_sculpt_intake.OwnerSculptSealTests.test_eight_exact_screens) ... ok\ntest_fake_glb_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_fake_glb_rejected) ... ok\ntest_fake_godot_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_fake_godot_rejected) ... ok\ntest_false_final_model_gate_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_false_final_model_gate_rejected) ... ok\ntest_false_github_binary_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_false_github_binary_rejected) ... ok\ntest_missing_screenshot_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_missing_screenshot_rejected) ... ok\ntest_missing_source_files_fails_closed (test_raw_sculpt_intake.OwnerSculptSealTests.test_missing_source_files_fails_closed) ... ok\ntest_path_traversal_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_path_traversal_rejected) ... ok\ntest_razor_humanoid_identity_swap_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_razor_humanoid_identity_swap_rejected) ... ok\ntest_readonly_manifest_cli_passes_without_source (test_raw_sculpt_intake.OwnerSculptSealTests.test_readonly_manifest_cli_passes_without_source) ... ok\ntest_stat_ui_promotion_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_stat_ui_promotion_rejected) ... ok\ntest_unnamed_hero_misassigned_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_unnamed_hero_misassigned_rejected) ... ok\ntest_valid_spec_only (test_raw_sculpt_intake.OwnerSculptSealTests.test_valid_spec_only) ... ok\ntest_wrong_dimensions_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_dimensions_rejected) ... ok\ntest_wrong_mime_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_mime_rejected) ... ok\ntest_wrong_original_size_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_original_size_rejected) ... ok\ntest_wrong_source_sha_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_source_sha_rejected) ... ok\ntest_wrong_webp_payload_fails_closed (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_webp_payload_fails_closed) ... ok\ntest_asset_ids_are_unique_and_unfinished (test_repository.ScaffoldTests.test_asset_ids_are_unique_and_unfinished) ... ok\ntest_bootstrap_instances_only_the_first_practice_level (test_repository.ScaffoldTests.test_bootstrap_instances_only_the_first_practice_level) ... ok\ntest_each_character_has_a_registered_blueprint (test_repository.ScaffoldTests.test_each_character_has_a_registered_blueprint) ... ok\ntest_structure_validator (test_repository.ScaffoldTests.test_structure_validator) ... ok\ntest_canonical_source_false_claim_is_rejected (test_visual_canon.VisualCanonTests.test_canonical_source_false_claim_is_rejected) ... ok\ntest_changed_hero_face_anchor_is_rejected (test_visual_canon.VisualCanonTests.test_changed_hero_face_anchor_is_rejected) ... ok\ntest_changed_thorndell_weapon_is_rejected (test_visual_canon.VisualCanonTests.test_changed_thorndell_weapon_is_rejected) ... ok\ntest_changed_vellaris_ability_is_rejected (test_visual_canon.VisualCanonTests.test_changed_vellaris_ability_is_rejected) ... ok\ntest_current_source_archive_states_are_valid (test_visual_canon.VisualCanonTests.test_current_source_archive_states_are_valid) ... ok\ntest_dreadhull_ability_mechanics_cannot_be_replaced_under_same_name (test_visual_canon.VisualCanonTests.test_dreadhull_ability_mechanics_cannot_be_replaced_under_same_name) ... ok\ntest_dreadhull_approval_cannot_be_downgraded (test_visual_canon.VisualCanonTests.test_dreadhull_approval_cannot_be_downgraded) ... ok\ntest_dreadhull_dredge_cannot_be_replaced (test_visual_canon.VisualCanonTests.test_dreadhull_dredge_cannot_be_replaced) ... ok\ntest_dreadhull_kit_cannot_be_replaced (test_visual_canon.VisualCanonTests.test_dreadhull_kit_cannot_be_replaced) ... ok\ntest_dreadhull_mime_cannot_be_changed (test_visual_canon.VisualCanonTests.test_dreadhull_mime_cannot_be_changed) ... ok\ntest_dreadhull_passive_mechanics_are_pinned (test_visual_canon.VisualCanonTests.test_dreadhull_passive_mechanics_are_pinned) ... ok\ntest_dreadhull_reference_is_immutable (test_visual_canon.VisualCanonTests.test_dreadhull_reference_is_immutable) ... ok\ntest_dreadhull_visual_identity_cannot_be_rewritten (test_visual_canon.VisualCanonTests.test_dreadhull_visual_identity_cannot_be_rewritten) ... ok\ntest_dreadhull_visual_traits_cannot_be_silently_extended (test_visual_canon.VisualCanonTests.test_dreadhull_visual_traits_cannot_be_silently_extended) ... ok\ntest_dreadhull_weapon_keyword_cannot_hide_replacement (test_visual_canon.VisualCanonTests.test_dreadhull_weapon_keyword_cannot_hide_replacement) ... ok\ntest_extra_lock_cannot_approve_unregistered_hero (test_visual_canon.VisualCanonTests.test_extra_lock_cannot_approve_unregistered_hero) ... ok\ntest_infographic_hierarchy_cannot_be_dropped (test_visual_canon.VisualCanonTests.test_infographic_hierarchy_cannot_be_dropped) ... ok\ntest_new_owner_approved_character_requires_own_canon_lock (test_visual_canon.VisualCanonTests.test_new_owner_approved_character_requires_own_canon_lock) ... ok\ntest_original_webp_filename_and_format_are_pinned (test_visual_canon.VisualCanonTests.test_original_webp_filename_and_format_are_pinned) ... ok\ntest_reviewed_proposal_still_cannot_self_promote (test_visual_canon.VisualCanonTests.test_reviewed_proposal_still_cannot_self_promote) ... ok\ntest_swapped_image_digest_is_rejected (test_visual_canon.VisualCanonTests.test_swapped_image_digest_is_rejected) ... ok\ntest_unregistered_art_in_canonical_directory_fails (test_visual_canon.VisualCanonTests.test_unregistered_art_in_canonical_directory_fails) ... ok\ntest_unresolved_corvex_korvex_duplicate_fails (test_visual_canon.VisualCanonTests.test_unresolved_corvex_korvex_duplicate_fails) ... ok\ntest_untracked_proposal_fails (test_visual_canon.VisualCanonTests.test_untracked_proposal_fails) ... ok\ntest_valid_unapproved_proposal_can_be_kept_for_review (test_visual_canon.VisualCanonTests.test_valid_unapproved_proposal_can_be_kept_for_review) ... ok\ntest_webp_bytes_mislabelled_as_png_fail_canon_byte_checks (test_visual_canon.VisualCanonTests.test_webp_bytes_mislabelled_as_png_fail_canon_byte_checks) ... ok\n\n----------------------------------------------------------------------\nRan 227 tests in 2.059s\n\nOK\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/real-local-existing-tools.log",
+      "bytes": 256,
+      "sha256": "4939a5a70a031bb94b4c179054e24e93c95f3022b6a74724fe10a9f7499b0d6e",
+      "text": "AETHERFALL_MEDIA_TOOLS_READY: {\"status\": \"already_present\", \"versions\": {\"ffmpeg\": \"ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers\", \"ffprobe\": \"ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers\"}}\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/real-local-missing-tools-rejection.log",
+      "bytes": 120,
+      "sha256": "8cd351026dd06053f3de0185c05f645d1d8866e9ddb40091fb300b1cbfb3526c",
+      "text": "Media bootstrap failed: FFmpeg and ffprobe are required; no software is installed on a developer or self-hosted machine\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/structure.log",
+      "bytes": 163,
+      "sha256": "3117ca272e1fe41f241ab0b5a9b807990439daf2848a9e35363e792bf429c5a2",
+      "text": "PASS: structure, infographic policy, character/canon gates, Blender handoff claims, Godot refs and migration safety (STATIC ONLY; NO NATIVE ART OR GAMEPLAY PROOF)\n"
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-10.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-11.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-5.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-6.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-8.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "path": "deep_followup/aetherfall/media_bootstrap_followup/execution/full_01/workflow-shell-9.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  ],
+  "primary_documentation": [
+    {
+      "url": "https://github.com/actions/runner-images",
+      "purpose": "Official hosted-image labels, migrations and third-party package repositories."
+    },
+    {
+      "url": "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md",
+      "purpose": "Official Ubuntu26 image inventory; the exact failed-run image version is taken from its raw log."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/canonical/ubuntu-server-documentation/main/docs/how-to/software/package-management.md",
+      "purpose": "Ubuntu Deb822 source location and Ubuntu archive Signed-By configuration."
+    },
+    {
+      "url": "https://manpages.debian.org/trixie/apt/apt-get.8.en.html",
+      "purpose": "APT --print-uris, --error-on=any, source overrides and exit100 semantics."
+    },
+    {
+      "url": "https://manpages.debian.org/trixie/apt/apt.conf.5.en.html",
+      "purpose": "Dir::Etc, Dir::State::lists and empty package-cache configuration."
+    }
+  ],
+  "limits": [
+    "No actual Ubuntu package install was performed locally; hosted APT reachability, archive validation and dependency resolution remain pending.",
+    "No new native game or graphical execution was performed for this nonvisual bootstrap change; prior source-run results are historical and separately bound.",
+    "The current53-group hosted run has its own source/status receipts. No complete graphical pass or final collector artifact is inferred from local source checks.",
+    "A runner missing its expected modern Ubuntu source file/keyring, or containing unsupported source fields, fails closed instead of inventing repositories."
+  ]
+}

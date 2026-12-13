@@ -17,16 +17,9 @@ fi
 mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 mkdir "$OUT/frames"
-# Do not install software on a developer's computer. Only the disposable Linux runner is provisioned.
-if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-  if [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
-    sudo apt-get -qq update
-    sudo apt-get -qq install -y --no-install-recommends ffmpeg
-  else
-    echo 'FFmpeg with ffprobe is required for the film; install it before running this local capture.' >&2
-    exit 2
-  fi
-fi
+# The shared helper installs only on disposable hosted Ubuntu, using its signed sources.
+python3 tools/ensure_native_media_tools.py
+
 "$GODOT" --version | tee "$OUT/engine.txt"
 grep -q '^4\.7\.2\.stable' "$OUT/engine.txt"
 printf '%s\n' "$tested_commit" > "$OUT/tested-commit.txt"
