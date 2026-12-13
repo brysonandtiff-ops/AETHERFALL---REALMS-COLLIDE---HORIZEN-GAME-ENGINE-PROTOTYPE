@@ -106,19 +106,14 @@ func _rebuild_hub() -> void:
 		box("GlowingFlank",Vector3(side*8.15,32.94,61.8),Vector3(0.09,0.07,14.5),Color("a85ae8"),false,true)
 
 func _build_training_actors() -> void:
-	# Replace cylinder appearances but retain their original tested collision bodies.
+	# The armour is attached separately so only the original collision body takes hits.
 	for bot in brawlers:
 		(bot.get_child(1) as MeshInstance3D).visible = false
 	for pod in pods:
 		# Keep the health-driven material on the original mesh as it changes colour.
 		var core := pod.get_child(1) as MeshInstance3D
-		var crystal := CylinderMesh.new()
-		crystal.top_radius = 0.012
-		crystal.bottom_radius = 0.435
-		crystal.radial_segments = 6
-		crystal.rings = 0
-		crystal.height = 0.87
-		core.mesh = crystal
+		core.scale = Vector3.ONE*.87
+		core.material_override = material(GREEN)
 		core.position.y = 0.46
 	courier = Node3D.new()
 	courier.name = "CrystalCourier"
@@ -155,6 +150,8 @@ func _build_interface() -> void:
 	heroes.focus_mode = Control.FOCUS_NONE
 	normal_hud.add_child(heroes)
 	Display.style_button(heroes,Runes.icon("crown"),20)
+	heroes.add_theme_stylebox_override("normal",Display.plate(Color("ffc56d"),Color("39123ff2"),5))
+	heroes.add_theme_color_override("font_color",Color("ffdf9f"))
 	heroes.add_theme_font_size_override("font_size",13)
 	heroes.pressed.connect(hero_practice.open_picker)
 	for line in [hud,portal_hint,control_hint,action_hint]:
@@ -248,8 +245,9 @@ func _layout_interface(view: Vector2) -> void:
 		_place(control_hint.get_parent(),safe.x,bottom-62,w,62)
 		_place(portal_hint.get_parent(),safe.x,bottom-130,w,62)
 	else:
-		var side := minf(255,w*0.29)
-		_place(action_hint.get_parent(),safe.x+side+7,bottom-70,w-2*side-14,70)
+		var side := minf(271,w*0.29)
+		var prompt := minf(412,w-2*side-14)
+		_place(action_hint.get_parent(),safe.x+(w-prompt)*.5,bottom-60,prompt,52)
 		_place(control_hint.get_parent(),right-side,bottom-70,side,70)
 		_place(portal_hint.get_parent(),safe.x,bottom-70,side,70)
 

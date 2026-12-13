@@ -5,49 +5,36 @@ var rng := RandomNumberGenerator.new()
 var groups := {}
 var meshes := {}
 
-func batch(key: String, m: Mesh, color: Color, kind: int = -1) -> void:
-	var mat: Material
-	if kind < 0:
-		var solid := StandardMaterial3D.new()
-		solid.albedo_color = color
-		solid.roughness = 0.92
-		mat = solid
-	else:
-		var reach = get_parent()
-		mat = reach.surface_material(color, kind)
-	meshes[key] = [m,mat]
+const Parts := preload("reach_parts.gd")
+
+func batch(key: String, part: String, color: Color, kind: int = Surface.CLIFF) -> void:
+	var mat: Material = get_parent().surface_material(color,kind) if kind >= 0 else null
+	meshes[key] = [Parts.mesh(part),mat]
 	groups[key] = []
 
 func put(key: String, p: Vector3, size: Vector3, yaw: float = 0.0, lean: float = 0.0) -> void:
 	var basis3 := Basis(Vector3.UP,yaw)*Basis(Vector3.FORWARD,lean)*Basis.from_scale(size)
 	groups[key].append(Transform3D(basis3,p))
 
-func facet(top: float, bottom: float, sides: int) -> CylinderMesh:
-	var m := CylinderMesh.new()
-	m.radial_segments = sides; m.rings = 0
-	m.height = 1.0; m.top_radius = top; m.bottom_radius = bottom
-	return m
-
 func tree(p: Vector3, s: float) -> void:
-	put("Bark",p+Vector3.UP*s*.47,Vector3(s*.12,s*.94,s*.12),s)
+	put("Bark",p+Vector3.UP*s*.44,Vector3(s*.79,s*.96,s*.79),s)
 	for j in range(3):
-		var v := Vector3(cos(j*2.1)*s*.28,s*(0.85+j*.075),sin(j*2.1)*s*.28)
-		put("CanopyLight" if j==2 else "Canopy",p+v,Vector3(s*.93,s*.46,s*.72),2.4*j)
+		var v := Vector3(cos(j*2.1)*s*.28,s*(0.85+j*.125),sin(j*2.1)*s*.28)
+		put("Canopy",p+v,Vector3(s*.93,s*.48,s*.72),2.4*j)
 
 func _ready() -> void:
 	call_deferred("build")
 
 func build() -> void:
 	var w = get_parent()
-	var bulb := SphereMesh.new(); bulb.radial_segments=7; bulb.rings=3; bulb.height=1; bulb.radius=.5
-	batch("Cliff",facet(.50,.22,7),Color("515477"),Surface.CLIFF)
-	batch("Strata",facet(.48,.38,7),Color("746485"),Surface.CLIFF)
-	batch("Spur",facet(.01,.55,6),Color("292444"),Surface.CLIFF)
-	batch("BrokenBed",facet(.46,.37,9),Color("505c5f"),Surface.GROUND)
-	batch("Bark",facet(.31,.48,5),Color("584d40"))
-	batch("Canopy",bulb,Color("17444c")); batch("CanopyLight",bulb,Color("357369"))
-	batch("Goldstone",facet(.37,.50,6),Color("716487"),Surface.CLIFF)
-	batch("Pinnacle",facet(.01,.48,6),Color("757ca4"),Surface.CLIFF)
+	batch("Cliff","Escarpment",Color("515477"))
+	batch("Strata","Escarpment",Color("746485"))
+	batch("Spur","Ridge",Color("373352"))
+	batch("BrokenBed","Escarpment",Color("505c5f"),Surface.GROUND)
+	batch("Bark","Wildwood",Color.WHITE,-1)
+	batch("Canopy","Blossom",Color.WHITE,-1)
+	batch("Goldstone","Escarpment",Color("716487"))
+	batch("Pinnacle","Ridge",Color("757ca4"))
 	rng.seed = 240177
 	for i in range(18):
 		var x := (1.0 if i%2==0 else -1.0)*rng.randf_range(67.0,105.0)
@@ -88,5 +75,5 @@ func build() -> void:
 		var mm := MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.mesh=meshes[key][0]; mm.instance_count=transforms.size()
 		for i in range(transforms.size()): mm.set_instance_transform(i,transforms[i])
 		var node := MultiMeshInstance3D.new(); node.name=key; node.multimesh=mm; node.material_override=meshes[key][1]
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if key not in ["Canopy","Bark"]: node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)

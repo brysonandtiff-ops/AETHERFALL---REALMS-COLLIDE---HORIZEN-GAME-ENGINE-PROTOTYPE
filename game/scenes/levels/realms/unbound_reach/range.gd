@@ -13,7 +13,8 @@ var settings_text := Label.new()
 var portal_hint := Label.new()
 var control_hint := Label.new()
 var action_hint := Label.new()
-var sight := Label.new()
+const Trim := preload("res://scripts/ui/reach_trim.gd")
+var sight := preload("res://scripts/abilities/trial_reticle.gd").new()
 var drones: Array[Node3D] = []
 var pods: Array[Node3D] = []
 var brawlers: Array[Node3D] = []
@@ -82,10 +83,8 @@ func _ready() -> void:
 			drones.append(target)
 			for side in [-1,1]:
 				var wing := MeshInstance3D.new()
-				var m := BoxMesh.new()
-				m.size = Vector3(0.95,0.12,0.43)
-				wing.mesh = m
-				wing.material_override = material(DARK)
+				wing.mesh = Parts.mesh("Pinion")
+				wing.rotation.y = PI if side < 0 else 0.0
 				target.add_child(wing)
 				wing.position = Vector3(side*0.65,0,0)
 	var overlay := CanvasLayer.new()
@@ -98,16 +97,8 @@ func _ready() -> void:
 	hud_plate(normal_hud, action_hint, Control.PRESET_CENTER_BOTTOM, Vector4(-178,-82,178,-20), 17)
 	hud_plate(normal_hud, control_hint, Control.PRESET_BOTTOM_RIGHT, Vector4(-292,-82,-16,-18), 15)
 	normal_hud.add_child(sight)
-	sight.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	sight.offset_left = -10
-	sight.offset_top = -19
-	sight.offset_right = 12
-	sight.offset_bottom = 13
-	sight.text = "+"
-	sight.add_theme_font_size_override("font_size",26)
-	sight.add_theme_color_override("font_color",Color("d6faff"))
-	sight.add_theme_constant_override("outline_size",4)
-	sight.add_theme_color_override("font_outline_color",Color("14121d"))
+	sight.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sight.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(settings_panel)
 	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	settings_panel.offset_left = -285
@@ -145,7 +136,9 @@ func hud_plate(parent: Control, text_label: Label, anchor: Control.LayoutPreset,
 	panel.offset_right = rect.z
 	panel.offset_bottom = rect.w
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_theme_stylebox_override("panel", hud_style())
+	var symbols := {hud:"target",portal_hint:"portal",action_hint:"crystal",control_hint:"link"}
+	var tint := Trim.GOLD if text_label == hud else (Trim.GLACIER if text_label == action_hint else Trim.VIOLET)
+	Trim.decorate(panel,symbols[text_label],tint)
 	panel.add_child(text_label)
 	text_label.add_theme_font_size_override("font_size",font_size)
 	text_label.add_theme_color_override("font_color",Color("f3eeff"))
@@ -315,9 +308,11 @@ func shoot() -> void:
 		target.set_meta("restore_at",clock+(4.0/tempo))
 	elif not target in brawlers: return
 	hits += 1
+	sight.confirm_hit()
 	message("Target hit")
 
 func reset_drill() -> void:
+	sight.reset_sight()
 	hits = 0; shots = 0; rescued = 0
 	for pod in pods:
 		pod.set_meta("health",0)
@@ -354,4 +349,4 @@ func update_hud() -> void:
 	portal_hint.text = "PRACTICE RANGE\nPORTAL  /  "+DEST[destination].to_upper()
 	control_hint.text = hints
 	action_hint.text = ctx if not ctx.is_empty() else ("MENU  •  CONTROLS" if pad.active else use_key+"  •  INTERACT")
-	sight.add_theme_color_override("font_color",Color("ce8dff") if pad.aiming() else Color("d6faff"))
+	sight.update_sight(pad.aiming(),true)

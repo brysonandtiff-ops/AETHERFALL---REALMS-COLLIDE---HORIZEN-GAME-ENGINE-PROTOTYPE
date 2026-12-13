@@ -18,14 +18,16 @@ sky_material = SubResource("SkyMaterial")
 background_mode = 2
 sky = SubResource("Sky")
 ambient_light_source = 2
-ambient_light_color = Color(0.62, 0.67, 0.94, 1)
-ambient_light_energy = 0.57
+ambient_light_color = Color(0.53, 0.61, 0.93, 1)
+ambient_light_energy = 0.44
 ambient_light_sky_contribution = 0.12
 tonemap_mode = 2
 tonemap_exposure = 0.90
 fog_enabled = true
-fog_light_color = Color(0.38, 0.28, 0.56, 1)
-fog_density = 0.0036
+fog_light_color = Color(0.37, 0.39, 0.70, 1)
+fog_density = 0.0053
+fog_height = -8.0
+fog_height_density = 0.048
 fog_sky_affect = 0.0
 
 [node name="UnboundReach" type="Node3D"]
@@ -48,14 +50,17 @@ script = ExtResource("4_horizon")
 environment = SubResource("Env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.68, -0.65, 0)
-light_color = Color(1, 0.79, 0.68, 1)
-light_energy = 0.84
+rotation = Vector3(-0.74, -0.93, 0)
+light_color = Color(1, 0.84, 0.69, 1)
+light_energy = 1.07
 shadow_enabled = true
-directional_shadow_mode = 1
-directional_shadow_max_distance = 48.0
+shadow_bias = 0.048
+shadow_normal_bias = 1.1
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 63.0
 
 [node name="ValleyFill" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.30, 2.19, 0)
-light_color = Color(0.57, 0.66, 1.0, 1)
-light_energy = 0.29
+light_color = Color(0.37, 0.58, 1.0, 1)
+light_energy = 0.36

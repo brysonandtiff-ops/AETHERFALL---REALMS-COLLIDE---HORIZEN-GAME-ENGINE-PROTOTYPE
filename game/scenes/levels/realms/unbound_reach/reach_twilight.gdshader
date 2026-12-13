@@ -21,9 +21,9 @@ void sky() {
 	float h = d.y;
 	float moon = length(d - normalize(vec3(-0.42, 0.30, -1.0)));
 	float horizon = exp(-abs(h - 0.03) * 4.4);
-	vec3 air = mix(vec3(0.009, 0.016, 0.088), vec3(0.50, 0.135, 0.455), horizon);
-	air += vec3(0.41, 0.135, 0.20) * exp(-abs(h - 0.05) * 13.0);
-	air += vec3(0.54, 0.15, 0.48) * exp(-moon * 4.5);
+	vec3 air = mix(vec3(0.026, 0.071, 0.21), vec3(0.49, 0.214, 0.584), horizon);
+	air += vec3(0.72, 0.41, 0.14) * exp(-abs(h - 0.05) * 13.0);
+	air += vec3(0.81, 0.32, 0.31) * exp(-moon * 4.5);
 	vec2 stars = vec2(atan(d.x, d.z), asin(clamp(h, -1.0, 1.0))) * 98.0;
 	float light = smoothstep(0.958, 1.0, cloud_hash(floor(stars)));
 	air += vec3(0.88, 0.84, 1.0) * light * (1.0 - smoothstep(0.03, 0.16, length(fract(stars) - 0.5)));
@@ -40,9 +40,15 @@ void sky() {
 	float vapor = cloud_noise(plume) * 0.53 + cloud_noise(plume * 2.12) * 0.28
 			+ cloud_noise(plume * 4.4) * 0.13 + cloud_noise(plume * 9.0) * 0.06;
 	float cloud = smoothstep(0.44, 0.68, vapor) * exp(-abs(h - 0.16) * 2.4);
-	vec3 shade = mix(vec3(0.28, 0.16, 0.49), vec3(0.07, 0.042, 0.19), smoothstep(0.45, 0.69, vapor));
-	shade += vec3(0.49, 0.22, 0.23) * horizon * (1.0 - smoothstep(0.52, 0.63, vapor));
+	vec3 shade = mix(vec3(0.36, 0.29, 0.56), vec3(0.087, 0.065, 0.27), smoothstep(0.45, 0.69, vapor));
+	shade += vec3(0.85, 0.42, 0.16) * horizon * (1.0 - smoothstep(0.52, 0.63, vapor));
 	air = mix(air, shade, cloud * (0.29 + 0.71 * smoothstep(0.095, 0.18, moon)));
+	// Pearl edges on high clouds, with a cool curtain on the far side of the sky.
+	float silver = exp(-abs(vapor-.525)*30.) * exp(-abs(h-.15)*5.);
+	air += vec3(.34,.17,.093)*silver;
+	float polar = h - .41 - .14*sin(d.x*4.6+2.1*d.z) - .061*vapor;
+	float veil = exp(-abs(polar)*10.) * smoothstep(.0,.35,h) * smoothstep(.17,.55,moon);
+	air += mix(vec3(.12,.57,.7),vec3(.54,.13,.61),vapor) * veil * (.21+.34*cloud_noise(d.xz*65.));
 	float low_cloud = cloud_noise(d.xz * 13.5 + 4.1 * vapor);
 	vec3 mist = mix(vec3(0.055, 0.063, 0.20), vec3(0.38, 0.31, 0.60), low_cloud * 0.42 + 0.58 * vapor);
 	COLOR = mix(air, mist, smoothstep(0.0, 0.20, -h));

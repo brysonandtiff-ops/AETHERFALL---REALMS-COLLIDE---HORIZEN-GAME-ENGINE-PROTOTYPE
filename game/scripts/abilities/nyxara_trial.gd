@@ -37,7 +37,8 @@ func _setup_kit() -> void:
 	grasp_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	grasp_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	grasp_path = MeshInstance3D.new()
-	grasp_path.mesh = ImmediateMesh.new()
+	grasp_path.mesh = Parts.mesh("Tendrils")
+	grasp_path.material_override = grasp_material
 	grasp_path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(grasp_path)
 	grasp_marker = ring(Vector3.ZERO, 0.75, 0.046, AMETHYST) as MeshInstance3D
@@ -88,12 +89,11 @@ func _style_screen() -> void:
 	for child in fixture.get_children():
 		if child is MeshInstance3D:
 			child.hide()
-	var panel := QuadMesh.new()
 	var shape := fixture.get_child(0).shape as BoxShape3D
-	panel.size = Vector2(shape.size.x, shape.size.y)
 	var glass := MeshInstance3D.new()
 	glass.name = "UmbraWard"
-	glass.mesh = panel
+	glass.mesh = Parts.mesh("Veil")
+	glass.scale = shape.size
 	glass.material_override = screen_material
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	fixture.add_child(glass)
@@ -122,19 +122,11 @@ func _enemy_impulse(target: StaticBody3D, toward: Vector3, distance: float) -> v
 	start.y = height
 	landing.y = height
 	var travel := landing - start
-	var across := travel.normalized().cross(Vector3.UP)
-	var mesh := grasp_path.mesh as ImmediateMesh
-	mesh.clear_surfaces()
-	for side in [-1.0, 1.0]:
-		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, grasp_material)
-		for step in range(13):
-			var t := float(step) / 12.0
-			var crest := sin(t * PI)
-			var curve: Vector3 = start.lerp(landing, t) + across * side * (0.075 + 0.14 * crest) + Vector3.UP * 0.19 * crest
-			var half_width := 0.021 + 0.025 * crest
-			mesh.surface_add_vertex(curve - across * half_width)
-			mesh.surface_add_vertex(curve + across * half_width)
-		mesh.surface_end()
+	if travel.length_squared() < .0001:
+		return
+	grasp_path.position = start
+	grasp_path.look_at(to_global(landing))
+	grasp_path.scale = Vector3(1,1,travel.length())
 	grasp_marker.position = landing
 	grasp_left = GRASP_TRAIL_TIME
 	grasp_material.albedo_color = Color(AMETHYST, 0.92)

@@ -100,14 +100,8 @@ func _setup_kit() -> void:
 	ring(Vector3.UP * 0.08, 0.57, 0.055, ECLIPSE).reparent(beacon_marker, false)
 
 	dome = ring(Vector3.UP * 0.04, DOME_RADIUS, 0.09, ECLIPSE)
-	var shell := SphereMesh.new()
-	shell.radial_segments = 32
-	shell.rings = 12
-	shell.radius = DOME_RADIUS
-	shell.height = DOME_RADIUS
-	shell.is_hemisphere = true
 	var edge := MeshInstance3D.new()
-	edge.mesh = shell
+	edge.mesh = Parts.mesh("Dome")
 	edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var tint_material := StandardMaterial3D.new()
 	tint_material.albedo_color = Color(0.65, 0.15, 0.79, 0.12)

@@ -45,11 +45,7 @@ func _setup_kit() -> void:
 	mist_spores = Node3D.new()
 	mist_spores.name = "MistSpores"
 	player.add_child(mist_spores)
-	var mote := SphereMesh.new()
-	mote.radius = 0.085
-	mote.height = 0.17
-	mote.radial_segments = 8
-	mote.rings = 4
+	var mote := Parts.mesh("Spore")
 	var spore_material := StandardMaterial3D.new()
 	spore_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	spore_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

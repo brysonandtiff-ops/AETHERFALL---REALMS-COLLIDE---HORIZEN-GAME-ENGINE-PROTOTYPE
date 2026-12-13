@@ -33,6 +33,10 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var center := size * 0.5
 	var color := TARGET if aimed else DETAIL
+	for i in 4:
+		var start := i*PI*.5+.39
+		draw_arc(center,14,start,start+.79,10,OUTLINE,2.8,true)
+		draw_arc(center,14,start,start+.79,10,TARGET if aimed else Color("8ae9ff"),1.1,true)
 	for direction in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
 		var inner: Vector2 = center + direction * 5.0
 		var outer: Vector2 = center + direction * 9.0

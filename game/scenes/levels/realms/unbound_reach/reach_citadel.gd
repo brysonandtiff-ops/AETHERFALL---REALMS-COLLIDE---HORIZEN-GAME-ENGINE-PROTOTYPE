@@ -1,5 +1,6 @@
 extends Node3D
 ## Visual instances only. Coordinates are in metres from the original navigation deck.
+const Parts := preload("reach_parts.gd")
 const KIT := preload("res://assets/worlds/realms/Citadel.glb")
 const UP := Vector3.UP
 var batches := {}
@@ -13,24 +14,43 @@ func _place(part: String, p: Vector3, scale_by := 1.0, turn := 0.0) -> void:
 func _bake() -> void:
 	var kit := KIT.instantiate()
 	for key in batches:
-		var source := kit.find_child(key,true,false) as MeshInstance3D
-		assert(source != null, "Missing Citadel mesh " + key)
 		var instances := MultiMesh.new()
 		instances.transform_format = MultiMesh.TRANSFORM_3D
-		instances.mesh = source.mesh
+		if key == "Nightbloom":
+			instances.mesh = Parts.mesh("Waterlily")
+		else:
+			var source := kit.find_child(key,true,false) as MeshInstance3D
+			assert(source != null, "Missing Citadel mesh " + key)
+			instances.mesh = source.mesh
 		instances.instance_count = batches[key].size()
 		for i in instances.instance_count:
 			instances.set_instance_transform(i,batches[key][i])
 		var batch := MultiMeshInstance3D.new()
 		batch.name = key
 		batch.multimesh = instances
-		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if key == "Belfry": batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(batch)
 	kit.free()
 	batches.clear()
 
+func _pool(point: Vector3, tint: Color, reach: float) -> void:
+	var glow := OmniLight3D.new()
+	glow.light_color = tint
+	glow.light_energy = 2.1
+	glow.omni_range = reach
+	glow.omni_attenuation = 1.22
+	glow.distance_fade_enabled = true
+	glow.distance_fade_begin = 18.0
+	glow.distance_fade_length = 9.0
+	add_child(glow)
+	glow.position = point
+
 func furnish(world) -> void:
 	for side: int in [-1,1]:
+		_pool(Vector3(side*5.9,29.35,62),Color("ff9144"),5.6)
+		_pool(Vector3(side*3,30.6,55.9),Color("b657ff"),5.5)
+		_pool(Vector3(side*7.6,1.9,0),Color("73ceff"),6.8)
+		_pool(world.STOPS.Rescue+Vector3(0,1.7,side*4),Color("57ffce"),5.7)
 		for z: int in [55,62,69]:
 			_place("Corinth",Vector3(side*9.9,28,z),1.17)
 		for z: int in [59,66]:

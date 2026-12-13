@@ -1,17 +1,10 @@
 extends Node
 ## Art pass on the existing range, not an alternate map. Decorative pieces stay out of the four ingress lanes.
-const Surface := preload("res://scenes/levels/realms/unbound_reach/terrain.gd").Surface
 const PALE := Color("9395ae")
 const BASE := Color("4b5068")
 const BRASS := Color("aa8654")
-const MASONRY := ["Causeway", "Pier", "Arch", "RadialCover", "BrokenArc", "ShelteredWall", "SanctumPier"]
-const ALLOY := ["MedicalScreen", "ObservationSill", "Console", "InlaidTerminal", "PedestalCheek",
-		"ArcaneBayRib", "CeilingFlank", "OverlookRoofWing", "OverlookRearLintel", "CorniceTrim", "ArcCap", "Frame"]
-const ARMOR := ["WardenSentry", "ForearmTool"]
 const Architecture := preload("res://scenes/levels/realms/unbound_reach/reach_architecture.gd")
-const QUAD_CORNERS := [Vector2(-1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1)]
 var w
-var chamfered_meshes := {}
 
 func _ready() -> void:
 	w = get_parent()
@@ -49,98 +42,7 @@ func dress() -> void:
 		pier(Vector3(side*7.4,28,66),5.0,0.65)
 		w.box("OverlookRoofWing",Vector3(side*8.1,33.45,62.15),Vector3(2.1,0.40,12.5),BASE,false)
 	w.box("OverlookRearLintel",Vector3(0,33.45,66.7),Vector3(15.5,0.38,1.3),BASE,false)
-	_refine_surfaces()
 	var architecture := Architecture.new()
 	architecture.name = "ReachArchitecture"
 	w.add_child(architecture)
 	architecture.build(w)
-
-func _refine_surfaces() -> void:
-	# Share material and mesh resources. Role markers and glass retain their existing shaders.
-	for item in w.find_children("*","MeshInstance3D",true,false):
-		var mesh := item as MeshInstance3D
-		var src := mesh.material_override as StandardMaterial3D
-		if src == null or src.emission_enabled or src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
-			continue
-		var label := str(mesh.get_parent().name) if mesh.get_parent() is StaticBody3D else str(mesh.name)
-		var kind := _surface_kind(label, src.albedo_color)
-		if label.begins_with("CorniceTrim") or label.begins_with("ArcCap"):
-			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if kind < 0:
-			continue
-		mesh.material_override = w.surface_material(src.albedo_color, kind)
-		if mesh.mesh is BoxMesh and not label.begins_with("Causeway"):
-			mesh.mesh = _chamfer_box((mesh.mesh as BoxMesh).size)
-
-func _surface_kind(label: String, tint: Color) -> int:
-	if label.begins_with("Basalt") or label.begins_with("HorizonIsle") or (label.begins_with("Shard") and tint == w.STONE):
-		return Surface.CLIFF
-	for prefix in MASONRY:
-		if label.begins_with(prefix):
-			return Surface.MASONRY
-	for prefix in ALLOY:
-		if label.begins_with(prefix):
-			return Surface.ALLOY
-	for prefix in ARMOR:
-		if label.begins_with(prefix):
-			return Surface.ARMOR
-	return -1
-
-func _chamfer_box(size: Vector3) -> ArrayMesh:
-	if chamfered_meshes.has(size):
-		return chamfered_meshes[size]
-	# Preserve the original dimensions and leave the collider attached to its body.
-	var half := size * 0.5
-	var bevel := minf(0.085, minf(half.x, minf(half.y, half.z)) * 0.21)
-	var inner := half - Vector3.ONE * bevel
-	var builder := SurfaceTool.new()
-	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for axis in range(3):
-		var u := (axis + 1) % 3
-		var v := (axis + 2) % 3
-		for side in [-1.0, 1.0]:
-			var normal := Vector3.ZERO
-			normal[axis] = side
-			var face := PackedVector3Array()
-			for corner in QUAD_CORNERS:
-				var point := normal * half[axis]
-				point[u] = corner.x * inner[u]
-				point[v] = corner.y * inner[v]
-				face.append(point)
-			_add_face(builder, face, normal)
-		for u_side in [-1.0, 1.0]:
-			for v_side in [-1.0, 1.0]:
-				var normal := Vector3.ZERO
-				normal[u] = u_side
-				normal[v] = v_side
-				var outer_u := Vector3.ZERO
-				outer_u[u] = u_side * half[u]
-				outer_u[v] = v_side * inner[v]
-				var outer_v := Vector3.ZERO
-				outer_v[u] = u_side * inner[u]
-				outer_v[v] = v_side * half[v]
-				var end := Vector3.ZERO
-				end[axis] = inner[axis]
-				var edge := PackedVector3Array([outer_u - end, outer_u + end, outer_v + end, outer_v - end])
-				_add_face(builder, edge, normal.normalized())
-	for x in [-1.0, 1.0]:
-		for y in [-1.0, 1.0]:
-			for z in [-1.0, 1.0]:
-				var direction := Vector3(x, y, z)
-				var inset := inner * direction
-				var corner := PackedVector3Array([inset + Vector3(x, 0, 0) * bevel,
-						inset + Vector3(0, y, 0) * bevel, inset + Vector3(0, 0, z) * bevel])
-				_add_face(builder, corner, direction.normalized())
-	builder.index()
-	var result := builder.commit()
-	chamfered_meshes[size] = result
-	return result
-
-func _add_face(builder: SurfaceTool, points: PackedVector3Array, normal: Vector3) -> void:
-	# Godot draws clockwise triangles; the face normal is independent of winding.
-	if (points[1] - points[0]).cross(points[2] - points[0]).dot(normal) > 0.0:
-		points.reverse()
-	for i in range(1, points.size() - 1):
-		for index in [0, i, i + 1]:
-			builder.set_normal(normal)
-			builder.add_vertex(points[index])

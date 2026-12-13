@@ -1,5 +1,5 @@
 extends RefCounted
-## Small, static, vertex-coloured meshes. A district has two surfaces regardless
+## Offline relief authoring only. A district has two surfaces regardless
 ## of the number of stone mouldings, lead lines and pieces of coloured glass.
 const UP := Vector3.UP
 const X := Vector3.RIGHT
@@ -21,12 +21,15 @@ func _init() -> void:
 
 func face(a: Vector3, b: Vector3, c: Vector3, tint: Color, lit := false) -> void:
 	var tool := glass if lit else stone
-	var normal := (c - a).cross(b - a).normalized()
+	var normal := (c - a).cross(b - a)
+	if normal.length_squared() < 1e-16:
+		return
+	normal = normal.normalized()
 	tool.set_color(tint)
 	tool.set_normal(normal)
-	tool.add_vertex(a)
-	tool.add_vertex(b)
-	tool.add_vertex(c)
+	for point in [a,b,c]:
+		tool.set_uv(Vector2(point.x+point.z,point.y+point.z*.72)*.34)
+		tool.add_vertex(point)
 	faces[int(lit)] += 1
 
 func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color, lit := false) -> void:
@@ -47,12 +50,12 @@ func rod(a: Vector3, b: Vector3, r: float, tint: Color, top := -1.0, sides := 6,
 		face(a + prev*r, b + prev*top, a + ray*r, color, lit)
 		if top > 0.0:
 			face(a + ray*r, b + prev*top, b + ray*top, color, lit)
-			if sides > 4:
+			if sides > 6:
 				face(b, b + ray*top, b + prev*top, color, lit)
 		prev = ray
 
 func line(a: Vector3, b: Vector3, r: float, tint: Color, lit := false) -> void:
-	rod(a, b, r, tint, r, 4, lit)
+	rod(a, b, r, tint, r, 6, lit)
 
 func gem(p: Vector3, axis: Vector3, r: float, tint: Color) -> void:
 	rod(p, p + axis, r, tint, 0.0, 5, true)
@@ -72,36 +75,38 @@ func lancet(base: Vector3, axis: Vector3, half: float, h: float, r: float, tint:
 	for side: int in [-1, 1]:
 		var edge := axis * half * side
 		var last := base + edge
-		for i in range(1, 7):
-			var t := i / 6.0
+		for i in range(1, 13):
+			var t := i / 12.0
 			var point := base + edge * (1.0 - t*t) + UP * h * t * (1.4 - t * 0.4)
 			line(last, point, r, tint)
 			if pane.a > 0.0:
 				face(base, last, point, pane.darkened(0.16 * (i % 2)), true)
 			last = point
 
-func compass(p: Vector3, r: float, color: Color) -> void:
-	var brass := Color("ba8243")
-	for scale: float in [0.22, 0.67, 0.71, 0.965, 1.0]:
-		band(p, r * scale, 0.034, brass, X, Z, 96)
-	for i in range(32):
-		var a := TAU * i / 32.0
-		var ray := Vector3(cos(a), 0, sin(a))
-		var side := ray.cross(UP)
-		var tip := p + ray*r*0.96
-		face(tip, tip - ray*0.24 + side*0.08, tip - ray*0.24 - side*0.08, LIGHT, true)
-		if i % 2 == 1:
-			continue
-		var root := p + ray*r*0.225
-		var height := 0.935 if i % 8 == 0 else (0.76 if i % 4 == 0 else 0.54)
-		tip = p + ray*r*height
-		var elbow := p + ray*r*0.345
-		for sign_x: int in [-1, 1]:
-			var corner := elbow + side*sign_x*r*0.072
-			face(root, corner, tip, color.darkened(0.26 if sign_x < 0 else 0.0), true)
-			line(corner, tip, 0.014, brass, true)
-			line(corner, root, 0.014, brass, true)
-	band(p, r * 0.155, 0.045, LIGHT, X, Z, 8)
+func compass(p: Vector3, r: float, tint: Color) -> void:
+	# Inlaid double spiral. Crown the carved deck with fine round wire.
+	for scale_by: float in [.27,.9,.945,1.]:
+		band(p,r*scale_by,.018,tint,X,Z,96,false)
+	for i in 8:
+		var d := Vector3(cos(TAU*i/8),0,sin(TAU*i/8))
+		var last := p+d*r*.032
+		for j in range(1,11):
+			var a := j*PI/10
+			var tip := p+d*r*(.03+.22*sin(a))+d.cross(UP)*r*.034*sin(a*2)
+			line(last,tip,.013,LIGHT,true)
+			last = tip
+	band(p,.24*r,.024,LIGHT)
+	band(p,.92*r,.025,GOLD)
+	for index in 12:
+		var start := TAU*index/12
+		for side: float in [-1.,1.]:
+			var last := p + Vector3(cos(start),0,sin(start))*r*.27
+			for j in range(1,21):
+				var t := j/20.
+				var a := start + .28*t + side*.17*sin(t*PI)
+				var next := p + Vector3(cos(a),0,sin(a))*r*(.27+.63*t)
+				rod(last,next,.021,LIGHT if side<0 else GOLD,.021,6,true)
+				last = next
 
 func finish(parent: Node, label: String, materials: Array) -> void:
 	var mesh := ArrayMesh.new()
@@ -110,6 +115,7 @@ func finish(parent: Node, label: String, materials: Array) -> void:
 			continue
 		var tool := stone if i == 0 else glass
 		tool.set_material(materials[i])
+		tool.index()
 		tool.commit(mesh)
 	if mesh.get_surface_count():
 		var part := MeshInstance3D.new()

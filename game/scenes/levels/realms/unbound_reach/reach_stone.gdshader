@@ -1,7 +1,7 @@
 shader_type spatial;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
-uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian.
+uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian, bridge.
 uniform sampler2D detail_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_orm : repeat_enable, filter_linear_mipmap_anisotropic;
@@ -36,7 +36,7 @@ vec2 project_face(vec3 position, vec3 normal) {
 void vertex() {
     world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
     world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
-    local_position = VERTEX;
+    local_position = VERTEX * vec3(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz),length(MODEL_MATRIX[2].xyz));
     local_normal = NORMAL;
 }
 
@@ -94,6 +94,23 @@ void fragment() {
         vec3 block = mix(vec3(0.23, 0.25, 0.32), vec3(0.43, 0.44, 0.54), broken);
         color = mix(color, block * (0.87 + wear * 0.12 + grain * 0.13), paving);
         ROUGHNESS = 0.97;
+    } else if (surface_kind == 7) {
+        // Bookmatched blue marble with a scalloped, brass-edged runner. Work in
+        // span metres so the pattern follows the grade as well as the heading.
+        float x = abs(local_position.x);
+        float z = local_position.z;
+        float edge = 1.28 + .085*cos(z*2.86);
+        float border = min(abs(x-edge),abs(x-edge-.093));
+        float line = 1.-smoothstep(.013,.024+pixel_span*.41,border);
+        float arch = abs(fract((z+.51*cos(x*1.46))*.455+.5)-.5);
+        float seam = 1.-smoothstep(.003,.012+.19*pixel_span,arch);
+        float vein = smoothstep(.89,1.,sin(z*3.1+wear*4.3+cos(x*4.7)));
+        vec3 marble = mix(vec3(.09,.115,.23),vec3(.34,.38,.56),wear);
+        color = mix(marble,vec3(.047,.032,.109),smoothstep(edge,edge+.11,x));
+        color *= 1.+.36*vein-.43*seam;
+        color = mix(color,vec3(.87,.52,.18),line);
+        ROUGHNESS = .27+.22*wear;
+        SPECULAR = .36;
     } else if (surface_kind >= 5) {
         // Concentric courses with alternating radial joints around the local deck origin.
         vec2 point = local_position.xz;
@@ -148,7 +165,7 @@ void fragment() {
     vec3 b = p * dFdx(surface_uv.y) + q * dFdy(surface_uv.y);
     float strength = inversesqrt(max(1e-12, max(dot(t,t),dot(b,b))));
     NORMAL = normalize(NORMAL + strength * (relief.x*t + relief.y*b) * 0.72);
-    float amount = armor ? 0.23 : (surface_kind >= 5 ? 0.57 : 0.42);
+    float amount = armor ? 0.23 : (surface_kind == 7 ? .26 : (surface_kind >= 5 ? 0.52 : 0.42));
     ALBEDO = mix(color, pigment * (0.34 + 1.35*color), amount);
     METALLIC = finish.b * (armor ? 0.42 : 0.76);
     SPECULAR = mix(SPECULAR, 0.51, 0.64);

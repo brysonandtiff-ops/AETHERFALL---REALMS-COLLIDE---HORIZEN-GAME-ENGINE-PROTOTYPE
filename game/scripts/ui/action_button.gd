@@ -40,6 +40,10 @@ func _draw() -> void:
 	var radius := minf((size.y-34)/2.0, size.x/2.0-5)
 	var center := Vector2(size.x/2.0, radius+3)
 	var tint := GOLD if ultimate else CYAN
+	if remaining <= 0:
+		draw_circle(center,radius,Color(tint,.12 if ultimate else .075))
+		for i in 2:
+			draw_arc(center,radius+1,PI*i+.34,PI*(i+1)-.34,24,Color(tint,.55),1.0,true)
 	draw_texture_rect(glyph,Rect2(center-Vector2.ONE*radius,Vector2.ONE*radius*2),false)
 	if remaining > 0:
 		draw_circle(center,radius,Color("080615e0"))

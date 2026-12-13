@@ -102,10 +102,7 @@ func _setup_kit() -> void:
 			hero.scale = Vector3.ONE * fit
 			hero.position = -(hero.basis * Vector3(center.x, bounds.position.y, center.z))
 	else:
-		var hull := CapsuleMesh.new()
-		hull.radius = 0.45
-		hull.height = 1.85
-		var avatar := piece("PracticeAvatar", hull, Vector3(0, 0.925, 0), tint)
+		var avatar := piece("PracticeAvatar",Parts.mesh("Familiar"),Vector3(0,.925,0),tint,null,false,Vector3(.9,1.85,.9))
 		avatar.reparent(hero, false)
 		var facing := box("Facing", Vector3(0, 1.15, 0.45), Vector3(0.24, 0.25, 0.08), Color.WHITE, false, true)
 		facing.reparent(hero, false)

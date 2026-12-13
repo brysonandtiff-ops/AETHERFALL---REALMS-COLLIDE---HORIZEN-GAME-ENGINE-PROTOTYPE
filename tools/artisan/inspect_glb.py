@@ -37,13 +37,18 @@ def inspect(path, slots=0):
     textures = [m['name'] for m in gltf['materials']
                 if 'normalTexture' in m and 'occlusionTexture' in m
                 and {'baseColorTexture','metallicRoughnessTexture'} <= set(m['pbrMetallicRoughness'])]
-    assert textures, path
+    # Reliefs use a shared Godot shader with metal and normal maps. Check
+    # their exported UV and pigment attributes instead of embedded textures.
+    carved = path.stem=='Reliefs'
+    assert textures or carved, path
     for mesh in gltf['meshes']:
         for p in mesh['primitives']:
             a = p['attributes']
             positions = values(a['POSITION'])
             assert len(values(a['NORMAL'])) == len(positions)
-            if gltf['materials'][p['material']]['name'] in textures:
+            if carved:
+                assert len(values(a['COLOR_0'])) == len(positions)
+            if carved or gltf['materials'][p['material']]['name'] in textures:
                 uv = values(a['TEXCOORD_0'])
                 assert len(uv) == len(positions) and np.ptp(uv) > 0, path
             indices = values(p['indices']).ravel()
@@ -78,6 +83,6 @@ if __name__ == '__main__':
         for rig in ['World','View']:
             path = LOADED/'characters/heroes'/('CHR_'+name)/('Artisan_'+rig+'.glb')
             records.append(inspect(path,len(spec['actions'])))
-    for name in ['Citadel','Sentry','Bracer']:
+    for name in ['Citadel','Sentry','Bracer','Realm','Reliefs']:
         records.append(inspect(LOADED/'worlds/realms'/(name+'.glb')))
     print(json.dumps(records,indent=2))

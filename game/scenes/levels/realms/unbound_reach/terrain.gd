@@ -1,5 +1,6 @@
 extends Node3D
 ## Geometry only. Y is up, -Z is north. All walk surfaces have matching physics.
+const Parts := preload("reach_parts.gd")
 const SAND := Color("707a99")
 const STONE := Color("525b79")
 const LIMESTONE := Color("9694ae")
@@ -12,7 +13,7 @@ const GREEN := Color("56e38e")
 const CYAN := Color("55daf5")
 const STOPS := {"Hub": Vector3(0,28,62), "Arena": Vector3(0,0,0), "Arch": Vector3(-32,2,0), "Rescue": Vector3(33,6,0), "A": Vector3(-36,14,-32), "B": Vector3(36,12,-32), "C": Vector3(-36,8,32), "D": Vector3(36,10,32)}
 const SURFACE_SHADER := preload("res://scenes/levels/realms/unbound_reach/reach_stone.gdshader")
-enum Surface { MASONRY, CLIFF, GROUND, ALLOY, ARMOR, MARBLE, OBSIDIAN }
+enum Surface { MASONRY, CLIFF, GROUND, ALLOY, ARMOR, MARBLE, OBSIDIAN, BRIDGE }
 const LOOKOUT_COLORS := {"A": Color("ff609f"), "B": Color("56d5ff"), "C": Color("ffb237"), "D": Color("46f5b1")}
 var spans: Array[Dictionary] = []
 var cliffs: Array[Transform3D] = []
@@ -27,15 +28,16 @@ func material(c: Color, glow: bool = false) -> StandardMaterial3D:
 	if materials.has(key): return materials[key]
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
-	m.roughness = 0.82
+	m.roughness = 0.27
+	m.metallic = 0.28
 	if glow:
 		m.emission_enabled = true
 		m.emission = c
-		m.emission_energy_multiplier = 1.15
+		m.emission_energy_multiplier = 0.74
 	materials[key] = m
 	return m
 
-const FINISHES := ["ashlar", "ashlar", "moss", "verdigris", "filigree", "marble", "onyx"]
+const FINISHES := ["ashlar", "ashlar", "moss", "verdigris", "filigree", "marble", "onyx", "marble"]
 
 func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
 	var key := str(kind) + tint.to_html()
@@ -50,13 +52,20 @@ func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
 		surface_materials[key] = surface
 	return surface_materials[key]
 
-func piece(label: String, mesh: PrimitiveMesh, pos: Vector3, col: Color, shape: Shape3D = null, glow: bool = false) -> Node3D:
+func piece(label: String, mesh: Mesh, pos: Vector3, col: Color, shape: Shape3D = null,
+		glow: bool = false, dimensions := Vector3.ONE) -> Node3D:
 	var view := MeshInstance3D.new()
 	view.mesh = mesh
-	view.material_override = material(col, glow)
+	view.scale = dimensions
+	# Keep the authored metalwork when applying metre-scale stone maps or a team colour.
+	for slot in mesh.get_surface_count():
+		var finish := mesh.surface_get_material(slot).resource_name
+		if finish == "Moon limestone":
+			var finish_kind := Surface.BRIDGE if label == "Causeway" else Surface.MASONRY
+			view.set_surface_override_material(slot,surface_material(col,finish_kind))
+		elif finish == "Aether" and glow:
+			view.set_surface_override_material(slot,material(col,true))
 	if not shape:
-		if glow:
-			view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		view.name = label
 		add_child(view, true)
 		view.position = pos
@@ -72,44 +81,54 @@ func piece(label: String, mesh: PrimitiveMesh, pos: Vector3, col: Color, shape: 
 	return body
 
 func box(label: String, p: Vector3, size: Vector3, c: Color, solid: bool = true, glow: bool = false) -> Node3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var shape: BoxShape3D = null
+	var shape: BoxShape3D
 	if solid:
 		shape = BoxShape3D.new()
 		shape.size = size
-	return piece(label, mesh, p, c, shape, glow)
+	var part := "Bastion"
+	match label:
+		"MedicalScreen": part = "Medical"
+		"Causeway","ArchLintel","CeilingFlank","OverlookRoofWing","OverlookRearLintel": part = "Viaduct"
+		"PierShaft","SanctumPier","ArcaneBayRib","Frame","PedestalCheek": part = "Pilaster"
+		"Console","HeroTrialsConsole","WardenSentry": part = "Pulpit"
+		"HoloCard": part = "Cartouche"
+		"PierCornice","PierFoot","ArcCap","InlaidTerminal","CorniceTrim","ObservationSill": part = "Frieze"
+		"PerchLedge","PerchMarker","HoloGlass": part = "Dais"
+		"ShotTrace","GlowingFlank","Emitter","BrineBand": part = "Comet"
+		"ObservationGlass": part = "Veil"
+		"Beacon","Facing","Wreckage": part = "Moonstone"
+	var body := piece(label,Parts.mesh(part),p,c,shape,glow,Vector3.ONE if part=="Medical" else size)
+	if part == "Medical":
+		body.get_child(1).material_override = surface_material(c,Surface.ALLOY)
+	elif label == "PerchMarker":
+		body.material_override = material(c,true)
+	return body
 
 func drum(label: String, p: Vector3, rad: float, height: float, c: Color, solid: bool = false) -> Node3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = rad
-	mesh.bottom_radius = rad
-	mesh.height = height
-	mesh.radial_segments = 48 if rad > 3.0 else 12
-	mesh.rings = 0
-	var shape: CylinderShape3D = null
+	var shape: CylinderShape3D
 	if solid:
 		shape = CylinderShape3D.new()
 		shape.radius = rad
 		shape.height = height
-	return piece(label, mesh, p, c, shape)
+	var size := Vector3(rad*2,height,rad*2)
+	var part := "Familiar"
+	match label:
+		"Deck":
+			part = "Terrace"
+			size = Vector3(rad,height,rad)
+		"Drone": part = "Firefly"
+		"RootPost": part = "Wildwood"
+		"RescuePad": part = "Dais"
+		"AllyPod": part = "Moonstone"
+	return piece(label,Parts.mesh(part),p,c,shape,false,size)
 
 func shard(p: Vector3, r: float, h: float, c: Color, glow: bool = false) -> Node3D:
-	var m := CylinderMesh.new()
-	m.radial_segments = 5
-	m.rings = 0
-	m.top_radius = 0.02
-	m.bottom_radius = r
-	m.height = h
-	return piece("Shard", m, p + Vector3.UP*h/2, c, null, glow)
+	return piece("Shard",Parts.mesh("Moonstone"),p+Vector3.UP*h/2,c,null,glow,Vector3(2*r,h,2*r))
 
 func ring(p: Vector3, radius: float, thickness: float, c: Color, upright: bool = false) -> Node3D:
-	var m := TorusMesh.new()
-	m.inner_radius = radius - thickness
-	m.outer_radius = radius + thickness
-	m.rings = 64 if radius > 4.0 else 24
-	m.ring_segments = 5
-	var n := piece("Inlay",m,p,c,null,true)
+	var part := "Gate" if thickness/radius > .021 else "Seal"
+	var n := piece("Inlay",Parts.mesh(part),p,c,null,true,Vector3.ONE*radius)
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if upright: n.rotation.x = PI/2
 	return n
 
@@ -129,7 +148,7 @@ func bridge_segment(a: Vector3,b: Vector3,w: float,solid: bool) -> void:
 	var basis3 := Basis.looking_at((b-a).normalized(),Vector3.UP)
 	var mid := (a+b)/2 - basis3.y*0.25
 	var body := box("Causeway",mid,Vector3(w,0.5,a.distance_to(b)+0.10),SAND,solid)
-	body.basis = basis3
+	body.basis = basis3.scaled_local(body.scale)
 	spans.append({"frame": Transform3D(basis3, mid), "width": w, "length": a.distance_to(b)})
 
 func bridge(a: Vector3, b: Vector3, w: float) -> void:
@@ -248,10 +267,5 @@ func make_world() -> void:
 		var a := TAU*i/18
 		var p := Vector3(cos(a)*scenery.randf_range(105,146),scenery.randf_range(-17,12),sin(a)*108)
 		var r := scenery.randf_range(2,5)
-		var m := CylinderMesh.new()
-		m.top_radius = r
-		m.bottom_radius = 0.15
-		m.radial_segments = 7
-		m.rings = 0
-		m.height = r*2.3
-		piece("HorizonIsle",m,p,STONE)
+		var rock := piece("HorizonIsle",Parts.mesh("Basalt"),p,STONE,null,false,Vector3(r,r*2.3,r))
+		rock.material_override = surface_material(STONE,Surface.CLIFF)

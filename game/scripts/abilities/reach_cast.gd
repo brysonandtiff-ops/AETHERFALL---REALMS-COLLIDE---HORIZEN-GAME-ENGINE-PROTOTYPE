@@ -1,5 +1,6 @@
 extends Node3D
 ## Short-lived release cue. Hit confirmation, fields, barriers and ranges belong to the kit.
+const Parts := preload("res://scenes/levels/realms/unbound_reach/reach_parts.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
 const Kits := preload("res://scripts/characters/roster_kits.gd")
@@ -49,9 +50,8 @@ func release(trial: Node3D, action: int) -> void:
 	ink.set_shader_parameter("points",float(4+action))
 	ink.set_shader_parameter("speed",1.0 if action%2 == 0 else -1.0)
 	var medallion := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2.ONE*radius*2.0
-	medallion.mesh = plane
+	medallion.mesh = Parts.mesh("Sigil")
+	medallion.scale = Vector3.ONE*radius
 	medallion.material_override = ink
 	medallion.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(medallion)
@@ -59,9 +59,7 @@ func release(trial: Node3D, action: int) -> void:
 	sparks.name = "Sparks"
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
-	var facet := PrismMesh.new()
-	facet.size = Vector3(.038,.225,.041)
-	batch.mesh = facet
+	batch.mesh = Parts.mesh("Spark")
 	batch.instance_count = 18 if flavor == "Nova" else 10
 	var light := StandardMaterial3D.new()
 	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

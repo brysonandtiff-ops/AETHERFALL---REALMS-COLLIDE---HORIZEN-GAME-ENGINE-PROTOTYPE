@@ -5,7 +5,7 @@ config_version=5
 [application]
 
 config/name="AETHERFALL: REALMS COLLIDE"
-config/version="0.5.16"
+config/version="0.5.17"
 run/main_scene="res://scenes/bootstrap/main.tscn"
 config/features=PackedStringArray("4.0", "GL Compatibility")
 
@@ -24,3 +24,6 @@ window/stretch/aspect="expand"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/msaa_3d.mobile=0
