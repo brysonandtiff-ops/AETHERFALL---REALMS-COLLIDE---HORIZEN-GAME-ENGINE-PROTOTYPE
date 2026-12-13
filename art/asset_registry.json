@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "project": "AETHERFALL: REALMS COLLIDE",
-  "note": "Character IDs reserve storage only. Concept approval is not 3D/gameplay verification. Every asset currently lacks actual source/export data.",
+  "note": "Character IDs reserve storage for production assets. Concept approvals and trial exports carry their own evidence.",
   "assets": [
+    {
+      "id": "CHR_Syphra",
+      "name": "Syphra",
+      "type": "character",
+      "role": "damage_infiltrator",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Syphra",
+      "source_dir": "art/blender/characters/CHR_Syphra",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Syphra"
+    },
     {
       "id": "CHR_Vellaris_Bloodshield",
       "type": "character",
@@ -23,6 +34,28 @@
       "concept_dir": "art/concepts/characters/CHR_ThornDell",
       "source_dir": "art/blender/characters/CHR_ThornDell",
       "runtime_dir": "game/assets/characters/heroes/CHR_ThornDell"
+    },
+    {
+      "id": "CHR_Kumbralo",
+      "type": "character",
+      "role": "tank_transport_area_denial",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_approved",
+      "concept_dir": "art/concepts/characters/CHR_Kumbralo",
+      "source_dir": "art/blender/characters/CHR_Kumbralo",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Kumbralo"
+    },
+    {
+      "id": "CHR_Lockjaw",
+      "name": "Lockjaw",
+      "type": "character",
+      "role": "damage_melee_predator",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "legacy_alias": "Razor",
+      "concept_dir": "art/concepts/characters/CHR_Lockjaw",
+      "source_dir": "art/blender/characters/CHR_Lockjaw",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Lockjaw"
     },
     {
       "id": "WPN_Vellaris_Bloodshield",
@@ -113,6 +146,214 @@
       "concept_dir": "art/concepts/characters/CHR_Symbion",
       "source_dir": "art/blender/characters/CHR_Symbion",
       "runtime_dir": "game/assets/characters/heroes/CHR_Symbion"
+    },
+    {
+      "id": "CHR_KRAIT",
+      "type": "character",
+      "role": "tank_dive_rescue",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_approved",
+      "concept_dir": "art/concepts/characters/CHR_KRAIT",
+      "source_dir": "art/blender/characters/CHR_KRAIT",
+      "runtime_dir": "game/assets/characters/heroes/CHR_KRAIT"
+    },
+    {
+      "id": "CHR_Nyxara",
+      "name": "Nyxara",
+      "type": "character",
+      "role": "tank_space_control",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Nyxara",
+      "source_dir": "art/blender/characters/CHR_Nyxara",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Nyxara"
+    },
+    {
+      "id": "CHR_Murkfin",
+      "name": "Murkfin",
+      "type": "character",
+      "role": "tank_aquatic_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Murkfin",
+      "source_dir": "art/blender/characters/CHR_Murkfin",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Murkfin"
+    },
+    {
+      "id": "CHR_Tidebreaker",
+      "name": "Tidebreaker",
+      "type": "character",
+      "role": "tank_reef_displacement",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Tidebreaker",
+      "source_dir": "art/blender/characters/CHR_Tidebreaker",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Tidebreaker"
+    },
+    {
+      "id": "CHR_Mawbriar",
+      "name": "MAWBROOD",
+      "type": "character",
+      "role": "tank_carnivorous_area_denial",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Mawbriar",
+      "source_dir": "art/blender/characters/CHR_Mawbriar",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Mawbriar"
+    },
+    {
+      "id": "CHR_Jesterlock",
+      "name": "Jesterlock",
+      "type": "character",
+      "role": "tank_decoy_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Jesterlock",
+      "source_dir": "art/blender/characters/CHR_Jesterlock",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Jesterlock"
+    },
+    {
+      "id": "CHR_ZulKari",
+      "name": "Zul’Kari",
+      "type": "character",
+      "role": "tank_chitin_sustain",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_ZulKari",
+      "source_dir": "art/blender/characters/CHR_ZulKari",
+      "runtime_dir": "game/assets/characters/heroes/CHR_ZulKari"
+    },
+    {
+      "id": "CHR_Rookbite",
+      "name": "Rookbite",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Rookbite",
+      "source_dir": "art/blender/characters/CHR_Rookbite",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Rookbite"
+    },
+    {
+      "id": "CHR_Bombuckle",
+      "name": "Bombuckle",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Bombuckle",
+      "source_dir": "art/blender/characters/CHR_Bombuckle",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Bombuckle"
+    },
+    {
+      "id": "CHR_Hexmire",
+      "name": "Hexmire",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Hexmire",
+      "source_dir": "art/blender/characters/CHR_Hexmire",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Hexmire"
+    },
+    {
+      "id": "CHR_Solsera",
+      "name": "Solsera",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Solsera",
+      "source_dir": "art/blender/characters/CHR_Solsera",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Solsera"
+    },
+    {
+      "id": "CHR_Vandalisk",
+      "name": "Vandalisk",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Vandalisk",
+      "source_dir": "art/blender/characters/CHR_Vandalisk",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Vandalisk"
+    },
+    {
+      "id": "CHR_Emberlyn",
+      "name": "Emberlyn",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Emberlyn",
+      "source_dir": "art/blender/characters/CHR_Emberlyn",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Emberlyn"
+    },
+    {
+      "id": "CHR_Raven",
+      "name": "Raven",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Raven",
+      "source_dir": "art/blender/characters/CHR_Raven",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Raven"
+    },
+    {
+      "id": "CHR_Voltex",
+      "name": "Voltex",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_Voltex",
+      "source_dir": "art/blender/characters/CHR_Voltex",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Voltex"
+    },
+    {
+      "id": "CHR_BonewheelRider",
+      "name": "Bonewheel Rider",
+      "type": "character",
+      "role": "damage",
+      "status": "reserved_no_source",
+      "concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+      "concept_dir": "art/concepts/characters/CHR_BonewheelRider",
+      "source_dir": "art/blender/characters/CHR_BonewheelRider",
+      "runtime_dir": "game/assets/characters/heroes/CHR_BonewheelRider"
+    },
+    {
+      "id": "CHR_Maximus",
+      "name": "Maximus",
+      "type": "character",
+      "role": "support_companion",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Maximus",
+      "source_dir": "art/blender/characters/CHR_Maximus",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Maximus"
+    },
+    {
+      "id": "CHR_Pipspark",
+      "name": "Pipspark",
+      "type": "character",
+      "role": "hero_tank_mobile_protection_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Pipspark",
+      "source_dir": "art/blender/characters/CHR_Pipspark",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Pipspark"
+    },
+    {
+      "id": "CHR_Cupcake",
+      "name": "Cupcake",
+      "type": "character",
+      "role": "support_alchemy_healing",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Cupcake",
+      "source_dir": "art/blender/characters/CHR_Cupcake",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Cupcake"
     }
   ]
 }

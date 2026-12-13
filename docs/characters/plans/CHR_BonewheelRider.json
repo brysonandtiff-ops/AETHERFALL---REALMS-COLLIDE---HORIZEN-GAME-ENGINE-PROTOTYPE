@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_BonewheelRider",
+  "display_name": "Bonewheel Rider",
+  "epithet": "Rolling disruptor",
+  "registry_role": "damage",
+  "registry_concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "damage",
+    "archetype": "Rolling disruptor",
+    "one_of_one_hook": "Use Wheel Rush to close a lane and follow with a Rim Jab.",
+    "silhouette_read": "A grinning rider perched over a giant open wheel made of bone and gold.",
+    "gameplay_promise": "Use Wheel Rush to close a lane and follow with a Rim Jab.",
+    "counterplay": "Break contact around cover and leave the relic field."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "A grinning rider perched over a giant open wheel made of bone and gold.",
+    "signature_prop": "Open bone-and-gold wheel",
+    "palette": [],
+    "materials": [
+      "Preserved model material maps"
+    ],
+    "accessibility_notes": "Reach action names, cooldowns, and cast results remain visible in both views.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_BonewheelRider/Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The existing runtime brief and verified trial asset source are listed separately."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner model and art review, deformation polish, and physical-device verification."
+  ],
+  "prototype_intake": {
+    "path": "game/assets/ui/roster/models/CHR_BonewheelRider.glb",
+    "sha256": "a54f7d100dd55d09993f36a3e04f1a43a8d4c5fae98427532db597e2e331943c"
+  },
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_BonewheelRider/Reach_Damage.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_BonewheelRider/Damage_World.glb",
+    "first_person_model": "game/assets/characters/heroes/CHR_BonewheelRider/Damage_FirstPerson.glb",
+    "evidence": "docs/game-design/DAMAGE_REACH_PLAYTEST.md"
+  }
+}

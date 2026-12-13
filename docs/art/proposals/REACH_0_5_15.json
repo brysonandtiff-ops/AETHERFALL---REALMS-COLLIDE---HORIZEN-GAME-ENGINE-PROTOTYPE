@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-RANGE-002",
+  "asset_type": "level",
+  "display_name": "The Unbound Reach",
+  "version": "0.5.15-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Existing Reach layout e5ecdcd. Owner chose a connected citadel, crystal academy and living ruins with all routes preserved."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png",
+    "image_sha256": "e8314b63d4eb5fe59cceff17444487f0647d984973952ee2242d35b6f807c527",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      },
+      {
+        "id": "top_down_map",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      },
+      {
+        "id": "routes_cover_and_sightlines",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      },
+      {
+        "id": "spawns_objectives_and_exits",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      },
+      {
+        "id": "traversal_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Use the level in unbound_reach.tscn. Match the four existing station hit areas, radial cover, floor heights, pod positions and ramp landings. Measure median frame time on matched views at 854 \u00d7 480. Limit added cost to 15%."
+}

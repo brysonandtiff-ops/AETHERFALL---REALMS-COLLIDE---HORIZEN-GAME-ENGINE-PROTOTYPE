@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/heroes/HeroTrialStage.tscn" id="1_stage"]
+[ext_resource type="Script" path="res://scripts/abilities/dreadhull_drill.gd" id="2_drill"]
+[ext_resource type="PackedScene" path="res://scenes/characters/heroes/DreadhullModel.tscn" id="3_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_Dreadhull/Reach_FirstPerson.glb" id="4_view"]
+
+[node name="DreadhullDrill" instance=ExtResource("1_stage")]
+script = ExtResource("2_drill")
+hero_scene = ExtResource("3_model")
+first_person_model = ExtResource("4_view")
+character_name = "Dreadhull"
+max_hp = 125.0
+move_speed = 3.0
+capsule_radius = 0.84
+capsule_height = 2.5
+shot_height = 1.2
+mitigation_label = "Salvage armor"
+camera_offset = Vector3(4.3, 3.8, 6.75)
+camera_focus = Vector3(0, 1.42, -1.85)
+action_labels = Array[String](["SNARE", "RECALL", "BULWARK", "DRAG", "FORGE"])
+action_cooldowns = Array[float]([1.1, 3.0, 6.0, 3.5, 11.0])

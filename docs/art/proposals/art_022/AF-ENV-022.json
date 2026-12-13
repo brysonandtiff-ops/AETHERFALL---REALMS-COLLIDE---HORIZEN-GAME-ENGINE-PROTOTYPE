@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-ENV-022",
+  "asset_type": "environment",
+  "display_name": "Sea of cloud",
+  "version": "022-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 5dcc677 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png",
+    "image_sha256": "aaf59a59942152d2b0b822535db62b058de4212d382572232ea8efe8bb8db39e",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png"
+      },
+      {
+        "id": "layout_and_landmarks",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png"
+      },
+      {
+        "id": "navigation_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png"
+      },
+      {
+        "id": "readability_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-022/proposals/Art_022.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Separate the island silhouettes with cloud under the bridges, warm light on the gilding and blue stone in shade. Keep the northward sightline clear. The hub stands 28 m above the arena. The western arch and eastern garden connect four lookouts. Follow the spans down to the arena, then look north to the citadel. Catch a low raking light on the masonry. Break up the far cliffs with worn, pale ridges. Keep the marble markings visible up close. Set the cloud tops below the lowest playable deck. Vary the scattering across the valley. Keep silhouettes distinct at long distances. Use the imported scenery and one depth pass. Skip extra depth samples on lower presets. Preserve all collisions and interactions."
+}

@@ -1,48 +1,23 @@
 # AETHERFALL: REALMS COLLIDE
 
-<!-- SIRE-FLEET-STATUS:BEGIN -->
-## Current status (5 Dec 2026)
+**0.6.0 private playtest** • Select **Bot Match** on Home for 3v3 control in Starfall Crossing or Vesper Crown. Choose from 12 match heroes and three bot difficulties. Play solo or join a second desktop on a trusted LAN. See the [playtest guide](docs/game-design/REACH_0600.md) for controls, room setup and local progress.
 
-_This section is generated from the repository and from a cloud capture run. It replaces older status text and is not a release certificate._
-
-| Item | Status |
-|---|---|
-| Latest commit on `main` | `b99d862` (2026-11-26): Merge pull request #29 from brysonandtiff-ops/integration/sire-dev-20261127 |
-| Stack | Godot (4.0, GL Compatibility) at `game/project.godot` |
-| Open pull requests | 47. Newest: #64 2026-12-01 AF-COMBAT-001: isolated local combat rules and native checks |
-| Newer work | Some of the latest work may still be in open pull requests, not yet on this branch. |
-| Capture source | `main` @ `b99d862070926d73d7c698399445e9c2baf273e5` (not the open pull requests) |
-| Cloud capture | Godot 4.7.2 engine recording, 20 s, 4 frames (2 distinct images; idle run, no player input). Shows import + render only, not gameplay |
-| Evidence files | Receipt with SHA-256 manifest: [`docs/evidence/FLEET_CAPTURE_2026-12-05.md`](docs/evidence/FLEET_CAPTURE_2026-12-05.md). Media are kept in the owner's private storage |
-| Real-phone test (Android 17) | NOT RUN: still needs the owner's phone |
-| Release | HOLD |
-<!-- SIRE-FLEET-STATUS:END -->
-
-**Status:** Repository foundation / pre-production. This is not yet a playable game.
-
-AETHERFALL is a 3D game project intended for **Godot 4.x**, with editable character and world source art created in **Blender**. The repository description names the intended direction: a team-based PvP game with turn-based, capture-point objectives, targeting Xbox. [`docs/game-design/GAME_VISION.md`](docs/game-design/GAME_VISION.md) still lists the core loop, cast and realms as decisions to make. It follows the existing S.I.R.E. / HORIZON GAME ENGINE / GENESIS AI workflow; those systems are external integrations, not additional agents inside this repository.
-
-**Contents:** [Open the game project](#open-the-game-project) · [Verified status](#verified-status) · [Repository map](#repository-map) · [Character and weapon naming](#character-and-weapon-naming) · [Completion truth](#completion-truth) · [Art and canon policies](#approved-art-no-silent-drift-policy)
+AETHERFALL is a 3D game built in Godot with editable source art in Blender. S.I.R.E., HORIZON GAME ENGINE and GENESIS AI are external parts of the wider workflow.
 
 ## Open the game project
 
 1. Clone this repository.
-2. In Godot 4.x, choose **Import** and select `game/project.godot`.
-3. Run the project (F5) to see the **placeholder bootstrap screen**. It confirms only that the starter scene loads; it is **not gameplay evidence**.
+2. In the approved Godot **4.7.2**, import `game/project.godot` and wait for the assets to load.
+3. Press **F5** and choose **Bot Match**. For an offline match, pick a hero and select **Start match**.
 4. Run the offline structure check with `python3 tools/validate_structure.py` from the repository root.
 
-Engine target for the wider S.I.R.E. workflow: **Godot 4.7.2**. The starter scene imports and runs headlessly in that engine (see [Verified status](#verified-status)). That shows the scaffold loads. It is not gameplay or visual proof.
+Use Godot **4.7.2.stable.official.ed1daf0bf**, matching the version and archive checksum pinned in `.github/workflows/foundation-check.yml`. Earlier 4.6.3 recordings remain historical evidence for their recorded source; they do not certify the current source. Native test results, graphical capture and physical-device acceptance are separate gates.
 
-## Verified status
+## Historical foundation evidence
 
-| Check | Commit | Result | Date |
-| --- | --- | --- | --- |
-| GitHub Actions *AETHERFALL Source Safety and Native Godot* (SHA-256-pinned Godot 4.7.2, headless starter scene) | `b99d862` (`main`) | success | 2026-11-27 |
-| GitHub Actions *AETHERFALL Git Hygiene* | `b99d862` | success | 2026-11-27 |
-| `python3 tools/validate_structure.py` (cloud container) | `b99d862` | PASS (static only) | 2026-12-01 |
-| `python3 -m unittest discover -s tests` | `b99d862` | 172 tests OK | 2026-12-01 |
-| Official Godot 4.7.2 (`ed1daf0bf`): `--import`, then 120 headless frames of the starter scene | `b99d862` | both exit 0, no errors printed | 2026-12-01 |
-| Visuals, characters, combat, levels, saves, multiplayer, devices | — | **not implemented / not run** | — |
+The three mainline documentation commits through `01495af93cf89b55c9c06c375501b6cbcb08893e` are retained in this candidate's history. Their foundation checks apply to `b99d862070926d73d7c698399445e9c2baf273e5`, including 172 Python tests and headless Godot startup; they are not a current v0.6.0 certification.
+
+The original [5 December cloud-capture receipt](docs/evidence/FLEET_CAPTURE_2026-12-05.md) is preserved unchanged. Its 20-second idle recording proves import/render for that historical source, with no player input or phone acceptance. Current repair results are described in the integration work order above.
 
 ## Repository map
 
@@ -63,11 +38,11 @@ Blender source belongs in `art/blender/`. Exported `.glb` assets and supporting 
 
 ## Completion truth
 
-- **Repository structure:** populated and checkable.
-- **Main Godot scene:** the starter scene imports and runs headlessly in Godot 4.7.2 (CI and a cloud container). A windowed launch and visuals are not verified.
-- **Real characters, combat, levels, saves and multiplayer:** not implemented by this scaffold.
-- **Blender/Godot screenshots and gameplay video:** not captured.
-- **Real Android/iPhone/device acceptance:** not run.
+- **Current source:** a v0.6.0 private desktop playtest with a Home-to-Hero-Hub route, hero trials, two bot-match arenas, local progression and experimental two-peer LAN. See the current playtest guide for the implemented scope.
+- **Approved engine:** Godot 4.7.2. Native import, source checks and focused input regressions are recorded in the [13 December integration work order](docs/development/AF_V060_INTEGRATION_2026-12-13.md).
+- **Evidence boundaries:** native headless checks and synthetic input tests establish only the behavior they exercise. Two loopback processes do not establish two-device LAN, physical controllers or same-device Together Mode.
+- **Current graphical evidence:** a fresh capture of this repair candidate remains pending; older captures belong to their recorded versions.
+- **Physical-device and release acceptance:** outstanding. This branch is a review candidate, not a release certificate.
 
 No builds, deployments, merges, subscriptions or paid API calls are needed to use this foundation. Read `AGENTS.md` before modifying gameplay or locked art.
 

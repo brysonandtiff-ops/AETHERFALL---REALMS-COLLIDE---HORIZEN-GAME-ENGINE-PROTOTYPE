@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-WARD-024",
+  "asset_type": "vfx",
+  "display_name": "The living ward",
+  "version": "024-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest aa1b6cd and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png",
+    "image_sha256": "50e384d3eae6f3881f72f4e410872dc8cfacc8e04c48420479c9b219889a74ff",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png"
+      },
+      {
+        "id": "time_based_sequence",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png"
+      },
+      {
+        "id": "materials_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png"
+      },
+      {
+        "id": "triggers_and_telegraph",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png"
+      },
+      {
+        "id": "accessibility_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-WARD-024/proposals/Art_024.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Show ownership on the actual central court. Read a capture as it builds. Leave an open line from the first bridge to the opposite gallery and room to see a close fight. Use warm brass at rest, Azure or Rose on possession. Distinct arc patterns signal a contested ward. The score and text carry the same state without relying on hue. Hold a quiet crown at rest. Fill the rim over 2.25 s. Halt the fill under contest. Send light across the seal on a completed change of ownership. Read the real control clock. Use the existing possession chime. Hold still while paused, clear the previous team’s colour on rematch and retain the gold centre cue. Work on the existing meshes. Keep light below eye level and around the beacon. Simplify animated layers for low settings and suppress pulses for reduced motion."
+}

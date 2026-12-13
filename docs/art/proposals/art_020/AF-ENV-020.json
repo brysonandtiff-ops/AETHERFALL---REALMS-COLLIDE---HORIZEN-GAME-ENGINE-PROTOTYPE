@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-ENV-020",
+  "asset_type": "environment",
+  "display_name": "Twilight in the Reach",
+  "version": "020-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 0.5.18 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png",
+    "image_sha256": "aa90a8af50197f303f0335c79dea06f56ca62719200c661f792e912115237e9d",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png"
+      },
+      {
+        "id": "layout_and_landmarks",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png"
+      },
+      {
+        "id": "navigation_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png"
+      },
+      {
+        "id": "readability_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-020/proposals/Art_020.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Separate the sky, distant spires and warm foreground stone. Keep the floor markings clear beneath the player and keep the sentry visible at the centre. A cool valley under a warm horizon. Preserve paths to the four lookouts. Keep the 28 m hub sightline open across the north span. Keep the obsidian floor dark. Catch light on worn brass inlays and the glass edges. Dampen fine lines at a distance. Group distant rock and tree instances by location. Retain the near silhouettes and test the sun shadow under cover. Compare the same five camera views at a fixed resolution. Keep collisions, routes and interactions intact. Avoid camera shake."
+}

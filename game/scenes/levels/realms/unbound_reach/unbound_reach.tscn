@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/range_unified.gd" id="1_range"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/arrival_marker.gd" id="2_marker"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/dressing.gd" id="3_dress"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/reach_landscape.gd" id="4_horizon"]
+[ext_resource type="Script" path="res://scenes/levels/realms/unbound_reach/reach_hero_practice.gd" id="5_hero_practice"]
+
+[ext_resource type="Shader" path="res://scenes/levels/realms/unbound_reach/reach_twilight.gdshader" id="6_twilight"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("6_twilight")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.52, 0.57, 0.91, 1)
+ambient_light_energy = 0.33
+ambient_light_sky_contribution = 0.12
+tonemap_mode = 2
+tonemap_exposure = 0.85
+fog_enabled = true
+fog_light_color = Color(0.30, 0.33, 0.62, 1)
+fog_density = 0.0055
+fog_height = -8.0
+fog_height_density = 0.018
+fog_sky_affect = 0.0
+
+[node name="UnboundReach" type="Node3D"]
+script = ExtResource("1_range")
+
+[node name="ReachHeroPractice" type="Node3D" parent="."]
+script = ExtResource("5_hero_practice")
+
+[node name="HubArrival" type="Marker3D" parent="."]
+position = Vector3(0, 28, 68)
+script = ExtResource("2_marker")
+
+[node name="RangeEnvironmentDetail" type="Node" parent="."]
+script = ExtResource("3_dress")
+
+[node name="ValleyLandscape" type="Node3D" parent="."]
+script = ExtResource("4_horizon")
+
+[node name="ValleyAtmosphere" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.74, -0.93, 0)
+light_color = Color(1, 0.79, 0.62, 1)
+light_energy = 1.27
+shadow_enabled = true
+shadow_bias = 0.048
+shadow_normal_bias = 1.1
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.28
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 46.0
+
+[node name="ValleyFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.30, 2.19, 0)
+light_color = Color(0.37, 0.58, 1.0, 1)
+light_energy = 0.32

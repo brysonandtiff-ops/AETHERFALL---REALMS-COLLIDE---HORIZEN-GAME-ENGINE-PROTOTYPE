@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-UI-022",
+  "asset_type": "ui",
+  "display_name": "A tour of the Reach",
+  "version": "022-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 5dcc677 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png",
+    "image_sha256": "ccbdde2878e31cab6c650b01e38318907e0bc8e45e0a5ee6ef102562a3cba5a8",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-022/proposals/Art_022.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Make a tour available from Home without delaying the ordinary start. Show the actual landscape in motion, with the name of each location. Keep the hero silhouette clear of the main actions. Use warm ivory type and brass highlights over the darker violet city. Keep all interactive controls within the safe area. Start from Home. Pause a viewpoint or advance to another shot. Enter the hub at any time. Support mouse, controller, keyboard and touch. Use a steady camera for reduced motion. Simplify titles on narrow devices. Use Cinzel and Barlow for captions and actions. Open directly on the first view. Keep navigation available while paused. End at the live hub. No media download or separate tour save."
+}

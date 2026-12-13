@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-RANGE-002",
+  "asset_type": "level",
+  "display_name": "The Unbound Reach",
+  "version": "018-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 110c1e4 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png",
+    "image_sha256": "b8f0ca110a1c92f2201c46b168c98efc9ff8a2c2f8ec858bd7b42cf03890cbdd",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      },
+      {
+        "id": "top_down_map",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      },
+      {
+        "id": "routes_cover_and_sightlines",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      },
+      {
+        "id": "spawns_objectives_and_exits",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      },
+      {
+        "id": "traversal_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_018.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Restore contrast at the training court. Ground the cover and piers with soft occlusion. Preserve all four station rays and both directions on each of the twelve crossings."
+}

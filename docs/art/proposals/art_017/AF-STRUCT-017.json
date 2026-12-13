@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-STRUCT-017",
+  "asset_type": "building",
+  "display_name": "The star vault",
+  "version": "017-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 9fc0c7b and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png",
+    "image_sha256": "27bff5ac26a80cd7fa23e30f52d11adb751195eca9f8e7cd175e5506f36e9acb",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "architectural_hero",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png"
+      },
+      {
+        "id": "exterior_views",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png"
+      },
+      {
+        "id": "interior_and_floor_plan",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png"
+      },
+      {
+        "id": "scale_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png"
+      },
+      {
+        "id": "traversal_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-STRUCT-017/proposals/Art_017.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Deep undercuts, ribs and window tracery in the overlook. Four distinct station shrines and a vaulted gallery frame the open view. Keep a two-metre clearance."
+}

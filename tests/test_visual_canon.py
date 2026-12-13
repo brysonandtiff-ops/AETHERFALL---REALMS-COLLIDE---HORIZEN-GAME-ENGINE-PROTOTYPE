@@ -18,16 +18,14 @@ class VisualCanonTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         paths = [
             "docs/characters/CANON_LOCKS.json",
-            "docs/characters/plans/CHR_Vellaris_Bloodshield.json",
-            "docs/characters/plans/CHR_ThornDell.json",
-            "docs/characters/plans/CHR_Dreadhull.json",
             "art/asset_registry.json",
         ]
+        manifest = json.loads((ROOT / paths[0]).read_text(encoding="utf-8"))
+        paths.extend(f"docs/characters/plans/{cid}.json" for cid in manifest["locked_characters"])
         for rel in paths:
             dst = self.root / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dst)
-        manifest = json.loads((ROOT / "docs/characters/CANON_LOCKS.json").read_text(encoding="utf-8"))
         for cid, lock in manifest["locked_characters"].items():
             (self.root / "art/concepts/characters" / cid).mkdir(parents=True, exist_ok=True)
             relative = Path(lock["source"]["path"])

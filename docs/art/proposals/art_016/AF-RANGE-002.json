@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-RANGE-002",
+  "asset_type": "level",
+  "display_name": "The Unbound Reach",
+  "version": "016-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 75e0f38 and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png",
+    "image_sha256": "032cd7fe3aa983bea9999fba0edfd42e117631d00be6882d6b2162d8d2256dfc",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      },
+      {
+        "id": "top_down_map",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      },
+      {
+        "id": "routes_cover_and_sightlines",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      },
+      {
+        "id": "spawns_objectives_and_exits",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      },
+      {
+        "id": "traversal_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_016.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "PBR floor inlays, carved buttresses, sanctuary towers and sculpted gates over existing play surfaces."
+}

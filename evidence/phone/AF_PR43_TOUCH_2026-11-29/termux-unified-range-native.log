@@ -1,0 +1,14 @@
+AETHERFALL / AF-UNBOUND-PR43 / ON-DEVICE TERMUX NATIVE TEST
+UTC=2026-11-29T07:07:17Z
+DEVICE_MODEL=SM-F976B
+ANDROID_OS=17
+PHONE_ABI=arm64-v8a
+SOURCE_COMMIT=fa63461a70b11835c85fe4acaf964c32b83b43a3
+GODOT_VERSION=4.7.stable.termux
+COMMAND=godot --headless --path <repo>/game --script res://tests/unbound_reach_test.gd
+Godot Engine v4.7.stable.termux - https://godotengine.org
+
+WALK_TRACE: south junction=(0.0, -0.000391, 31.00008); southeast ledge=(34.50561, 9.999217, 30.99179)
+UNBOUND_REACH_NATIVE_PASS: unified hub, dash, Warden shield, portal, walked ledge D, rescue, mobile two-finger move/look/fire, screen layout, focus safety
+TEST_EXIT=0
+LIMITS=Headless Godot on actual Android processor; synthetic touch, not installed game, real finger or GUI proof

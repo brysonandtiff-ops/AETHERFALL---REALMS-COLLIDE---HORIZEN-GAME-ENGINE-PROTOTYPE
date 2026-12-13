@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Murkfin",
+  "display_name": "Murkfin",
+  "epithet": "The Deep Lurker",
+  "registry_role": "tank_aquatic_disruption",
+  "registry_concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "Aquatic ambush and dive",
+    "one_of_one_hook": "A reef predator dives forward before dragging an exposed enemy into reach.",
+    "silhouette_read": "Low shark head, broad mouth, fin ridge and long fish tail.",
+    "gameplay_promise": "Break targets out of a protected lane with a dive and drag.",
+    "counterplay": "Take cover against Drag Below and move out of Blackwater Maw."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Low shark head, broad mouth, fin ridge and long fish tail.",
+    "signature_prop": "Abyssal fins and jaws",
+    "palette": [
+      "indigo",
+      "electric cyan",
+      "magenta"
+    ],
+    "materials": [
+      "reef scales",
+      "glowing fin membranes"
+    ],
+    "accessibility_notes": "Action names, cooldowns and combat outcomes appear in the Reach HUD.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Murkfin/Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The dossier viewer reference is archived separately."
+  },
+  "viewer_reference": {
+    "repo_path": "game/assets/ui/roster/CHR_Murkfin.webp",
+    "format": "WEBP",
+    "sha256": "8a001aba28848133d99662d421e20d37c748eb227c0990efad046ceac9443da9",
+    "origin": "Official ten-tank roster dossier viewer archive"
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner visual and kit review, production deformation review and physical-device testing."
+  ],
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_Murkfin/Reach_Tank.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_Murkfin/Reach_World.glb",
+    "first_person_model": "game/assets/characters/heroes/CHR_Murkfin/Reach_FirstPerson.glb",
+    "evidence": "docs/game-design/TANK_REACH_PLAYTEST.md"
+  }
+}

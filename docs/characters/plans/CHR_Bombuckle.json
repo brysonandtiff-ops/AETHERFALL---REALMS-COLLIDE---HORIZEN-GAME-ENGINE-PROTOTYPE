@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Bombuckle",
+  "display_name": "Bombuckle",
+  "epithet": "Goblin artillery",
+  "registry_role": "damage",
+  "registry_concept_status": "aetherfall_design_brief",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "damage",
+    "archetype": "Goblin artillery",
+    "one_of_one_hook": "Throw a caged fuse charge and hop clear before the blasts land.",
+    "silhouette_read": "A squat broad-armed goblin with pointed ears and twin fuse drums on a back harness.",
+    "gameplay_promise": "Throw a caged fuse charge and hop clear before the blasts land.",
+    "counterplay": "Exit the visible fuse radius before the blast goes off."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "A squat broad-armed goblin with pointed ears and twin fuse drums on a back harness.",
+    "signature_prop": "Caged brass bomb and glowing fuse",
+    "palette": [
+      "342535",
+      "61734c",
+      "aa624a",
+      "dcb373",
+      "fc9941"
+    ],
+    "materials": [
+      "Cloth",
+      "Forged plate",
+      "Enamel",
+      "Trim",
+      "Emissive accent"
+    ],
+    "accessibility_notes": "Reach action names, cooldowns, and cast results remain visible in both views.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Bombuckle/Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The existing runtime brief and verified trial asset source are listed separately."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner model and art review, deformation polish, and physical-device verification."
+  ],
+  "prototype_intake": {
+    "path": "docs/art/proposals/DAMAGE_REACH_MODELS.json",
+    "sha256": "e702fc06212fe103337f9ab506ed86dc86060e1baa64f9e0edd778fc0eb7e7be"
+  },
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_Bombuckle/Reach_Damage.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_Bombuckle/Damage_World.glb",
+    "first_person_model": "game/assets/characters/heroes/CHR_Bombuckle/Damage_FirstPerson.glb",
+    "evidence": "docs/game-design/DAMAGE_REACH_PLAYTEST.md"
+  }
+}

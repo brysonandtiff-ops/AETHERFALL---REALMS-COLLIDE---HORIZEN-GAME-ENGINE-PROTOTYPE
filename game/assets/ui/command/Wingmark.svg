@@ -1,0 +1,17 @@
+<svg width="384" height="216" viewBox="0 0 192 108" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff9d6"/><stop offset=".4" stop-color="#ffcf87"/><stop offset=".65" stop-color="#995137"/><stop offset=".85" stop-color="#ffb655"/><stop offset="1" stop-color="#fff5c6"/></linearGradient>
+    <linearGradient id="plume" x2=".3" y2="1"><stop stop-color="#e2feff"/><stop offset=".36" stop-color="#98c0ff"/><stop offset=".62" stop-color="#a539ff"/><stop offset="1" stop-color="#f1489f"/></linearGradient>
+    <linearGradient id="jewel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#39f2ff"/><stop offset=".57" stop-color="#696aff"/><stop offset="1" stop-color="#fa1a95"/></linearGradient>
+  </defs>
+  <g fill="url(#plume)" stroke="#260b40" stroke-width=".8">
+    <path d="M73 50 Q44 41 2 6 Q12 38 73 55 M74 56Q39 49 13 31Q26 53 74 61 M77 62Q44 60 27 49Q41 67 79 67 M82 68Q57 69 43 63Q58 78 83 73 M87 74Q75 80 60 77Q76 86 90 79"/>
+    <path transform="translate(192 0) scale(-1 1)" d="M73 50 Q44 41 2 6 Q12 38 73 55 M74 56Q39 49 13 31Q26 53 74 61 M77 62Q44 60 27 49Q41 67 79 67 M82 68Q57 69 43 63Q58 78 83 73 M87 74Q75 80 60 77Q76 86 90 79"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M96 3L105 29L132 15L118 44L140 36Q113 59 96 105Q79 59 52 36L74 44L60 15L87 29Z"/>
+    <path d="M96 19L104 38L120 29L110 51L96 87L82 51L72 29L88 38Z" fill="#2c103b"/>
+    <path d="M96 31L110 48L96 80L82 48Z"/><path d="M96 36L106 48L96 70L86 48Z" fill="url(#jewel)"/>
+    <path d="M96 37L99 46L105 48L98 50L96 61L94 50L87 48L94 46Z" fill="#fff"/>
+  </g>
+</svg>
