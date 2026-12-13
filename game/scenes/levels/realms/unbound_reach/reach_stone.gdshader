@@ -1,7 +1,7 @@
 shader_type spatial;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
-uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor.
+uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian.
 varying vec3 world_position;
 varying vec3 world_normal;
 varying vec3 local_position;
@@ -41,7 +41,7 @@ void fragment() {
     bool armor = surface_kind == 4;
     vec2 uv = armor ? project_face(local_position, local_normal) : project_face(world_position, world_normal);
     float pixel_span = max(length(dFdx(uv)), length(dFdy(uv)));
-    float grain_scale = armor ? 280.0 : 12.0;
+    float grain_scale = armor ? 280.0 : 17.0;
     float fine_detail = 1.0 - smoothstep(0.32, 0.72, pixel_span * grain_scale);
     float grain = (surface_noise(uv * grain_scale) - 0.5) * fine_detail;
     float wear = surface_noise(uv * (armor ? 23.0 : 1.5));
@@ -67,10 +67,10 @@ void fragment() {
         ROUGHNESS = 0.78 + wear * 0.15;
     } else if (surface_kind == 1) {
         float fault = surface_noise(world_position.xz * 0.23);
-        float bed = (world_position.y + fault * 2.6) * 1.36;
+        float bed = (world_position.y + fault * 2.6 + wear * 0.23) * 0.53;
         float strata = smoothstep(0.20, 0.55, fract(bed));
         float weathering = surface_noise(uv * vec2(0.26, 0.82));
-        color *= 0.56 + strata * 0.22 + weathering * 0.31 + grain * 0.20;
+        color *= 0.48 + strata * 0.10 + weathering * 0.51 + grain * 0.19;
         color = mix(color, color * vec3(1.24, 1.04, 0.80), smoothstep(0.52, 0.82, fault) * 0.52);
     } else if (surface_kind == 2) {
         float cover = smoothstep(0.19, 0.78, surface_noise(uv * 0.50) + wear * 0.20);
@@ -79,7 +79,43 @@ void fragment() {
         float flecks = smoothstep(0.08, 0.39, grain) * (0.46 + 0.54 * wear);
         color = mix(clay, moss, cover) * (0.80 + wear * 0.24 + grain * 0.25);
         color += vec3(0.095, 0.079, 0.042) * flecks;
+        vec2 path = abs(local_position.xz);
+        float centerline = min(path.x, path.y);
+        vec2 tile = uv / vec2(1.36, 0.82);
+        tile.x += 0.5 * mod(floor(tile.y), 2.0);
+        vec2 edge = abs(fract(tile + 0.5) - 0.5);
+        float joint = min(edge.x, edge.y);
+        float broken = hash_cell(floor(tile));
+        float paving = 1.0 - smoothstep(1.25, 2.3, centerline + 0.86 * broken + 0.23 * wear);
+        paving *= smoothstep(0.012, 0.055 + 0.076 * wear, joint);
+        vec3 block = mix(vec3(0.23, 0.25, 0.32), vec3(0.43, 0.44, 0.54), broken);
+        color = mix(color, block * (0.87 + wear * 0.12 + grain * 0.13), paving);
         ROUGHNESS = 0.97;
+    } else if (surface_kind >= 5) {
+        // Concentric courses with alternating radial joints around the local deck origin.
+        vec2 point = local_position.xz;
+        float radius = length(point);
+        float ring = floor(radius / 1.65);
+        float arc = atan(point.y, point.x + 0.00001) / 6.2831853;
+        float blocks = max(1.0, ring * 4.0);
+        vec2 cell = vec2(arc * blocks + 0.5 * mod(ring, 2.0), radius / 1.65);
+        vec2 distance_to_edge = abs(fract(cell + 0.5) - 0.5);
+        float seam = min(ring < 1.0 ? 1.0 : distance_to_edge.x, distance_to_edge.y);
+        float aa = clamp(pixel_span * 0.4, 0.001, 0.065);
+        float grout = 1.0 - smoothstep(0.003, 0.012 + aa, seam);
+        float edge = 1.0 - smoothstep(0.017, 0.027 + aa, seam);
+        float marble = surface_noise(uv * 0.48 + 0.42 * wear);
+        float vein = 1.0 - smoothstep(0.005, 0.055, abs(marble - 0.42));
+        float variation = hash_cell(floor(cell));
+        color *= 0.81 + 0.14 * variation + grain * 0.08 + marble * 0.17;
+        color *= 1.0 - vein * 0.13;
+        if (surface_kind == 6) {
+            color += vec3(0.18, 0.087, 0.29) * (vein * 0.42 + marble * 0.30);
+            color += vec3(0.14, 0.06, 0.22) * exp(-abs(radius - 6.8) * 1.05);
+        }
+        color = mix(color + (edge - grout) * 0.09, color * 0.4, grout);
+        ROUGHNESS = 0.60 + 0.19 * wear;
+        SPECULAR = 0.14;
     } else {
         vec2 size = armor ? vec2(0.16, 0.105) : vec2(2.40, 1.24);
         vec2 panel = uv / size;

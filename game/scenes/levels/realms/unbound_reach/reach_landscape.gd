@@ -42,10 +42,10 @@ func build() -> void:
 	var bulb := SphereMesh.new(); bulb.radial_segments=7; bulb.rings=3; bulb.height=1; bulb.radius=.5
 	batch("Cliff",facet(.50,.22,7),Color("515477"),Surface.CLIFF)
 	batch("Strata",facet(.48,.38,7),Color("746485"),Surface.CLIFF)
-	batch("Spur",facet(.1,.48,5),Color("5a5277"),Surface.CLIFF)
+	batch("Spur",facet(.01,.55,6),Color("292444"),Surface.CLIFF)
 	batch("BrokenBed",facet(.46,.37,9),Color("505c5f"),Surface.GROUND)
 	batch("Bark",facet(.31,.48,5),Color("584d40"))
-	batch("Canopy",bulb,Color("385057")); batch("CanopyLight",bulb,Color("516d66"))
+	batch("Canopy",bulb,Color("17444c")); batch("CanopyLight",bulb,Color("357369"))
 	batch("Goldstone",facet(.37,.50,6),Color("716487"),Surface.CLIFF)
 	batch("Pinnacle",facet(.01,.48,6),Color("757ca4"),Surface.CLIFF)
 	rng.seed = 240177
@@ -71,14 +71,22 @@ func build() -> void:
 		var side := Vector3(-dir.z,0,dir.x)
 		var radius := 10.7 if key=="Rescue" else (7.0 if key=="Arch" else 5.8)
 		for k in range(3): tree(p+dir*(radius-.4)+side*(k-1)*1.6,rng.randf_range(1.2,2.2))
-	for k in range(30):
-		var a := TAU*k/30.0
-		var ht := rng.randf_range(18.,56.)
-		var p := Vector3(cos(a)*216,-19+ht*.5,sin(a)*193-24)
-		put("Spur",p,Vector3(rng.randf_range(32.,65.),ht,rng.randf_range(20.,48.)),a,.19)
+	# Two ridgelines, each with broken shoulders. Leave space around the north halo.
+	for k in range(40):
+		var a := TAU*k/40.0
+		var ray := Vector3(cos(a),0,sin(a))
+		var height := rng.randf_range(29.0,79.0)
+		var base := ray*rng.randf_range(190.0,223.0)-Vector3.UP*37
+		for j in range(4):
+			var h := height*(1.0 - 0.15*j)
+			var center := base+Vector3.UP*h*0.5+ray.cross(Vector3.UP)*j*8.5
+			put("Spur",center,Vector3(78-j*13,h,56-j*9),a,rng.randf_range(-0.48,0.48))
+		var foothill := ray*147.0-Vector3.UP*19.0
+		put("Spur",foothill,Vector3(79.0,height*0.78,62.0),a,-0.16)
 	for key: String in groups:
 		var transforms: Array = groups[key]
 		var mm := MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.mesh=meshes[key][0]; mm.instance_count=transforms.size()
 		for i in range(transforms.size()): mm.set_instance_transform(i,transforms[i])
 		var node := MultiMeshInstance3D.new(); node.name=key; node.multimesh=mm; node.material_override=meshes[key][1]
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)

@@ -2,6 +2,18 @@
 
 Project: AETHERFALL: REALMS COLLIDE. Goal: test the game in the owner's practice range before building any competitive map. Work is under the existing HORIZON/Godot repository and its checks; no external agent or hero asset is asserted. Status: first training blockout, not final environment art. Owner's design source: the conversation's dark technical plate titled THE UNBOUND REACH / PRACTICE RANGE. Original file SHA-256: `a4d29cb7d569a93604127257cef3b3d1dc98f02d9c3e9518b95818d7b8a50109`. The Split Gate board is not a second level in this work order.
 
+## Playtest 0.5.15
+
+**Environment design status** `PROPOSAL_PENDING_OWNER_REVIEW` for AF-RANGE-002. The [design board](../../art/concepts/worlds/AF-RANGE-002/proposals/Reach_0_5_15.png) and [brief](../art/proposals/REACH_0_5_15.json) describe the proposal. The Home background is a HUD-free Godot render from (13, 20, 41) looking toward (−6, 5, −28) with the normal 78° lens at 1920 × 1080.
+
+Start in the obsidian Hub and use the dark glass plaques to enter the same four drills. Follow the brass bridge edges from the marble academy to the ivy arch in the west or the green recovery pools in the east. The sanctuary halo marks north. Lookout A has rose twin spires, B has a blue crystal crown, C has an amber bell and D has a jade fan. The sanctuary and its outer towers are scenery. The original eight travel stops and deck heights remain in place.
+
+**Display** → **Reduce motion** freezes the new cloth, suspended crystals and waterfalls and omits the drifting motes. The settings apply when the Reach loads. Moving targets and drill timers continue to work.
+
+For a geometry regression check, run `godot --headless --fixed-fps 60 -s tests/reach_environment_test.gd` from the imported game directory. The test compares 170 static shapes with the 0.5.14 layout at `e5ecdcd` and casts a ray from the arrival point to each plaque. The normal range tests cover the moving drones.
+
+For a continuous camera tour, set `AF_REACH_TOUR_DIR` to an empty directory and run `godot --audio-driver Dummy --resolution 960x540 --fixed-fps 24 -s tests/reach_tour_capture.gd` with a graphical display. Play the 896 PNG frames at 24 fps. This is a scenery review flight with the player simulation paused. Use the normal practice drills to check movement and combat.
+
 ## Playtest 0.5.14
 
 **UI design status** `PROPOSAL_PENDING_OWNER_REVIEW`

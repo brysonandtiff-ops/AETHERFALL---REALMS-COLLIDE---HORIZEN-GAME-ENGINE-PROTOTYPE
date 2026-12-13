@@ -7,8 +7,8 @@ const BRASS := Color("aa8654")
 const MASONRY := ["Causeway", "Pier", "Arch", "RadialCover", "BrokenArc", "ShelteredWall", "SanctumPier"]
 const ALLOY := ["MedicalScreen", "ObservationSill", "Console", "InlaidTerminal", "PedestalCheek",
 		"ArcaneBayRib", "CeilingFlank", "OverlookRoofWing", "OverlookRearLintel", "CorniceTrim", "ArcCap", "Frame"]
-const ARMOR := ["TargetChest", "TargetArm", "AllyChest", "ForearmTool"]
-const CASCADE := preload("res://scenes/levels/realms/unbound_reach/reach_cascade.gdshader")
+const ARMOR := ["WardenSentry", "ForearmTool"]
+const Architecture := preload("res://scenes/levels/realms/unbound_reach/reach_architecture.gd")
 const QUAD_CORNERS := [Vector2(-1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(1, -1)]
 var w
 var chamfered_meshes := {}
@@ -49,51 +49,23 @@ func dress() -> void:
 		pier(Vector3(side*7.4,28,66),5.0,0.65)
 		w.box("OverlookRoofWing",Vector3(side*8.1,33.45,62.15),Vector3(2.1,0.40,12.5),BASE,false)
 	w.box("OverlookRearLintel",Vector3(0,33.45,66.7),Vector3(15.5,0.38,1.3),BASE,false)
-	# Small hanging foliage clusters on the cliff faces; shared low-poly mesh.
-	var leaf := SphereMesh.new()
-	leaf.radial_segments = 6; leaf.rings = 3; leaf.radius = 0.72; leaf.height = 1.1
-	for k in ["A","B","C","D","Rescue","Arch"]:
-		var p: Vector3 = w.stops[k]
-		var r := 11.6 if k=="Rescue" else (7.8 if k=="Arch" else 6.8)
-		for i in range(8):
-			var a := (float(i)+0.4)*TAU/8.0
-			for j in range(2):
-				var foliage: Node3D = w.piece("Tuft",leaf,p+Vector3(cos(a)*r,-0.25-j*0.76,sin(a)*r),Color("57724c").darkened(j*0.10))
-				foliage.scale = Vector3(1.9-j*0.45,0.75+j*0.75,1.4-j*0.35)
-	_add_arena_inlays()
 	_refine_surfaces()
-
-func _add_arena_inlays() -> void:
-	# Broken tangential bands sit outside the duel lane, flush with the deck.
-	for index in range(16):
-		var angle := TAU * (float(index) + 0.5) / 16.0
-		var radial := Vector3(cos(angle), 0.0, sin(angle))
-		var inlay: Node3D = w.box("DeckBrass", radial * 13.3 + Vector3.UP * 0.022,
-				Vector3(3.55, 0.022, 0.055), BRASS, false)
-		inlay.rotation.y = -angle - PI / 2.0
-	var sanctum := Vector3(0, 25, -104)
-	w.ring(sanctum, 9.2, 0.09, Color("9263ce"), true)
-	w.ring(sanctum, 8.5, 0.050, Color("835fad"), true)
-	for sign_x in [-1.0, 1.0]:
-		var jewel: Node3D = w.shard(sanctum + Vector3(sign_x * 8.8, -0.72, 0.0),
-				0.38, 1.7, Color("ba8adc"), true)
-		jewel.rotation.z = sign_x * 0.22
+	var architecture := Architecture.new()
+	architecture.name = "ReachArchitecture"
+	w.add_child(architecture)
+	architecture.build(w)
 
 func _refine_surfaces() -> void:
 	# Share material and mesh resources. Role markers and glass retain their existing shaders.
-	var waterfall := ShaderMaterial.new()
-	waterfall.shader = CASCADE
 	for item in w.find_children("*","MeshInstance3D",true,false):
 		var mesh := item as MeshInstance3D
-		if str(mesh.name).begins_with("Cascade"):
-			mesh.material_override = waterfall
-			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			continue
 		var src := mesh.material_override as StandardMaterial3D
 		if src == null or src.emission_enabled or src.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 			continue
 		var label := str(mesh.get_parent().name) if mesh.get_parent() is StaticBody3D else str(mesh.name)
 		var kind := _surface_kind(label, src.albedo_color)
+		if label.begins_with("CorniceTrim") or label.begins_with("ArcCap"):
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if kind < 0:
 			continue
 		mesh.material_override = w.surface_material(src.albedo_color, kind)
@@ -103,10 +75,6 @@ func _refine_surfaces() -> void:
 func _surface_kind(label: String, tint: Color) -> int:
 	if label.begins_with("Basalt") or label.begins_with("HorizonIsle") or (label.begins_with("Shard") and tint == w.STONE):
 		return Surface.CLIFF
-	if label.begins_with("Deck"):
-		if tint.b > tint.r:
-			return Surface.ALLOY
-		return Surface.GROUND if tint.g > tint.r else Surface.MASONRY
 	for prefix in MASONRY:
 		if label.begins_with(prefix):
 			return Surface.MASONRY

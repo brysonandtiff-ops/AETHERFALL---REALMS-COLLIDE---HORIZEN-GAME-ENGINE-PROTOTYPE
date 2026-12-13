@@ -68,8 +68,8 @@ func _rebuild_hub() -> void:
 	for child in get_children():
 		if child is MeshInstance3D and str(child.name).begins_with("HoloGlass"): child.hide()
 		if child is Label3D and (str(child.text).begins_with("PRACTICE MODE") or str(child.text).begins_with("CUSTOM DRILLS") or str(child.text).begins_with("QUICK PORTALS")): child.hide()
-	var steel := Color("182d3d")
-	var edge := Color("52798c")
+	var steel := Color("17132d")
+	var edge := Color("ad763e")
 	terminals.append(box("HeroTrialsConsole", Vector3.ZERO, Vector3(1.55,1.14,0.92), DARK))
 	for i in range(terminals.size()):
 		var c: Node3D = terminals[i]
@@ -77,7 +77,7 @@ func _rebuild_hub() -> void:
 		var x := (i-1)*3.45
 		c.position = Vector3(x,28.66,z)
 		var plate := box("InlaidTerminal",Vector3(x,29.38,z-0.18),Vector3(1.7,0.13,0.95),steel,false)
-		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),CYAN,true,true)
+		var glass := box("HoloCard",Vector3(x,30.45,z-0.47),Vector3(2.62,1.48,0.07),Color("0e0921"),true,true)
 		glass.rotation_degrees.x = -11.0
 		hub_cards.append(glass)
 		var l := Label3D.new()
@@ -86,49 +86,36 @@ func _rebuild_hub() -> void:
 		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP","HERO\nTRIALS"][i]
 		l.font_size = 40
 		l.pixel_size = 0.010
-		l.outline_size = 0
-		# Dark lettering contrasts with the bright hologram in the actual runtime.
-		l.modulate = Color("163043")
+		l.outline_size = 4
+		# Pale lettering stays clear on dark glass from the arrival point.
+		l.modulate = Color("ffe2a5")
 		l.position = glass.position + Vector3(0,0,0.085)
 		l.rotation_degrees.x = -11.0
 		add_child(l)
 		for side in [-1.0,1.0]:
 			box("PedestalCheek",Vector3(x+side*0.78,29.23,z),Vector3(0.12,0.55,1.12),edge,false)
-	# Modelled deck inlay; shadows and specular response stay cheap enough for GL Compatibility.
-	for i in range(5):
-		var radius := 2.0 + i*1.65
-		ring(Vector3(0,28.032,62),radius,0.026,Color("3aa6d1"))
-	for i in range(12):
-		var angle := TAU*float(i)/12.0
-		var a := Vector3(cos(angle)*10.6,28.03,sin(angle)*10.6+62)
-		var b := Vector3(cos(angle)*8.2,28.03,sin(angle)*8.2+62)
-		var length := a.distance_to(b)
-		var metal := box("FloorSeam",(a+b)/2,Vector3(0.05,0.04,length),edge,false)
-		metal.look_at(b)
 	# Framed canopy and side ribs are freestanding, not a wall across the vista.
 	for side in [-1.0,1.0]:
 		for z in [55.0,64.0,69.0]:
 			box("ArcaneBayRib",Vector3(side*10.25,30.55,z),Vector3(0.36,5.1,0.72),steel,false)
 		box("CeilingFlank",Vector3(side*9.5,33.15,61.8),Vector3(2.3,0.4,15.2),steel,false)
-		box("GlowingFlank",Vector3(side*8.15,32.94,61.8),Vector3(0.09,0.07,14.5),CYAN,false,true)
+		box("GlowingFlank",Vector3(side*8.15,32.94,61.8),Vector3(0.09,0.07,14.5),Color("a85ae8"),false,true)
 
 func _build_training_actors() -> void:
 	# Replace cylinder appearances but retain their original tested collision bodies.
 	for bot in brawlers:
 		(bot.get_child(1) as MeshInstance3D).visible = false
-		var torso := box("TargetChest",bot.position,Vector3(0.95,1.20,0.45),Color("4e5e6e"),false)
-		torso.reparent(bot)
-		var core := box("Weakpoint",bot.position+Vector3(0,0.16,0.28),Vector3(0.47,0.45,0.07),RED,false,true)
-		core.reparent(bot)
-		for side in [-1.0,1.0]:
-			var arm := box("TargetArm",bot.position+Vector3(side*0.65,0.08,0),Vector3(0.27,0.96,0.34),DARK,false)
-			arm.reparent(bot)
-		var head := shard(bot.position+Vector3(0,0.66,0),0.38,0.68,CYAN,true)
-		head.reparent(bot)
 	for pod in pods:
-		(pod.get_child(1) as MeshInstance3D).visible = false
-		box("AllyChest",pod.position,Vector3(0.9,1.13,0.42),Color("2e5761"),false)
-		shard(pod.position+Vector3(0,0.55,0),0.38,0.8,GREEN,true)
+		# Keep the health-driven material on the original mesh as it changes colour.
+		var core := pod.get_child(1) as MeshInstance3D
+		var crystal := CylinderMesh.new()
+		crystal.top_radius = 0.012
+		crystal.bottom_radius = 0.435
+		crystal.radial_segments = 6
+		crystal.rings = 0
+		crystal.height = 0.87
+		core.mesh = crystal
+		core.position.y = 0.46
 	courier = Node3D.new()
 	courier.name = "CrystalCourier"
 	add_child(courier)
@@ -142,9 +129,9 @@ func _build_training_actors() -> void:
 	tether.reparent(courier)
 	tether.visible = false
 	for i in range(2):
-		var base := box("WardenSentry",Vector3(-11+i*21,3,-5),Vector3(1.1,1.8,0.7),RED,true)
+		var base := box("WardenSentry",Vector3(-11+i*21,3,-5),Vector3(1.1,1.8,0.7),Color("60203e"),true)
 		sentries.append(base)
-		shard(base.position+Vector3(0,1.35,0),0.35,0.7,RED,true)
+		shard(base.position+Vector3(0,0.95,0),0.24,0.63,RED,true)
 	var shell := CylinderMesh.new()
 	shell.radial_segments = 8
 	shell.top_radius = 0.094
@@ -518,7 +505,8 @@ func _escort_tick(dt: float) -> void:
 	courier.position = points[seg].lerp(points[seg+1],f-seg)+Vector3(0,sin(clock*2.0)*0.13,0)
 	# The camera and courier share the arch at spawn. Avoid drawing through the lens.
 	courier_core.visible = camera.global_position.distance_to(courier.global_position) > 1.05
-	courier_core.rotation.y += dt
+	if not Display.reduced:
+		courier_core.rotation.y += dt
 	nearby = player.position.distance_to(courier.position)<7.0
 	var defending := nearby and (holding_use or bool(touch_actions.get("USE",false)))
 	shield_ring.visible = defending

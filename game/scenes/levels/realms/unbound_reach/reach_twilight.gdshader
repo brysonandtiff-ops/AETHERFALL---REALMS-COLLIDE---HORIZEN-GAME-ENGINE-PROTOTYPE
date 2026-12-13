@@ -17,26 +17,33 @@ float cloud_noise(vec2 point) {
 }
 
 void sky() {
-	vec3 direction = EYEDIR;
-	float altitude = direction.y;
-	vec3 moon_direction = normalize(vec3(-0.24, 0.30, -1.0));
-	float moon_angle = length(direction - moon_direction);
-	float horizon = exp(-abs(altitude) * 4.1);
-	float north = pow(max(0.0, -direction.z), 2.0);
-	vec3 air = mix(vec3(0.025, 0.036, 0.121), vec3(0.29, 0.115, 0.236), horizon * (0.52 + north * 0.48));
-	air += vec3(0.105, 0.037, 0.118) * exp(-moon_angle * 4.3);
-	float moon = 1.0 - smoothstep(0.068, 0.072, moon_angle);
-	float halo_edge = (moon_angle - 0.087) * 47.0;
-	float halo = exp(-halo_edge * halo_edge);
-	float crater = cloud_noise(direction.xz * 175.0 + altitude * 43.0);
-	air += vec3(0.48, 0.20, 0.34) * halo * 0.36;
-	air = mix(air, mix(vec3(0.73, 0.51, 0.65), vec3(1.0, 0.82, 0.77), crater), moon);
-
-	vec2 plume = direction.xz * 7.5 + vec2(altitude * 23.0, altitude * 11.0);
-	float bands = 0.66 * cloud_noise(plume) + 0.34 * cloud_noise(plume * 2.4 + 7.0);
-	float undercast = smoothstep(-0.008, 0.16, -altitude);
-	float cloud = smoothstep(0.45, 0.67, bands) * exp(-abs(altitude - 0.14) * 5.2);
-	air = mix(air, vec3(0.105, 0.091, 0.211) + bands * vec3(0.14, 0.07, 0.15), cloud * 0.78);
-	air = mix(air, mix(vec3(0.096, 0.092, 0.191), vec3(0.29, 0.219, 0.35), bands), undercast);
-	COLOR = air;
+	vec3 d = EYEDIR;
+	float h = d.y;
+	float moon = length(d - normalize(vec3(-0.42, 0.30, -1.0)));
+	float horizon = exp(-abs(h - 0.03) * 4.4);
+	vec3 air = mix(vec3(0.009, 0.016, 0.088), vec3(0.50, 0.135, 0.455), horizon);
+	air += vec3(0.41, 0.135, 0.20) * exp(-abs(h - 0.05) * 13.0);
+	air += vec3(0.54, 0.15, 0.48) * exp(-moon * 4.5);
+	vec2 stars = vec2(atan(d.x, d.z), asin(clamp(h, -1.0, 1.0))) * 98.0;
+	float light = smoothstep(0.958, 1.0, cloud_hash(floor(stars)));
+	air += vec3(0.88, 0.84, 1.0) * light * (1.0 - smoothstep(0.03, 0.16, length(fract(stars) - 0.5)));
+	if (moon < 0.18) {
+		vec2 coord = d.xy * 24.0;
+		float dust = cloud_noise(coord) * 0.7 + cloud_noise(coord * 3.5) * 0.3;
+		vec3 lunar = mix(vec3(0.93, 0.48, 0.73), vec3(1.35, 1.16, 1.08), dust);
+		lunar += 0.4 * smoothstep(0.085, 0.107, moon);
+		air = mix(lunar, air, smoothstep(0.106, 0.108, moon));
+		air += vec3(0.38, 0.16, 0.3) * (1.0 - smoothstep(0.0, 0.002, abs(moon - 0.126)));
+	}
+	// Clouds wrap round the sphere without a panorama seam.
+	vec2 plume = d.xz * 6.0 / (abs(h) + 0.46) + vec2(h * 9.0, h * 23.0);
+	float vapor = cloud_noise(plume) * 0.53 + cloud_noise(plume * 2.12) * 0.28
+			+ cloud_noise(plume * 4.4) * 0.13 + cloud_noise(plume * 9.0) * 0.06;
+	float cloud = smoothstep(0.44, 0.68, vapor) * exp(-abs(h - 0.16) * 2.4);
+	vec3 shade = mix(vec3(0.28, 0.16, 0.49), vec3(0.07, 0.042, 0.19), smoothstep(0.45, 0.69, vapor));
+	shade += vec3(0.49, 0.22, 0.23) * horizon * (1.0 - smoothstep(0.52, 0.63, vapor));
+	air = mix(air, shade, cloud * (0.29 + 0.71 * smoothstep(0.095, 0.18, moon)));
+	float low_cloud = cloud_noise(d.xz * 13.5 + 4.1 * vapor);
+	vec3 mist = mix(vec3(0.055, 0.063, 0.20), vec3(0.38, 0.31, 0.60), low_cloud * 0.42 + 0.58 * vapor);
+	COLOR = mix(air, mist, smoothstep(0.0, 0.20, -h));
 }

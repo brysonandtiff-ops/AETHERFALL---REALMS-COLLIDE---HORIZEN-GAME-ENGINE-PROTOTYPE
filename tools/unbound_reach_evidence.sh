@@ -70,7 +70,7 @@ if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/lockjaw.log"; then exit 1; fi
 timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script res://tests/kumbralo_trial_test.gd 2>&1 | tee "$OUT/kumbralo.log"
 grep -q '^KUMBRALO_TRIAL_PASS:' "$OUT/kumbralo.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/kumbralo.log"; then exit 1; fi
-for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu reach_ui syphra_trial kraitor_trial nyxara_trial tank_reach_views damage_reach_views; do
+for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest command_menu reach_ui reach_environment syphra_trial kraitor_trial nyxara_trial tank_reach_views damage_reach_views; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi

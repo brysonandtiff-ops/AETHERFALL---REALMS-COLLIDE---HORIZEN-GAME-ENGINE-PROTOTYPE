@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/core/startup_menu.gd" id="1_start"]
 [ext_resource type="Theme" path="res://assets/ui/command/CommandTheme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/command/ReachVista.webp" id="3_vista"]
+[ext_resource type="Texture2D" path="res://assets/ui/command/ReachVista_0515.webp" id="3_vista"]
 [ext_resource type="Shader" path="res://assets/ui/command/reach_backdrop.gdshader" id="4_backdrop"]
 
 [sub_resource type="ShaderMaterial" id="Vista"]
