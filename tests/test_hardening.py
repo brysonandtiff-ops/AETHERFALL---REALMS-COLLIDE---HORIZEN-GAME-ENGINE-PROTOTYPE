@@ -133,6 +133,28 @@ class HardenedStructureTests(unittest.TestCase):
         (directory / "credentials.json").write_text("do not ship")
         self.assert_rejected("Possible key/credential file: build/credentials.json")
 
+    def test_dist_directory_is_scanned_not_blindly_excluded(self):
+        directory = self.root / "dist"
+        directory.mkdir()
+        (directory / "credentials.json").write_text("do not ship")
+        self.assert_rejected("Possible key/credential file: dist/credentials.json")
+
+    def test_oversized_source_text_fails_closed(self):
+        path = self.root / "game/scripts/core/oversized.gd"
+        path.write_bytes(b" " * (2 * 1024 * 1024 + 1))
+        self.assert_rejected("Text file too large for secret inspection: game/scripts/core/oversized.gd")
+
+    def test_unreadable_source_text_fails_closed(self):
+        path = self.root / "game/scripts/core/invalid.gd"
+        path.write_bytes(b"\xff\xfe")
+        self.assert_rejected("Unreadable UTF-8 source text: game/scripts/core/invalid.gd")
+
+    def test_unreadable_git_index_fails_closed(self):
+        if shutil.which("git") is None:
+            self.skipTest("git unavailable, index integration test cannot run")
+        (self.root / ".git").mkdir()
+        self.assert_rejected("Cannot inspect tracked Git source index")
+
     def test_generated_git_cache_is_not_required(self):
         self.assertEqual(validator.check(self.root), [])
 
