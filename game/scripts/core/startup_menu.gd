@@ -106,7 +106,6 @@ func _ready() -> void:
 	Display.style_button(%EnterRange,Runes.icon("wing"),30)
 	Display.style_button(%Hub,Runes.icon("wing"),24)
 	%EnterRange.add_theme_font_size_override("font_size",22)
-	%EnterRange.text = "ENTER HERO HUB"
 	%EnterRange.add_theme_constant_override("icon_max_width",30)
 	for page in navigation:
 		Display.style_button(navigation[page])
