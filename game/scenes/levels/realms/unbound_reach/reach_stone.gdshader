@@ -47,7 +47,11 @@ void fragment() {
     float pixel_span = max(length(dFdx(uv)), length(dFdy(uv)));
     float grain_scale = armor ? 280.0 : 17.0;
     float fine_detail = 1.0 - smoothstep(0.32, 0.72, pixel_span * grain_scale);
-    float grain = (surface_noise(uv * grain_scale) - 0.5) * fine_detail;
+    float grain = 0.0;
+    if (fine_detail > 0.) {
+        grain = (surface_noise(uv * grain_scale) - 0.5) * fine_detail;
+    }
+    float metal_inlay = 0.;
     float wear = surface_noise(uv * (armor ? 23.0 : 1.5));
     vec3 color = stone.rgb;
     ROUGHNESS = 0.9;
@@ -109,7 +113,8 @@ void fragment() {
         vec3 marble = mix(vec3(.09,.115,.23),vec3(.34,.38,.56),wear);
         color = mix(marble,vec3(.047,.032,.109),smoothstep(edge,edge+.11,x));
         color *= 1.+.36*vein-.43*seam;
-        color = mix(color,vec3(.87,.52,.18),line);
+        metal_inlay = line * (1.-smoothstep(.05,.24,pixel_span));
+        color = mix(color,vec3(.87,.52,.18),metal_inlay);
         ROUGHNESS = .27+.22*wear;
         SPECULAR = .36;
     } else if (surface_kind >= 5) {
@@ -140,7 +145,9 @@ void fragment() {
             color += vec3(0.14, 0.06, 0.22) * exp(-abs(radius - 6.8) * 1.05);
         }
         color = mix(color + (edge - grout) * 0.048, color * 0.39, grout);
-        color += vec3(.82,.44,.115)*(gilt*.77+lip*.31);
+        // Match the width of the thin brass work to its projected footprint.
+        metal_inlay = (gilt*.86 + lip*.38) * (1.-smoothstep(.034,.17,pixel_span));
+        color += vec3(.82,.44,.115)*metal_inlay;
         ROUGHNESS = 0.60 + 0.19 * wear;
         SPECULAR = 0.14;
     } else {
@@ -183,6 +190,13 @@ void fragment() {
         ALBEDO *= vec3(.68,.68,.72);
         ROUGHNESS = max(.49,ROUGHNESS);
         SPECULAR *= .60;
+    }
+    if (surface_kind >= 5) {
+        float polish = smoothstep(.26,.8,wear) * smoothstep(.78,.98,world_normal.y);
+        ROUGHNESS = mix(ROUGHNESS, .29, polish * .57);
+        METALLIC = mix(METALLIC, .89, metal_inlay);
+        ROUGHNESS = mix(ROUGHNESS, .23, metal_inlay);
+        EMISSION = vec3(.27,.128,.034) * metal_inlay;
     }
     if (surface_kind == 1) {
         // Cold damp faces, lighter on the shelves facing the sky.

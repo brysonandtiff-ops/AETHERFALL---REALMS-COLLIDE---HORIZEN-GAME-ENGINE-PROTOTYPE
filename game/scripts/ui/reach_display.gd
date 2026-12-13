@@ -7,6 +7,10 @@ static var scale_factor := 1.0
 static var contrast := false
 static var reduced := false
 static var bloom := true
+enum Graphics { QUALITY, BALANCED, PERFORMANCE }
+const SENSITIVITIES := [50, 75, 100, 125, 150, 175, 200]
+static var graphics := Graphics.BALANCED if OS.has_feature("mobile") else Graphics.QUALITY
+static var sensitivity := 100
 static var inset := Vector4.ZERO
 
 func _ready() -> void:
@@ -28,9 +32,35 @@ func _ready() -> void:
 		reduced = bool(cfg.get_value("ui", "reduced", false))
 		music = bool(cfg.get_value("audio","music",true))
 		sound = bool(cfg.get_value("audio","sound",true))
+		var preset := int(cfg.get_value("video","graphics",graphics))
+		if preset in Graphics.values():
+			graphics = preset
+		var percent := int(cfg.get_value("input","sensitivity",100))
+		if percent in SENSITIVITIES:
+			sensitivity = percent
+	apply_graphics()
 	_prepare_audio()
 	get_window().size_changed.connect(fit)
 	fit()
+
+# Scale only the 3D render target. Canvas text, the reticle and touch coordinates
+# stay at the device resolution, independently of the interface scale setting.
+func apply_graphics() -> void:
+	var window := get_window()
+	window.scaling_3d_scale = [1.0, 0.86, 0.72][graphics]
+	window.mesh_lod_threshold = [1.35, 2.0, 3.0][graphics]
+	window.msaa_3d = antialiasing()
+	RenderingServer.directional_shadow_atlas_set_size([2048, 1024, 1024][graphics],true)
+
+static func antialiasing() -> Viewport.MSAA:
+	return Viewport.MSAA_2X if graphics == Graphics.QUALITY else Viewport.MSAA_DISABLED
+
+static func look_delta(event: InputEvent, radians_per_pixel: float) -> Vector2:
+	# Screen deltas bypass canvas stretch. Synthetic input may only carry relative.
+	var pixels: Vector2 = event.screen_relative
+	if pixels.is_zero_approx():
+		pixels = event.relative
+	return pixels * (radians_per_pixel * sensitivity * .01)
 
 func fit() -> void:
 	var window := get_window()
@@ -57,11 +87,16 @@ func save_preferences() -> Error:
 	cfg.set_value("audio","music",music)
 	cfg.set_value("audio","sound",sound)
 	cfg.set_value("video","bloom",bloom)
+	cfg.set_value("video","graphics",graphics)
+	cfg.set_value("input","sensitivity",sensitivity)
 	cfg.set_value("ui", "scale", scale_factor)
 	cfg.set_value("ui", "contrast", contrast)
 	cfg.set_value("ui", "reduced", reduced)
 	fit()
-	return cfg.save(FILE)
+	var result := cfg.save(FILE)
+	if result == OK:
+		apply_graphics()
+	return result
 
 static func plate(edge := Color("765391"), fill := Color("151025f5"), margin := 10) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()

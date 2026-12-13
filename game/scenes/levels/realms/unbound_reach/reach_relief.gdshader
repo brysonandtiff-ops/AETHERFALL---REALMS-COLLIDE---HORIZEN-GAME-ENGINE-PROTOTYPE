@@ -5,9 +5,11 @@ uniform sampler2D profile : hint_normal, repeat_enable, filter_linear_mipmap_ani
 uniform sampler2D patina : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform bool luminous = false;
 varying vec3 local;
+varying float distance_to_eye;
 
 void vertex() {
 	local = VERTEX;
+	distance_to_eye = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.)).xyz);
 }
 void fragment() {
 	vec3 tone = COLOR.rgb;
@@ -22,9 +24,17 @@ void fragment() {
 	NORMAL_MAP = texture(profile,uv).rgb;
 	NORMAL_MAP_DEPTH = .4;
 	AO = polish.r;
-	EMISSION = tone * (luminous ? .73+edge*.78 : .031+gilt*.10);
+	// Cooler lead and aged brass stay legible between the illuminated panes.
+	float near_detail = 1. - smoothstep(14., 58., distance_to_eye);
+	EMISSION = tone * (.021 + gilt * .055);
 	if (luminous) {
-		ROUGHNESS = .14;
-		METALLIC = .21;
+		// Fade hot, thin filaments into the haze instead of outlining every
+		// distant spiral in white. Broader stained glass keeps its colour.
+		float warm = smoothstep(.08, .48, tone.r - tone.b);
+		float fire = mix(.62, .31, warm) + edge * .23;
+		ALBEDO *= mix(.91, .68, warm);
+		EMISSION = tone * fire * (.32 + .68 * near_detail);
+		ROUGHNESS = .26 + warm*.09;
+		METALLIC = .27 + warm*.22;
 	}
 }

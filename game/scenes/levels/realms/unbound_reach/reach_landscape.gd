@@ -5,6 +5,7 @@ var rng := RandomNumberGenerator.new()
 var groups := {}
 var meshes := {}
 
+const Clusters := preload("reach_clusters.gd")
 const Parts := preload("reach_parts.gd")
 
 func batch(key: String, part: String, color: Color, kind: int = Surface.CLIFF) -> void:
@@ -71,9 +72,8 @@ func build() -> void:
 		var foothill := ray*147.0-Vector3.UP*19.0
 		put("Spur",foothill,Vector3(79.0,height*0.78,62.0),a,-0.16)
 	for key: String in groups:
-		var transforms: Array = groups[key]
-		var mm := MultiMesh.new(); mm.transform_format=MultiMesh.TRANSFORM_3D; mm.mesh=meshes[key][0]; mm.instance_count=transforms.size()
-		for i in range(transforms.size()): mm.set_instance_transform(i,transforms[i])
-		var node := MultiMeshInstance3D.new(); node.name=key; node.multimesh=mm; node.material_override=meshes[key][1]
-		if key not in ["Canopy","Bark"]: node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(node)
+		# One valley-wide AABB used to pull both ridgelines and every tree
+		# into the frustum, even when looking straight at a garden wall.
+		var trees := key in ["Canopy","Bark"]
+		var cell := 58. if key == "Spur" else 36.
+		Clusters.place(self,key,meshes[key][0],groups[key],meshes[key][1],cell,trees)

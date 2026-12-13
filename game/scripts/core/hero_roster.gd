@@ -150,7 +150,7 @@ func _ready() -> void:
 		tab.pressed.connect(_show_group.bind(role))
 		%Roles.add_child(tab)
 		role_tabs[role] = tab
-	preview.msaa_3d = Viewport.MSAA_2X
+	preview.msaa_3d = Display.antialiasing()
 	var camera: Camera3D = %PreviewCamera
 	camera.position = Vector3(0.75, 0.45, 5.4)
 	camera.look_at(Vector3.ZERO)

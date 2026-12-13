@@ -28,6 +28,11 @@ var tempo := 1
 var clock := 0.0
 var pitch := 0.0
 var touch_move_axis := Vector2.ZERO
+const JUMP_BUFFER := .12
+const LEDGE_GRACE := .09
+var jump_buffer_left := 0.
+var ledge_time_left := 0.
+var mouse_aim := false
 var jump_requested := false
 var fire_requested := false
 var use_requested := false
@@ -153,6 +158,8 @@ func rail_at(index: int,a: float) -> Vector3:
 
 func warp(zone: String) -> void:
 	if not stops.has(zone): return
+	_clear_movement_intent()
+	camera.fov = 78.
 	player.position = Vector3(stops[zone])+Vector3.UP*0.10
 	player.velocity = Vector3.ZERO
 	player.rotation.y = 0
@@ -162,11 +169,28 @@ func warp(zone: String) -> void:
 		player.rotation.y = atan2(player.position.x,player.position.z)
 	message("Arrived: "+zone)
 
+func _clear_movement_intent() -> void:
+	jump_requested = false
+	jump_buffer_left = 0.
+	ledge_time_left = 0.
+	mouse_aim = false
+
+func _aiming() -> bool:
+	return not pad.menu and (mouse_aim or pad.aiming())
+
+func _pointer_look(event: InputEvent, speed: float) -> void:
+	if _aiming():
+		speed *= .55
+	var turn := Display.look_delta(event,speed)
+	player.rotate_y(-turn.x)
+	pitch = clampf(pitch-turn.y,-1.42,1.42)
+	camera.rotation.x = pitch
+
 func pad_reset() -> void:
 	if pad.menu: pad.cancel_menu()
 	pad.reset_device()
 	pad.blocked.clear()
-	jump_requested = false
+	_clear_movement_intent()
 	fire_requested = false
 	use_requested = false
 	camera.fov = 78.0
@@ -197,9 +221,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		pad.active = false
-		player.rotate_y(-e.relative.x*0.0022)
-		pitch = clampf(pitch-e.relative.y*0.0022,-1.42,1.42)
-		camera.rotation.x = pitch
+		_pointer_look(e,.0022)
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT:
+		mouse_aim = e.pressed and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+		pad.active = false
 	elif e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
 		pad.active = false
 		if Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -207,7 +232,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e is InputEventKey and e.pressed and not e.echo:
 		pad.active = false
 		match e.physical_keycode:
-			KEY_ESCAPE: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			KEY_ESCAPE:
+				mouse_aim = false
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			KEY_SPACE: jump_requested = true
 			KEY_E: use_requested = true
 			KEY_R: warp("Hub")
@@ -216,7 +243,7 @@ func _unhandled_input(e: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	var menu_open := pad.menu
 	if menu_open:
-		jump_requested = false
+		_clear_movement_intent()
 		fire_requested = false
 		use_requested = false
 	clock += delta
@@ -234,7 +261,7 @@ func _physics_process(delta: float) -> void:
 	player.rotate_y(-look.x*deg_to_rad(float(pad.settings["Horizontal speed"]))*scale_aim*delta)
 	pitch = clampf(pitch-look.y*deg_to_rad(float(pad.settings["Vertical speed"]))*scale_aim*delta,-1.42,1.42)
 	if not is_zero_approx(look.y): camera.rotation.x = pitch
-	camera.fov = move_toward(camera.fov,58.0 if pad.aiming() else 78.0,160.0*delta)
+	camera.fov = move_toward(camera.fov,58.0 if _aiming() else 78.0,160.0*delta)
 	var k := Vector2.ZERO
 	if not menu_open:
 		k = Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
@@ -242,9 +269,21 @@ func _physics_process(delta: float) -> void:
 	var motion := player.basis * Vector3(k.x,0,k.y) * (9.0 if Input.is_physical_key_pressed(KEY_SHIFT) or pad.running() else 6.0)
 	player.velocity.x = motion.x
 	player.velocity.z = motion.z
-	if not player.is_on_floor(): player.velocity.y -= 21.0*delta
-	elif jump_requested: player.velocity.y = 7.0
+	# Accept a press just before landing or just after leaving an edge.
+	# Consume both timers together so the launch cannot grant another jump.
+	if jump_requested:
+		jump_buffer_left = JUMP_BUFFER
 	jump_requested = false
+	if player.is_on_floor() and not menu_open:
+		ledge_time_left = LEDGE_GRACE
+	if jump_buffer_left > 0. and ledge_time_left > 0.:
+		player.velocity.y = 7.
+		jump_buffer_left = 0.
+		ledge_time_left = 0.
+	elif not player.is_on_floor():
+		player.velocity.y -= 21.*delta
+	ledge_time_left = maxf(0.,ledge_time_left-delta)
+	jump_buffer_left = maxf(0.,jump_buffer_left-delta)
 	player.move_and_slide()
 	if player.position.y < -34: warp("Hub")
 	if not menu_open and fire_requested: shoot()
@@ -342,7 +381,7 @@ func update_hud() -> void:
 	elif nearest(pods,3.0)>=0: ctx = use_key+"   Revive / heal ally"
 	elif player.position.distance_to(Vector3(-36,3,1))<3.5: ctx = use_key+"   Return to Hero Hub"
 	elif clock<notice_until: ctx = notice
-	var hints := "WASD MOVE   CLICK FIRE\nSHIFT RUN   SPACE JUMP"
+	var hints := "WASD   LMB FIRE   RMB AIM\nSHIFT RUN   SPACE JUMP"
 	if pad.active:
 		hints = "%s AIM   %s FIRE\n%s JUMP   %s USE" % [pad.glyph("Aim"),pad.glyph("Fire"),pad.glyph("Jump"),use_key]
 	var text := "THE UNBOUND REACH\nHITS %d / %d     REVIVES %d / 4" % [hits,shots,rescued]
@@ -352,4 +391,4 @@ func update_hud() -> void:
 	portal_hint.text = "PRACTICE RANGE\nPORTAL  /  "+DEST[destination].to_upper()
 	control_hint.text = hints
 	action_hint.text = ctx if not ctx.is_empty() else ("MENU  •  CONTROLS" if pad.active else use_key+"  •  INTERACT")
-	sight.update_sight(pad.aiming(),true)
+	sight.update_sight(_aiming(),true)

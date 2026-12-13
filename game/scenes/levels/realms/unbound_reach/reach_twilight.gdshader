@@ -29,9 +29,13 @@ void sky() {
 	air += vec3(0.88, 0.84, 1.0) * light * (1.0 - smoothstep(0.03, 0.16, length(fract(stars) - 0.5)));
 	if (moon < 0.18) {
 		vec2 coord = d.xy * 24.0;
-		float dust = cloud_noise(coord) * 0.7 + cloud_noise(coord * 3.5) * 0.3;
-		vec3 lunar = mix(vec3(0.93, 0.48, 0.73), vec3(1.35, 1.16, 1.08), dust);
-		lunar += 0.4 * smoothstep(0.085, 0.107, moon);
+		float dust = cloud_noise(coord) * .52 + cloud_noise(coord * 3.5) * .26
+			+ cloud_noise(coord * 7.2) * .14 + cloud_noise(coord * 16.3) * .08;
+		float maria = smoothstep(.32,.71,dust);
+		vec3 lunar = mix(vec3(.51,.22,.46), vec3(1.19,.86,.79), maria);
+		float limb = smoothstep(.084, .106, moon);
+		lunar += vec3(.78,.55,.36) * limb * limb;
+		lunar += vec3(.24,.115,.09) * smoothstep(.0, .086, dot(d - normalize(vec3(-.42,.30,-1.)),vec3(.8,.6,0.)));
 		air = mix(lunar, air, smoothstep(0.106, 0.108, moon));
 		air += vec3(0.38, 0.16, 0.3) * (1.0 - smoothstep(0.0, 0.002, abs(moon - 0.126)));
 	}
@@ -53,7 +57,7 @@ void sky() {
 	float polar = h - .48 - .15*sin(d.x*5.8+2.5*d.z) - .084*warp.y;
 	float veil = exp(-abs(polar)*12.)*smoothstep(.1,.45,h)*smoothstep(.17,.55,moon);
 	float filament = cloud_noise(d.xz*75.+warp)*.4 + cloud_noise(d.xz*19.)*.6;
-	air += mix(vec3(.07,.59,.78),vec3(.53,.1,.62),vapor)*veil*filament*.66;
+	air += mix(vec3(.045,.63,.74),vec3(.57,.12,.69),vapor)*veil*(.32+filament)*.79;
 	float low_cloud = cloud_noise(d.xz * 13.5 + 4.1 * vapor);
 	vec3 mist = mix(vec3(0.055, 0.063, 0.20), vec3(0.38, 0.31, 0.60), low_cloud * 0.42 + 0.58 * vapor);
 	COLOR = mix(air, mist, smoothstep(0.0, 0.20, -h));

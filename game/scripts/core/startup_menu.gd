@@ -27,6 +27,8 @@ var roster: Control
 var frame := Astral.new()
 var settings_button := Button.new()
 var scale_picker := OptionButton.new()
+var graphics_picker := OptionButton.new()
+var aim_picker := OptionButton.new()
 var high := CheckButton.new()
 var still := CheckButton.new()
 var light_fx := CheckButton.new()
@@ -54,7 +56,7 @@ func _ready() -> void:
 		score.play()
 	%Backdrop.material = %Backdrop.material.duplicate()
 	%Backdrop.material.set_shader_parameter("motion",0.0 if Display.reduced else 1.0)
-	%Studio.msaa_3d = Viewport.MSAA_2X
+	%Studio.msaa_3d = Display.antialiasing()
 	Hall.studio(%Studio)
 	%FeaturedViewport.resized.connect(_fit_feature)
 	insignia.texture = preload("res://assets/ui/command/Wingmark.svg")
@@ -346,7 +348,7 @@ func _add_preferences() -> void:
 	row.add_theme_constant_override("separation",40)
 	panel.add_child(row)
 	var choices := VBoxContainer.new()
-	choices.add_theme_constant_override("separation",10)
+	choices.add_theme_constant_override("separation",6)
 	choices.size_flags_horizontal = SIZE_EXPAND_FILL
 	choices.size_flags_stretch_ratio = 1.15
 	row.add_child(choices)
@@ -374,6 +376,12 @@ func _add_preferences() -> void:
 	for value in [85,100,110,125]:
 		scale_picker.add_item("UI scale   ·   %d%%" % value,value)
 	scale_picker.select(scale_picker.get_item_index(roundi(Display.scale_factor*100)))
+	for quality in ["Quality","Balanced","Performance"]:
+		graphics_picker.add_item("Graphics   ·   "+quality)
+	graphics_picker.select(Display.graphics)
+	for percent in Display.SENSITIVITIES:
+		aim_picker.add_item("Look speed   ·   %d%%" % percent,percent)
+	aim_picker.select(aim_picker.get_item_index(Display.sensitivity))
 	high.text = "High contrast"
 	high.button_pressed = Display.contrast
 	still.text = "Reduced motion"
@@ -387,17 +395,19 @@ func _add_preferences() -> void:
 	save.text = "Apply settings"
 	save.theme_type_variation = &"AccentButton"
 	var hints := ["Adjust the size of text and controls to suit your screen.",
+		"Quality keeps full detail. Balanced and Performance lower 3D resolution and shadow distance. Text stays sharp.",
+		"Change mouse and touch sensitivity in the Reach and first-person trials. Adjust sticks separately in the controller menu.",
 		"Use a darker backdrop and brighter outlines for menus and controls.",
 		"Pause decorative motion and skip extra spell effects.",
 		"Soften bright lights and deepen shadows. Turn this off to reduce the graphics load.",
 		"Play the theme in the command hall.","Hear menu feedback, hits and ability cues.",
 		"Save these preferences and return to the command hall."]
 	settings_guide.text = hints[0]
-	for item in [scale_picker,high,still,light_fx,music_toggle,sound_toggle,save]:
+	for item in [scale_picker,graphics_picker,aim_picker,high,still,light_fx,music_toggle,sound_toggle,save]:
 		var tip: String = hints[choices.get_child_count()-1]
 		item.mouse_entered.connect(func(): settings_guide.text = tip)
 		item.focus_entered.connect(func(): settings_guide.text = tip)
-		item.custom_minimum_size = Vector2(286,51)
+		item.custom_minimum_size = Vector2(286,46)
 		item.size_flags_horizontal = SIZE_FILL
 		Display.style_button(item)
 		choices.add_child(item)
@@ -405,6 +415,8 @@ func _add_preferences() -> void:
 
 func _apply_preferences() -> void:
 	Display.scale_factor = scale_picker.get_selected_id() / 100.0
+	Display.graphics = graphics_picker.selected
+	Display.sensitivity = aim_picker.get_selected_id()
 	Display.contrast = high.button_pressed
 	Display.reduced = still.button_pressed
 	Display.bloom = light_fx.button_pressed

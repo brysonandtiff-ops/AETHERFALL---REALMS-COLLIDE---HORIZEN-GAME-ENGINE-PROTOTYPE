@@ -81,6 +81,7 @@ var action_grid: GridContainer
 var buttons: Array[Button] = []
 var cooldowns := PackedFloat32Array()
 var pending: Array[int] = []
+var buffered_action := -1
 var player_hp := 100.0
 var sentry_hp := 100.0
 var until_shot := 2.0
@@ -119,7 +120,6 @@ func set_picker_paused(paused: bool) -> void:
 	elif result:
 		result.retry.grab_focus()
 	_reset_controls()
-	pending.clear()
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -281,7 +281,6 @@ func _set_first_person(enabled: bool) -> void:
 	if viewmodel == null or first_person == enabled:
 		return
 	first_person = enabled
-	pending.clear()
 	view_pitch = 0.0
 	_reset_controls()
 	_release_pointer()
@@ -296,7 +295,15 @@ func _set_first_person(enabled: bool) -> void:
 	_update_hud()
 
 func _queue_action(action: int) -> void:
-	if not finished and action < cooldowns.size() and action not in pending:
+	if finished or not is_physics_processing() or action < 0 or action >= cooldowns.size():
+		return
+	if cooldowns[action] > 0.:
+		# Remember only the last deliberate press in the closing window.
+		# A rejected cast never repeats, even if its target comes into range.
+		if cooldowns[action] <= ActionButton.INPUT_WINDOW:
+			buffered_action = action
+		return
+	if action not in pending:
 		pending.append(action)
 
 func _set_sentry_fire(enabled: bool) -> void:
@@ -342,7 +349,6 @@ func reset_trial() -> void:
 	until_shot = 2.0
 	trace_left = 0.0
 	cooldowns.fill(0.0)
-	pending.clear()
 	_reset_controls()
 	view_pitch = 0.0
 	for animation in [world_motion, viewmodel_motion]:
@@ -372,6 +378,8 @@ func _release_pointer() -> void:
 		owns_pointer = false
 
 func _reset_controls() -> void:
+	buffered_action = -1
+	pending.clear()
 	trigger_down = false
 	trial_pad.clear_state()
 	if viewmodel:
@@ -385,12 +393,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_reset_controls()
 		_release_pointer()
-		pending.clear()
 
 func _input(event: InputEvent) -> void:
 	if first_person and look_finger >= 0:
 		if event is InputEventScreenDrag and event.index == look_finger:
-			_turn_view(event.screen_relative * 0.005)
+			_turn_view(Display.look_delta(event,.005))
 			return
 		if event is InputEventScreenTouch and (not event.pressed or event.canceled) and event.index == look_finger:
 			look_finger = -1
@@ -437,7 +444,7 @@ func _first_person_input(event: InputEvent) -> bool:
 			get_viewport().set_input_as_handled()
 			return true
 		if event is InputEventMouseMotion and owns_pointer:
-			_turn_view(event.screen_relative * 0.0025)
+			_turn_view(Display.look_delta(event,.0025))
 			return true
 		if event is InputEventScreenTouch and event.pressed and look_finger < 0:
 			var bounds := get_viewport().get_visible_rect().size
@@ -484,6 +491,9 @@ func _turn_view(delta: Vector2) -> void:
 	viewmodel.turn(delta)
 	player.rotation.y = wrapf(player.rotation.y - delta.x, -PI, PI)
 	view_pitch = clampf(view_pitch - delta.y, -1.1, 1.1)
+	# Apply pointer deltas before the next draw even on high refresh displays.
+	if first_person and not delta.is_zero_approx():
+		_update_view()
 
 func _poll_first_person_pad(delta: float) -> void:
 	var joypads := Input.get_connected_joypads()
@@ -503,7 +513,6 @@ func _move_player(delta: float) -> void:
 			float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))) + touch_move
 	if first_person:
 		move += trial_pad.move()
-		viewmodel.local_motion = move.limit_length()
 	else:
 		var joypads := Input.get_connected_joypads()
 		if not joypads.is_empty():
@@ -522,6 +531,9 @@ func _move_player(delta: float) -> void:
 		return
 	var actual := player.get_real_velocity()
 	var speed := Vector2(actual.x, actual.z).length() if player.is_on_floor() else 0.0
+	if first_person:
+		var travel := Vector2(actual.x,actual.z).rotated(player.rotation.y)
+		viewmodel.local_motion = (travel / move_speed).limit_length() if player.is_on_floor() else Vector2.ZERO
 	_animate_movement(speed / move_speed, delta)
 	for animation in [world_motion, viewmodel_motion]:
 		if animation and (not animation.is_playing() or animation.current_animation in VIEW_MOVEMENT):
@@ -644,7 +656,6 @@ func _finish(won: bool) -> void:
 			"casts":cast_count,"time":Journal.clock(ms),"timed":timed_run}
 	var title := character_name + (" · Bloodshield Tank" if bloodshield_loadout else "")
 	result.present(won,title,stats,hud.portrait,choices,review)
-	pending.clear()
 	_animate_movement(0.0, 0.0)
 	var outcome := &"Victory" if won else &"Defeat"
 	if not Display.reduced and world_motion and world_motion.has_animation(outcome):
@@ -669,6 +680,12 @@ func _physics_process(delta: float) -> void:
 	trace.visible = trace_left > 0.0
 	var before := _enemy_health() if first_person else 0.0
 	_tick_kit(delta)
+	if buffered_action >= 0:
+		if cooldowns[buffered_action] <= 0.:
+			_queue_action(buffered_action)
+			buffered_action = -1
+		elif cooldowns[buffered_action] > ActionButton.INPUT_WINDOW:
+			buffered_action = -1
 	for action in pending:
 		if sentry_hp > 0.0:
 			_use_action(action)
@@ -693,7 +710,6 @@ func _update_hud() -> void:
 	hud.reserve_hp = 0.
 	hud.protection = ""
 	hud.resource = ""
-	hud.queue_redraw()
 	status.text = last_event
 	var touch := DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI") == "1"
 	if finished:

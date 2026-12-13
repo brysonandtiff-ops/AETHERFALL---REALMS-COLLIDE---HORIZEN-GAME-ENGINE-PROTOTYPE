@@ -58,6 +58,11 @@ func piece(label: String, mesh: Mesh, pos: Vector3, col: Color, shape: Shape3D =
 	var view := MeshInstance3D.new()
 	view.mesh = mesh
 	view.scale = dimensions
+	# Slender trim is already grounded by the supporting structure and baked
+	# contact map. Avoid replaying subpixel inlays into the sun cascades.
+	if label in ["CorniceTrim","PerchMarker","GlowingFlank","ObservationGlass",
+			"InlaidTerminal","ArcCap","PedestalCheek","Beacon","HoloGlass","HorizonIsle"]:
+		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Keep the authored metalwork when applying metre-scale stone maps or a team colour.
 	for slot in mesh.get_surface_count():
 		var finish := mesh.surface_get_material(slot).resource_name

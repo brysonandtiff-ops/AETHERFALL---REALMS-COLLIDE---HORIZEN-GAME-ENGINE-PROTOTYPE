@@ -11,7 +11,7 @@ func _place(part: String, p: Vector3, scale_by := 1.0, turn := 0.0) -> void:
 		batches[part] = []
 	batches[part].append(Transform3D(Basis(UP,turn).scaled(Vector3.ONE*scale_by),p))
 
-func _bake() -> void:
+func _bake(in_valley := false) -> void:
 	var kit := KIT.instantiate()
 	for key in batches:
 		var instances := MultiMesh.new()
@@ -22,13 +22,19 @@ func _bake() -> void:
 			var source := kit.find_child(key,true,false) as MeshInstance3D
 			assert(source != null, "Missing Citadel mesh " + key)
 			instances.mesh = source.mesh
+		# Separate spires on opposite horizons. The menu has only one skyline.
+		if in_valley and key in ["Belfry", "Corinth", "Nightbloom"]:
+			preload("reach_clusters.gd").place(self,key,instances.mesh,batches[key],null,
+					96. if key == "Belfry" else 38.,key == "Corinth")
+			continue
 		instances.instance_count = batches[key].size()
 		for i in instances.instance_count:
 			instances.set_instance_transform(i,batches[key][i])
 		var batch := MultiMeshInstance3D.new()
 		batch.name = key
 		batch.multimesh = instances
-		if key == "Belfry": batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if key in ["Belfry","Nightbloom","Rosette"]:
+			batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(batch)
 	kit.free()
 	batches.clear()
@@ -84,7 +90,7 @@ func furnish(world) -> void:
 			continue
 		for side: int in [-1,1]:
 			_place("Reliquary",span.frame*Vector3(side*(span.width*.5+.032),.16,0),.53)
-	_bake()
+	_bake(true)
 
 func command_hall() -> void:
 	var sky := Sky.new()

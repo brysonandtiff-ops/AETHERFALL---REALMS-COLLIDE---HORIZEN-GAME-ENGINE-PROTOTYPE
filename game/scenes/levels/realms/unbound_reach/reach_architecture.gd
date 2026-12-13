@@ -26,13 +26,14 @@ func build(w) -> void:
 			var suit := SENTRY.instantiate()
 			suit.name = "DrillArmor"
 			bot.add_child(suit)
-	_instances("Basalt",Parts.mesh("Basalt"),w.cliffs,w.surface_material(Color("484262"),w.Surface.CLIFF))
+	preload("reach_clusters.gd").place(self,"Basalt",Parts.mesh("Basalt"),w.cliffs,
+			w.surface_material(Color("484262"),w.Surface.CLIFF),32.,false)
 	_instances("Cascades",Parts.mesh("Falls"),w.falls,_animated(preload("reach_cascade.gdshader")))
 	_instances("Banners",Parts.mesh("Drape"),_layout("Banners"),_animated(preload("reach_brocade.gdshader")))
 	var gems := _animated(preload("reach_motes.gdshader"))
 	gems.set_shader_parameter("pigment",Color("ac82ff"))
 	_instances("SuspendedCrystals",Parts.mesh("Moonstone"),_layout("SuspendedCrystals",Vector3(.68,.93,.68)),gems)
-	if not Display.reduced:
+	if not Display.reduced and Display.graphics != Display.Graphics.PERFORMANCE:
 		_instances("Pollen",Parts.mesh("Mote"),_layout("Pollen"),_animated(preload("reach_motes.gdshader")))
 	var city := preload("reach_citadel.gd").new()
 	city.name = "Citadel"
@@ -78,7 +79,7 @@ func _instances(label: String, mesh: Mesh, transforms: Array, mat: Material) -> 
 	node.name = label
 	node.multimesh = batch
 	node.material_override = mat
-	if label != "Banners":
+	if label != "Banners" or Display.graphics == Display.Graphics.PERFORMANCE:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.extra_cull_margin = 0.8
 	add_child(node)

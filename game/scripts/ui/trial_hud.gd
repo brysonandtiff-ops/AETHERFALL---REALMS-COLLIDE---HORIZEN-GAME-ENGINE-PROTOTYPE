@@ -18,6 +18,12 @@ var trial: Node
 var protection := ""
 var reserve_hp := 0.0
 var previous_hp := -1.0
+var drawn_sentry := -1.
+var drawn_reserve := -1.
+var drawn_protection := ""
+var drawn_resource := ""
+var drawn_ultimate := -1.
+var drawn_time := -3
 var trailing_hp := 0.0
 var impact := 0.0
 var resource := ""
@@ -99,7 +105,21 @@ func _process(delta: float) -> void:
 		impact = maxf(0.,impact-delta)
 	else:
 		trailing_hp = move_toward(trailing_hp,hp,delta*.78)
-	if active or hp != previous_hp:
+	# Subclasses fill the optional fields after the shared HUD update.
+	# Compare the completed state once per frame, even after several physics ticks.
+	var ultimate: float = trial.cooldowns[ultimate_slot] if ultimate_slot >= 0 else 0.
+	# Redraw at the displayed tenth, and on either free-practice status change.
+	var clock := -2 if trial.sentry_enabled else -1
+	if trial.timed_run:
+		clock = floori(roundi(trial.elapsed*1000.)/100.)
+	if clock != drawn_time or active or hp != previous_hp or drawn_sentry != trial.sentry_hp or drawn_reserve != reserve_hp \
+			or drawn_protection != protection or drawn_resource != resource or drawn_ultimate != ultimate:
+		drawn_time = clock
+		drawn_sentry = trial.sentry_hp
+		drawn_reserve = reserve_hp
+		drawn_protection = protection
+		drawn_resource = resource
+		drawn_ultimate = ultimate
 		queue_redraw()
 	previous_hp = hp
 

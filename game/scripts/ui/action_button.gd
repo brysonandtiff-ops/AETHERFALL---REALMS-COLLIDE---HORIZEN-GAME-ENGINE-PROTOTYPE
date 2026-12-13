@@ -5,6 +5,7 @@ const Hall := preload("res://scripts/ui/hall_style.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
 const GOLD := Color("ffdb8b")
 const CYAN := Color("90f4ff")
+const INPUT_WINDOW := .100001
 var glyph: Texture2D
 var caption := ""
 var hint := ""
@@ -36,7 +37,7 @@ func refresh(label: String, binding: String, left: float) -> void:
 		highlight = 1.
 		set_process(true)
 	remaining = left
-	disabled = left > 0
+	disabled = left > INPUT_WINDOW
 	queue_redraw()
 
 func _process(delta: float) -> void:

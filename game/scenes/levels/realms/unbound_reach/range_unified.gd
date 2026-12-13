@@ -43,8 +43,6 @@ const TrialResult := preload("res://scripts/ui/trial_result.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 var result: TrialResult
 var touch_layout := false
-var touch_jump_was_down := false
-var touch_dash_was_down := false
 var touch_use_was_down := false
 const CUFF := preload("res://assets/worlds/realms/Bracer.glb")
 var wrist: Node3D
@@ -56,6 +54,12 @@ var initial_role := ""
 @onready var hero_practice = $ReachHeroPractice
 
 func _ready() -> void:
+	var sun := $Sun as DirectionalLight3D
+	if Display.graphics == Display.Graphics.BALANCED:
+		sun.directional_shadow_max_distance = 30.
+	elif Display.graphics == Display.Graphics.PERFORMANCE:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sun.directional_shadow_max_distance = 18.
 	super._ready()
 	_rebuild_hub()
 	_build_training_actors()
@@ -189,7 +193,7 @@ func _build_interface() -> void:
 		elif action=="TITLE": button.pressed.connect(back_to_title)
 		elif action=="HINTS": button.pressed.connect(func(): show_hints = not show_hints)
 		else:
-			button.button_down.connect(func(): touch_actions[action] = true)
+			button.button_down.connect(_press_touch.bind(action))
 			button.button_up.connect(func(): touch_actions[action] = false)
 	# Draw a non-intercepting pad: all finger IDs are handled by the range.
 	touch_pad = Panel.new()
@@ -267,6 +271,18 @@ func _layout_touch_controls(view: Vector2) -> void:
 	touch_thumb.size = Vector2(40,40)
 	_update_touch_thumb()
 
+func _press_touch(action: String) -> void:
+	if pad.menu or not is_physics_processing():
+		return
+	touch_actions[action] = true
+	if action == "JUMP":
+		jump_requested = true
+	elif action == "DASH":
+		_request_dash()
+	elif action == "FIRE" and fire_cooldown <= 0.:
+		fire_requested = true
+		fire_cooldown = .18
+
 func _update_touch_thumb() -> void:
 	if touch_pad == null or touch_thumb == null: return
 	touch_thumb.position = touch_pad.position + Vector2(50,50) + touch_move*44.0
@@ -276,11 +292,10 @@ func _clear_touch_controls() -> void:
 	touch_move_axis = Vector2.ZERO
 	move_finger = -1
 	look_finger = -1
-	jump_requested = false
+	_clear_movement_intent()
+	dash_left = 0.
 	fire_requested = false
 	use_requested = false
-	touch_jump_was_down = false
-	touch_dash_was_down = false
 	touch_use_was_down = false
 	holding_use = false
 	touch_actions.clear()
@@ -371,6 +386,7 @@ func back_to_title() -> void:
 	get_tree().change_scene_to_file("res://scenes/bootstrap/main.tscn")
 
 func warp(zone: String) -> void:
+	dash_left = 0.
 	super.warp(zone)
 	# Re-centre the player on the back of the deck to see all cards and the valley.
 	if zone == "Hub":
@@ -415,6 +431,26 @@ func _click_pedestal(screen_pos: Vector2) -> bool:
 	if index < 0: return false
 	activate_pedestal(index)
 	return true
+
+func _aiming() -> bool:
+	return super._aiming() or (not pad.menu and bool(touch_actions.get("AIM",false)))
+
+func _input(event: InputEvent) -> void:
+	# The GUI may consume releases when a drag ends over another control.
+	if event is InputEventScreenTouch and (not event.pressed or event.canceled):
+		if event.index == move_finger or event.index == look_finger:
+			_release_finger(event.index)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+		mouse_aim = false
+
+func _release_finger(index: int) -> void:
+	if index == move_finger:
+		move_finger = -1
+		touch_move = Vector2.ZERO
+		touch_move_axis = Vector2.ZERO
+		_update_touch_thumb()
+	if index == look_finger:
+		look_finger = -1
 
 func _unhandled_input(e: InputEvent) -> void:
 	# Godot logical Xbox packets go through the shared remapping adapter.
@@ -465,12 +501,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			elif e.position.x >= view.x*0.44 and look_finger < 0:
 				look_finger = e.index
 		else:
-			if e.index == move_finger:
-				move_finger = -1
-				touch_move = Vector2.ZERO
-				touch_move_axis = Vector2.ZERO
-				_update_touch_thumb()
-			if e.index == look_finger: look_finger = -1
+			_release_finger(e.index)
 		return
 	if e is InputEventScreenDrag:
 		if e.index == move_finger:
@@ -478,9 +509,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			touch_move_axis = touch_move
 			_update_touch_thumb()
 		elif e.index == look_finger:
-			player.rotate_y(-e.relative.x*0.0038)
-			pitch = clampf(pitch-e.relative.y*0.0038,-1.42,1.42)
-			camera.rotation.x = pitch
+			_pointer_look(e,.0038)
 		return
 	super._unhandled_input(e)
 
@@ -540,13 +569,10 @@ func _physics_process(delta: float) -> void:
 	dash_cooldown = maxf(0.0,dash_cooldown-delta)
 	fire_cooldown = maxf(0.0,fire_cooldown-delta)
 	var menu_open: bool = pad.menu
-	if menu_open and not touch_actions.is_empty(): _clear_touch_controls()
-	var dash_down := bool(touch_actions.get("DASH",false)) if not menu_open else false
-	if dash_down and not touch_dash_was_down: _request_dash()
-	touch_dash_was_down = dash_down
-	var jump_down := bool(touch_actions.get("JUMP",false)) if not menu_open else false
-	if jump_down and not touch_jump_was_down: jump_requested = true
-	touch_jump_was_down = jump_down
+	if menu_open:
+		dash_left = 0.
+		if not touch_actions.is_empty():
+			_clear_touch_controls()
 	var use_down := bool(touch_actions.get("USE",false)) if not menu_open else false
 	if use_down and not touch_use_was_down and current_drill != DRILL_ESCORT and nearest(pods,3.0)<0:
 		use_requested = true
@@ -566,12 +592,10 @@ func _physics_process(delta: float) -> void:
 		wrist.position = Vector3(.375+sin(stride_phase)*speed*.019,
 				-.33+cos(stride_phase*2.)*(.003+speed*.008),-.72+release_kick)
 		wrist.rotation.x = -PI*.5+release_kick
-	if bool(touch_actions.get("AIM",false)) and not menu_open:
-		camera.fov = move_toward(camera.fov,58.0,160.0*delta)
 	if is_instance_valid(touch_ui):
 		var forced_touch := OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
 		touch_ui.visible = (forced_touch or (DisplayServer.is_touchscreen_available() and not pad.active)) and not pad.menu
-	if dash_left > 0:
+	if dash_left > 0 and not menu_open:
 		dash_left = maxf(0.0,dash_left-delta)
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
 		if movement.length_squared()<0.25: movement = -player.global_basis.z
