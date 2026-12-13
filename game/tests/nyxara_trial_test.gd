@@ -24,7 +24,7 @@ func screenshot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(directory.path_join(name + ".png")) == OK, "Save " + name)
 
-func open_trial() -> Node:
+func open_trial(capture_profile := true) -> Node:
 	change_scene_to_file(HOME)
 	await scene_changed
 	current_scene.get_node("%HeroRoster").pressed.emit()
@@ -39,7 +39,8 @@ func open_trial() -> Node:
 	await process_frame
 	check(roster.selected.mesh == "Nyxara_V4.glb" and roster.model_pivot.get_child_count() == 1,
 			"Nyxara’s V4 model appears in the Tank gallery")
-	await screenshot("Nyxara_Profile")
+	if capture_profile:
+		await screenshot("Nyxara_Profile")
 	roster.play.pressed.emit()
 	await scene_changed
 	await ticks(12)
@@ -164,7 +165,17 @@ func record_trial(trial: Node, directory: String) -> void:
 	print("NYXARA_V4_MOTION_PASS: %d native Reach frames across five live ability casts" % frame)
 
 func run() -> void:
-	var trial := await open_trial()
+	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
+	if phase not in ["", "combat", "motion"]:
+		check(false, "Unknown Nyxara capture phase: " + phase)
+		quit(1)
+		return
+	var directory := OS.get_environment("AF_NYXARA_MOTION_DIR")
+	if phase == "motion" and (directory.is_empty() or not DirAccess.dir_exists_absolute(directory)):
+		check(false, "Nyxara motion phase requires an existing AF_NYXARA_MOTION_DIR")
+		quit(1)
+		return
+	var trial := await open_trial(phase in ["", "combat"])
 	if trial == null:
 		check(false, "Nyxara opens from the Tank gallery into the shared Reach")
 		quit(1)
@@ -178,10 +189,13 @@ func run() -> void:
 		return
 	for clip in [&"Idle", &"Stride"] + CLIPS:
 		check(trial.motion.has_animation(clip), "V4 contains " + clip)
-	await test_combat(trial, rig)
-	var directory := OS.get_environment("AF_NYXARA_MOTION_DIR")
-	if failures == 0 and not directory.is_empty():
+	if phase in ["", "combat"]:
+		await test_combat(trial, rig)
+	if failures == 0 and not directory.is_empty() and phase in ["", "motion"]:
 		await record_trial(trial, directory)
 	if failures == 0:
-		print("NYXARA_TRIAL_PASS: V4 eclipse rig, five live abilities, projectile interception, ally warding, cover-limited pull and retry")
+		if phase.is_empty():
+			print("NYXARA_TRIAL_PASS: V4 eclipse rig, five live abilities, projectile interception, ally warding, cover-limited pull and retry")
+		else:
+			print("NYXARA_TRIAL_PHASE_PASS: phase=" + phase)
 	quit(0 if failures == 0 else 1)

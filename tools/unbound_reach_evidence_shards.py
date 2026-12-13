@@ -6,6 +6,8 @@ The default shell runner still performs the original complete sequential capture
 """
 from __future__ import annotations
 import argparse
+import copy
+import math
 import hashlib
 import json
 import os
@@ -135,7 +137,132 @@ def plan() -> list[dict]:
         operation('roster_practice_test',100,'960x540',30,{'AF_ROSTER_CAPTURE_DIR':'.'},
           ['Tidebreaker_Practice.png','Temporis_Practice.png','Cupcake_Practice.png'],values={'AF_FORCE_TOUCH_UI':'0'},log='roster_practice-graphics.log')]),
     ]
-    require(len(result)==31 and len({x['id'] for x in result})==31, 'All 31 capture groups are mandatory')
+    result = split_secondary_targets(result)
+    require(len(result)==53 and len({x['id'] for x in result})==53, 'All 53 capture groups are mandatory')
+    return result
+
+# The first e923 hosted run saved frame000 at14:20:54Z and frame018 at14:23:44Z.
+# ZIP times have two-second precision. This170/18 sec/frame observation is a
+# scheduling reference, not a claim that all scenes render at the same speed.
+REFERENCE_SECONDS_PER_FRAME = 170.0 / 18.0
+MAX_GROUP_MINUTES = 50
+# Units are conservative source wait/frame estimates. Video frame contracts
+# remain authoritative below; projected seconds are never evidence of completion.
+SECONDARY_BUDGET_UNITS = {
+    'kraitor-third-person': 137, 'kraitor-first-person': 147, 'kraitor-motion': 191,
+    'nyxara-combat': 187, 'nyxara-motion': 206,
+    'syphra-model-sonar': 52, 'syphra-perch': 194, 'syphra-beacon-return': 68,
+    'syphra-beacon-expiry': 223, 'syphra-combat': 143, 'syphra-motion': 155,
+    'command-gallery': 26, 'command-practice': 13, 'command-aimdash': 12,
+    'command-escort': 12, 'command-portals': 12, 'command-compact': 21,
+    'reach-hub': 26, 'reach-roster-tank-damage': 221,
+    'reach-roster-support-archive': 122, 'reach-controls': 212,
+    'range-interactions': 180, 'unified-startup': 240,
+    'thorndell-trial': 139, 'thorndell-motion': 170,
+    'lockjaw-trial': 148, 'kumbralo-trial': 151,
+    'hero-roster': 20, 'dreadhull-drill': 96, 'roster-practice': 269,
+}
+
+
+def capture_budget(target_id: str) -> dict:
+    hero_targets = {role.lower()+'-'+hero for role, cases in load_cases().items() for hero in cases}
+    if target_id in hero_targets:
+        return dict(operation_seconds=620, job_minutes=14, observed_hero_group=True)
+    require(target_id in SECONDARY_BUDGET_UNITS, 'Unknown capture budget')
+    units = SECONDARY_BUDGET_UNITS[target_id]
+    require(type(units) is int and units > 0, 'Invalid capture scheduling units')
+    projection = units * REFERENCE_SECONDS_PER_FRAME
+    operation_seconds = math.ceil((projection + 120) / 60) * 60
+    job_minutes = max(14, operation_seconds // 60 + 4)
+    if target_id == 'range-interactions':
+        operation_seconds, job_minutes = 2400, 45
+    elif target_id == 'unified-startup':
+        operation_seconds, job_minutes = 2760, 50
+    require(0 < job_minutes <= MAX_GROUP_MINUTES, 'Capture budget exceeds50-minute ceiling')
+    require(0 < operation_seconds <= job_minutes * 60 - 180, 'No capture setup/upload margin')
+    require(operation_seconds >= math.ceil(projection + 120), 'Capture budget below recorded projection margin')
+    return dict(operation_seconds=operation_seconds, job_minutes=job_minutes,
+                scheduling_units=units, reference_seconds_per_frame=REFERENCE_SECONDS_PER_FRAME,
+                projected_render_seconds=round(projection, 3), projection_only=True,
+                scene_variation_and_warmup_seconds=120)
+
+
+def capture_matrix() -> dict:
+    rows = [dict(target=t['id'], job_timeout=capture_budget(t['id'])['job_minutes']) for t in plan()]
+    # Schedule long recordings first without changing the canonical capture/collector order.
+    return {'include': sorted(rows, key=lambda row: -row['job_timeout'])}
+
+
+def split_secondary_targets(original: list[dict]) -> list[dict]:
+    old = {t['id']: t for t in original}
+    result = [t for t in original if t.get('role')]
+
+    def add(target_id, parent, index=0, *, phase=None, images=None, path_keys=None,
+            markers=None, video=True):
+        op = copy.deepcopy(old[parent]['operations'][index])
+        if images is not None:
+            op['images'] = images
+        if path_keys is not None:
+            op['paths'] = {key: op['paths'][key] for key in path_keys}
+        if phase is not None:
+            op['values']['AF_SECONDARY_CAPTURE_PHASE'] = phase
+        if markers is not None:
+            op['markers'] = markers
+        if not video:
+            op['video'] = None
+        op['timeout'] = capture_budget(target_id)['operation_seconds']
+        result.append(dict(id=target_id, operations=[op]))
+
+    add('nyxara-combat', 'nyxara', phase='combat',
+        path_keys=['AF_NYXARA_CAPTURE_DIR'], video=False,
+        markers=['NYXARA_TRIAL_PHASE_PASS: phase=combat'])
+    add('nyxara-motion', 'nyxara', phase='motion', images=[],
+        path_keys=['AF_NYXARA_MOTION_DIR'],
+        markers=['NYXARA_TRIAL_PHASE_PASS: phase=motion', 'NYXARA_V4_MOTION_PASS:'])
+    add('kraitor-third-person', 'kraitor', phase='third_person',
+        images=['Kraitor_Profile.png', 'Kraitor_Intercept.png'],
+        path_keys=['AF_KRAITOR_CAPTURE_DIR'], video=False,
+        markers=['KRAITOR_TRIAL_PHASE_PASS: phase=third_person'])
+    add('kraitor-first-person', 'kraitor', phase='first_person',
+        images=['Kraitor_V5_First_Person.png', 'Kraitor_V5_Portrait.png'],
+        path_keys=['AF_KRAITOR_CAPTURE_DIR'], video=False,
+        markers=['KRAITOR_TRIAL_PHASE_PASS: phase=first_person'])
+    add('kraitor-motion', 'kraitor', phase='motion', images=[],
+        path_keys=['AF_KRAITOR_MOTION_DIR'],
+        markers=['KRAITOR_TRIAL_PHASE_PASS: phase=motion', 'KRAITOR_V5_MOTION_PASS:'])
+    # Native Godot4.7.2 imported lengths:178 and152. These preserve every
+    # ceili(length*24) sample, including float-ceiling details in the GLB imports.
+    result[-1]['operations'][0]['video']['count'] = 178
+    syphra_images = {'model_sonar': ['Syphra_Profile.png'], 'perch': ['Syphra_Perch.png'],
+                     'beacon_return': [], 'beacon_expiry': [], 'combat': ['Syphra_Dominion.png']}
+    for phase, images in syphra_images.items():
+        add('syphra-'+phase.replace('_', '-'), 'syphra', phase=phase, images=images,
+            markers=['SYPHRA_TRIAL_PHASE_PASS: phase='+phase])
+    add('syphra-motion', 'syphra', 1)
+    result[-1]['operations'][0]['video']['count'] = 152
+    menu_images = {'gallery': ['Command_Home.png', 'Command_Heroes.png'],
+                   'practice': ['Command_Practice_Lab.png'], 'aimdash': [], 'escort': [],
+                   'portals': [], 'compact': ['Command_Compact.png']}
+    for phase, images in menu_images.items():
+        add('command-'+phase, 'reach-ui', phase=phase, images=images,
+            markers=['COMMAND_MENU_PHASE_PASS: phase='+phase])
+    reach_images = {'hub': ['Reach_050_Hub.png', 'Reach_050_Hero_Trials.png'],
+                    'roster_tank_damage': ['Reach_050_Lockjaw.png'],
+                    'roster_support_archive': ['Reach_050_Cupcake.png'],
+                    'controls': ['Reach_050_ThornDell_Root.png']}
+    for phase, images in reach_images.items():
+        add('reach-'+phase.replace('_', '-'), 'reach-ui', 1, phase=phase, images=images,
+            markers=['REACH_HERO_PLAYTEST_PHASE_PASS: phase='+phase])
+    for target, parent, index in [
+        ('range-interactions', 'startup', 0), ('unified-startup', 'startup', 1),
+        ('thorndell-trial', 'thorndell', 0), ('thorndell-motion', 'thorndell', 1),
+        ('lockjaw-trial', 'trials', 0), ('kumbralo-trial', 'trials', 1),
+        ('hero-roster', 'roster', 0), ('dreadhull-drill', 'roster', 1),
+        ('roster-practice', 'roster', 2),
+    ]:
+        add(target, parent, index)
+    require({t['id'] for t in result if not t.get('role')} == set(SECONDARY_BUDGET_UNITS),
+            'Budget/semantic phase coverage differs')
     return result
 
 def validate_log(path: Path, markers: list[str]) -> str:
@@ -180,10 +307,12 @@ def verify_video(path: Path, frames: int, resolution: str) -> dict:
 
 def expected_video_frames(op: dict, log: str, raw_count: int|None=None) -> int:
     spec=op['video'];count=spec['count']
-    if count is None:
+    if spec['count_marker'] is not None:
         match=re.search(spec['count_marker'],log)
         require(match is not None,'Missing captured-frame marker')
-        count=int(match.group(1))
+        observed=int(match.group(1))
+        require(count is None or observed==count,'Native imported motion frame count changed')
+        count=observed
     require(count>0,'No rendered frames')
     if raw_count is not None: require(raw_count==count,'Raw frame count differs from native coverage')
     return count
@@ -256,7 +385,7 @@ def capture(source: Path, out: Path, target_id: str) -> None:
         godot=os.environ.get('GODOT','godot')
         env=os.environ.copy()
         for key in list(env):
-            if key.startswith('AF_') and (key.endswith('_DIR') or key in ['AF_REACH_CAPTURE_HERO','AF_FORCE_TOUCH_UI']):env.pop(key)
+            if key.startswith('AF_') and (key.endswith('_DIR') or key in ['AF_REACH_CAPTURE_HERO','AF_FORCE_TOUCH_UI','AF_SECONDARY_CAPTURE_PHASE']):env.pop(key)
         env['LIBGL_ALWAYS_SOFTWARE']='1'
         version=subprocess.check_output([godot,'--version'],text=True).strip();require(version==prepared['engine'] and version.startswith('4.7.2.stable.'),'Wrong native engine')
         (out/'engine.txt').write_text(version+'\n');(out/'scope.txt').write_text(SCOPE+'\n')
@@ -342,12 +471,12 @@ def collect(source: Path, lanes: Path, out: Path) -> None:
         require(len(images)==89 and len(videos)==8,'Original complete media coverage required')
         summary.update(state='COMPLETE_PASS',tested_commit=prepared['tested_commit'],source_head=prepared['source_head'],
           source_ref_sha256=source_ref,source_artifact=prepared['source_artifact_name'],source_artifact_id=os.getenv('SOURCE_ARTIFACT_ID'),
-          groups=31,headless_suites=27,damage_casts=53,damage_frames=742,tank_casts=52,tank_frames=728,
+          groups=len(expected),headless_suites=27,damage_casts=53,damage_frames=742,tank_casts=52,tank_frames=728,
           screenshots=images,videos=videos,group_receipts=receipts,artifacts=file_manifest(out,exclude=('collection.json',)))
     except Exception as exc:
         summary['error']=f'{type(exc).__name__}: {exc}';raise
     finally:write_json(out/'collection.json',summary)
-    print('AETHERFALL_COMPLETE_CAPTURE_PASS: 31 groups, 89 screenshots, 8 videos; same-source coverage verified',flush=True)
+    print('AETHERFALL_COMPLETE_CAPTURE_PASS: 53 groups, 89 screenshots, 8 videos; same-source coverage verified',flush=True)
 
 def main() -> None:
     parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='command',required=True)
@@ -356,7 +485,7 @@ def main() -> None:
     cap=sub.add_parser('capture');cap.add_argument('source',type=Path);cap.add_argument('out',type=Path);cap.add_argument('target')
     col=sub.add_parser('collect');col.add_argument('source',type=Path);col.add_argument('lanes',type=Path);col.add_argument('out',type=Path)
     args=parser.parse_args()
-    if args.command=='matrix':print(json.dumps({'target':[x['id'] for x in plan()]}))
+    if args.command=='matrix':print(json.dumps(capture_matrix()))
     elif args.command=='seal-prepared':seal_prepared(args.folder.resolve())
     elif args.command=='capture':capture(args.source.resolve(),args.out.resolve(),args.target)
     else:collect(args.source.resolve(),args.lanes.resolve(),args.out.resolve())

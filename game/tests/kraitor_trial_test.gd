@@ -266,6 +266,16 @@ func record_motion(trial: Node, directory: String) -> void:
 	print("KRAITOR_V5_MOTION_PASS: %d first-person Godot frames across seven imported clips" % frame)
 
 func run() -> void:
+	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
+	if phase not in ["", "third_person", "first_person", "motion"]:
+		check(false, "Unknown K.R.A.I.T.O.R. capture phase: " + phase)
+		quit(1)
+		return
+	var directory := OS.get_environment("AF_KRAITOR_MOTION_DIR")
+	if phase == "motion" and (directory.is_empty() or not DirAccess.dir_exists_absolute(directory)):
+		check(false, "K.R.A.I.T.O.R. motion phase requires an existing AF_KRAITOR_MOTION_DIR")
+		quit(1)
+		return
 	change_scene_to_file(HOME)
 	await scene_changed
 	var menu := current_scene
@@ -275,7 +285,8 @@ func run() -> void:
 	check(roster.selected.id == "CHR_KRAIT" and roster.selected.mesh == "Kraitor_V4.glb", "Gallery selects K.R.A.I.T.O.R. V4")
 	check(roster.model_pivot.get_child_count() == 1 and roster.get_node("%Partner").text == "Partner · Syphra",
 			"V4 gallery model and the Syphra partner link are visible")
-	await screenshot("Kraitor_Profile")
+	if phase in ["", "third_person"]:
+		await screenshot("Kraitor_Profile")
 	roster.play.pressed.emit()
 	await scene_changed
 	await ticks(12)
@@ -296,11 +307,15 @@ func run() -> void:
 		check(trial.motion.has_animation(name), "GLB contains " + name)
 		check(trial.viewmodel_motion and trial.viewmodel_motion.has_animation(name), "First-person GLB contains " + name)
 	if failures == 0:
-		await exercise_kit(trial, rig)
-		await exercise_first_person(trial)
-	var directory := OS.get_environment("AF_KRAITOR_MOTION_DIR")
-	if failures == 0 and not directory.is_empty():
+		if phase in ["", "third_person"]:
+			await exercise_kit(trial, rig)
+		if phase in ["", "first_person"]:
+			await exercise_first_person(trial)
+	if failures == 0 and not directory.is_empty() and phase in ["", "motion"]:
 		await record_motion(trial, directory)
 	if failures == 0:
-		print("KRAITOR_TRIAL_PASS: V5 dual cameras, aim, strafe, seven synchronized clips and five abilities")
+		if phase.is_empty():
+			print("KRAITOR_TRIAL_PASS: V5 dual cameras, aim, strafe, seven synchronized clips and five abilities")
+		else:
+			print("KRAITOR_TRIAL_PHASE_PASS: phase=" + phase)
 	quit(0 if failures == 0 else 1)

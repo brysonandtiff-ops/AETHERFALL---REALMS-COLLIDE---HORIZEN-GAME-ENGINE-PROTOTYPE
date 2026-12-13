@@ -56,7 +56,7 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
 
     def test_original_full_media_and_action_coverage_is_explicit(self):
         plan=groups.plan();cases=groups.load_cases()
-        self.assertEqual(len(plan),31)
+        self.assertEqual(len(plan),53)
         self.assertEqual((len(cases['Damage']),sum(cases['Damage'].values())),(12,53))
         self.assertEqual((len(cases['Tank']),sum(cases['Tank'].values())),(11,52))
         self.assertEqual(sum(len(o['images']) for t in plan for o in t['operations']),89)
@@ -65,10 +65,11 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
 
     def test_sequential_touch_ui_contract_is_preserved(self):
         targets={t['id']:t for t in groups.plan()}
-        self.assertEqual(targets['thorndell']['operations'][0]['values']['AF_FORCE_TOUCH_UI'],'1')
-        self.assertEqual(targets['thorndell']['operations'][1]['values']['AF_FORCE_TOUCH_UI'],'0')
-        self.assertEqual(targets['startup']['operations'][1]['values']['AF_FORCE_TOUCH_UI'],'1')
-        for op in targets['trials']['operations']+targets['roster']['operations']:
+        self.assertEqual(targets['thorndell-trial']['operations'][0]['values']['AF_FORCE_TOUCH_UI'],'1')
+        self.assertEqual(targets['thorndell-motion']['operations'][0]['values']['AF_FORCE_TOUCH_UI'],'0')
+        self.assertEqual(targets['unified-startup']['operations'][0]['values']['AF_FORCE_TOUCH_UI'],'1')
+        for key in ['lockjaw-trial','kumbralo-trial','hero-roster','dreadhull-drill','roster-practice']:
+            op=targets[key]['operations'][0]
             self.assertEqual(op['values']['AF_FORCE_TOUCH_UI'],'0')
 
     def test_zero_exit_media_decoder_error_is_rejected(self):
@@ -154,10 +155,11 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         self.assertEqual(groups.expected_video_frames(op,'',56),56)
 
     def test_dynamic_motion_requires_native_count_marker(self):
-        op=next(t for t in groups.plan() if t['id']=='kraitor')['operations'][0]
+        op=next(t for t in groups.plan() if t['id']=='kraitor-motion')['operations'][0]
         self.assertRaises(groups.EvidenceError,groups.expected_video_frames,op,'')
         self.assertRaises(groups.EvidenceError,groups.expected_video_frames,op,'KRAITOR_V5_MOTION_PASS: 0 ')
-        self.assertEqual(groups.expected_video_frames(op,'KRAITOR_V5_MOTION_PASS: 150 ',150),150)
+        self.assertRaises(groups.EvidenceError,groups.expected_video_frames,op,'KRAITOR_V5_MOTION_PASS: 177 ',177)
+        self.assertEqual(groups.expected_video_frames(op,'KRAITOR_V5_MOTION_PASS: 178 ',178),178)
 
     def test_lane_requires_same_source_and_unchanged_files(self):
         folder,_=self.prepared();prepared,ref=groups.read_prepared(folder)
@@ -199,6 +201,104 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         with mock.patch.object(groups,'read_prepared') as source,mock.patch.object(groups.subprocess,'run') as run:
             self.assertRaises(groups.EvidenceError,groups.capture,self.root,self.root/'out','unknown')
             source.assert_not_called();run.assert_not_called()
+
+
+    def test_every_semantic_phase_is_mandatory_and_has_its_own_marker(self):
+        required={
+            'kraitor_trial_test': {'third_person','first_person','motion'},
+            'nyxara_trial_test': {'combat','motion'},
+            'syphra_trial_test': {'model_sonar','perch','beacon_return','beacon_expiry','combat'},
+            'command_menu_test': {'gallery','practice','aimdash','escort','portals','compact'},
+            'reach_hero_playtest_test': {'hub','roster_tank_damage','roster_support_archive','controls'},
+        }
+        found={key:set() for key in required}
+        for target in groups.plan():
+            for op in target['operations']:
+                phase=op['values'].get('AF_SECONDARY_CAPTURE_PHASE')
+                if phase is None:
+                    continue
+                self.assertIn(op['suite'],required)
+                self.assertIn(phase,required[op['suite']])
+                self.assertNotIn(phase,found[op['suite']])
+                found[op['suite']].add(phase)
+                self.assertIn(op['suite'].upper().removesuffix('_TEST')+'_PHASE_PASS: phase='+phase,op['markers'])
+                self.assertNotIn(op['suite'].upper().removesuffix('_TEST')+'_PASS:',op['markers'])
+        self.assertEqual(found,required)
+
+    def test_all_six_secondary_movie_frame_contracts_are_intact(self):
+        actual={op['video']['file']:op['video']['count'] for target in groups.plan()
+                if not target.get('role') for op in target['operations'] if op['video']}
+        self.assertEqual(actual,{
+            'Nyxara_V4_Reach.mp4':150,'Kraitor_V5_Motion.mp4':178,
+            'Syphra_V4_Motion.mp4':152,'range-interactions.mp4':180,
+            'unified-startup-drills.mp4':240,'ThornDell_Motion.mp4':168,
+        })
+        self.assertEqual(sum(actual.values())+53*14+52*14,2538)
+
+    def test_matrix_prioritizes_long_jobs_without_mutating_canonical_plan(self):
+        before=groups.plan()
+        rows=groups.capture_matrix()['include']
+        self.assertEqual([r['job_timeout'] for r in rows],sorted((r['job_timeout'] for r in rows),reverse=True))
+        self.assertEqual(rows[0]['target'],'unified-startup')
+        self.assertLess([r['target'] for r in rows].index('range-interactions'),23)
+        self.assertEqual(groups.plan(),before)
+        self.assertTrue(before[0]['id'].startswith('damage-CHR_'))
+
+    def test_scheduling_is_bounded_and_matches_every_capture_target(self):
+        plan=groups.plan();matrix=groups.capture_matrix()
+        self.assertEqual(set(matrix),{'include'})
+        self.assertEqual(len(matrix['include']),53)
+        self.assertEqual({x['target'] for x in matrix['include']},{t['id'] for t in plan})
+        for row in matrix['include']:
+            budget=groups.capture_budget(row['target'])
+            self.assertEqual(row['job_timeout'],budget['job_minutes'])
+            self.assertLessEqual(row['job_timeout'],50)
+            self.assertGreater(row['job_timeout'],0)
+            if row['target'].startswith(('tank-CHR_','damage-CHR_','command-')):
+                self.assertEqual(row['job_timeout'],14)
+        self.assertEqual(groups.capture_budget('range-interactions')['job_minutes'],45)
+        self.assertEqual(groups.capture_budget('unified-startup')['job_minutes'],50)
+        for target in plan:
+            self.assertEqual(len(target['operations']),1)
+            self.assertEqual(target['operations'][0]['timeout'],groups.capture_budget(target['id'])['operation_seconds'])
+
+    def test_unknown_nonpositive_and_excessive_budgets_fail_closed(self):
+        self.assertRaises(groups.EvidenceError,groups.capture_budget,'unknown')
+        for units in [0,-1,True,100000]:
+            with self.subTest(units=units),mock.patch.dict(groups.SECONDARY_BUDGET_UNITS,{'command-gallery':units}):
+                self.assertRaises(groups.EvidenceError,groups.capture_budget,'command-gallery')
+
+    def test_a_missing_semantic_phase_cannot_be_replaced_by_other_passes(self):
+        folder,_=self.prepared();lanes=self.root/'lanes';lanes.mkdir()
+        for target in groups.plan():
+            if target['id']=='syphra-beacon-expiry':continue
+            p=lanes/target['id'];p.mkdir();groups.write_json(p/'lane.json',{'target':target['id']})
+        out=self.root/'out'
+        with self.assertRaisesRegex(groups.EvidenceError,'syphra-beacon-expiry'):
+            groups.collect(folder,lanes,out)
+        self.assertEqual(json.loads((out/'collection.json').read_text())['state'],'INCOMPLETE')
+
+    def test_full_or_wrong_phase_markers_cannot_stand_in_for_the_required_phase(self):
+        log=self.root/'phase.log'
+        for text in ['SYPHRA_TRIAL_PASS: full fixture',
+                     'SYPHRA_TRIAL_PHASE_PASS: phase=perch',
+                     'SYPHRA_TRIAL_PHASE_PASS: phase=beacon_expiry_fake']:
+            log.write_text(text+'\n')
+            self.assertRaises(groups.EvidenceError,groups.validate_log,log,['SYPHRA_TRIAL_PHASE_PASS: phase=beacon_expiry'])
+        log.write_text('SYPHRA_TRIAL_PHASE_PASS: phase=beacon_expiry\n')
+        groups.validate_log(log,['SYPHRA_TRIAL_PHASE_PASS: phase=beacon_expiry'])
+
+    def test_capture_budget_changes_cannot_expand_hero_or_total_work_silently(self):
+        hero=[target for target in groups.plan() if target.get('role')]
+        self.assertEqual(len(hero),23)
+        self.assertTrue(all(t['operations'][0]['timeout']==620 for t in hero))
+        self.assertEqual(sum(t['casts'] for t in hero if t['role']=='Damage'),53)
+        self.assertEqual(sum(t['casts'] for t in hero if t['role']=='Tank'),52)
+        workflow=(ROOT/'.github/workflows/foundation-check.yml').read_text()
+        self.assertIn('max-parallel: 12',workflow)
+        self.assertIn('timeout-minutes: '+chr(36)+'{{ matrix.job_timeout }}',workflow)
+        self.assertNotIn('retention-days: 14',workflow)
+        self.assertIn('test "'+chr(36)+'CAPTURE_RESULT" = success',workflow)
 
 if __name__=='__main__':
     unittest.main()

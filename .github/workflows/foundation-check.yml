@@ -71,9 +71,10 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       source_artifact_id: ${{ steps.source.outputs.artifact-id }}
   native-capture-groups:
+    name: native-capture-groups (${{ matrix.target }})
     needs: native-source-preparation
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: ${{ matrix.job_timeout }}
     strategy:
       fail-fast: false
       max-parallel: 12

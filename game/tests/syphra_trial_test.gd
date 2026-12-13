@@ -39,7 +39,7 @@ func capture(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(target.path_join(name + ".png")) == OK, "Capture " + name)
 
-func open_from_partner() -> Node:
+func open_from_partner(capture_profile := true) -> Node:
 	change_scene_to_file(HOME)
 	await scene_changed
 	var home := current_scene
@@ -55,7 +55,8 @@ func open_from_partner() -> Node:
 	check(roster.current_role == "Tank" and roster.selected.id == "CHR_KRAIT", "The link returns to K.R.A.I.T.O.R.’s Tank profile")
 	partner.pressed.emit()
 	await process_frame
-	await capture("Syphra_Profile")
+	if capture_profile:
+		await capture("Syphra_Profile")
 	check(roster.play.visible and "Play trial" in roster.play.text and roster.model_pivot.get_child_count() == 1,
 			"Syphra’s V4 model is visible in the gallery and has a playable trial")
 	check(String(roster.selected.mesh) == "Syphra_V4.glb", "The gallery selects the V4 export")
@@ -141,6 +142,11 @@ func test_sonar(trial: Node) -> void:
 	await ticks(4)
 
 func test_mobility(trial: Node) -> void:
+	await test_perch(trial)
+	await test_beacon_return(trial)
+	await test_beacon_expiry(trial)
+
+func test_perch(trial: Node) -> void:
 	trial.reset_trial()
 	await ticks(5)
 	var start: Vector3 = trial.player.position
@@ -177,9 +183,10 @@ func test_mobility(trial: Node) -> void:
 	check(rig.get_bone_global_pose(head).origin.y > rig.get_bone_global_pose(foot).origin.y + 1.2,
 			"After landing the animation restores the upright skeleton")
 
+func test_beacon_return(trial: Node) -> void:
 	trial.reset_trial()
 	await ticks(6)
-	start = trial.player.position
+	var start: Vector3 = trial.player.position
 	key(KEY_SHIFT)
 	await ticks(17)
 	var point: Vector3 = trial.beacon_marker.position
@@ -200,6 +207,8 @@ func test_mobility(trial: Node) -> void:
 	await ticks(4)
 	check(trial.player.position.distance_to(start) < 0.12 and not trial.beacon_marker.visible and
 			trial.cooldowns[trial.Action.BEACON] > 5.0, "Rewind returns to the departure point and consumes the beacon")
+
+func test_beacon_expiry(trial: Node) -> void:
 	trial.reset_trial()
 	await ticks(6)
 	key(KEY_SHIFT)
@@ -262,16 +271,33 @@ func test_combat(trial: Node) -> void:
 			"Retry restores the whole encounter and every action")
 
 func run() -> void:
-	var trial := await open_from_partner()
+	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
+	if phase not in ["", "model_sonar", "perch", "beacon_return", "beacon_expiry", "combat"]:
+		check(false, "Unknown Syphra capture phase: " + phase)
+		quit(1)
+		return
+	var trial := await open_from_partner(phase in ["", "model_sonar"])
 	if trial == null:
 		quit(1)
 		return
 	check(trial.character_name == "Syphra" and trial.hero_scene != null and trial.player.is_on_floor() and
 			trial.buttons.size() == 6, "Syphra starts grounded with all six actions")
-	await test_model(trial)
-	await test_sonar(trial)
-	await test_mobility(trial)
-	await test_combat(trial)
+	if phase in ["", "model_sonar"]:
+		await test_model(trial)
+		await test_sonar(trial)
+	if phase.is_empty():
+		await test_mobility(trial)
+	elif phase == "perch":
+		await test_perch(trial)
+	elif phase == "beacon_return":
+		await test_beacon_return(trial)
+	elif phase == "beacon_expiry":
+		await test_beacon_expiry(trial)
+	if phase in ["", "combat"]:
+		await test_combat(trial)
 	if failures == 0:
-		print("SYPHRA_TRIAL_PASS: V4 wing relief, five clips, inverted ceiling perch and landing, partner profiles and all abilities")
+		if phase.is_empty():
+			print("SYPHRA_TRIAL_PASS: V4 wing relief, five clips, inverted ceiling perch and landing, partner profiles and all abilities")
+		else:
+			print("SYPHRA_TRIAL_PHASE_PASS: phase=" + phase)
 	quit(0 if failures == 0 else 1)
