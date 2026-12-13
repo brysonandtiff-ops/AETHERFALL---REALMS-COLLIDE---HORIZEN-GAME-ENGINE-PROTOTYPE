@@ -36,7 +36,7 @@ thickness = 1
 background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(0.83, 0.80, 1, 1)
-ambient_light_energy = 0.78
+ambient_light_energy = 0.47
 
 [sub_resource type="Gradient" id="CaptionGradient"]
 colors = PackedColorArray(0.04, 0.013, 0.079, 0, 0.04, 0.013, 0.079, 0.82)
@@ -254,13 +254,23 @@ theme_override_colors/font_color = Color(0.87, 0.79, 0.95, 1)
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
-[node name="EnterRange" type="Button" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
+[node name="HomeActions" type="HBoxContainer" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EnterRange" type="Button" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy/HomeActions"]
 unique_name_in_owner = true
 theme_type_variation = &"AccentButton"
 custom_minimum_size = Vector2(228, 54)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Enter Hero Hub"
+
+[node name="TourReach" type="Button" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy/HomeActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(178, 54)
+layout_mode = 2
+text = "Tour the Reach"
 
 [node name="PortraitCaption" type="VBoxContainer" parent="Shell/Pages/Home/HomeContent/Feature/Stage"]
 unique_name_in_owner = true

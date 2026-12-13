@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-FX-022",
+  "asset_type": "vfx",
+  "display_name": "Light across the Reach",
+  "version": "022-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 5dcc677 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png",
+    "image_sha256": "8a3de1d6d0080942321eee44802767b43945d3a9f7443d2ee182ef091f3b98df",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png"
+      },
+      {
+        "id": "time_based_sequence",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png"
+      },
+      {
+        "id": "materials_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png"
+      },
+      {
+        "id": "triggers_and_telegraph",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png"
+      },
+      {
+        "id": "accessibility_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-022/proposals/Art_022.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Frame the distant towers in amber and amethyst. Thread light through the cloud banks and soften the last ridge against the horizon. Keep the foreground sharp. Let the sky warm toward the horizon, then cool through the cloud deck into shadow. Hold the moon fixed for navigation. At ground level show broken light on stone. From the bridge reveal low clouds. Behind the towers add a soft lunar halo. Tie the weather to world position. Let the camera reveal it during travel. Leave the existing gameplay and music cues clear. Still weather for reduced motion. Vary detail by graphics preset and protect the aim point. Avoid flashes or abrupt exposure shifts."
+}

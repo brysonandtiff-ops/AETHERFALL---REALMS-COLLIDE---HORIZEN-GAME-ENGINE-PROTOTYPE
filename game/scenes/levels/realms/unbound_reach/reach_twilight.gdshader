@@ -42,7 +42,7 @@ void sky() {
 	// Clouds wrap round the sphere without a panorama seam.
 	// Domain-warped cloud shelves. Gradual density changes break up the
 	// regular horizontal bands when the player looks across the valley.
-	vec2 plume = d.xz * 4.25 / (abs(h)+.55) + vec2(h*5.,h*8.);
+	vec2 plume = d.xz * 4.25 / (abs(h)+.55) + h*mix(vec2(5.,8.),vec2(3.,.85),smoothstep(-.2,.58,d.z));
 	vec2 warp = vec2(cloud_noise(plume*.83),cloud_noise(plume*.97+7.3));
 	plume += warp*.92;
 	float vapor = cloud_noise(plume)*.50 + cloud_noise(plume*2.19)*.27
@@ -60,5 +60,11 @@ void sky() {
 	air += mix(vec3(.045,.63,.74),vec3(.57,.12,.69),vapor)*veil*(.32+filament)*.79;
 	float low_cloud = cloud_noise(d.xz * 13.5 + 4.1 * vapor);
 	vec3 mist = mix(vec3(0.055, 0.063, 0.20), vec3(0.38, 0.31, 0.60), low_cloud * 0.42 + 0.58 * vapor);
-	COLOR = mix(air, mist, smoothstep(0.0, 0.20, -h));
+	// Sky and far valley share a continuous horizon, including below the
+	// islands when the depth-based cloud deck is disabled.
+	float limb_light = exp(-abs(h-.012)*14.);
+	air = mix(air,vec3(1.04,.535,.325),limb_light*.28);
+	mist += vec3(.13,.158,.28) * (.43+low_cloud);
+	mist += vec3(.47,.25,.18)*exp(-abs(h)*4.);
+	COLOR = mix(air, mist, smoothstep(.0,.17,-h));
 }

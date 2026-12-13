@@ -41,6 +41,7 @@ var sound_toggle := CheckButton.new()
 var elapsed := 0.0
 var city := preload("res://scenes/levels/realms/unbound_reach/reach_citadel.gd").new()
 var transition: Tween
+var score: AudioStreamPlayer
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -48,7 +49,7 @@ func _ready() -> void:
 	add_child(city)
 	city.command_hall()
 	if Display.music and DisplayServer.get_name() != "headless":
-		var score := AudioStreamPlayer.new()
+		score = AudioStreamPlayer.new()
 		score.stream = preload("res://audio/music/Hall.wav")
 		score.volume_db = -19.0
 		add_child(score)
@@ -57,7 +58,7 @@ func _ready() -> void:
 	%Backdrop.material = %Backdrop.material.duplicate()
 	%Backdrop.material.set_shader_parameter("motion",0.0 if Display.reduced else 1.0)
 	%Studio.msaa_3d = Display.antialiasing()
-	Hall.studio(%Studio)
+	Hall.studio(%Studio,Display.graphics != Display.Graphics.PERFORMANCE)
 	%FeaturedViewport.resized.connect(_fit_feature)
 	insignia.texture = preload("res://assets/ui/command/Wingmark.svg")
 	insignia.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -107,9 +108,9 @@ func _ready() -> void:
 	stage.add_child(frame)
 	stage.move_child(frame,0)
 	Display.style_button(%EnterRange,Runes.icon("wing"),30)
+	Display.style_button(%TourReach,Runes.icon("portal"),24)
+	%TourReach.pressed.connect(_enter_tour)
 	Display.style_button(%Hub,Runes.icon("wing"),24)
-	%EnterRange.add_theme_font_size_override("font_size",22)
-	%EnterRange.add_theme_constant_override("icon_max_width",30)
 	for page in navigation:
 		Display.style_button(navigation[page])
 		Hall.tab(navigation[page],Display.contrast)
@@ -224,7 +225,7 @@ func _prepare_portrait() -> void:
 		model.scale *= fit
 	Display.animate_preview(model)
 	pivot.rotation.y = PI - 0.32 if featured.get("faces_negative_z", false) else -0.32
-	%PortraitCamera.look_at(Vector3(0, 0.10, 0))
+	%PortraitCamera.look_at(Vector3(0, 0.02, 0))
 	%FeaturedName.text = featured.name
 	%FeaturedRole.text = "Tank  ·  " + featured.title
 
@@ -232,7 +233,7 @@ func _fit_feature() -> void:
 	var extent: Vector2 = %FeaturedViewport.size
 	if extent.y > 0. and extent.x > 0.:
 		# Keep the widest idle pose in frame on near-square windows.
-		var height := 3.88 if frame.centered else 3.48
+		var height := 3.98 if frame.centered else 3.82
 		%PortraitCamera.size = maxf(height,4.64/extent.aspect())
 
 func _layout() -> void:
@@ -255,7 +256,6 @@ func _layout() -> void:
 	for node in navigation.values():
 		node.add_theme_font_size_override("font_size",16 if small_header else 20)
 	settings_button.custom_minimum_size.x = 76 if small_header else 112
-	%EnterRange.custom_minimum_size.x = 230
 	%Summary.add_theme_font_size_override("font_size",17 if short or compact else 21)
 	%FeaturedCopy.add_theme_constant_override("separation",7 if short or compact else 11)
 	for link in [%BrowseHeroes,%BrowseDrills]:
@@ -287,7 +287,14 @@ func _layout() -> void:
 	%FeaturedCopy.anchor_bottom = 0.53 if compact else 1.0
 	%FeaturedCopy.offset_left = 22.0 if compact else 38.0
 	var heading_size := 36 if compact or short else (42 if size.x < 1080 else 59)
-	var available := (size.x-margin*2)*(1. if compact else .46)-55.
+	var available := (size.x-margin*2-Display.inset.x-Display.inset.z)*(1. if compact else .46)-55.
+	var small_actions := available < 422.
+	%EnterRange.custom_minimum_size.x = 126 if small_actions else 230
+	%TourReach.custom_minimum_size.x = 108 if small_actions else 178
+	%EnterRange.icon = null if small_actions else Runes.icon("wing")
+	%TourReach.icon = null if small_actions else Runes.icon("portal")
+	%EnterRange.add_theme_font_size_override("font_size",16 if small_actions else 22)
+	%TourReach.add_theme_font_size_override("font_size",16 if small_actions else 19)
 	while heading_size > 25 and Hall.title().get_string_size("The Unbound",HORIZONTAL_ALIGNMENT_LEFT,-1,heading_size).x > available:
 		heading_size -= 1
 	%ReachTitle.add_theme_font_size_override("font_size",heading_size)
@@ -302,6 +309,14 @@ func _layout() -> void:
 
 func _enter_range() -> void:
 	get_tree().change_scene_to_file(RANGE_SCENE)
+
+func _enter_tour() -> void:
+	var scene := load(RANGE_SCENE) as PackedScene
+	var reach := scene.instantiate()
+	reach.initial_tour = true
+	if score:
+		reach.tour_music_position = score.get_playback_position()
+	get_tree().change_scene_to_node(reach)
 
 func _enter_station(index: int) -> void:
 	var scene := load(RANGE_SCENE) as PackedScene
@@ -401,7 +416,7 @@ func _add_preferences() -> void:
 		"Use a darker backdrop and brighter outlines for menus and controls.",
 		"Pause decorative motion and skip extra spell effects.",
 		"Soften bright lights and deepen shadows. Turn this off to reduce the graphics load.",
-		"Play the theme in the command hall.","Hear menu feedback, hits and ability cues.",
+		"Play the theme in the command hall and the Reach tour.","Hear menu feedback, hits and ability cues.",
 		"Save these preferences and return to the command hall."]
 	settings_guide.text = hints[0]
 	for item in [scale_picker,graphics_picker,aim_picker,high,still,light_fx,music_toggle,sound_toggle,save]:

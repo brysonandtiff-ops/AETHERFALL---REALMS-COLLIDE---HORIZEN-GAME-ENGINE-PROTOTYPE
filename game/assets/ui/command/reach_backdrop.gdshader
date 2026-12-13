@@ -11,14 +11,17 @@ void fragment() {
 	vec3 mist = texture(vista,(p-.5)/scale+.5).rgb;
 	float side = smoothstep(.04,.82,p.x);
 	float horizon = smoothstep(.06,.29,p.y)*(1.-smoothstep(.58,.91,p.y));
-	float exposure = horizon*(.054+.82*side);
+	// Open the skyline above the copy. Keep a soft pool of shade behind text.
+	float skyline = 1.-smoothstep(.10,.34,abs(p.y-.29));
+	float shade = 1.-smoothstep(.27,.49,distance(vec2(p.x,p.y*.78),vec2(.16,.37)));
+	float exposure = horizon*(.24+.56*side+.20*skyline)*(1.-.54*shade);
 	if (aspect < 1.) {
-		exposure = .69*horizon*smoothstep(.36,.65,p.y);
+		exposure = horizon*(.13+.62*smoothstep(.37,.65,p.y));
 	}
 	float pulse = .9+.1*cos(TIME*.71*motion);
 	float aurora = pow(max(0.,1.-distance(p,vec2(.68,.43))*1.91),1.75);
 	vec3 glass = mix(vec3(.024,.022,.062),mist*vec3(.52,.28,.61),horizon*.74);
-	glass += vec3(.33,.048,.39)*aurora*pulse;
+	glass += vec3(.24,.036,.31)*aurora*pulse;
 	glass += vec3(.01,.025,.083)*pow(side,2.)*horizon;
 	COLOR = vec4(glass,1.-exposure*(1.-overlay));
 }

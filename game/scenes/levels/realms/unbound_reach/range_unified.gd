@@ -48,6 +48,8 @@ const CUFF := preload("res://assets/worlds/realms/Bracer.glb")
 var wrist: Node3D
 var stride_phase := 0.0
 var release_kick := 0.0
+var initial_tour := false
+var tour_music_position := 0.
 var initial_station := -1
 var initial_hero: Dictionary = {}
 var initial_role := ""
@@ -66,7 +68,11 @@ func _ready() -> void:
 	_build_interface()
 	warp("Hub")
 	_set_mode("HUB")
-	if not initial_hero.is_empty():
+	if initial_tour:
+		var tour := preload("reach_tour.gd").new()
+		tour.name = "ReachTour"
+		add_child(tour)
+	elif not initial_hero.is_empty():
 		hero_practice.start_trial(initial_hero, initial_role)
 	elif initial_station >= 0:
 		activate_pedestal(initial_station)

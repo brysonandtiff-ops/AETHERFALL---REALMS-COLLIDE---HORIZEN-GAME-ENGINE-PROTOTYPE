@@ -101,17 +101,24 @@ static func scene_art(panel_control: Control, key: String, opacity := .75, shade
 	panel_control.add_child(art)
 	panel_control.move_child(art,0)
 
-static func studio(view: SubViewport) -> void:
+static func studio(view: SubViewport, shadows: bool) -> void:
 	var key := view.get_node("Key") as DirectionalLight3D
 	var rim := view.get_node("Rim") as DirectionalLight3D
 	key.light_color = Color("ffedd9")
-	key.light_energy = 1.72
+	key.light_energy = 1.57
+	# In a portrait the camera and subject share a small, fixed studio.
+	key.shadow_enabled = shadows
+	key.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	key.directional_shadow_max_distance = 12.
+	key.shadow_bias = .023
+	key.shadow_normal_bias = .65
+	key.shadow_opacity = .76
 	rim.light_color = Color("76dfff")
-	rim.light_energy = 2.18
+	rim.light_energy = 2.32
 	rim.rotation_degrees = Vector3(-24,138,0)
 	var fill := DirectionalLight3D.new()
 	fill.name = "VioletFill"
 	fill.rotation_degrees = Vector3(14,-75,0)
 	fill.light_color = Color("d98aff")
-	fill.light_energy = 1.09
+	fill.light_energy = .81
 	view.add_child(fill)

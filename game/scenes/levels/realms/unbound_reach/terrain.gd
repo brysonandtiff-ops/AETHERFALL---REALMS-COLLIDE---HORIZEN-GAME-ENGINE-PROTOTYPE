@@ -214,7 +214,10 @@ func island(p: Vector3, radius: float, depth: float, top: Color, kind := Surface
 func make_world() -> void:
 	scenery.seed = 775103
 	# Standalone trials share this entry point. The embedded ones use the range layer.
-	if preload("res://scripts/ui/reach_display.gd").bloom:
+	const Settings := preload("res://scripts/ui/reach_display.gd")
+	if Settings.graphics != Settings.Graphics.PERFORMANCE:
+		add_child(preload("valley_air.gd").new())
+	if Settings.bloom:
 		var finish := CanvasLayer.new()
 		finish.name = "WorldLight"
 		finish.layer = -1

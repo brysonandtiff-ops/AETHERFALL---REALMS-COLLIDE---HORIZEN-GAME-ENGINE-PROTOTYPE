@@ -49,7 +49,7 @@ var ornament := Astral.new()
 @onready var details: PanelContainer = $Layout/Columns/Details
 
 func _ready() -> void:
-	Hall.studio(preview)
+	Hall.studio(preview,Display.graphics != Display.Graphics.PERFORMANCE)
 	Hall.heading(%Heading)
 	Hall.heading(%HeroName)
 	for item in [%HeroTitle,%Hook,%ModelStatus,%KitStatus,%Note,heroes]:

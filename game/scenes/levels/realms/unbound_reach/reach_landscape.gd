@@ -34,6 +34,12 @@ func build() -> void:
 	batch("BrokenBed","Escarpment",Color("505c5f"),Surface.GROUND)
 	batch("Bark","Wildwood",Color.WHITE,-1)
 	batch("Canopy","Blossom",Color.WHITE,-1)
+	const Settings := preload("res://scripts/ui/reach_display.gd")
+	if Settings.graphics != Settings.Graphics.PERFORMANCE:
+		var leaves := ShaderMaterial.new()
+		leaves.shader = preload("plum_canopy.gdshader")
+		leaves.set_shader_parameter("wind",0. if Settings.reduced else 1.)
+		meshes.Canopy[1] = leaves
 	batch("Goldstone","Escarpment",Color("716487"))
 	batch("Pinnacle","Ridge",Color("757ca4"))
 	rng.seed = 240177

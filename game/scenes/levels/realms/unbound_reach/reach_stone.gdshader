@@ -38,6 +38,13 @@ vec2 project_face(vec3 position, vec3 normal) {
 
 void vertex() {
     world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    // Break up only the remote ridgeline. No landing or player-facing hull moves.
+    if (surface_kind == 1 && length(MODEL_MATRIX[0].xyz) > 30.) {
+        float height = surface_noise(world_position.xz*.084) - .5;
+        height += .37 * (surface_noise(world_position.xz*.27) - .5);
+        VERTEX.y += height * .16;
+        world_position = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
+    }
     world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
     local_position = VERTEX * vec3(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz),length(MODEL_MATRIX[2].xyz));
     local_normal = NORMAL;
@@ -54,6 +61,7 @@ void fragment() {
         grain = (surface_noise(uv * grain_scale) - 0.5) * fine_detail;
     }
     float metal_inlay = 0.;
+    float pooling = 0.;
     float wear = surface_noise(uv * (armor ? 23.0 : 1.5));
     vec3 color = stone.rgb;
     ROUGHNESS = 0.9;
@@ -75,6 +83,22 @@ void fragment() {
         color *= mix(0.55, block_tone - pitting + grain * 0.28 - shale, face);
         color += stone.rgb * shoulder * (0.11 - tile.y * 0.08);
         ROUGHNESS = 0.78 + wear * 0.15;
+        if (world_normal.y > .76) {
+            // A compass rose in the stonework of each of the four high courts.
+            vec2 center = vec2(36.,32.);
+            vec2 offset = abs(world_position.xz)-center;
+            float radius = length(offset);
+            if (radius < 5.6) {
+                float petal = cos(8.*atan(offset.y,offset.x+.0001));
+                float fillet = abs(radius-3.76-.56*petal);
+                float scribe = min(abs(radius-4.61),min(abs(radius-2.94),fillet));
+                float aa = min(.11,pixel_span*.53);
+                metal_inlay = (1.-smoothstep(.016,.037+aa,scribe))*(1.-smoothstep(.03,.18,pixel_span));
+                color *= mix(vec3(.53,.55,.73),vec3(.85,.92,1.),smoothstep(.0,.53,fillet));
+                color = mix(color,vec3(.96,.59,.25),metal_inlay*(.74+.24*wear));
+                pooling = smoothstep(.46,.7,wear+.1*grain)*face;
+            }
+        }
     } else if (surface_kind == 1) {
         float fault = surface_noise(world_position.xz * 0.23);
         float bed = (world_position.y + fault * 2.6 + wear * 0.23) * 0.53;
@@ -100,7 +124,15 @@ void fragment() {
         paving *= smoothstep(0.012, 0.055 + 0.076 * wear, joint);
         vec3 block = mix(vec3(0.23, 0.25, 0.32), vec3(0.43, 0.44, 0.54), broken);
         color = mix(color, block * (0.87 + wear * 0.12 + grain * 0.13), paving);
-        ROUGHNESS = 0.97;
+        // Wet flagstones catch the sky. Lichen settles between the pavers,
+        // away from the centre of the footpath.
+        float rain = surface_noise(uv*.72+wear*.21);
+        float shore = smoothstep(.36,.8,rain+.24*grain);
+        float lichen = (1.-paving)*cover*shore;
+        color = mix(color,vec3(.33,.39,.16),lichen*.48);
+        color += grain*vec3(.18,.13,.07)*(1.-paving);
+        pooling = smoothstep(.55,.66,rain+.15*wear) * (.38+.62*paving);
+        ROUGHNESS = .97;
     } else if (surface_kind == 7) {
         // Bookmatched blue marble with a scalloped, brass-edged runner. Work in
         // span metres so the pattern follows the grade as well as the heading.
@@ -187,6 +219,15 @@ void fragment() {
     SPECULAR = mix(SPECULAR, 0.51, 0.64);
     ROUGHNESS = mix(ROUGHNESS,finish.g,0.85);
     AO = finish.r;
+    if (surface_kind == 0 || surface_kind == 2) {
+        float damp = pooling*smoothstep(.73,.95,world_normal.y);
+        ROUGHNESS = mix(ROUGHNESS,.21,damp);
+        ALBEDO *= 1.-.26*damp;
+        SPECULAR = mix(SPECULAR,.61,damp);
+        METALLIC = mix(METALLIC,.81,metal_inlay);
+        ROUGHNESS = mix(ROUGHNESS,.29,metal_inlay);
+        EMISSION = vec3(.21,.115,.04)*metal_inlay;
+    }
     if (surface_kind == 5) {
         // Keep the training figures readable when the key reflects off marble.
         ALBEDO *= vec3(.68,.68,.72);
@@ -207,6 +248,15 @@ void fragment() {
         float wet = surface_noise(uv*vec2(1.6,.065)+wear*.28);
         ALBEDO *= mix(vec3(.62,.75,.86),vec3(1.),wet);
         ALBEDO = mix(ALBEDO,up,slope*max(wet-.33,0.)*.42);
+        // Fractured strata under wind-worn ridges. Suppress the smallest
+        // channels as they recede and reserve pale mineral caps for high peaks.
+        float rock = surface_noise(uv * .23 + wear*.14);
+        float fold = abs(fract(world_position.y*.19+rock*1.54+.15*wet)-.5);
+        float fissure = (1.-smoothstep(.0,.06+min(.16,pixel_span),fold)) * (1.-smoothstep(.6,1.6,pixel_span));
+        ALBEDO *= (.63+.59*rock)*(1.-.39*fissure);
+        float cap = smoothstep(8.,27.,world_position.y+rock*9.-4.);
+        cap *= smoothstep(.23,.81,world_normal.y+rock*.43-.24);
+        ALBEDO = mix(ALBEDO,vec3(.52,.58,.82),.83*cap);
         ROUGHNESS = mix(.42,.85,max(wet,slope));
     }
     if (world_normal.y > .6 && (surface_kind == 0 || surface_kind == 2 || surface_kind == 5 || surface_kind == 6)) {
