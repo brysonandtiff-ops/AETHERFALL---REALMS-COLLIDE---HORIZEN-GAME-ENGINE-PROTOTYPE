@@ -4,33 +4,29 @@ const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const Bounds := preload("res://scripts/characters/model_bounds.gd")
 const Finish := preload("res://scripts/characters/hero_finish.gd")
 const Burst := preload("res://scripts/abilities/contact_burst.gd")
-const IDS := ["CHR_KRAIT","CHR_Nyxara","CHR_Solsera","CHR_Syphra","CHR_Symbion","CHR_Temporis"]
-const NAMES := ["K.R.A.I.T.O.R","Nyxara","Solsera","Syphra","Symbion","Temporis"]
-const ROLES := ["Tank","Tank","Damage","Damage","Support","Support"]
-const HEALTH := [260.,254.,150.,178.,164.,166.]
-const REACH := [4.6,18.,38.,4.2,24.,27.]
-const POWER := [30.,26.,23.,27.,19.,19.]
-const SPELLS := [
-	["KNUCKLES","VAULT","INTERCEPT","BREACH","RESCUE"],
-	["CRESCENT","SCREEN","MOONWARD","GRASP","ECLIPSE"],
-	["THREAD","STEP","VOLLEY","MARK","DAYBREAK"],
-	["KHOPESH","SONAR","GLIDE","TETHER","DOMINION"],
-	["LASH","LINK","SPORE","FORGE","FUSION"],
-	["BEAM","ANCHOR","REWIND","DILATION","RESET"],
-]
-const TIPS := [
-	["Strike close. Every third hit deals bonus damage.","Dash in your movement direction.","Shield a nearby ally and yourself.","Slam and knock enemies back.","Heal and shield your nearby team."],
-	["Fire a crescent at a visible foe.","Raise a strong personal barrier.","Shield the most wounded nearby ally.","Pull a visible enemy towards you.","Slow enemies and ward nearby allies."],
-	["Long range shot. Aim high for a critical hit.","Dash and briefly gain speed.","Strike enemies around your target.","Expose a foe to extra damage.","Rain light on a visible group."],
-	["Slash enemies at close range.","Drain a foe to gain shield and silence them.","Glide into battle with a brief ward.","Pull a visible foe into melee.","Shatter nearby shields and silence enemies."],
-	["Heal a targeted ally or damage a foe.","Regenerate your weakest nearby ally.","Heal and cleanse nearby allies.","Give an ally armor and extra damage.","Heal the team and empower their attacks."],
-	["Heal a targeted ally or damage a foe.","Shield a teammate and speed them up.","Restore health and shorten ally cooldowns.","Slow visible enemies around a target.","Restore the team and refresh skills."],
-]
-const COOLDOWNS := [[.53,3.5,7.,6.,0.],[.61,8.,6.,6.,0.],[.53,4.,6.,6.,0.],
-	[.37,6.,3.6,5.,0.],[.59,6.,7.,7.,0.],[.52,6.,7.,6.,0.]]
+const Kits := preload("kits.gd")
+static var IDS := Kits.column("id")
+static var NAMES := Kits.column("name")
+static var ROLES := Kits.column("role")
+static var HEALTH := Kits.column("hp")
+static var REACH := Kits.column("reach")
+static var POWER := Kits.column("power")
+static var SPELLS := Kits.column("spells")
+static var TIPS := Kits.column("tips")
+static var COOLDOWNS := Kits.column("cooldowns")
 const KRAIT := ["RiftKnuckles","VaultDrive","GuardianIntercept","Breakthrough","Rescue"]
 const NYXARA := ["EclipseCrescent","UmbraScreen","Moonward","VoidGrasp","TotalEclipse"]
-const SYPHRA := ["CrossSlash","CrossSlash","Glide","CrossSlash","CrossSlash"]
+const SYPHRA := ["CrossSlash","Reach/Hijack","Glide","Reach/Tether","Reach/Dominion"]
+const SyphraPoses := preload("res://scripts/abilities/syphra_poses.gd")
+var role: String
+var kit: String
+var impact := 0.
+var struck := {}
+var bleed := 0.
+var bleeder: int = -1
+var defeat_left := 0.
+var rest_transform: Transform3D
+
 var team: int
 var slot: int
 var human := false
@@ -94,6 +90,8 @@ static func view_model(id: int) -> PackedScene:
 
 func setup(id: int, side: int, local: bool) -> void:
 	slot = id
+	role = ROLES[id]
+	kit = IDS[id]
 	team = side
 	human = local
 	name = NAMES[id].replace(".","")
@@ -114,12 +112,14 @@ func setup(id: int, side: int, local: bool) -> void:
 	Finish.apply(body)
 	if team==0 and not human: _fade_near_camera()
 	var bounds := Bounds.of(body,body.transform.affine_inverse())
-	var factor := (2.48 if slot < 2 else 2.1)/maxf(bounds.size.y,.1)
+	var factor := (2.48 if role=="Tank" else 2.1)/maxf(bounds.size.y,.1)
 	body.rotation.y = PI
 	body.scale = Vector3.ONE*factor
 	var center := bounds.get_center()
 	body.position = -(body.basis*Vector3(center.x,bounds.position.y,center.z))
 	motion = body.find_child("AnimationPlayer",true,false)
+	rest_transform = body.transform
+	if kit=="CHR_Syphra": SyphraPoses.install(body,motion)
 	add_child(burst)
 
 # Teammates can cross the camera in either view. Dissolve only their
@@ -142,6 +142,14 @@ func _fade_near_camera() -> void:
 
 func respawn(at: Vector3, path: Array[Vector3]) -> void:
 	collision_layer = 2
+	impact = 0.
+	bleed = 0.
+	bleeder = -1
+	struck.clear()
+	defeat_left = 0.
+	body.transform = rest_transform
+	motion.stop()
+	if arms: arms.stop()
 	incoming.clear()
 	assist_until.clear()
 	protected_by = -1
@@ -195,24 +203,35 @@ func movement(speed: float) -> void:
 	if arms and not body.visible: loop_motion(arms,speed)
 
 func cast_motion(index: int) -> void:
-	var arm := "Cast%d" % (index+1)
+	var arm := "Cast%d" % (int(Kits.ALL[slot].finisher) if index==4 else index+1)
 	var world := arm
-	match slot:
-		0:
+	match kit:
+		"CHR_KRAIT":
 			world = KRAIT[index]
 			arm = world
-		1:
+		"CHR_Nyxara":
 			world = NYXARA[index]
 			arm = "Cast%d" % [1,2,3,5,4][index]
-		3:
+		"CHR_Syphra":
 			world = SYPHRA[index]
 			arm = "Cast%d" % [1,2,3,6,5][index]
 	for anim in [motion,arms]:
 		if not anim: continue
 		var clip := world if anim == motion else arm
-		anim.speed_scale = 1.18
-		anim.play(clip,.045)
+		anim.speed_scale = 1.03 if index==4 else (1.32 if index==0 else 1.16)
+		anim.play(clip,.075 if index>0 else .035)
 		anim.seek(0.,true)
+
+func drop(delta: float, reduced: bool) -> void:
+	if reduced or defeat_left<=0.:
+		hide()
+		return
+	defeat_left = maxf(0.,defeat_left-delta)
+	var t := 1.-defeat_left/.34
+	body.transform = rest_transform
+	body.rotate_z(.44*t*t)
+	body.position.y -= .78*t*t
+	if defeat_left==0.: hide()
 
 func tick(delta: float) -> void:
 	for i in 5: cooldown[i] = maxf(0.,cooldown[i]-delta)
@@ -227,7 +246,7 @@ func tick(delta: float) -> void:
 
 func drive(direction: Vector3, sprint: bool, delta: float) -> void:
 	# The same acceleration and floor snap work on the flat court and both ramps.
-	var speed := 5.65 if slot >= 2 else 5.15
+	var speed := 5.65 if role!="Tank" else 5.15
 	if sprint: speed *= 1.34
 	if slow > 0.: speed *= .51
 	if haste > 0.: speed *= 1.32

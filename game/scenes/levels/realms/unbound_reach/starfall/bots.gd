@@ -25,7 +25,7 @@ func _objective_move(f: Fighter, enemy: Fighter) -> Vector3:
 	var z := 1. if f.team==0 else -1.
 	var goal := Vector3(0,0,z)
 	var phase := match_time*1.12+f.slot
-	if f.slot>=4:
+	if f.role=="Support":
 		goal = Vector3(sin(phase)*2.75,0,3.15*z)
 	elif f.slot in [1,2]:
 		goal = Vector3(cos(phase)*3.65,0,sin(phase*.75)*1.92)
@@ -33,12 +33,12 @@ func _objective_move(f: Fighter, enemy: Fighter) -> Vector3:
 		var threat := enemy.position*Vector3(1,0,1)
 		goal = (threat+Vector3(sin(phase)*1.1,0,z*1.45)).limit_length(4.25)
 	var escort := aid_target(f,false)
-	if escort and f.slot<2 and escort.health_ratio()<.55 and enemy:
+	if escort and f.role=="Tank" and escort.health_ratio()<.55 and enemy:
 		# Interpose the tank while keeping a foot on the objective.
 		goal = (escort.position.lerp(enemy.position,.42)*Vector3(1,0,1)).limit_length(4.6)
-	elif f.slot>=4 and escort and escort.health_ratio()<.8:
+	elif f.role=="Support" and escort and escort.health_ratio()<.8:
 		goal = (escort.position*Vector3(1,0,1)+Vector3(sin(phase)*1.6,0,z*3.4)).limit_length(5.1)
-	elif f.slot in [2,3] and f.health_ratio()<.33 and not _urgent(f):
+	elif f.role=="Damage" and f.health_ratio()<.33 and not _urgent(f):
 		goal = Vector3(3.4*signf(p.x),0,z*3.48)
 	if p.length()>9.: goal = Vector3.ZERO
 	# Leave room to see and aim in the scrum. Never steer away from a
@@ -62,10 +62,10 @@ func _pick_enemy(f: Fighter) -> Fighter:
 		var cost := f.position.distance_to(other.position)+other.health_ratio()*4.
 		if other.position.length()<WARD_RADIUS: cost -= 2.
 		if other.get_instance_id() == f.focus_id: cost -= 2.5
-		if f.slot<2:
+		if f.role=="Tank":
 			for ally in fighters:
-				if ally.team==f.team and ally.slot>=4 and ally.hp>0. and other.position.distance_squared_to(ally.position)<25.: cost -= 4.
-		if f.slot in [2,3] and other.health_ratio()<.33: cost -= 4.
+				if ally.team==f.team and ally.role=="Support" and ally.hp>0. and other.position.distance_squared_to(ally.position)<25.: cost -= 4.
+		if f.role=="Damage" and other.health_ratio()<.33: cost -= 4.
 		if cost < score:
 			best = other
 			score = cost
@@ -76,10 +76,18 @@ func _bot_skill(f: Fighter, enemy: Fighter, aim: Vector3, distance: float) -> bo
 	var needs_help := weak.health_ratio() < .66
 	var id := f.slot
 	if f.charge>=100. and (match_time>=next_ultimate[f.team] or _urgent(f)):
-		if (id in [1,3] and distance < 8.) or (id==2 and distance<30.) or (id in [0,4,5] and needs_help):
+		if (f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"] and distance<6.) or (id in [1,3] and distance < 8.) or (id==2 and distance<30.) or (id in [0,4,5] and needs_help):
 			if cast(f,4,aim):
 				next_ultimate[f.team] = match_time+1.4
 				return true
+	if f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]:
+		if f.kit=="CHR_Lockjaw":
+			if distance<4. and cast(f,2,aim): return true
+			if f.position.length()<6. and f.health_ratio()<.28 and distance<4. and cast(f,3,aim): return true
+			return f.position.length()<10. and distance>4. and distance<9. and cast(f,1,aim)
+		if distance>5. and distance<16. and cast(f,2,aim): return true
+		if f.position.length()<9. and distance<7. and cast(f,3,aim): return true
+		return f.position.length()<8. and distance<7. and f.health_ratio()<.76 and cast(f,1,aim)
 	if id==3 and distance<17. and cast(f,1,aim): return true
 	if id in [0,3] and distance>4.5 and distance<11.5 and f.position.length()<10.:
 		if cast(f,1 if id==0 else 2,aim):
@@ -121,7 +129,7 @@ func _decide(f: Fighter) -> void:
 	if _bot_skill(f,enemy,aim,distance):
 		f.reaction = .23
 		return
-	var wounded := aid_target(f,false) if f.slot>=4 else null
+	var wounded := aid_target(f,false) if f.role=="Support" else null
 	if wounded and wounded.health_ratio()<.77:
 		aim = (wounded.chest()-f.eye()).normalized()
 		f.rotation.y = atan2(-aim.x,-aim.z)
@@ -172,6 +180,7 @@ func bot_turn(f: Fighter, delta: float) -> void:
 func simulate(delta: float, pilot: Callable) -> void:
 	match_time += delta
 	fx.advance(delta)
+	advance_fields(delta)
 	hit_time -= delta
 	damage_time -= delta
 	heal_time -= delta
@@ -183,12 +192,14 @@ func simulate(delta: float, pilot: Callable) -> void:
 	for i in fighters.size():
 		var f := fighters[(i+first)%fighters.size()]
 		if f.hp<=0.:
+			f.drop(delta,Display.reduced)
 			f.life -= delta
 			if f.life<=0.: spawn(f)
 			continue
 		f.tick(delta)
 		if f.human: pilot.call(delta)
 		else: bot_turn(f,delta)
+		contact(f,delta)
 		if f.position.y < -4.:
 			fall(f)
 	for f in fighters:

@@ -126,6 +126,7 @@ func _lobby() -> void:
 	_label(column,"Hold the central ward to score. First to 100 wins. A contest stops scoring.",18)
 	var row := _row()
 	for i in Fighter.IDS.size():
+		if i>0 and i%6==0: row = _row()
 		var card := _button(row,"",choose.bind(i))
 		card.name = Fighter.IDS[i]
 		card.toggle_mode = true

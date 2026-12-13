@@ -120,6 +120,7 @@ func begin() -> void:
 	shoulder_distance = 1.
 	clock = ControlClock.new()
 	paint_ward(2)
+	fields.clear()
 	finished = false
 	next_ultimate.fill(0.)
 	match_time = 0.

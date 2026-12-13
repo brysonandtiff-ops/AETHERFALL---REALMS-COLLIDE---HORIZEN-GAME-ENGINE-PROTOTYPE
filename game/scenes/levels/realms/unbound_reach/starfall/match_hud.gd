@@ -88,7 +88,7 @@ func refresh() -> void:
 	for other in game.fighters:
 		if other==hero or other.hp<=0.: continue
 		if game.clear_line(game.camera.position,other.chest()): sight.append(other)
-	marked = game.aim_target(hero,game.aim_ray(),Fighter.REACH[id],id>=4) if hero.hp>0. else null
+	marked = game.aim_target(hero,game.aim_ray(),Fighter.REACH[id],hero.role=="Support") if hero.hp>0. else null
 	queue_redraw()
 
 func _text(p: Vector2, text: String, px: int, color := CREAM, face := false) -> void:
@@ -185,7 +185,7 @@ func _actors() -> void:
 	var used: Array[Rect2] = [Rect2(center-Vector2(69,48),Vector2(138,96))]
 	var camera: Camera3D = game.camera
 	for other in sight:
-		var point := other.position+Vector3.UP*(2.75 if other.slot<2 else 2.41)
+		var point := other.position+Vector3.UP*(2.75 if other.role=="Tank" else 2.41)
 		if camera.is_position_behind(point): continue
 		var pos := camera.unproject_position(point)
 		if pos.y < compass.end.y+16. or pos.y>size.y-76. or absf(pos.x-center.x)>center.x-35.: continue

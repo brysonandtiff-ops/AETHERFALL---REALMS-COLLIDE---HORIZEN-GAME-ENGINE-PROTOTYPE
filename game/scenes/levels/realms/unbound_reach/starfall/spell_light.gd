@@ -8,7 +8,7 @@ const RIBBON := preload("ribbon.gdshader")
 const SHOCK := preload("shock.gdshader")
 const SHELL := preload("res://scripts/abilities/cast_volume.gdshader")
 const FLARE := preload("res://scripts/abilities/star_flare.gdshader")
-const HUES := [Color("86eaff"),Color("c19bff"),Color("ffb548"),Color("ff62e7"),Color("53ffb4"),Color("7dcdff")]
+static var HUES := preload("kits.gd").column("hue")
 
 class Trace extends MeshInstance3D:
 	var age := 0.

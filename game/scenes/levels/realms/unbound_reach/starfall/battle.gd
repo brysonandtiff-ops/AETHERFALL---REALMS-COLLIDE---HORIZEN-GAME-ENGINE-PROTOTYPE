@@ -52,35 +52,30 @@ func notify(text: String, seconds := 1.45) -> void:
 func sound(clip: String, pitch := 1.) -> void:
 	get_node("/root/ReachDisplay").cue(clip,-16.,pitch)
 
+var fields: Array[Dictionary] = []
+var picks: Array[int] = []
+
 func spawn(f: Fighter) -> void:
 	var flank := 0
-	if (f.slot==2 and f.deaths%2 == 0) or (f.slot==3 and f.deaths%3==2):
+	if f.role=="Damage" and f.deaths%3==0 and not clock.overtime:
 		flank = 1 if f.team == 0 else -1
-	var lane := -1 if f.slot<2 else 1
-	# Keep the player's straight approach open. Shift earlier roles one
-	# place to the right when the player takes the left spawn.
-	var column := (f.slot >> 1)-1
+	var lane := -1 if f.role=="Tank" else 1
+	var column := Fighter.Kits.ROLES.find(f.role)-1
 	if f.human: column = -1
-	elif player.human and f.team == 0 and f.slot < player.slot: column += 1
-	var start := home(f.team)+Vector3(2.1*column,0,0)
-	f.respawn(start,route(f.team,flank,lane))
-	if f.human: f.rotation.y = 0.
+	elif player.human and f.team==player.team and column<Fighter.Kits.ROLES.find(player.role)-1:
+		column += 1
+	f.respawn(home(f.team)+Vector3(2.1*column,0,0),route(f.team,flank,lane))
 
 func build_teams(selection: int) -> void:
-	# One tank, damage and support on each side. No duplicate hero.
 	fx = SpellLight.new()
 	add_child(fx)
-	for team in 2:
-		for role in 3:
-			var id := role*2
-			if selection in [id,id+1]: id = selection
-			if team == 1: id = id ^ 1
-			var f := Fighter.new()
-			f.setup(id,team,id == selection)
-			add_child(f)
-			fighters.append(f)
-			if f.human: player = f
-	# begin() places everyone once the full roster is known.
+	if picks.is_empty(): picks = Fighter.Kits.lineup(selection)
+	for i in picks.size():
+		var f := Fighter.new()
+		f.setup(picks[i],int(i/3),picks[i]==selection)
+		add_child(f)
+		fighters.append(f)
+		if f.human: player = f
 
 func clear_line(a: Vector3, b: Vector3) -> bool:
 	if a.is_equal_approx(b): return true
@@ -133,7 +128,8 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 		if ally != f and ally.team==f.team and ally.life >= 3.:
 			f.life = minf(f.life,ally.life)
 	f.deaths += 1
-	f.hide()
+	f.defeat_left = .34
+	f.drop(0.,Display.reduced)
 	f.burst.clear()
 	if source:
 		source.kills += 1
@@ -233,7 +229,7 @@ func attack(f: Fighter, target: Fighter, aim: Vector3) -> void:
 
 func _area(f: Fighter, center: Fighter, radius: float, action: int) -> void:
 	var ultimate := action == 4
-	var tone: Color = MINT if f.slot>=4 else AURAS[f.team]
+	var tone: Color = MINT if f.role=="Support" else AURAS[f.team]
 	tone = tone.lerp(SpellLight.HUES[f.slot],.54 if ultimate else .26)
 	fx.pulse(center.position,radius,tone,f.slot,ultimate)
 	if ultimate: fx.shell(center,SpellLight.HUES[f.slot],5,3.86)
@@ -281,9 +277,9 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	if i==4 and f.charge<100.: return false
 	var id := f.slot
 	var enemy: Fighter
-	var targeted := (i==3 and id in [1,2,3,5]) or (i==1 and id==3) or (i in [2,4] and id==2)
+	var targeted := (i==2 and f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]) or (i==3 and id in [1,2,3,5]) or (i==1 and id==3) or (i in [2,4] and id==2)
 	if targeted:
-		enemy = aim_target(f,aim,32. if id==2 else 18.)
+		enemy = aim_target(f,aim,32. if id==2 else (6. if f.kit=="CHR_Lockjaw" else 18.))
 		if not enemy or enemy.immunity>0.:
 			if f.human: notify("Aim at a visible enemy",.7)
 			return false
@@ -293,7 +289,9 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	if i == 4: f.charge = 0.
 	f.cast_motion(i)
 	if i == 0:
-		attack(f,aim_target(f,aim,Fighter.REACH[id],id>=4),aim)
+		attack(f,aim_target(f,aim,Fighter.REACH[id],f.role=="Support"),aim)
+	elif f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]:
+		current_skill(f,i,aim,move,enemy)
 	elif (i==1 and id in [0,2]) or (i==2 and id==3):
 		var flat := move if move.length()>.1 else aim*Vector3(1,0,1)
 		f.dash = flat.normalized()*(24. if id==3 else 19.)
@@ -348,9 +346,92 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 		var color := MINT if heal else Color("77cfff")
 		fx.shell(ally,color,4 if heal else 3,1.42)
 		fx.pulse(ally.position,1.7,color,id,false)
+	if i==4:
+		nearby(f,"Ward",.68+.065*float(f.slot))
+		fx.pulse(f.position,3.2+f.slot*.26,SpellLight.HUES[id],id,true)
 	if not f.human and f.position.distance_to(player.position)<16.:
 		nearby(f,"Nova" if i==4 else ("Rush" if i>0 else "Pulse"),.84 if f.team else 1.2)
 	if f.human:
-		sound("Nova" if i==4 else ("Pulse" if i==0 else "Rush"))
+		sound("Nova" if i==4 else ("Pulse" if i==0 else "Rush"),.81+.044*id if i==4 else 1.)
 		if i: notify(Fighter.SPELLS[id][i],.65)
 	return true
+
+func launch(f: Fighter, forward: Vector3, speed: float, impact := 0.) -> void:
+	f.dash = (forward*Vector3(1,0,1)).normalized()*speed
+	f.dash_left = .25
+	f.impact = impact
+	f.struck.clear()
+	fx.wake(f,SpellLight.HUES[f.slot])
+
+func current_skill(f: Fighter, i: int, aim: Vector3, move: Vector3, enemy: Fighter) -> void:
+	var hue: Color = SpellLight.HUES[f.slot]
+	var lockjaw := f.kit=="CHR_Lockjaw"
+	var tide := f.kit=="CHR_Tidebreaker"
+	match i:
+		1:
+			if tide: shield(f,f,94.)
+			elif lockjaw:
+				launch(f,aim,22.,38.)
+				f.velocity.y = 2.4
+			else:
+				shield(f,f,49.)
+				launch(f,move if move.length()>.1 else aim,17.)
+		2:
+			if lockjaw:
+				enemy.bleed = 3.
+				enemy.bleeder = fighters.find(f)
+			else:
+				enemy.recoil = ((f.position-enemy.position)*Vector3(1,0,1)).normalized()*23.
+				if tide: enemy.slow = 1.9
+			harm(f,enemy,20.)
+			fx.ray(f.eye(),enemy.chest(),hue,.075,f.slot)
+		3:
+			if lockjaw: launch(f,-aim,19.)
+			else: launch(f,aim,20.,35. if tide else 42.)
+		4:
+			if lockjaw: f.haste = 4.5
+			field(f,f.position,6.,1 if lockjaw else 4)
+	fx.shell(f,hue,5 if i==4 else 1,2.8 if i==4 else 1.8)
+	fx.pulse(f.position,1.85,hue,f.slot,false)
+
+func contact(f: Fighter, delta: float) -> void:
+	if f.bleed>0.:
+		var before := ceili(f.bleed)
+		f.bleed = maxf(0.,f.bleed-delta)
+		if ceili(f.bleed)<before: harm(fighters[f.bleeder],f,12.)
+	if f.impact<=0. or f.hp<=0.: return
+	for target in fighters:
+		if target.team==f.team or f.struck.has(target.slot) or target.immunity>0.: continue
+		if available(f,target,2.6):
+			f.struck[target.slot] = true
+			harm(f,target,f.impact)
+			if f.kit=="CHR_Tidebreaker": target.recoil = f.dash*.78
+	if f.dash_left<=0.: f.impact = 0.
+
+func field(f: Fighter, at: Vector3, radius: float, pulses: int, action := 4) -> void:
+	fields.append({"source":f,"at":at,"radius":radius,"remaining":pulses,"wait":0.,"action":action})
+
+func advance_fields(delta: float) -> void:
+	for i in range(fields.size()-1,-1,-1):
+		var area := fields[i]
+		area.wait -= delta
+		if area.wait>0.: continue
+		area.wait += .78
+		area.remaining -= 1
+		var f: Fighter = area.source
+		fx.pulse(area.at,area.radius,SpellLight.HUES[f.slot],f.slot,area.action==4)
+		for other in fighters:
+			if other.hp<=0. or other.position.distance_to(area.at)>area.radius: continue
+			if not clear_line(area.at+Vector3.UP,other.chest()): continue
+			if other.team==f.team:
+				if f.kit=="CHR_Tidebreaker": shield(f,other,48.)
+			elif other.immunity<=0.:
+				match f.kit:
+					"CHR_Murkfin":
+						other.slow = 1.
+						harm(f,other,24.)
+					"CHR_Tidebreaker":
+						other.recoil = (other.position-area.at).normalized()*11.
+						harm(f,other,15.)
+					"CHR_Lockjaw": harm(f,other,72.)
+		if area.remaining==0: fields.remove_at(i)

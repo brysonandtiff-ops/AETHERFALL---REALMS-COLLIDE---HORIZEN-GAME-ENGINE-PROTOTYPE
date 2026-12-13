@@ -129,7 +129,8 @@ func arena_actions(game) -> void:
 		check(not game.cast(p,i,aim),"Cooldown or charge spent")
 		check(p.arms.is_playing() and p.motion.is_playing(),"World and arm animation")
 	check(p.damage>0.,"Primary dealt damage")
-	if p.slot>=4:
+	game.advance_fields(.016)
+	if p.role=="Support":
 		check(p.healing>0.,"Support restored a teammate")
 	enemy.hp = 1.
 	game.harm(p,enemy,15.)
@@ -150,11 +151,12 @@ func run() -> void:
 	Display.music = false
 	Display.sound = false
 	control_rules()
-	for slot in 6:
+	var total := preload("res://scenes/levels/realms/unbound_reach/starfall/kits.gd").ALL.size()
+	for slot in total:
 		var game = await launch(slot)
 		if slot==2: await control_inputs(game)
 		arena_actions(game)
 		game.queue_free()
 		await ticks(4)
-	if not failures: print("STARFALL_MATCH_PASS: six heroes, 30 match actions, charge, cover, pause, input, respawn, overtime, results and rematch")
+	if not failures: print("STARFALL_MATCH_PASS: ",total," heroes, ",total*5," match actions, charge, cover, pause, input, respawn, overtime, results and rematch")
 	quit(int(failures>0))
