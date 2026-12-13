@@ -22,6 +22,8 @@ from urllib.parse import urlsplit
 
 UBUNTU_SOURCES = Path('/etc/apt/sources.list.d/ubuntu.sources')
 UBUNTU_KEYRING = Path('/usr/share/keyrings/ubuntu-archive-keyring.gpg')
+UBUNTU_MIRRORS = Path('/etc/apt/apt-mirrors.txt')
+UBUNTU_MIRROR_URI = 'mirror+file:/etc/apt/apt-mirrors.txt'
 OS_RELEASE = Path('/etc/os-release')
 TOOLS = ('ffmpeg', 'ffprobe')
 
@@ -46,7 +48,60 @@ def ubuntu_codename(path: Path) -> str:
     return codename
 
 
-def validate_sources(data: bytes, codename: str, keyring: Path) -> None:
+def safe_uri_identity(uri: str) -> str:
+    """Describe the rejected representation without leaking URI credentials."""
+    try:
+        parsed = urlsplit(uri)
+        host = parsed.hostname or ''
+        path = parsed.path
+        if path not in ('/ubuntu', '/ubuntu/', '/ubuntu-ports', '/ubuntu-ports/',
+                        str(UBUNTU_MIRRORS)):
+            path = '<unapproved-path>'
+        identity = {'scheme': parsed.scheme, 'host': host, 'path': path,
+                    'userinfo_redacted': parsed.username is not None or parsed.password is not None,
+                    'query_redacted': bool(parsed.query), 'fragment_redacted': bool(parsed.fragment)}
+    except ValueError:
+        identity = {'representation': 'unparseable'}
+    identity['uri_sha256'] = hashlib.sha256(uri.encode()).hexdigest()
+    return json.dumps(identity, sort_keys=True)
+
+
+def validate_archive_uri(uri: str) -> None:
+    try:
+        parsed = urlsplit(uri)
+        host = parsed.hostname or ''
+        archive_host = host == 'archive.ubuntu.com' or host.endswith('.archive.ubuntu.com')
+        allowed_host = archive_host or host in ('security.ubuntu.com', 'ports.ubuntu.com')
+        expected_path = '/ubuntu-ports' if host == 'ports.ubuntu.com' else '/ubuntu'
+        valid = (parsed.scheme in ('http', 'https') and allowed_host
+                 and parsed.username is None and parsed.password is None
+                 and parsed.port is None and not parsed.query and not parsed.fragment
+                 and parsed.path.rstrip('/') == expected_path)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise BootstrapError('Only official Ubuntu HTTP(S) archive URIs are allowed: '
+                             + safe_uri_identity(uri))
+
+
+def validate_mirrors(data: bytes) -> list[dict]:
+    """Accept the released runner's network mirrors and optional numeric priority."""
+    mirrors = []
+    for number, line in enumerate(data.decode('utf-8').splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        uri, separator, metadata = line.partition('\t')
+        validate_archive_uri(uri)
+        fields = metadata.split() if separator else []
+        if fields and (len(fields) != 1 or not re.fullmatch(r'priority:[0-9]{1,9}', fields[0])):
+            raise BootstrapError(f'Unsupported Ubuntu mirror metadata at line {number}')
+        mirrors.append({'uri': uri, 'priority': int(fields[0].split(':')[1]) if fields else None})
+    if not mirrors:
+        raise BootstrapError('The existing Ubuntu mirror list is empty')
+    return mirrors
+
+
+def validate_sources(data: bytes, codename: str, keyring: Path) -> list[str]:
     """Validate the existing Deb822 bytes; do not rewrite or invent repositories."""
     allowed = {'types', 'uris', 'suites', 'components', 'signed-by', 'architectures', 'enabled'}
     stanzas = []
@@ -72,6 +127,7 @@ def validate_sources(data: bytes, codename: str, keyring: Path) -> None:
             previous = field
     enabled = 0
     base_archive = False
+    selected_uris = []
     for stanza in stanzas:
         if stanza.get('enabled', 'yes').lower() not in ('yes', 'no'):
             raise BootstrapError('Invalid source Enabled value')
@@ -84,16 +140,10 @@ def validate_sources(data: bytes, codename: str, keyring: Path) -> None:
         if not uris:
             raise BootstrapError('Ubuntu source has no URI')
         for uri in uris:
-            parsed = urlsplit(uri)
-            host = parsed.hostname or ''
-            archive_host = host == 'archive.ubuntu.com' or host.endswith('.archive.ubuntu.com')
-            allowed_host = archive_host or host in ('security.ubuntu.com', 'ports.ubuntu.com')
-            expected_path = '/ubuntu-ports' if host == 'ports.ubuntu.com' else '/ubuntu'
-            if (parsed.scheme not in ('http', 'https') or not allowed_host
-                    or parsed.username is not None or parsed.password is not None
-                    or parsed.port is not None or parsed.query or parsed.fragment
-                    or parsed.path.rstrip('/') != expected_path):
-                raise BootstrapError('Only the existing official Ubuntu archive URIs are allowed')
+            if uri != UBUNTU_MIRROR_URI:
+                validate_archive_uri(uri)
+            if uri not in selected_uris:
+                selected_uris.append(uri)
         suites = set(stanza.get('suites', '').split())
         expected_suites = {codename, codename + '-updates', codename + '-security', codename + '-backports'}
         if not suites or not suites <= expected_suites:
@@ -106,6 +156,7 @@ def validate_sources(data: bytes, codename: str, keyring: Path) -> None:
             base_archive |= codename in suites and {'main', 'universe'} <= components
     if not enabled or not base_archive:
         raise BootstrapError('An enabled Ubuntu base archive with main and universe is required')
+    return selected_uris
 
 
 def verify_tools(which, run) -> dict[str, str]:
@@ -125,6 +176,7 @@ def verify_tools(which, run) -> dict[str, str]:
 
 def ensure_media_tools(*, environment=None, source_path=UBUNTU_SOURCES,
                        keyring_path=UBUNTU_KEYRING, os_release_path=OS_RELEASE,
+                       mirror_path=UBUNTU_MIRRORS,
                        which=shutil.which, run=subprocess.run, temporary_parent=None) -> dict:
     environment = os.environ if environment is None else environment
     if all(which(tool) for tool in TOOLS):
@@ -138,7 +190,16 @@ def ensure_media_tools(*, environment=None, source_path=UBUNTU_SOURCES,
     keyring_bytes = keyring_path.read_bytes()
     if not keyring_bytes:
         raise BootstrapError('Ubuntu archive keyring is empty')
-    validate_sources(source_bytes, codename, keyring_path)
+    source_uris = validate_sources(source_bytes, codename, keyring_path)
+    mirror_path = Path(mirror_path)
+    mirror_bytes = mirror_path.read_bytes() if UBUNTU_MIRROR_URI in source_uris else None
+    mirrors = validate_mirrors(mirror_bytes) if mirror_bytes is not None else []
+    selection = {'source_uris': source_uris, 'source_sha256': hashlib.sha256(source_bytes).hexdigest(),
+                 'archive_keyring_sha256': hashlib.sha256(keyring_bytes).hexdigest(),
+                 'mirror_list': {'uri': UBUNTU_MIRROR_URI,
+                                 'sha256': hashlib.sha256(mirror_bytes).hexdigest(),
+                                 'mirrors': mirrors} if mirror_bytes is not None else None}
+    print('AETHERFALL_MEDIA_SOURCE_SELECTION: ' + json.dumps(selection, sort_keys=True), flush=True)
     # APT's sandbox user must be able to read the unchanged public source copy.
     # Keep its private indexes for diagnostics until this disposable runner ends.
     temporary = Path(tempfile.mkdtemp(prefix='aetherfall-media-', dir=temporary_parent))
@@ -156,18 +217,24 @@ def ensure_media_tools(*, environment=None, source_path=UBUNTU_SOURCES,
         '-o', 'Dir::Cache::pkgcache=',
         '-o', 'Dir::Cache::srcpkgcache=',
     ]
+
+    def check_unchanged_sources():
+        if (source_path.read_bytes() != source_bytes or keyring_path.read_bytes() != keyring_bytes
+                or (mirror_bytes is not None and mirror_path.read_bytes() != mirror_bytes)):
+            raise BootstrapError('The original Ubuntu source, mirror list or keyring changed during bootstrap')
+
     try:
+        check_unchanged_sources()
         run(['sudo', '-n', 'apt-get', *options, '--error-on=any', 'update'], check=True)
+        check_unchanged_sources()
         run(['sudo', '-n', 'apt-get', *options, 'install', '-y',
              '--no-install-recommends', '--no-remove', 'ffmpeg'], check=True)
         versions = verify_tools(which, run)
     finally:
-        if source_path.read_bytes() != source_bytes or keyring_path.read_bytes() != keyring_bytes:
-            raise BootstrapError('The original Ubuntu source or keyring changed during bootstrap')
+        check_unchanged_sources()
     return {'status': 'installed_from_existing_ubuntu_sources', 'versions': versions,
             'ubuntu_codename': codename,
-            'source_sha256': hashlib.sha256(source_bytes).hexdigest(),
-            'archive_keyring_sha256': hashlib.sha256(keyring_bytes).hexdigest()}
+            **selection}
 
 
 def main() -> int:

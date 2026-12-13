@@ -1,5 +1,8 @@
 """Source/command fixtures, not an actual Ubuntu package installation."""
 import importlib.util
+from contextlib import redirect_stdout
+import io
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -21,6 +24,7 @@ class NativeMediaBootstrapTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.sources = self.root / 'ubuntu.sources'
         self.keyring = self.root / 'ubuntu-archive-keyring.gpg'
+        self.mirrors = self.root / 'apt-mirrors.txt'
         self.os_release = self.root / 'os-release'
         self.os_release.write_text('ID=ubuntu\nVERSION_CODENAME=resolute\n')
         self.keyring.write_bytes(b'fixture keyring; not a genuine signing test')
@@ -55,6 +59,7 @@ class NativeMediaBootstrapTests(unittest.TestCase):
     def ensure(self, **kwargs):
         return media.ensure_media_tools(environment=self.environment,
             source_path=self.sources, keyring_path=self.keyring,
+            mirror_path=self.mirrors,
             os_release_path=self.os_release, which=self.which, run=kwargs.pop('run', self.run_command),
             temporary_parent=self.root, **kwargs)
 
@@ -187,6 +192,145 @@ class NativeMediaBootstrapTests(unittest.TestCase):
         args = self.calls[0][0]
         copied = next(x.split('=', 1)[1] for x in args if x.startswith('Dir::Etc::sourcelist='))
         self.assertEqual(Path(copied).read_bytes(), data)
+
+    def use_released_image_mirrors(self, cloud='azure'):
+        # Exact URI/priority bytes emitted by actions/runner-images tag
+        # ubuntu26/20261129.15, configure-apt-sources.sh blob7821a5f.
+        cloud_hosts = {'azure': 'azure.archive.ubuntu.com',
+                       'aws': 'us-east-2.ec2.archive.ubuntu.com'}
+        first = f'http://{cloud_hosts[cloud]}/ubuntu/\tpriority:1\n' if cloud else ''
+        mirror_bytes = (first + 'https://archive.ubuntu.com/ubuntu/\tpriority:2\n'
+                        'https://security.ubuntu.com/ubuntu/\tpriority:3\n').encode()
+        self.mirrors.write_bytes(mirror_bytes)
+        data = self.source_bytes.replace(b'https://archive.ubuntu.com/ubuntu',
+                                        b'mirror+file:/etc/apt/apt-mirrors.txt')
+        data = data.replace(b'https://security.ubuntu.com/ubuntu',
+                            b'mirror+file:/etc/apt/apt-mirrors.txt')
+        self.sources.write_bytes(data)
+        return data, mirror_bytes
+
+    def test_released_azure_aws_and_default_mirrors_preserve_sources_and_priority(self):
+        for cloud in ('azure', 'aws', ''):
+            with self.subTest(cloud=cloud):
+                self.installed = False
+                self.calls = []
+                source_bytes, mirror_bytes = self.use_released_image_mirrors(cloud)
+                keyring_bytes = self.keyring.read_bytes()
+                output = io.StringIO()
+                def observe_selection(command, **kwargs):
+                    self.assertIn('AETHERFALL_MEDIA_SOURCE_SELECTION:', output.getvalue())
+                    return self.run_command(command, **kwargs)
+                with redirect_stdout(output):
+                    result = self.ensure(run=observe_selection)
+                self.assertEqual(self.sources.read_bytes(), source_bytes)
+                self.assertEqual(self.mirrors.read_bytes(), mirror_bytes)
+                self.assertEqual(self.keyring.read_bytes(), keyring_bytes)
+                self.assertEqual(result['source_uris'], ['mirror+file:/etc/apt/apt-mirrors.txt'])
+                self.assertEqual([item['priority'] for item in result['mirror_list']['mirrors']],
+                                 [1, 2, 3] if cloud else [2, 3])
+                selected = json.loads(output.getvalue().split(': ', 1)[1])
+                self.assertEqual(selected['mirror_list'], result['mirror_list'])
+                self.assertEqual(self.calls[0][0][3:-2],
+                                 self.calls[1][0][3:self.calls[1][0].index('install')])
+                copied = next(item.split('=', 1)[1] for item in self.calls[0][0]
+                              if item.startswith('Dir::Etc::sourcelist='))
+                self.assertEqual(Path(copied).read_bytes(), source_bytes)
+
+    def test_only_exact_released_local_mirror_uri_is_allowed(self):
+        data, _ = self.use_released_image_mirrors()
+        for uri in ('mirror+file:/tmp/apt-mirrors.txt', 'mirror+file:///etc/apt/apt-mirrors.txt',
+                    'mirror+http://archive.ubuntu.com/ubuntu/',
+                    'mirror+file:/etc/apt/apt-mirrors.txt?override=1',
+                    'mirror+file:/etc/apt/../apt/apt-mirrors.txt'):
+            with self.subTest(uri=uri):
+                self.reject_source(data.replace(b'mirror+file:/etc/apt/apt-mirrors.txt', uri.encode()))
+
+    def test_missing_empty_or_invalid_mirror_file_fails_before_apt(self):
+        self.use_released_image_mirrors()
+        self.mirrors.unlink()
+        with self.assertRaises(OSError):
+            self.ensure()
+        for data in (b'', b'# no network mirrors\n\n', b'\xff'):
+            with self.subTest(data=data):
+                self.mirrors.write_bytes(data)
+                with self.assertRaises((media.BootstrapError, UnicodeError)):
+                    self.ensure()
+        self.assertEqual(self.calls, [])
+
+    def test_every_mirror_rejects_vendor_local_recursive_and_deceptive_routes(self):
+        _, good = self.use_released_image_mirrors()
+        for uri in ('https://packages.microsoft.com/ubuntu/26.04/prod',
+                    'file:/tmp/ubuntu', 'copy:/tmp/ubuntu',
+                    'mirror+file:/etc/apt/apt-mirrors.txt',
+                    'mirror+https://archive.ubuntu.com/ubuntu/',
+                    'https://archive.ubuntu.com.evil.invalid/ubuntu/',
+                    'https://archive.ubuntu.com:443/ubuntu/',
+                    'https://archive.ubuntu.com/ubuntu/?override=1'):
+            with self.subTest(uri=uri):
+                self.mirrors.write_bytes(good + (uri + '\tpriority:4\n').encode())
+                with self.assertRaises(media.BootstrapError):
+                    self.ensure()
+                self.assertEqual(self.calls, [])
+
+    def test_unknown_repeated_or_invalid_mirror_metadata_rejected(self):
+        self.use_released_image_mirrors()
+        for metadata in ('priority:-1', 'priority:one', 'priority:1000000000',
+                         'priority:1 priority:2', 'priority:1 arch:amd64',
+                         'trusted:yes', 'arch:amd64'):
+            with self.subTest(metadata=metadata):
+                self.mirrors.write_text('https://archive.ubuntu.com/ubuntu/\t' + metadata + '\n')
+                with self.assertRaises(media.BootstrapError):
+                    self.ensure()
+                self.assertEqual(self.calls, [])
+        self.mirrors.write_text('https://archive.ubuntu.com/ubuntu/ priority:1\n')
+        with self.assertRaises(media.BootstrapError):
+            self.ensure()
+        self.assertEqual(self.calls, [])
+
+    def test_mirror_comments_blank_lines_and_optional_priority_preserved(self):
+        self.use_released_image_mirrors()
+        data = b'# runner comment\n\nhttps://archive.ubuntu.com/ubuntu/\nhttps://security.ubuntu.com/ubuntu/\t priority:3 \n'
+        self.mirrors.write_bytes(data)
+        result = self.ensure()
+        self.assertEqual([entry['priority'] for entry in result['mirror_list']['mirrors']], [None, 3])
+        self.assertEqual(self.mirrors.read_bytes(), data)
+
+    def test_mirror_change_after_update_blocks_install(self):
+        self.use_released_image_mirrors()
+        def mutate_after_update(command, **kwargs):
+            result = self.run_command(command, **kwargs)
+            if 'update' in command:
+                self.mirrors.write_bytes(b'https://packages.microsoft.com/ubuntu/26.04/prod\n')
+            return result
+        with self.assertRaises(media.BootstrapError):
+            self.ensure(run=mutate_after_update)
+        self.assertEqual(len(self.calls), 1)
+        self.assertFalse(self.installed)
+
+    def test_mirror_change_after_install_is_not_reported_ready(self):
+        self.use_released_image_mirrors()
+        def mutate_after_install(command, **kwargs):
+            result = self.run_command(command, **kwargs)
+            if 'install' in command:
+                self.mirrors.write_bytes(b'changed during fixture command')
+            return result
+        with self.assertRaises(media.BootstrapError):
+            self.ensure(run=mutate_after_install)
+
+    def test_rejected_uri_identity_redacts_credentials_query_and_arbitrary_path(self):
+        uri = 'https://private-user:private-password@archive.ubuntu.com/private-path?private-query#private-fragment'
+        with self.assertRaises(media.BootstrapError) as error:
+            media.validate_archive_uri(uri)
+        message = str(error.exception)
+        for private in ('private-user', 'private-password', 'private-path', 'private-query', 'private-fragment'):
+            self.assertNotIn(private, message)
+        self.assertIn('https', message)
+        self.assertIn('archive.ubuntu.com', message)
+        with self.assertRaises(media.BootstrapError) as error:
+            media.validate_archive_uri('mirror+file:/etc/apt/apt-mirrors.txt')
+        self.assertIn('mirror+file', str(error.exception))
+        self.assertIn('/etc/apt/apt-mirrors.txt', str(error.exception))
+
 
     def test_update_failure_prevents_install_and_readiness(self):
         def fail_update(command, **kwargs):
