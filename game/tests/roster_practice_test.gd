@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const Kits := preload("res://scripts/characters/roster_kits.gd")
 const Practice := preload("res://scenes/characters/heroes/RosterTrial.tscn")
@@ -170,4 +172,4 @@ func run() -> void:
 	if failures == 0:
 		var scope := "27 kits and combat interactions" if out.is_empty() else "graphical combat interactions"
 		print("ROSTER_PRACTICE_PASS: " + scope + ", including fields, cover, chain damage, ally rewind, shared damage and recipes")
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

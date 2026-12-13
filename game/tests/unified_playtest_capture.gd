@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
 ## Exact-source Godot viewport evidence. All controller/menu actions are scripted.
 ## This recording is not a device screenshot or physical joypad session.
 
@@ -21,24 +23,24 @@ func trigger(level: Node, token: JoyAxis, amount: float) -> void:
 
 func fail(message: String) -> void:
 	push_error("UNIFIED_CAPTURE_FAILED: " + message)
-	quit(1)
+	await Shutdown.finish(self, 1)
 
 func run() -> void:
 	var output := OS.get_environment("AF_UNIFIED_CAPTURE_DIR")
 	if output.is_empty() or not DirAccess.dir_exists_absolute(output) or DisplayServer.get_name() == "headless":
-		fail("Genuine display and existing AF_UNIFIED_CAPTURE_DIR are required")
+		await fail("Genuine display and existing AF_UNIFIED_CAPTURE_DIR are required")
 		return
 	root.size = Vector2i(960,540)
 	var packed := load("res://scenes/bootstrap/main.tscn") as PackedScene
 	if packed == null:
-		fail("Title scene missing")
+		await fail("Title scene missing")
 		return
 	var title := packed.instantiate()
 	root.add_child(title)
 	current_scene = title
 	await process_frame
 	var launch := title.get_node_or_null("%EnterRange") as Button
-	if launch == null: fail("No startup button"); return
+	if launch == null: await fail("No startup button"); return
 	var level: Node = null
 	var visited: Array[String] = []
 	var portal_hops: Array[String] = []
@@ -54,7 +56,7 @@ func run() -> void:
 			29: launch.pressed.emit()
 			43:
 				level = current_scene
-				if level == null or not level.has_method("activate_pedestal"): fail("Startup did not enter unified scene"); return
+				if level == null or not level.has_method("activate_pedestal"): await fail("Startup did not enter unified scene"); return
 				level.pad.defaults()
 				visited.append("HUB")
 			54: touch_layout_clear = level.touch_ui.visible and not level.control_hint.visible and not level.portal_hint.visible
@@ -113,7 +115,7 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		var img := root.get_texture().get_image()
 		if img == null or img.is_empty() or img.save_png(output.path_join("frame-%03d.png" % i)) != OK:
-			fail("Missing rendered viewport frame %d" % i)
+			await fail("Missing rendered viewport frame %d" % i)
 			return
 		match i:
 			17: img.save_png(output.get_base_dir().path_join("01-title.png"))
@@ -124,7 +126,10 @@ func run() -> void:
 			176: img.save_png(output.get_base_dir().path_join("06-controls.png"))
 			230: img.save_png(output.get_base_dir().path_join("07-return.png"))
 	if visited != ["HUB","TARGET","ESCORT","PORTAL","HUB"] or portal_hops != ["Rescue","Hub","Arena"] or not shot_hit or not did_aim or not did_dash or not did_escort or not saw_settings or not returned or not touch_layout_clear:
-		fail("Route=%s portals=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s touch-ui=%s" % [visited,portal_hops,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned,touch_layout_clear])
+		await fail("Route=%s portals=%s hit=%s aim=%s dash=%s escort=%s settings=%s return=%s touch-ui=%s" % [visited,portal_hops,shot_hit,did_aim,did_dash,did_escort,saw_settings,returned,touch_layout_clear])
+		return
+	if not (await Shutdown.drain(self)):
+		await fail("Audio playback did not drain before capture shutdown")
 		return
 	print("AETHERFALL_UNIFIED_VISUAL_PASS: 240 real Godot viewport frames; title, hub, target/ADS/fire/dash, Warden guard, Arena -> Rescue -> Hub -> Arena, remapping settings, title return; software-controlled joypad, renderer=", RenderingServer.get_video_adapter_name())
-	quit(0)
+	await Shutdown.finish(self, 0)

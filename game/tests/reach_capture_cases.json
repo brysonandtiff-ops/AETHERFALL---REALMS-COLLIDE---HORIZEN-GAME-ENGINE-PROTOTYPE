@@ -1,0 +1,29 @@
+{
+  "Damage": {
+    "CHR_Lockjaw": 4,
+    "CHR_Syphra": 6,
+    "CHR_Raven": 4,
+    "CHR_Voltex": 4,
+    "CHR_Rookbite": 4,
+    "CHR_Bombuckle": 4,
+    "CHR_Hexmire": 4,
+    "CHR_Vellaris_Bloodshield": 4,
+    "CHR_Solsera": 5,
+    "CHR_Vandalisk": 5,
+    "CHR_Emberlyn": 5,
+    "CHR_BonewheelRider": 4
+  },
+  "Tank": {
+    "CHR_KRAIT": 5,
+    "CHR_ThornDell": 4,
+    "CHR_Nyxara": 5,
+    "CHR_Dreadhull": 5,
+    "CHR_Murkfin": 5,
+    "CHR_Tidebreaker": 5,
+    "CHR_Mawbriar": 4,
+    "CHR_Kumbralo": 4,
+    "CHR_Jesterlock": 5,
+    "CHR_ZulKari": 5,
+    "CHR_Vellaris_Bloodshield": 5
+  }
+}

@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const DRILL := "res://scenes/characters/heroes/DreadhullDrill.tscn"
 const MODEL := "res://assets/characters/heroes/CHR_Dreadhull/Dreadhull_Trial.glb"
 const MESH_SHA := "8e3891c6027bc8ceb34041e37e420e0b1d05be5080692f1f50f2ea4fb8df93c7"
@@ -49,7 +51,7 @@ func capture(level: Node3D, filename: String) -> void:
 
 func run() -> void:
 	if change_scene_to_file(DRILL) != OK:
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	await process_frame
 	await process_frame
@@ -136,4 +138,4 @@ func run() -> void:
 			"Forge mitigates an exposed shot inside its zone and stores the prevented damage")
 	if failures == 0:
 		print("DREADHULL_DRILL_PASS: cover-aware pulls, wreckage recovery, bulwark interception, passive charge, forge duration and reset")
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

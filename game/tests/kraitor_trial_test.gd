@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const HOME := "res://scenes/bootstrap/main.tscn"
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const CLIPS := [&"RiftKnuckles", &"VaultDrive", &"GuardianIntercept", &"Breakthrough", &"Rescue"]
@@ -248,6 +250,22 @@ func record_motion(trial: Node, directory: String) -> void:
 		motion.stop()
 		motion.play(clip)
 		motion.advance(0.0)
+		if clip_index == 0:
+			# The motion-only phase has just shown a WHEN_VISIBLE SubViewport.
+			# Finish its first draws before saving frame zero; manual playback
+			# keeps the first pose unchanged throughout this readiness wait.
+			for ready_frame in range(2):
+				await process_frame
+				await RenderingServer.frame_post_draw
+			var arm_viewport: SubViewport = trial.viewmodel.get_node("ArmViewport")
+			var initial_arms: Image = arm_viewport.get_texture().get_image()
+			check(arm_viewport.transparent_bg and initial_arms != null and not initial_arms.is_empty()
+					and initial_arms.get_used_rect().has_area(),
+					"The gauntlets render before the first saved motion frame")
+			check(motion.current_animation == clip and is_zero_approx(motion.current_animation_position),
+					"Capture readiness holds the first clip at time zero")
+			if failures > 0:
+				return
 		var first_punch_frame: PackedByteArray
 		for i in range(ceili(motion.get_animation(clip).length * 24)):
 			await process_frame
@@ -266,6 +284,16 @@ func record_motion(trial: Node, directory: String) -> void:
 	print("KRAITOR_V5_MOTION_PASS: %d first-person Godot frames across seven imported clips" % frame)
 
 func run() -> void:
+	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
+	if phase not in ["", "third_person", "first_person", "motion"]:
+		check(false, "Unknown K.R.A.I.T.O.R. capture phase: " + phase)
+		await Shutdown.finish(self, 1)
+		return
+	var directory := OS.get_environment("AF_KRAITOR_MOTION_DIR")
+	if phase == "motion" and (directory.is_empty() or not DirAccess.dir_exists_absolute(directory)):
+		check(false, "K.R.A.I.T.O.R. motion phase requires an existing AF_KRAITOR_MOTION_DIR")
+		await Shutdown.finish(self, 1)
+		return
 	change_scene_to_file(HOME)
 	await scene_changed
 	var menu := current_scene
@@ -275,20 +303,21 @@ func run() -> void:
 	check(roster.selected.id == "CHR_KRAIT" and roster.selected.mesh == "Kraitor_V4.glb", "Gallery selects K.R.A.I.T.O.R. V4")
 	check(roster.model_pivot.get_child_count() == 1 and roster.get_node("%Partner").text == "Partner · Syphra",
 			"V4 gallery model and the Syphra partner link are visible")
-	await screenshot("Kraitor_Profile")
+	if phase in ["", "third_person"]:
+		await screenshot("Kraitor_Profile")
 	roster.play.pressed.emit()
 	await scene_changed
 	await ticks(12)
 	if current_scene.scene_file_path != REACH:
 		check(false, "K.R.A.I.T.O.R. starts on the shared Reach deck")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var trial: Node = current_scene.hero_practice.trial
 	check(trial.hero_scene.resource_path.ends_with("/Kraitor_V4.glb"), "The V5 trial uses V4 for its third-person view")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null or trial.motion == null:
 		check(false, "V4 exposes the live armature and animation player")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	check(rig.get_bone_count() == 20 and rig.find_bone("WingFan.L") >= 0 and rig.find_bone("Cape.R") >= 0,
 			"V4 imports 20 joints including the wings and split cape")
@@ -296,11 +325,15 @@ func run() -> void:
 		check(trial.motion.has_animation(name), "GLB contains " + name)
 		check(trial.viewmodel_motion and trial.viewmodel_motion.has_animation(name), "First-person GLB contains " + name)
 	if failures == 0:
-		await exercise_kit(trial, rig)
-		await exercise_first_person(trial)
-	var directory := OS.get_environment("AF_KRAITOR_MOTION_DIR")
-	if failures == 0 and not directory.is_empty():
+		if phase in ["", "third_person"]:
+			await exercise_kit(trial, rig)
+		if phase in ["", "first_person"]:
+			await exercise_first_person(trial)
+	if failures == 0 and not directory.is_empty() and phase in ["", "motion"]:
 		await record_motion(trial, directory)
 	if failures == 0:
-		print("KRAITOR_TRIAL_PASS: V5 dual cameras, aim, strafe, seven synchronized clips and five abilities")
-	quit(0 if failures == 0 else 1)
+		if phase.is_empty():
+			print("KRAITOR_TRIAL_PASS: V5 dual cameras, aim, strafe, seven synchronized clips and five abilities")
+		else:
+			print("KRAITOR_TRIAL_PHASE_PASS: phase=" + phase)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

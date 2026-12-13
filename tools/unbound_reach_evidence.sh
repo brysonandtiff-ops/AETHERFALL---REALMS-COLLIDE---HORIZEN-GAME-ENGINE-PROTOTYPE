@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # From the repository root: GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/new-evidence-directory
 set -euo pipefail
+MODE="${AF_EVIDENCE_MODE:-all}"
+case "$MODE" in all|prepare) ;; *) echo 'AF_EVIDENCE_MODE must be all or prepare' >&2; exit 2 ;; esac
+if [[ -n "${AF_REACH_CAPTURE_HERO:-}" ]]; then
+  echo 'Full/prepare evidence cannot inherit a partial hero filter' >&2
+  exit 2
+fi
 GODOT="${GODOT:-godot}"
 OUT="${1:?Supply a new output directory}"
 tested_commit=$(git rev-parse --verify HEAD)
@@ -11,16 +17,9 @@ fi
 mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 mkdir "$OUT/frames"
-# Do not install software on a developer's computer. Only the disposable Linux runner is provisioned.
-if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-  if [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
-    sudo apt-get -qq update
-    sudo apt-get -qq install -y --no-install-recommends ffmpeg
-  else
-    echo 'FFmpeg with ffprobe is required for the film; install it before running this local capture.' >&2
-    exit 2
-  fi
-fi
+# The shared helper installs only on disposable hosted Ubuntu, using its signed sources.
+python3 tools/ensure_native_media_tools.py
+
 "$GODOT" --version | tee "$OUT/engine.txt"
 grep -q '^4\.7\.2\.stable' "$OUT/engine.txt"
 printf '%s\n' "$tested_commit" > "$OUT/tested-commit.txt"
@@ -75,6 +74,18 @@ for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest com
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
+for suite in starfall_match starfall_alpha starfall_kit starfall_team starfall_feel starfall_arrival starfall_light starfall_routes starfall_input_recovery; do
+  timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
+  grep -Eq "^${suite^^}_PASS([ :]|$)" "$OUT/$suite.log"
+  if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
+done
+timeout 75 "$GODOT" --headless --audio-driver Dummy --path "$project" --fixed-fps 60 --script res://tests/capture_audio_shutdown_test.gd 2>&1 | tee "$OUT/capture_audio_shutdown.log"
+grep -q '^CAPTURE_AUDIO_SHUTDOWN_PASS:' "$OUT/capture_audio_shutdown.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/capture_audio_shutdown.log"; then exit 1; fi
+if [[ "$MODE" == prepare ]]; then
+  python3 tools/unbound_reach_evidence_shards.py seal-prepared "$OUT"
+  exit 0
+fi
 export LIBGL_ALWAYS_SOFTWARE=1
 mkdir "$OUT/frames/damage" "$OUT/damage-views"
 AF_DAMAGE_CAPTURE_DIR="$OUT/damage-views" AF_DAMAGE_FRAME_DIR="$OUT/frames/damage" \

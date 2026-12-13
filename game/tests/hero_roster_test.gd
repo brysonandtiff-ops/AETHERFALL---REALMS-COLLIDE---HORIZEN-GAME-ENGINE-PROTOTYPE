@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const TITLE := "res://scenes/bootstrap/main.tscn"
 const ROSTER := "res://scenes/ui/HeroRoster.tscn"
@@ -49,13 +51,13 @@ func check_model(roster: Node, character: String) -> void:
 
 func run() -> void:
 	if change_scene_to_file(TITLE) != OK:
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	await settle()
 	var entry := current_scene.get_node_or_null("%HeroRoster") as Button
 	if entry == null:
 		check(false, "Title exposes Hero Roster")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	entry.pressed.emit()
 	await settle()
@@ -65,7 +67,7 @@ func run() -> void:
 	await settle()
 	if current_scene == null or current_scene.scene_file_path != ROSTER:
 		check(false, "Standalone roster still opens")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var roster := current_scene
 	check(roster.current_group.map(func(row): return row.id) == TANKS, "Ten tanks follow official V3 order")
@@ -135,4 +137,4 @@ func run() -> void:
 			"Roster launches Dreadhull's ability drill")
 	if failures == 0:
 		print("HERO_ROSTER_PASS: exact tank order, 32 unique entries, live model previews, kit states and drill launch")
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

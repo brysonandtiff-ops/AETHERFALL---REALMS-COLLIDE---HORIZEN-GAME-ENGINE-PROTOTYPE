@@ -5,6 +5,7 @@ const MAP := "res://scenes/levels/realms/unbound_reach/starfall/starfall.tscn"
 func run() -> void:
 	await traverse(MAP,24)
 	await traverse(MAP.replace("starfall.tscn","vesper.tscn"),36)
+	if not failures: print("STARFALL_ROUTES_PASS: 24 Starfall and 36 Vesper traversals")
 	quit(int(failures>0))
 
 func traverse(path: String, expected: int) -> void:

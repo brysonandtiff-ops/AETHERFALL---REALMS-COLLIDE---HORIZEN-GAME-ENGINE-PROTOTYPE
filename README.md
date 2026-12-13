@@ -7,11 +7,11 @@ AETHERFALL is a 3D game built in Godot with editable source art in Blender. S.I.
 ## Open the game project
 
 1. Clone this repository.
-2. In Godot 4.6.3, import `game/project.godot` and wait for the assets to load.
+2. In Godot 4.7.2, import `game/project.godot` and wait for the assets to load.
 3. Press **F5** and choose **Bot Match**. For an offline match, pick a hero and select **Start match**.
 4. Run the offline structure check with `python3 tools/validate_structure.py` from the repository root.
 
-The wider S.I.R.E. workflow targets Godot 4.7.2. Verification on that engine version remains pending.
+Godot **4.7.2.stable.official.ed1daf0bf** ran the native checks recorded in the [13 December input reliability verification](docs/verification/STARFALL_INPUT_RELIABILITY_2026-12-13.md). Those checks cover engine execution, input state and loopback networking; graphical and physical-device acceptance remain separate gates.
 
 ## Repository map
 
@@ -33,10 +33,11 @@ Blender source belongs in `art/blender/`. Exported `.glb` assets and supporting 
 ## Completion truth
 
 - **Repository structure:** populated and checkable.
-- **Main Godot scene:** starter scene exists, native engine launch not yet verified.
-- **Real characters, combat, levels, saves and multiplayer:** not implemented by this scaffold.
-- **Blender/Godot screenshots and gameplay video:** not captured.
-- **Real Android/iPhone/device acceptance:** not run.
+- **Private playtest:** Bot Match implements two 3v3 arenas, 12 provisional match kits, bots, local records and experimental two-peer LAN. See the [0.6.0 guide](docs/game-design/REACH_0600.md) for the implemented scope.
+- **Fresh native checks:** Godot 4.7.2 passed the eight existing Starfall suites, all 24 Starfall and 36 Vesper route traversals, the new 45-assertion input recovery regression and two real loopback LAN scenarios. Python source checks also passed. The [verification record](docs/verification/STARFALL_INPUT_RELIABILITY_2026-12-13.md) identifies the baseline, changed source and exact bounds.
+- **Input repairs:** delayed reliable skills/jumps survive newer movement packets; disconnecting the active controller clears cached input and allows a replacement. Controller coverage injects Godot events/signals and does not establish a physical controller pass.
+- **Art and visual acceptance:** existing capture records retain their own source identity. This input repair produced no new screenshot or video; headless tests do not approve art, graphics or GPU performance.
+- **Open gates:** physical controllers, two-machine Wi-Fi, mobile devices, packaging and same-device Together Mode. Same-device co-op is not implemented by this repair.
 
 No builds, deployments, merges, subscriptions or paid API calls are needed to use this foundation. Read `AGENTS.md` before modifying gameplay or locked art.
 
@@ -44,7 +45,7 @@ No builds, deployments, merges, subscriptions or paid API calls are needed to us
 
 Historical Shadowspire design notes and 10 owner-selected concept characters are documented at `docs/legacy/README.md` and `docs/characters/LEGACY_ROSTER.md`. The original Godot/Unreal source is **not connected or migrated**, and no Shadowspire repository has been deleted. Two AETHERFALL-approved character IDs are preserved; eight further characters are reserved as *legacy candidates*, not models.
 
-Run `python3 tools/validate_structure.py` and `python3 -m unittest discover -s tests -v` for fail-closed static protection and adversarial tests. GitHub's hardened workflow also verifies official, SHA-256-pinned Godot **4.7.2** and launches the starter scene **headlessly**. Only a successful actual workflow run provides that native-engine evidence, and it does **not** prove visuals, character models, actual combat or physical devices.
+Run `python3 tools/validate_structure.py` and `python3 -m unittest discover -s tests -v` for fail-closed static protection and adversarial tests. GitHub's hardened workflow uses official, SHA-256-pinned Godot **4.7.2**. The evidence runner now includes all eight existing Starfall suites and the input recovery regression. Local native results and future hosted CI runs must be reported separately; this repair's hosted CI and graphical capture steps have not been run. Neither source checks nor headless tests establish visual or physical-device acceptance.
 
 ## Mandatory character production blueprint (proposed policy)
 
