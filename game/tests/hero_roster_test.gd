@@ -93,7 +93,7 @@ func run() -> void:
 			row += 1
 		role_index += 1
 	check(seen.size() == 32, "Roster covers the official tanks, current proposals and preserved archive")
-	check(model_count == 26, "Roster exposes all 26 available 3D models")
+	check(model_count == 32, "Roster exposes all 32 available 3D models")
 
 	switch_role(roster, 0)
 	pick(roster, 1)
@@ -115,7 +115,7 @@ func run() -> void:
 	roster.play.pressed.emit()
 	await settle()
 	check(current_scene.scene_file_path.ends_with("/RosterTrial.tscn") and current_scene.hero_id == "CHR_Orion"
-			and current_scene.hero_scene == null, "Missing model uses a practice avatar from the normal roster entry point")
+			and current_scene.hero_scene != null and current_scene.first_person_model != null, "Orion starts with both rigs")
 	current_scene._back_to_title()
 	await settle()
 	roster = current_scene

@@ -19,6 +19,9 @@ func _ready() -> void:
 		scale_factor = clampf(float(cfg.get_value("ui", "scale", 1.0)), 0.85, 1.25)
 		contrast = bool(cfg.get_value("ui", "contrast", false))
 		reduced = bool(cfg.get_value("ui", "reduced", false))
+		music = bool(cfg.get_value("audio","music",true))
+		sound = bool(cfg.get_value("audio","sound",true))
+	_prepare_audio()
 	get_window().size_changed.connect(fit)
 	fit()
 
@@ -44,6 +47,8 @@ func fit() -> void:
 
 func save_preferences() -> Error:
 	var cfg := ConfigFile.new()
+	cfg.set_value("audio","music",music)
+	cfg.set_value("audio","sound",sound)
 	cfg.set_value("ui", "scale", scale_factor)
 	cfg.set_value("ui", "contrast", contrast)
 	cfg.set_value("ui", "reduced", reduced)
@@ -90,3 +95,38 @@ static func animate_preview(model: Node3D) -> void:
 	if animator and animator.has_animation(&"Idle"):
 		animator.get_animation(&"Idle").loop_mode = Animation.LOOP_LINEAR
 		animator.play(&"Idle")
+
+# Limit overlapping short sounds even when rapidly navigating with the gamepad.
+const CUES := ["Select","Focus","Victory","Defeat","Hit","Pulse","Rush","Restore","Ward","Nova"]
+var clips := {}
+var voices: Array[AudioStreamPlayer] = []
+var voice_index := 0
+static var music := true
+static var sound := true
+
+func _prepare_audio() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	for id in CUES:
+		clips[id] = load("res://audio/sfx/"+id+".wav")
+	for i in 6:
+		var voice := AudioStreamPlayer.new()
+		add_child(voice)
+		voices.append(voice)
+	get_tree().node_added.connect(_wire_audio)
+
+func _wire_audio(node: Node) -> void:
+	if node is BaseButton and not node.has_meta("reach_cues"):
+		node.set_meta("reach_cues",true)
+		node.mouse_entered.connect(cue.bind("Focus",-29.0,1.0))
+		node.pressed.connect(cue.bind("Select",-21.0,1.0))
+
+func cue(id: String, level := -15.0, pitch := 1.0) -> void:
+	if not sound or voices.is_empty():
+		return
+	var player := voices[voice_index]
+	voice_index = (voice_index+1)%voices.size()
+	player.stream = clips[id]
+	player.volume_db = level
+	player.pitch_scale = pitch
+	player.play()

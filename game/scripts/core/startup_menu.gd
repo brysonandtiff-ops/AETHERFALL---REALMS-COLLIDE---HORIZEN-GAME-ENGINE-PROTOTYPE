@@ -29,17 +29,46 @@ var scale_picker := OptionButton.new()
 var high := CheckButton.new()
 var still := CheckButton.new()
 var save := Button.new()
+var music_toggle := CheckButton.new()
+var sound_toggle := CheckButton.new()
 var elapsed := 0.0
+var city := preload("res://scenes/levels/realms/unbound_reach/reach_citadel.gd").new()
+var transition: Tween
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	city.name = "CommandHall"
+	add_child(city)
+	city.command_hall()
+	if Display.music and DisplayServer.get_name() != "headless":
+		var score := AudioStreamPlayer.new()
+		score.stream = preload("res://audio/music/Hall.wav")
+		score.volume_db = -19.0
+		add_child(score)
+		score.finished.connect(score.play)
+		score.play()
+	%Backdrop.material = %Backdrop.material.duplicate()
+	%Backdrop.material.set_shader_parameter("motion",0.0 if Display.reduced else 1.0)
+	%Studio.msaa_3d = Viewport.MSAA_2X
+	%FeaturedCopy.get_node("Context").add_theme_color_override("font_color", Color("ffcf85"))
+	for pair in [[%BrowseHeroes,"crown"],[%BrowseDrills,"target"]]:
+		var row: HBoxContainer = pair[0].get_parent()
+		var emblem := TextureRect.new()
+		emblem.name = "Emblem"
+		emblem.texture = Runes.icon(pair[1])
+		emblem.custom_minimum_size.x = 52
+		emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(emblem)
+		row.move_child(emblem,0)
+		row.add_theme_constant_override("separation",12)
 	%Footer.text = "Offline playtest  ·  v%s" % ProjectSettings.get_setting("application/config/version")
 	var entries: Array = []
 	for group in Catalog.GROUPS.values():
 		entries.append_array(group)
-	var model_count := entries.filter(func(entry: Dictionary): return not Catalog.model_path(entry).is_empty()).size()
-	%Summary.text = "Try all %d hero kits in a shared arena. Switch heroes or retry without leaving the map." % entries.size()
-	%GallerySummary.text = "%d kits  ·  %d imported models" % [entries.size(), model_count]
+
+	%Summary.text = "Master %d heroes in the floating citadel. Switch heroes between trials and test every ability." % entries.size()
+	%GallerySummary.text = "%d heroes  ·  View abilities" % entries.size()
 	_add_preferences()
 	var stage := %FeaturedViewport.get_parent()
 	stage.add_child(frame)
@@ -69,6 +98,13 @@ func _ready() -> void:
 
 func _show_page(page: String) -> void:
 	active_page = page
+	%Backdrop.material.set_shader_parameter("overlay",1.0 if Display.contrast else (0.0 if page == "Home" else .86))
+	if transition:
+		transition.kill()
+	if not Display.reduced:
+		transition = create_tween()
+		transition.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		transition.tween_property(pages[page],"modulate",Color.WHITE,.22).from(Color(.79,.72,.95,.72))
 	for key in pages:
 		pages[key].visible = key == page
 		navigation[key].set_pressed_no_signal(key == page)
@@ -137,7 +173,7 @@ func _prepare_portrait() -> void:
 	var bounds := ModelBounds.of(model)
 	if bounds.has_volume():
 		var extent := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
-		var fit := 3.56 / extent
+		var fit := 4.26 / extent
 		model.position -= bounds.get_center() * fit
 		model.scale *= fit
 	Display.animate_preview(model)
@@ -167,8 +203,9 @@ func _layout() -> void:
 	%EnterRange.custom_minimum_size.x = 205
 	%Summary.add_theme_font_size_override("font_size",15 if short or compact else 18)
 	%FeaturedCopy.add_theme_constant_override("separation",7 if short or compact else 11)
-	%PortraitCamera.size = 3.72 if compact else 3.48
+	%PortraitCamera.size = 3.97 if compact else 3.30
 	for link in [%BrowseHeroes,%BrowseDrills]:
+		link.get_parent().get_node("Emblem").visible = size.x >= 1060 and not compact
 		link.custom_minimum_size.x = 100
 		link.add_theme_font_size_override("font_size",14 if compact else 16)
 	for copy in [%GallerySummary,$Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent/LabCopy/LabSummary]:
@@ -181,7 +218,7 @@ func _layout() -> void:
 	%PortraitCaption.offset_top = -69
 	%PortraitCaption.add_theme_constant_override("separation",0)
 	var narrow := size.x < 580.0
-	var margin := 10.0 if compact or short else 42.0
+	var margin := 10.0 if compact or short else 38.0
 	$Shell.offset_left = margin + Display.inset.x
 	$Shell.offset_right = -margin - Display.inset.z
 	%Header.vertical = narrow
@@ -233,6 +270,7 @@ func _process(delta: float) -> void:
 	if Display.reduced or active_page != "Home":
 		return
 	elapsed += delta
+	city.pan(elapsed)
 	%PortraitPivot.rotation.y += (sin(elapsed*0.72)-sin((elapsed-delta)*0.72))*0.26
 	%EnterRange.self_modulate = Color(1,0.92+0.08*cos(elapsed*2),1)
 
@@ -252,7 +290,7 @@ func _add_preferences() -> void:
 	choices.size_flags_horizontal = SIZE_EXPAND_FILL
 	panel.add_child(choices)
 	var title := Label.new()
-	title.text = "Interface settings"
+	title.text = "Interface & sound"
 	title.add_theme_font_override("font",%ReachTitle.get_theme_font("font"))
 	title.add_theme_font_size_override("font_size",28)
 	title.add_theme_color_override("font_color",Color("ffda99"))
@@ -264,9 +302,13 @@ func _add_preferences() -> void:
 	high.button_pressed = Display.contrast
 	still.text = "Reduced motion"
 	still.button_pressed = Display.reduced
+	music_toggle.text = "Menu music"
+	music_toggle.button_pressed = Display.music
+	sound_toggle.text = "Sound effects"
+	sound_toggle.button_pressed = Display.sound
 	save.text = "Apply settings"
 	save.theme_type_variation = &"AccentButton"
-	for item in [scale_picker,high,still,save]:
+	for item in [scale_picker,high,still,music_toggle,sound_toggle,save]:
 		item.custom_minimum_size = Vector2(300,52)
 		item.size_flags_horizontal = SIZE_SHRINK_BEGIN
 		Display.style_button(item)
@@ -277,6 +319,8 @@ func _apply_preferences() -> void:
 	Display.scale_factor = scale_picker.get_selected_id() / 100.0
 	Display.contrast = high.button_pressed
 	Display.reduced = still.button_pressed
+	Display.music = music_toggle.button_pressed
+	Display.sound = sound_toggle.button_pressed
 	if get_node("/root/ReachDisplay").save_preferences() == OK:
 		get_tree().reload_current_scene()
 	else:

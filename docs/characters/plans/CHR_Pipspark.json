@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Pipspark",
+  "display_name": "Pipspark",
+  "epithet": "The Laughing Comet",
+  "registry_role": "hero_tank_mobile_protection_disruption",
+  "registry_concept_status": "aetherfall_design_brief",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "The Laughing Comet",
+    "one_of_one_hook": "Preserve the original bone-curio collector with its large ears and aviator goggles.",
+    "silhouette_read": "Preserve the original bone-curio collector with its large ears and aviator goggles.",
+    "gameplay_promise": "Fossil hoop",
+    "counterplay": "Visible casts, finite cooldowns and zone boundaries"
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Preserve the original bone-curio collector with its large ears and aviator goggles.",
+    "signature_prop": "Fossil hoop",
+    "palette": [
+      "9778ae",
+      "f9b976"
+    ],
+    "materials": [
+      "metal",
+      "cloth",
+      "crystal"
+    ],
+    "accessibility_notes": "Check contrast, gameplay-distance silhouette, VFX obstruction, color-blind readability, sound alternatives and safe flashes in real tests.",
+    "kit_status": "pending",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Pipspark/MASTER_CONCEPT_PENDING.png",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "Reach trial record. Preserve owner sources and the existing role assignment. No new approvals."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Archive the original rights-cleared master sheet and verify its SHA-256.",
+    "Complete the full distinctive character-sheet package and owner approval.",
+    "Do not claim Blender/Godot/gameplay/device evidence without genuine captures."
+  ],
+  "provenance_note": "Existing visual identity preserved. Consult the owner lock at bcaabcb before any character art work. Archive tab and existing kit remain unchanged."
+}

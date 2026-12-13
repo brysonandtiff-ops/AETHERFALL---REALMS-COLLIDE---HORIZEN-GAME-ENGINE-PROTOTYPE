@@ -1,6 +1,7 @@
 extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
 ## Common player input, sentry, and arena controls for the hero trials.
 
+const ReachCast := preload("res://scripts/abilities/reach_cast.gd")
 const VIEWMODEL_SCENE := preload("res://scenes/characters/heroes/TrialViewmodel.tscn")
 const FIRST_PERSON_FOV := 66.0
 const VIEW_MOVEMENT: Array[StringName] = [&"Idle", &"March"]
@@ -150,35 +151,12 @@ func _build_combatants() -> void:
 
 func make_trial_sentry(label: String, location: Vector3, size: Vector3) -> StaticBody3D:
 	var body := box(label, location, size, Color("4c3742")) as StaticBody3D
-	var core_width := size.x * 0.48
-	var core := box("SentryCore", Vector3(0, size.y * 0.13, size.z * 0.51),
-			Vector3(core_width, core_width, 0.10), RED, false, true)
-	core.reparent(body, false)
-	if not open_picker.is_valid():
-		return body
-	# Keep the same box collision for every trial and replace its visible surface.
-	var chassis := body.get_child(1) as MeshInstance3D
-	chassis.hide()
-	var housing := CylinderMesh.new()
-	housing.radial_segments = 6
-	housing.top_radius = size.x * 0.34
-	housing.bottom_radius = size.x * 0.46
-	housing.height = size.y * 0.90
-	var plating := piece("SentryArmor", housing, Vector3(0, -size.y * 0.02, 0), Color("333848")) as MeshInstance3D
-	plating.material_override = surface_material(Color("485266"), Surface.ARMOR)
-	plating.reparent(body, false)
-	for level in [-0.39, 0.39]:
-		var rim := box("SentryRim", Vector3(0, size.y * level, 0),
-				Vector3(size.x * 0.86, 0.13, size.z * 0.62), Color("a07654"), false)
-		rim.reparent(body, false)
-	for side in [-1.0, 1.0]:
-		var rail := box("SentryBrace", Vector3(side * size.x * 0.35, 0.02, size.z * 0.25),
-				Vector3(size.x * 0.13, size.y * 0.79, 0.20), Color("645775"), false)
-		rail.rotation.z = side * 0.10
-		rail.reparent(body, false)
-	core.rotation.z = PI / 4.0
-	var guard := ring(core.position + Vector3.BACK * 0.045, core_width * 0.77, 0.024, Color("ff934c"), true)
-	guard.reparent(body, false)
+	# The visible shell shares its centre with the existing gameplay box.
+	(body.get_child(1) as MeshInstance3D).hide()
+	var plating := preload("res://assets/worlds/realms/Sentry.glb").instantiate() as Node3D
+	plating.name = "SentryArmor"
+	plating.scale = size / Vector3(1.15,2.2,1.1)
+	body.add_child(plating)
 	return body
 
 func _build_controls() -> void:
@@ -319,6 +297,9 @@ func _set_sentry_fire(enabled: bool) -> void:
 	_update_hud()
 
 func reset_trial() -> void:
+	for pulse in get_children():
+		if pulse is ReachCast:
+			pulse.queue_free()
 	if result:
 		result.hide()
 		result.queue_free()
@@ -563,6 +544,9 @@ func _use_action(action: int) -> void:
 		_play_cast_motion(action)
 
 func _play_cast_motion(action: int) -> void:
+	var effect := ReachCast.new()
+	add_child(effect)
+	effect.release(self,action)
 	if first_person:
 		viewmodel.kick(action == 0)
 	for animation in [world_motion, viewmodel_motion]:
@@ -585,6 +569,10 @@ func _sentry_fire() -> void:
 	if hit.is_empty():
 		var damage := _incoming_damage(SENTRY_DAMAGE)
 		player_hp = maxf(0.0, player_hp - damage)
+		if damage > 0:
+			get_node("/root/ReachDisplay").cue("Hit",-18.0)
+			if not Display.reduced and world_motion and world_motion.has_animation(&"Flinch") and world_motion.current_animation in VIEW_MOVEMENT:
+				_play_model(world_motion,&"Flinch")
 		last_event = "%s reduced the hit to %d" % [mitigation_label, damage] if damage < SENTRY_DAMAGE else "Sentry hit for %d" % damage
 	else:
 		last_event = _cover_message(hit["collider"])
@@ -612,6 +600,9 @@ func _finish(won: bool) -> void:
 	result.present(won,character_name,stats,hud.portrait,choices)
 	pending.clear()
 	_animate_movement(0.0, 0.0)
+	var outcome := &"Victory" if won else &"Defeat"
+	if not Display.reduced and world_motion and world_motion.has_animation(outcome):
+		_play_model(world_motion,outcome)
 	last_event = "Sentry defeated" if won else character_name + " down"
 	if won:
 		sentry.hide()

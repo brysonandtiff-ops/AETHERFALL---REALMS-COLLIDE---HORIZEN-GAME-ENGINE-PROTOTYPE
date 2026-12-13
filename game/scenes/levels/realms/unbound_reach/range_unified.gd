@@ -46,6 +46,10 @@ var touch_layout := false
 var touch_jump_was_down := false
 var touch_dash_was_down := false
 var touch_use_was_down := false
+const CUFF := preload("res://assets/worlds/realms/Bracer.glb")
+var wrist: Node3D
+var stride_phase := 0.0
+var release_kick := 0.0
 var initial_station := -1
 var initial_hero: Dictionary = {}
 var initial_role := ""
@@ -132,22 +136,13 @@ func _build_training_actors() -> void:
 		var base := box("WardenSentry",Vector3(-11+i*21,3,-5),Vector3(1.1,1.8,0.7),Color("60203e"),true)
 		sentries.append(base)
 		shard(base.position+Vector3(0,0.95,0),0.24,0.63,RED,true)
-	var shell := CylinderMesh.new()
-	shell.radial_segments = 8
-	shell.top_radius = 0.094
-	shell.bottom_radius = 0.145
-	shell.height = 0.65
-	var arm := piece("ForearmTool", shell, Vector3.ZERO, Color("354f5c"))
-	arm.reparent(camera, false)
-	arm.position = Vector3(0.36, -0.31, -0.72)
-	arm.rotation.x = -PI / 2.0
-	var collar := drum("ForearmCollar", Vector3.ZERO, 0.104, 0.068, GOLD)
-	collar.reparent(arm, false)
-	collar.position.y = 0.252
-	var tip := shard(Vector3.ZERO, 0.071, 0.16, CYAN, true)
-	tip.name = "Emitter"
-	tip.reparent(arm, false)
-	tip.position.y = 0.322
+	wrist = CUFF.instantiate()
+	wrist.name = "ForearmTool"
+	camera.add_child(wrist)
+	wrist.position = Vector3(.375,-.33,-.72)
+	wrist.rotation = Vector3(-PI*.5,.17,0)
+	for mesh in wrist.find_children("*","MeshInstance3D",true,false):
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	courier.visible = false
 
 func _build_interface() -> void:
@@ -560,7 +555,18 @@ func _physics_process(delta: float) -> void:
 	if not menu_open and bool(touch_actions.get("FIRE",false)) and fire_cooldown<=0.0:
 		fire_requested = true
 		fire_cooldown = 0.18
+	var prior := shots
 	super._physics_process(delta)
+	if shots > prior:
+		release_kick = 0.065
+		get_node("/root/ReachDisplay").cue("Pulse",-21.0)
+	if not Display.reduced:
+		var speed := minf(1., Vector2(player.velocity.x,player.velocity.z).length()*.2)
+		stride_phase += delta*(1.46+speed*8.1)
+		release_kick = move_toward(release_kick,0.,delta*.39)
+		wrist.position = Vector3(.375+sin(stride_phase)*speed*.019,
+				-.33+cos(stride_phase*2.)*(.003+speed*.008),-.72+release_kick)
+		wrist.rotation.x = -PI*.5+release_kick
 	if bool(touch_actions.get("AIM",false)) and not menu_open:
 		camera.fov = move_toward(camera.fov,58.0,160.0*delta)
 	if is_instance_valid(touch_ui):

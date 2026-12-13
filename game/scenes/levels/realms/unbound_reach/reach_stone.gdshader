@@ -2,6 +2,9 @@ shader_type spatial;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
 uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian.
+uniform sampler2D detail_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D detail_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D detail_orm : repeat_enable, filter_linear_mipmap_anisotropic;
 varying vec3 world_position;
 varying vec3 world_normal;
 varying vec3 local_position;
@@ -132,5 +135,23 @@ void fragment() {
         ROUGHNESS = 0.48 + wear * 0.20;
         SPECULAR = 0.3;
     }
-    ALBEDO = color;
+    vec2 surface_uv = uv * (armor ? 2.7 : (surface_kind == 1 ? 0.124 : 0.247));
+    vec3 relief = texture(detail_normal, surface_uv).rgb * 2.0 - 1.0;
+    vec3 finish = texture(detail_orm, surface_uv).rgb;
+    vec3 pigment = texture(detail_color, surface_uv).rgb;
+    // Derive the tangent frame from the same projection as the grout, including sloped spans.
+    vec3 dp1 = dFdx(VERTEX);
+    vec3 dp2 = dFdy(VERTEX);
+    vec3 p = cross(dp2, NORMAL);
+    vec3 q = cross(NORMAL, dp1);
+    vec3 t = p * dFdx(surface_uv.x) + q * dFdy(surface_uv.x);
+    vec3 b = p * dFdx(surface_uv.y) + q * dFdy(surface_uv.y);
+    float strength = inversesqrt(max(1e-12, max(dot(t,t),dot(b,b))));
+    NORMAL = normalize(NORMAL + strength * (relief.x*t + relief.y*b) * 0.72);
+    float amount = armor ? 0.23 : (surface_kind >= 5 ? 0.57 : 0.42);
+    ALBEDO = mix(color, pigment * (0.34 + 1.35*color), amount);
+    METALLIC = finish.b * (armor ? 0.42 : 0.76);
+    SPECULAR = mix(SPECULAR, 0.51, 0.64);
+    ROUGHNESS = mix(ROUGHNESS,finish.g,0.85);
+    AO = finish.r;
 }

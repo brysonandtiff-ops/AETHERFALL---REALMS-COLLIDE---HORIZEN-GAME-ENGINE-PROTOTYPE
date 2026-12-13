@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-REACH-FOCUS-016",
+  "asset_type": "object",
+  "display_name": "Aether bracer",
+  "version": "016-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 75e0f38 and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png",
+    "image_sha256": "ff21f2929d4b96b505f5562ab941b1496f07d36cc90a0d1b72c914614802bcd5",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      },
+      {
+        "id": "multi_angle_views",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      },
+      {
+        "id": "scale_and_silhouette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      },
+      {
+        "id": "materials_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      },
+      {
+        "id": "interaction_states",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      },
+      {
+        "id": "placement_and_collision",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-FOCUS-016/proposals/Art_016.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Engraved enamel cuffs and a suspended blue lens. Keep the reticle, route and station prompts unobstructed."
+}

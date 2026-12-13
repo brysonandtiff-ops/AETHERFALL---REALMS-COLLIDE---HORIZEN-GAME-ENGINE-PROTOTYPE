@@ -7,6 +7,11 @@ var retry: Button
 func present(won: bool, title: String, detail: String, portrait: Texture2D, actions: Dictionary) -> void:
 	name = "TrialResult"
 	color = Color("070410c9")
+	get_node("/root/ReachDisplay").cue("Victory" if won else "Defeat",-13.0)
+	var dial := preload("res://scripts/ui/astral_frame.gd").new()
+	dial.centered = true
+	add_child(dial)
+	dial.modulate = Color("ffe7bb") if won else Color("ff4f7c")
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var tint := Color("ffdc89") if won else Color("ff8a9b")
 	var center := CenterContainer.new()

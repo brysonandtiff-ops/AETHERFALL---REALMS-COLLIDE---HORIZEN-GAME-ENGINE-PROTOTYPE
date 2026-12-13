@@ -40,7 +40,7 @@
         "height": 1152,
         "bytes": 340668,
         "sha256": "4d100d50cf0769da47cbe1b782deeb842d15a11c1c46a08f8bd5bd090fa34939",
-        "state": "pending_binary_checkin"
+        "state": "source_verified"
       },
       "identity": {
         "display_name": "Vellaris",
@@ -83,7 +83,7 @@
         "height": 1024,
         "bytes": 3219162,
         "sha256": "34056a337ebfa67f413375a757f837a247938a3897aabf5e06b0683b48ba89d5",
-        "state": "pending_binary_checkin"
+        "state": "source_verified"
       },
       "identity": {
         "display_name": "ThornDell",

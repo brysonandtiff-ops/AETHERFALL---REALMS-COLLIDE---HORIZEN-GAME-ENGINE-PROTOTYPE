@@ -15,7 +15,7 @@ font_names = PackedStringArray("Cinzel", "Georgia", "Noto Serif", "Liberation Se
 font_weight = 700
 
 [sub_resource type="StyleBoxFlat" id="Stage"]
-bg_color = Color(0.05, 0.02, 0.10, 0.26)
+bg_color = Color(0.05, 0.02, 0.10, 0.07)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -195,8 +195,8 @@ light_energy = 1.65
 
 [node name="Rim" type="DirectionalLight3D" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
 rotation = Vector3(-0.47, 3.50, 0)
-light_color = Color(0.61, 0.47, 1, 1)
-light_energy = 1.45
+light_color = Color(0.41, 0.71, 1, 1)
+light_energy = 2.05
 
 [node name="PortraitCamera" type="Camera3D" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedViewport/Studio"]
 unique_name_in_owner = true
@@ -235,7 +235,7 @@ theme_override_constants/separation = 11
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.75, 0.51, 1)
 theme_override_font_sizes/font_size = 14
-text = "ROSTER PLAYTEST"
+text = "R E A L M    I    /    T R A I N I N G"
 
 [node name="ReachTitle" type="Label" parent="Shell/Pages/Home/HomeContent/Feature/Stage/FeaturedCopy"]
 unique_name_in_owner = true

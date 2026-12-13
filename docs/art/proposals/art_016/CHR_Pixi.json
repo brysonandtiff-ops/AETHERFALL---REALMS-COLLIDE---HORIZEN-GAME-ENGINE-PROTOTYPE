@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "CHR_Pixi",
+  "asset_type": "character",
+  "display_name": "Pixi",
+  "version": "016-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 75e0f38 and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png",
+    "image_sha256": "abc47617a016097397d567fd387a2f054b8b638e39a98b8558c6faab974d6cb2",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "four_view_turnaround",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "silhouette_studies",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "expressions_or_helmet",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "materials_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "unique_equipment",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "gameplay_identity",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "abilities_and_movement",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Pixi/proposals/Art_016.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "A compact hovering sprite with four split lattice wings, swept antennae, a round visor and radiant signal beads."
+}

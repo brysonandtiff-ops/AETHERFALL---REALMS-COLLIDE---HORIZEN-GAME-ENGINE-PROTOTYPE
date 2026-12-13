@@ -43,6 +43,10 @@ func build(w) -> void:
 	if w.has_method("_build_training_actors"):
 		_training(w)
 	_landscape(w)
+	var city := preload("reach_citadel.gd").new()
+	city.name = "Citadel"
+	add_child(city)
+	city.furnish(w)
 
 func _finish(label: String, parent: Node = self) -> void:
 	m.finish(parent, label, materials)
@@ -83,7 +87,6 @@ func _hub(w) -> void:
 		var side := X * sign_x
 		for z: float in [55.0, 62.0, 69.0]:
 			var p := Vector3(sign_x*9.9,28,z)
-			_pillar(p, 5.6, 0.61, INK)
 			_spire(p+UP*5.6, 4.7, 0.95, VIOLET)
 		for z: float in [58.5,65.5]:
 			var foot := Vector3(sign_x*9.9, 28.5, z)
@@ -94,7 +97,6 @@ func _hub(w) -> void:
 				_rose(center-side*0.12+UP*2.2, Z, 0.72, VIOLET if j else AQUA)
 		for z: float in [59.0,66.0]:
 			_banner(Vector3(sign_x*7.26,33.1,z+0.48),1.32,3.46)
-			_pillar(Vector3(sign_x*(8.5 if z < 60 else 7.4),28,z),5.35,0.46,INK)
 		m.lancet(Vector3(sign_x*7.87,31,62.5), Z, 3.59, 2.6, 0.19, GOLD)
 		m.line(Vector3(sign_x*7.0,33.27,55.7),Vector3(sign_x*7.0,33.27,68.6),0.09,GOLD)
 	m.lancet(Vector3(0,30.88,66.45), X, 7.29, 5.0, 0.24, INK)
@@ -170,9 +172,6 @@ func _academy() -> void:
 			var h := 2.67+i%3*0.6
 			m.line(pier+outward*scale*0.36-side*0.36,pier+outward*scale*0.36-side*0.36+UP*h,0.06,GOLD)
 			m.line(center+side*scale*0.592-UP*0.01,center+side*scale*0.592+UP*2.63,0.046,GOLD)
-		var finial := outward*13.85-side*1.5+UP*(2.62+i%3*0.6)
-		m.rod(finial,finial+UP*0.18,0.36,INK,0.25)
-		m.gem(finial+UP*0.57,UP*0.62,0.19,AQUA)
 		m.rod(center+UP*2.67,center+UP*2.73,0.39,GOLD,0.29,8)
 		for s: int in [-1,1]:
 			m.line(outward*5.12+side*s*0.089+UP*0.022,outward*8.4+side*s*0.43+UP*0.022,0.017,GOLD,true)
@@ -235,7 +234,6 @@ func _arch(p: Vector3) -> void:
 	for s: int in [-1,1]:
 		var post := p+Z*s*5.5
 		for j: int in [-1,1]:
-			_pillar(post+X*j*1.76,4.77,0.46,Color("797478"))
 			m.lancet(post+Z*j*0.51, X, 1.75, 3.96, 0.066, GOLD)
 			m.lancet(p+X*j*1.96+UP*4.8,Z,5.51,3.91,0.29,SLATE)
 			m.lancet(p+X*j*2.0+UP*4.91,Z,5.08,3.28,0.083,GOLD)
@@ -399,27 +397,9 @@ func _sanctuary() -> void:
 
 func _training(w) -> void:
 	for bot in w.brawlers:
-		var hot := Color("ff5938")
-		m.rod(-UP*0.6, -UP*0.25, 0.28, INK, 0.31, 8)
-		m.rod(-UP*0.31, -UP*0.22, 0.35, GOLD, 0.38, 8)
-		m.rod(-UP*0.22, UP*0.48, 0.31, SLATE, 0.52, 8)
-		m.rod(UP*0.47, UP*0.56, 0.53, GOLD, 0.42, 8)
-		m.rod(UP*0.57, UP*0.67, 0.26, INK, 0.31)
-		m.gem(UP*0.82, UP*0.31, 0.25, hot)
-		for s: int in [-1,1]:
-			var shoulder := X*s*0.51
-			var foot := X*s*0.228
-			m.rod(shoulder-UP*0.37,shoulder+UP*0.43,0.121,INK,0.15)
-			m.rod(shoulder+UP*0.27,shoulder+UP*0.47,0.25,GOLD,0.19)
-			m.rod(shoulder+UP*0.45,shoulder+UP*0.67,0.22,SLATE,0.11)
-			m.rod(shoulder-UP*0.33,shoulder+UP*0.01,0.115,SLATE,0.19)
-			m.rod(foot-UP*1.08,foot-UP*0.55,0.153,INK,0.14)
-			m.rod(foot-UP*1.09,foot-UP*0.99,0.19,GOLD,0.17)
-			var socket := UP*0.16+Z*s*0.425
-			m.band(socket,0.19,0.029,LIGHT,X,UP,12)
-			m.gem(socket,UP*0.18,0.124,hot)
-			m.line(shoulder+UP*0.46+Z*0.21,socket+UP*0.13,0.048,GOLD)
-		_finish("DrillArmor",bot)
+		var dummy := preload("res://assets/worlds/realms/Sentry.glb").instantiate()
+		dummy.name = "DrillArmor"
+		bot.add_child(dummy)
 	for pod in w.pods:
 		for i in 6:
 			var ray := Vector3(cos(i*TAU/6),0,sin(i*TAU/6))

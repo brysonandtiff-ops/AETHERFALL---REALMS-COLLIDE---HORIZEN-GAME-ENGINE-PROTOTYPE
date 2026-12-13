@@ -35,6 +35,8 @@ func material(c: Color, glow: bool = false) -> StandardMaterial3D:
 	materials[key] = m
 	return m
 
+const FINISHES := ["ashlar", "ashlar", "moss", "verdigris", "filigree", "marble", "onyx"]
+
 func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
 	var key := str(kind) + tint.to_html()
 	if not surface_materials.has(key):
@@ -42,6 +44,9 @@ func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
 		surface.shader = SURFACE_SHADER
 		surface.set_shader_parameter("stone", tint)
 		surface.set_shader_parameter("surface_kind", kind)
+		for channel in ["color", "normal", "orm"]:
+			var file := "res://assets/textures/Reach/%s_%s.png" % [FINISHES[kind],channel]
+			surface.set_shader_parameter("detail_"+channel,load(file))
 		surface_materials[key] = surface
 	return surface_materials[key]
 

@@ -23,7 +23,7 @@ background_mode = 1
 background_color = Color(0.079, 0.068, 0.133, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.83, 0.82, 1, 1)
-ambient_light_energy = 0.43
+ambient_light_energy = 0.56
 
 [sub_resource type="StyleBoxFlat" id="Active"]
 bg_color = Color(0.21, 0.139, 0.32, 1)
@@ -191,12 +191,12 @@ environment = SubResource("PreviewEnvironment")
 [node name="Key" type="DirectionalLight3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
 rotation = Vector3(-0.62, 0.56, 0.0)
 light_color = Color(1, 0.91, 0.83, 1)
-light_energy = 0.77
+light_energy = 1.12
 
 [node name="Rim" type="DirectionalLight3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
 rotation = Vector3(-0.54, 3.6, 0.0)
-light_color = Color(0.56, 0.66, 1, 1)
-light_energy = 0.52
+light_color = Color(0.46, 0.71, 1, 1)
+light_energy = 1.34
 
 [node name="PreviewCamera" type="Camera3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
 unique_name_in_owner = true

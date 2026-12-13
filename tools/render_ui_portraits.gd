@@ -23,7 +23,7 @@ func run() -> void:
 	for role in Catalog.GROUPS:
 		for i in Catalog.GROUPS[role].size():
 			var entry: Dictionary = Catalog.GROUPS[role][i]
-			if Catalog.model_path(entry).is_empty():
+			if Catalog.model_path(entry).is_empty() or (OS.has_environment("AF_ARTISAN_ONLY") and entry.get("mesh","") != "Artisan_World.glb"):
 				continue
 			gallery._show_group(role, i)
 			gallery.set_process(false)

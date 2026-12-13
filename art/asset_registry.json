@@ -321,6 +321,39 @@
       "concept_dir": "art/concepts/characters/CHR_BonewheelRider",
       "source_dir": "art/blender/characters/CHR_BonewheelRider",
       "runtime_dir": "game/assets/characters/heroes/CHR_BonewheelRider"
+    },
+    {
+      "id": "CHR_Maximus",
+      "name": "Maximus",
+      "type": "character",
+      "role": "support_companion",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Maximus",
+      "source_dir": "art/blender/characters/CHR_Maximus",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Maximus"
+    },
+    {
+      "id": "CHR_Pipspark",
+      "name": "Pipspark",
+      "type": "character",
+      "role": "hero_tank_mobile_protection_disruption",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Pipspark",
+      "source_dir": "art/blender/characters/CHR_Pipspark",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Pipspark"
+    },
+    {
+      "id": "CHR_Cupcake",
+      "name": "Cupcake",
+      "type": "character",
+      "role": "support_alchemy_healing",
+      "status": "reserved_no_source",
+      "concept_status": "aetherfall_design_brief",
+      "concept_dir": "art/concepts/characters/CHR_Cupcake",
+      "source_dir": "art/blender/characters/CHR_Cupcake",
+      "runtime_dir": "game/assets/characters/heroes/CHR_Cupcake"
     }
   ]
 }

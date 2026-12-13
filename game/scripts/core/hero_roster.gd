@@ -130,6 +130,7 @@ func _ready() -> void:
 		tab.pressed.connect(_show_group.bind(role))
 		%Roles.add_child(tab)
 		role_tabs[role] = tab
+	preview.msaa_3d = Viewport.MSAA_2X
 	var camera: Camera3D = %PreviewCamera
 	camera.position = Vector3(1.4, 0.9, 5.4)
 	camera.look_at(Vector3.ZERO)
@@ -339,7 +340,7 @@ func _show_art() -> void:
 	var bounds := ModelBounds.of(model)
 	if bounds.has_volume():
 		var extent := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
-		var fit := 2.65 / extent
+		var fit := 2.93 / extent
 		model.position -= bounds.get_center() * fit
 		model.scale *= fit
 	model_pivot.rotation.y = PI - 0.24 if selected.get("faces_negative_z", false) else -0.24

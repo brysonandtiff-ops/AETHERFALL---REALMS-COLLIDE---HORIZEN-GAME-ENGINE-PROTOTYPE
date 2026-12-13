@@ -86,7 +86,9 @@ static func icon(key: String, slot := -1, hero := "") -> Texture2D:
 	return cache[tag]
 
 static func portrait(id: String, role: String) -> Texture2D:
-	var path := "res://assets/ui/portraits/%s.webp" % id
+	var path := "res://assets/ui/portraits/Artisan/%s.webp" % id
+	if not ResourceLoader.exists(path):
+		path = "res://assets/ui/portraits/%s.webp" % id
 	if not cache.has(path):
 		cache[path] = load(path) if ResourceLoader.exists(path) else icon(role)
 	return cache[path]
