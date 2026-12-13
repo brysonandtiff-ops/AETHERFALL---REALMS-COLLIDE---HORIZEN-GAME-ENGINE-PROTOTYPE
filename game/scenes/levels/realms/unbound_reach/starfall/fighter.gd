@@ -55,6 +55,13 @@ var combo := 0
 var quiet := 0.
 var cooldown := [0.,0.,0.,0.,0.]
 var incoming := {}
+var assist_until := {}
+var mitigated := 0.
+var assists := 0
+var protected_by := -1
+var captures := 0
+var obstruction := 0.
+var recoveries := 0
 var kills := 0
 var deaths := 0
 var damage := 0.
@@ -136,6 +143,9 @@ func _fade_near_camera() -> void:
 func respawn(at: Vector3, path: Array[Vector3]) -> void:
 	collision_layer = 2
 	incoming.clear()
+	assist_until.clear()
+	protected_by = -1
+	obstruction = 0.
 	blocked = 0.
 	evasive = 0.
 	position = at+Vector3.UP*.08

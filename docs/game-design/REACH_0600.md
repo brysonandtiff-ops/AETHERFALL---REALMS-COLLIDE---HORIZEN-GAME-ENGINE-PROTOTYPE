@@ -6,3 +6,8 @@ Select Bot Match from Home. Use V to compare the same aim point in both views. A
 Controller settings in the Reach carry into a match for aim, sprint, fire, jump, stick response, toggles and focus speed. A skill displaced by an existing binding moves to the vacated button. The skill bar shows the resulting bindings. Reduced motion turns off landing and lean effects.
 
 The 0.5.23 control guide and 0.5.24 lighting notes cover the original six match kits, map and graphics presets. Practice trials remain separate.
+
+## 0.5.26 • Team play
+The scoreboard tracks kills, deaths, assists, damage, healing and time on the ward. Absorbed damage goes to the hero who provided the active barrier. A teammate who damaged an opponent in the previous six seconds earns an assist on elimination. Captures credit living teammates on the seal when control changes.
+
+Tanks defend threatened supports, damage heroes pursue weak targets and back off when injured, and supports move toward wounded teammates. Bots wait briefly for a wave near spawn, stagger ultimates outside emergencies and reacquire their route after displacement. Use the league runner with difficulty 0, 1 or 2 and a match count. It swaps the lineups each round, runs the real combat and movement code and reports timeouts at 360 simulated seconds.

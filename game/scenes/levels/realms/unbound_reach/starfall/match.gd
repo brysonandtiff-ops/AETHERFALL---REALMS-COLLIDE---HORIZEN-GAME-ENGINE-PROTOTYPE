@@ -121,6 +121,7 @@ func begin() -> void:
 	clock = ControlClock.new()
 	paint_ward(2)
 	finished = false
+	next_ultimate.fill(0.)
 	match_time = 0.
 	message_time = 0.
 	hit_time = 0.
@@ -129,6 +130,10 @@ func begin() -> void:
 	feed_time = 0.
 	for f in fighters:
 		f.kills = 0
+		f.mitigated = 0.
+		f.assists = 0
+		f.captures = 0
+		f.recoveries = 0
 		f.deaths = 0
 		f.charge = 0.
 		f.healing = 0.

@@ -61,7 +61,7 @@ func spawn(f: Fighter) -> void:
 	# place to the right when the player takes the left spawn.
 	var column := (f.slot >> 1)-1
 	if f.human: column = -1
-	elif f.team == 0 and f.slot < player.slot: column += 1
+	elif player.human and f.team == 0 and f.slot < player.slot: column += 1
 	var start := home(f.team)+Vector3(2.1*column,0,0)
 	f.respawn(start,route(f.team,flank,lane))
 	if f.human: f.rotation.y = 0.
@@ -137,6 +137,9 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 	f.burst.clear()
 	if source:
 		source.kills += 1
+		for ally in fighters:
+			if ally.team==source.team and ally!=source and f.assist_until.get(ally.slot,-1.)>=match_time:
+				ally.assists += 1
 		feed = Fighter.NAMES[source.slot]+"   ›   "+Fighter.NAMES[f.slot]
 		if source.human:
 			notify("Eliminated "+Fighter.NAMES[f.slot],1.3)
@@ -161,6 +164,10 @@ func harm(f: Fighter, target: Fighter, amount: float, critical := false) -> void
 	amount = minf(amount,target.hp+target.barrier)
 	var absorbed := minf(amount,target.barrier)
 	target.barrier -= absorbed
+	target.assist_until[f.slot] = match_time+6.
+	if absorbed>0.:
+		for protector in fighters:
+			if protector.slot==target.protected_by: protector.mitigated += absorbed
 	target.hp = maxf(0.,target.hp-amount+absorbed)
 	target.quiet = 0.
 	target.incoming[f.slot] = target.incoming.get(f.slot,0.)+amount
@@ -187,7 +194,8 @@ func restore(f: Fighter, ally: Fighter, power: float) -> void:
 	ally.burst.position = Vector3.UP*1.15
 	if f.human and recovered>0.: mark_hit(recovered,true)
 
-func shield(ally: Fighter, power: float) -> void:
+func shield(caster: Fighter, ally: Fighter, power: float) -> void:
+	if power>=ally.barrier: ally.protected_by = caster.slot
 	ally.ward_left = 4.
 	ally.barrier = maxf(power,ally.barrier)
 	ally.burst.trigger(Burst.Kind.SHIELD,power,ally.position)
@@ -237,8 +245,8 @@ func _area(f: Fighter, center: Fighter, radius: float, action: int) -> void:
 				0:
 					if ultimate:
 						restore(f,other,90.)
-						shield(other,72.)
-				1: shield(other,68.)
+						shield(f,other,72.)
+				1: shield(f,other,68.)
 				4:
 					restore(f,other,83. if ultimate else 43.)
 					other.slow = 0.
@@ -293,7 +301,7 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 		if id==2: f.haste = 1.2
 		if id==3:
 			f.velocity.y = 3.
-			shield(f,32.)
+			shield(f,f,32.)
 		fx.wake(f,SpellLight.HUES[id])
 		fx.pulse(f.position,1.5,AURAS[f.team],id,false)
 	elif i==4 or (id==0 and i==3) or (id in [2,4] and i==2) or (id==5 and i==3):
@@ -307,6 +315,7 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 			enemy.slow = 1.35
 		elif id==2: enemy.marks = 4.5
 		else:
+			f.protected_by = f.slot
 			f.barrier = minf(72.,f.barrier+enemy.barrier+24.)
 			f.ward_left = 4.
 			enemy.barrier = 0.
@@ -315,22 +324,22 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	else:
 		match id:
 			0:
-				shield(f,52.)
-				shield(ally,52.)
+				shield(f,f,52.)
+				shield(f,ally,52.)
 			1:
 				if i==1: ally = f
-				shield(ally,91. if i==1 else 61.)
+				shield(f,ally,91. if i==1 else 61.)
 			4:
 				if i==1:
 					ally.regen = 4.
 					restore(f,ally,23.)
 				else:
 					ally.boost = 4.
-					shield(ally,48.)
+					shield(f,ally,48.)
 			5:
 				if i==1:
 					ally.haste = 3.5
-					shield(ally,58.)
+					shield(f,ally,58.)
 				else:
 					restore(f,ally,54.)
 					for j in range(1,4): ally.cooldown[j] = maxf(0.,ally.cooldown[j]-2.)

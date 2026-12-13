@@ -195,16 +195,18 @@ func summary(results: bool) -> void:
 	for team in 2:
 		var row := _row()
 		var color := BLUE if team==0 else ROSE
-		for label in ["AZURE" if team==0 else "ROSE","K / D","DMG","HEAL","HOLD"]:
+		for label in ["AZURE" if team==0 else "ROSE","K/D/A","DMG","HEAL","HOLD"]:
 			var cell := _label(row,label,15,color)
 			if row.get_child_count()==1: cell.size_flags_stretch_ratio = 2.18
 		for f in game.fighters:
 			if f.team!=team: continue
 			row = _row()
 			var tag: String = Fighter.NAMES[f.slot]
-			for text in [tag+(" •" if f.human else ""),"%d / %d" % [f.kills,f.deaths],str(roundi(f.damage)),str(roundi(f.healing)),str(int(f.objective))+"s"]:
+			for text in [tag+(" •" if f.human else ""),"%d/%d/%d" % [f.kills,f.deaths,f.assists],str(roundi(f.damage)),str(roundi(f.healing)),str(int(f.objective))+"s"]:
 				var cell := _label(row,text,16,GOLD if f.human else PALE)
 				if row.get_child_count()==1: cell.size_flags_stretch_ratio = 2.18
+			if f.mitigated>0. or f.captures>0:
+				_label(column,"    %d absorbed    ·    %d captures" % [roundi(f.mitigated),f.captures],14,color)
 	if results:
 		_label(column,"Select Rematch to keep your team or Heroes to change your pick and bot difficulty.",17)
 	else:

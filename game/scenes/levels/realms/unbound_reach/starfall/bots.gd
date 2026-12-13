@@ -1,7 +1,20 @@
 extends "battle.gd"
 ## Route following is independent of target selection. Bots can cover a teammate
 ## while rotating to a new angle without ever steering across empty air.
+var next_ultimate := [0.,0.]
+
+func _urgent(f: Fighter) -> bool:
+	return clock.overtime or clock.remaining<12. or clock.points[1-f.team]>=94.
+
+# Wait for a wave only at home, never abandon a live contest.
+func _regroup(f: Fighter) -> bool:
+	if _urgent(f) or f.position.distance_to(home(f.team))>5.: return false
+	for ally in fighters:
+		if ally.team==f.team and ally!=f and ally.life>0. and ally.life<1.55: return true
+	return false
+
 func _objective_move(f: Fighter, enemy: Fighter) -> Vector3:
+	if _regroup(f): return Vector3.ZERO
 	var p := f.position*Vector3(1,0,1)
 	while f.route_index < f.route.size():
 		var dest := f.route[f.route_index]
@@ -19,6 +32,14 @@ func _objective_move(f: Fighter, enemy: Fighter) -> Vector3:
 	elif enemy:
 		var threat := enemy.position*Vector3(1,0,1)
 		goal = (threat+Vector3(sin(phase)*1.1,0,z*1.45)).limit_length(4.25)
+	var escort := aid_target(f,false)
+	if escort and f.slot<2 and escort.health_ratio()<.55 and enemy:
+		# Interpose the tank while keeping a foot on the objective.
+		goal = (escort.position.lerp(enemy.position,.42)*Vector3(1,0,1)).limit_length(4.6)
+	elif f.slot>=4 and escort and escort.health_ratio()<.8:
+		goal = (escort.position*Vector3(1,0,1)+Vector3(sin(phase)*1.6,0,z*3.4)).limit_length(5.1)
+	elif f.slot in [2,3] and f.health_ratio()<.33 and not _urgent(f):
+		goal = Vector3(3.4*signf(p.x),0,z*3.48)
 	if p.length()>9.: goal = Vector3.ZERO
 	# Leave room to see and aim in the scrum. Never steer away from a
 	# teammate on the narrow spans where a sidestep can cause a fall.
@@ -41,6 +62,10 @@ func _pick_enemy(f: Fighter) -> Fighter:
 		var cost := f.position.distance_to(other.position)+other.health_ratio()*4.
 		if other.position.length()<WARD_RADIUS: cost -= 2.
 		if other.get_instance_id() == f.focus_id: cost -= 2.5
+		if f.slot<2:
+			for ally in fighters:
+				if ally.team==f.team and ally.slot>=4 and ally.hp>0. and other.position.distance_squared_to(ally.position)<25.: cost -= 4.
+		if f.slot in [2,3] and other.health_ratio()<.33: cost -= 4.
 		if cost < score:
 			best = other
 			score = cost
@@ -50,13 +75,16 @@ func _bot_skill(f: Fighter, enemy: Fighter, aim: Vector3, distance: float) -> bo
 	var weak := aid_target(f)
 	var needs_help := weak.health_ratio() < .66
 	var id := f.slot
-	if f.charge >= 100.:
+	if f.charge>=100. and (match_time>=next_ultimate[f.team] or _urgent(f)):
 		if (id in [1,3] and distance < 8.) or (id==2 and distance<30.) or (id in [0,4,5] and needs_help):
-			if cast(f,4,aim): return true
+			if cast(f,4,aim):
+				next_ultimate[f.team] = match_time+1.4
+				return true
 	if id==3 and distance<17. and cast(f,1,aim): return true
 	if id in [0,3] and distance>4.5 and distance<11.5 and f.position.length()<10.:
-		f.route_index = f.route.size()
-		if cast(f,1 if id==0 else 2,aim): return true
+		if cast(f,1 if id==0 else 2,aim):
+			f.route_index = f.route.size()
+			return true
 	match id:
 		0:
 			if distance<5.5 and cast(f,3,aim): return true
@@ -112,15 +140,30 @@ func bot_turn(f: Fighter, delta: float) -> void:
 	# broad deck, otherwise keep the narrow bridge path and jump a low lip.
 	var direction := f.steering
 	if f.get_real_velocity().length()<.54 and direction.length()>.48:
+		f.obstruction += delta
+		if f.obstruction>1.6:
+			# Reacquire the closest forward waypoint after a pull or knockback.
+			var best := INF
+			for i in range(f.route_index,f.route.size()):
+				var distance := f.position.distance_squared_to(f.route[i])
+				if distance<best:
+					best = distance
+					f.route_index = i
+			f.obstruction = 0.
+			f.recoveries += 1
 		f.blocked += delta
 		if f.blocked>.43:
 			f.jump_buffer = .12
 			f.evasive = .45
 			f.blocked = 0.
-	else: f.blocked = 0.
+	else:
+		f.blocked = 0.
+		f.obstruction = maxf(0.,f.obstruction-delta)
 	if f.evasive>0.:
 		f.evasive -= delta
-		if f.position.length() < 10.:
+		if f.position.distance_to(home(f.team))<8.3:
+			direction = (direction*.35+Vector3(1. if f.position.x>=0. else -1.,0,0)).normalized()
+		elif f.position.length() < 10.:
 			var tangent := direction.cross(Vector3.UP)
 			if tangent.dot(f.position)>0.: tangent = -tangent
 			direction = (tangent+direction*.22).normalized()
@@ -157,6 +200,9 @@ func simulate(delta: float, pilot: Callable) -> void:
 	var old := clock.owner
 	clock.tick(delta,counts[0],counts[1])
 	if clock.owner != old:
+		for member in fighters:
+			if member.team==clock.owner and member.hp>0. and absf(member.position.y)<2.3 and Vector2(member.position.x,member.position.z).length()<=WARD_RADIUS:
+				member.captures += 1
 		paint_ward(clock.owner)
 		notify("Ward secured" if clock.owner==0 else "Ward lost",1.8)
 		sound("Ward",1.12 if clock.owner==0 else .82)
