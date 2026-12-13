@@ -1,0 +1,837 @@
+{
+  "schema": "aetherfall.greybox-v1.inventory/v1",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "recorded_awst_date": "2026-12-01",
+  "base_source_commit": "c30325950243259fafdd29f8a20361cf61d35283",
+  "pr": 62,
+  "canonical_lock_pr": 61,
+  "canonical_reference_sha256": {
+    "AETHERFALL_Master_Tank_First_Infographic_v0.3.png": "22d63108e4efafde402dea233f6fc644285a9bc64600b7bfd4ee51f3ec1703a7",
+    "AETHERFALL_Tank_First_Map_Blueprint_v0.3.md": "b3dfb00b58343def3ca9c5ed8ff366ff80c7a87b97c02bf5ce739a9521760694",
+    "AETHERFALL_Tank_First_Map_Blueprint_v0.3.json": "17f5ab4b9f027becf1d346218e09656fc978c361143b3c1c9a897659b310040c"
+  },
+  "original_reference_status": "LOCAL_EXACT_BYTES_VERIFIED; REPO_PNG_MISSING",
+  "archive_location": "CONVERSATION_LOCAL_ATTACHMENTS_ONLY",
+  "archive_binary_uploaded": false,
+  "all_native_blender_verified": false,
+  "all_native_gameplay_verified": false,
+  "release": "HOLD",
+  "totals": {
+    "canonical_maps": 10,
+    "additional_proposals": 1,
+    "archives": 4,
+    "manifest_entries_verified": 140,
+    "local_geometry_checks_passed": 194,
+    "local_geometry_checks_total": 194,
+    "visual_nodes": 1075,
+    "collider_nodes": 776
+  },
+  "archives": {
+    "Atlantis": {
+      "file": "AETHERFALL_Atlantis_Greybox_V1_Blender_Handoff.zip",
+      "sha256": "6916238172f5c2b462509df959e5b22816ae09450c9579a4f77c5a3279d18251",
+      "bytes": 5533502,
+      "checked_members": 20,
+      "passed": 27,
+      "manifest_path": "SHA256SUMS",
+      "manifest_sha256": "eb627b41901b391916accd80bd971ba1928033ffd1cb498460724a9f6c01e5df",
+      "video": "Atlantis_Greybox_Model_Orbit.mp4",
+      "video_sha256": "85f2b61dfb9dc8bb1b59dab2459cb0b28f08bc845f3b423c55389a9b976e6373",
+      "frames": 96,
+      "duration_s": 4
+    },
+    "Starfall": {
+      "file": "AETHERFALL_Starfall_Greybox_V1_Blender_Handoff.zip",
+      "sha256": "098e627c8c0a6a6da435d4e271de5d1a691faf7ebe6ce747af2fb9cd7b28ee71",
+      "bytes": 5344848,
+      "checked_members": 20,
+      "passed": 17,
+      "manifest_path": "Starfall_Greybox_V1/SHA256SUMS",
+      "manifest_sha256": "52b1830cae2bd84c21f5fa62ef350b981159b93a0028301c9400a80dbf156047",
+      "video": "Starfall_Greybox_V1/Starfall_Greybox_Model_Orbit.mp4",
+      "video_sha256": "ffc6d45bea1b41d2f259c3267132e1a7c2e64a0b0e9cdc94471d74a827e82b40",
+      "frames": 96,
+      "duration_s": 4
+    },
+    "Remaining8": {
+      "file": "AETHERFALL_Remaining_8_Greybox_Blender_Handoff.zip",
+      "sha256": "1592d02dd7ea0cb2207dcc3e2587bfd62efe606387a35b0a7414799685ee0ccc",
+      "bytes": 10548865,
+      "checked_members": 76,
+      "passed": 120,
+      "manifest_path": "SHA256SUMS",
+      "manifest_sha256": "d4fa1aac1b44d16396496099e6ea8a65db11a52f7aa3a4fe99bc0e6a20cf52ba",
+      "video": "Remaining_8_Maps_Model_Orbit.mp4",
+      "video_sha256": "d832bd13206568ddebed217b69d6938a5d944e0a54b3b5af2d6672ac21aa5a05",
+      "frames": 192,
+      "duration_s": 16,
+      "atlas": "Remaining_8_Maps_Greybox_Atlas.png",
+      "atlas_sha256": "fb847d098f51e22d26f983cc1442de61b8f3010b5856ee38e6d7813d5c97d8ff"
+    },
+    "Lava": {
+      "file": "AETHERFALL_Lava_Tubes_Greybox_V1_Blender_Handoff.zip",
+      "sha256": "4d0dede71e41e4affd8b7384bb38d0e129c564d410bfcbdc9b4fee55b9b65b93",
+      "bytes": 10540961,
+      "checked_members": 24,
+      "passed": 30,
+      "manifest_path": "SHA256SUMS",
+      "manifest_sha256": "395d71c3f1b3cba72c1e37c6f6bfd3a42632f0977d4a764fee41c5fd107f9063",
+      "video": "Lava_Tubes_Greybox_Model_Orbit.mp4",
+      "video_sha256": "d9234ef8dc01c7cb7f0a425f32e843402e8415ac4490a7e17f6e9a404542e0c0",
+      "frames": 96,
+      "duration_s": 4
+    }
+  },
+  "maps": [
+    {
+      "map_id": "MAP_ATLANTIS",
+      "name": "Atlantis — The Sunken Citadel",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Atlantis",
+      "archive_prefix": "",
+      "record_path": "evidence/maps/MAP_ATLANTIS/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        128,
+        96
+      ],
+      "design_landmark_elevation_m": 28,
+      "export_footprint_m": [
+        128,
+        91.75
+      ],
+      "export_max_elevation_m": 28,
+      "visual_nodes": 140,
+      "collider_nodes": 101,
+      "placed_visual_triangles": 2132,
+      "ramps": 6,
+      "max_nominal_slope_deg": 10.326,
+      "route_checks": 10,
+      "route_samples": null,
+      "objective_markers": 1,
+      "mode_proposal": "Control",
+      "layout": "Broken trident/crescent: tidal dais +2 m, northern crescent +4 m, two dry pressure tunnels, two dry refuge/rescue approaches. Two spawns, two exits per team.",
+      "remaining_map_specific": "Tidal gates/current lifts are inert. Trident and dome ribs are noncollidable scale envelopes; full edge safety, waterline and hazard logic pending.",
+      "local_retest": {
+        "passed": 27,
+        "total": 27,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Atlantis_Arena_Greybox_V1.glb",
+          "sha256": "b42883e86de39f6b1e825673beebd2b2ae965bf11cb64bb70be60d6b0d2c636b"
+        },
+        "collision": {
+          "archive_member": "Atlantis_Arena_Collision_V1.glb",
+          "sha256": "f7bbd497b0293ea228d74450f57e17214466919ebc558f052d3adeff4a99e96f"
+        },
+        "proxy": {
+          "archive_member": "Atlantis_Tank_Clearance_Proxy.glb",
+          "sha256": "0ed6d945046369f0557c9249c4d669d3f2b1b4b12c25b745c5f164151e8c5eea"
+        },
+        "geometry": {
+          "archive_member": "geometry.json",
+          "sha256": "ba59f4ddddc0351c406faba241b47941c76f11acc275163f1b9749d203f2934a"
+        },
+        "test_receipt": {
+          "archive_member": "LOCAL_GEOMETRY_TESTS.txt",
+          "sha256": "8cb8ff1e57411e4c4525add269b7f9eeca27beb39e663c481fd0b512098b61c0"
+        },
+        "preview": {
+          "archive_member": "Atlantis_Greybox_V1_Review.png",
+          "sha256": "055bd9b377cd3656232ca18fd04d0a9655abf2540044c019ad6e70e2af800d42"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_SPHINX",
+      "name": "The Awakened Sphinx",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Sphinx/",
+      "record_path": "evidence/maps/MAP_SPHINX/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        156,
+        104
+      ],
+      "design_landmark_elevation_m": 26,
+      "export_footprint_m": [
+        156,
+        104
+      ],
+      "export_max_elevation_m": 26,
+      "visual_nodes": 72,
+      "collider_nodes": 56,
+      "placed_visual_triangles": 1392,
+      "ramps": 8,
+      "max_nominal_slope_deg": 7.352,
+      "route_checks": 8,
+      "route_samples": 618,
+      "objective_markers": 3,
+      "mode_proposal": "Escort",
+      "layout": "Curved winged-scarab temple stages, outer court, dry tomb route and relic ramps; three checkpoint markers.",
+      "remaining_map_specific": "Checkpoint doors and scarab payload are placeholders; no escort or checkpoint scripts.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Sphinx/Greybox_V1.glb",
+          "sha256": "8fa75ec403631eacf963550e27bb3ec85ed7595dac9b838bb7722e92d7b42126"
+        },
+        "collision": {
+          "archive_member": "Sphinx/Collision_V1.glb",
+          "sha256": "35e30e1fd4a9b8165287c0ba6040c852e3bdb034fff5d6cfa2b2fbd58453a241"
+        },
+        "proxy": {
+          "archive_member": "Sphinx/Tank_Proxy.glb",
+          "sha256": "9da6d16c4300f429e846ddb9d3921bdc973147834ef26b469a1489bbf32e733d"
+        },
+        "geometry": {
+          "archive_member": "Sphinx/geometry.json",
+          "sha256": "c96dc70552b67e23059aa8eb7efb7ebac9785791ed53c391c929693d6a29bb12"
+        },
+        "test_receipt": {
+          "archive_member": "Sphinx/geometry_tests.json",
+          "sha256": "5c6848c04982b5900034d9887ba335c70a38eb9a923e1fadf3e35b562f33f6c4"
+        },
+        "preview": {
+          "archive_member": "Sphinx/Model_Isometric.png",
+          "sha256": "8edd73d6c5f2028ccd027bcd9de0070c43a58a8b417919ea3598afb114ef4699"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_VEIL_MANOR",
+      "name": "Veil Manor",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Veil_Manor/",
+      "record_path": "evidence/maps/MAP_VEIL_MANOR/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        104,
+        88
+      ],
+      "design_landmark_elevation_m": 22,
+      "export_footprint_m": [
+        104,
+        88
+      ],
+      "export_max_elevation_m": 22,
+      "visual_nodes": 73,
+      "collider_nodes": 61,
+      "placed_visual_triangles": 1052,
+      "ramps": 4,
+      "max_nominal_slope_deg": 12.907,
+      "route_checks": 9,
+      "route_samples": 554,
+      "objective_markers": 1,
+      "mode_proposal": "Control",
+      "layout": "Offset mansion, ballroom, upper gallery, cellar loop and garden approach.",
+      "remaining_map_specific": "Mirror gate and bookcase slider inert; third-storey clock tower is massing, not an additional verified walkable floor.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Veil_Manor/Greybox_V1.glb",
+          "sha256": "786e1cd2f9ad5718ab4ec2dfccfbe3a9d5f79433691736821295010b4a4b6d34"
+        },
+        "collision": {
+          "archive_member": "Veil_Manor/Collision_V1.glb",
+          "sha256": "f61348c8c6db691ec3c90a5732774388312fa19677d847a487ad57a591f60ee4"
+        },
+        "proxy": {
+          "archive_member": "Veil_Manor/Tank_Proxy.glb",
+          "sha256": "6d9c6d937701209a57a8f960bdf6077907280df257692d04b3a28898c4d92b6d"
+        },
+        "geometry": {
+          "archive_member": "Veil_Manor/geometry.json",
+          "sha256": "30dd99f9d63ff946ed21af213bd20d46639d6d5493f9e3cee22c6ae0347d0aef"
+        },
+        "test_receipt": {
+          "archive_member": "Veil_Manor/geometry_tests.json",
+          "sha256": "4a8a672d35ce38798b52233b09a007506eeb80f3b944788f64ae350830137ce0"
+        },
+        "preview": {
+          "archive_member": "Veil_Manor/Model_Isometric.png",
+          "sha256": "12f0d3f3a39efdbb9ba9152976ebe36d4933c904dfd7c040e7b83e167940a617"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_RIFT_CARNIVAL",
+      "name": "Rift Carnival",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Rift_Carnival/",
+      "record_path": "evidence/maps/MAP_RIFT_CARNIVAL/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        124,
+        120
+      ],
+      "design_landmark_elevation_m": 30,
+      "export_footprint_m": [
+        124,
+        120
+      ],
+      "export_max_elevation_m": 30,
+      "visual_nodes": 88,
+      "collider_nodes": 52,
+      "placed_visual_triangles": 1632,
+      "ramps": 3,
+      "max_nominal_slope_deg": 4.649,
+      "route_checks": 9,
+      "route_samples": 518,
+      "objective_markers": 3,
+      "mode_proposal": "Control / rotating objectives",
+      "layout": "Three-lobed big top and attraction courts; permanent midway loop.",
+      "remaining_map_specific": "Rotating stage, rides and cannon mechanics inert; moving-route safety and permanent landing protections pending.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Rift_Carnival/Greybox_V1.glb",
+          "sha256": "1f977abdebb875b4ab7d16f21c775c4b1598d570714daaac31b1b33f674e2aec"
+        },
+        "collision": {
+          "archive_member": "Rift_Carnival/Collision_V1.glb",
+          "sha256": "fdf6805500f784ae9d810fbbc6ceb717db46ae42f7d711ca167161b5092e0952"
+        },
+        "proxy": {
+          "archive_member": "Rift_Carnival/Tank_Proxy.glb",
+          "sha256": "b7927d50e5204c77fa15d8fa3b56b839c539be4347d52f6b9e3e2271e5aa7580"
+        },
+        "geometry": {
+          "archive_member": "Rift_Carnival/geometry.json",
+          "sha256": "7b84cc0b1149c88a4eb4f58064045bd08f831dad846cce48d64549843e680cf1"
+        },
+        "test_receipt": {
+          "archive_member": "Rift_Carnival/geometry_tests.json",
+          "sha256": "5cc8835cf43e183019fd5d343200f62719da0f25f4a931f3ce675c84a062fed8"
+        },
+        "preview": {
+          "archive_member": "Rift_Carnival/Model_Isometric.png",
+          "sha256": "62793ef52a4eef53fc6bee625b36cf45b087da4505da170fa984492da18e2c9c"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_VERDANT_MAZE",
+      "name": "Verdant Maze",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Verdant_Maze/",
+      "record_path": "evidence/maps/MAP_VERDANT_MAZE/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        140,
+        108
+      ],
+      "design_landmark_elevation_m": 32,
+      "export_footprint_m": [
+        140,
+        108
+      ],
+      "export_max_elevation_m": 32,
+      "visual_nodes": 84,
+      "collider_nodes": 59,
+      "placed_visual_triangles": 1672,
+      "ramps": 6,
+      "max_nominal_slope_deg": 9.93,
+      "route_checks": 9,
+      "route_samples": 592,
+      "objective_markers": 3,
+      "mode_proposal": "Control / rotating objectives",
+      "layout": "Braided shrine approach, dry river crossing and canopy terrace; three control markers.",
+      "remaining_map_specific": "Bamboo gate and canopy lift are inert; actual vine/water traversal and vegetation-independent collision pending.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Verdant_Maze/Greybox_V1.glb",
+          "sha256": "dd5542fd705f40443760703a88a022bd72101f7189eedb0be0b0bc0646c9ab2b"
+        },
+        "collision": {
+          "archive_member": "Verdant_Maze/Collision_V1.glb",
+          "sha256": "976e6a1cd6eabd395a8b56cbcd6f3362cca86e0fb6108c9d2907781ddcd2be95"
+        },
+        "proxy": {
+          "archive_member": "Verdant_Maze/Tank_Proxy.glb",
+          "sha256": "f6c048ed163908da213bc509d8026e28d9d7aae0b41e5aca0ca1be0d0e97e4b8"
+        },
+        "geometry": {
+          "archive_member": "Verdant_Maze/geometry.json",
+          "sha256": "f75a8deae1e8f90f77cbad6338d91451afd737b11d6b111630bde7ac8d61e782"
+        },
+        "test_receipt": {
+          "archive_member": "Verdant_Maze/geometry_tests.json",
+          "sha256": "104d8b6a3892d7c46dbfeb392b17566c3ea9016a3dcb784cd5e017d58c5cf701"
+        },
+        "preview": {
+          "archive_member": "Verdant_Maze/Model_Isometric.png",
+          "sha256": "8ea0c343275e0586c7fe9c2946f7f4ec628badbdb053dcd1e8b5583f2b44d52a"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_GRAVEFALL",
+      "name": "Gravefall — The Cursed Fleet",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Gravefall/",
+      "record_path": "evidence/maps/MAP_GRAVEFALL/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        168,
+        100
+      ],
+      "design_landmark_elevation_m": 28,
+      "export_footprint_m": [
+        168,
+        100
+      ],
+      "export_max_elevation_m": 28,
+      "visual_nodes": 84,
+      "collider_nodes": 60,
+      "placed_visual_triangles": 1624,
+      "ramps": 6,
+      "max_nominal_slope_deg": 11.634,
+      "route_checks": 8,
+      "route_samples": 658,
+      "objective_markers": 3,
+      "mode_proposal": "Escort",
+      "layout": "Linked shipwreck decks, cursed-cargo escort markers, captain court bypass and permanent lower wharf.",
+      "remaining_map_specific": "Dock gangplank and cargo cart are inert; payload rules and safe docking pending. Correct locked name/dimensions; not Graveharbor or 128 × 100 m.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Gravefall/Greybox_V1.glb",
+          "sha256": "61e7d719a5f8a9198219c32525e8737cecf84837160103fc60aca291c895d146"
+        },
+        "collision": {
+          "archive_member": "Gravefall/Collision_V1.glb",
+          "sha256": "17e22001a4bc4402ff7626c28f7f891967e90bc96b72c050d4245353a366b801"
+        },
+        "proxy": {
+          "archive_member": "Gravefall/Tank_Proxy.glb",
+          "sha256": "f7d5a4c64ac8e3e2f27ac6a9a7f0b853434281951d981e30098b1991e20f4c33"
+        },
+        "geometry": {
+          "archive_member": "Gravefall/geometry.json",
+          "sha256": "8ef3e927c58e6b5ff3a59a841144ad01294f667050a9a8d373764d4ed23c6f93"
+        },
+        "test_receipt": {
+          "archive_member": "Gravefall/geometry_tests.json",
+          "sha256": "0e2d8add6aa58b9ebf99f10ea5b08d3bde8c066ca770c4bda514c646f25b3f51"
+        },
+        "preview": {
+          "archive_member": "Gravefall/Model_Isometric.png",
+          "sha256": "b072b4c5f361332e3017f688913b1b3690eebce02402b08bba7b8c1b6a2c9f1b"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_STARFALL",
+      "name": "Starfall Arena",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Starfall",
+      "archive_prefix": "Starfall_Greybox_V1/",
+      "record_path": "evidence/maps/MAP_STARFALL/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        144,
+        144
+      ],
+      "design_landmark_elevation_m": 32,
+      "export_footprint_m": [
+        144,
+        120
+      ],
+      "export_max_elevation_m": 32,
+      "visual_nodes": 88,
+      "collider_nodes": 83,
+      "placed_visual_triangles": 1788,
+      "ramps": 4,
+      "max_nominal_slope_deg": 12.53,
+      "route_checks": 5,
+      "route_samples": null,
+      "objective_markers": 3,
+      "mode_proposal": "Control / rotating objectives",
+      "layout": "Two orbital rings, four spokes, +3 m raised deck, centre/north/south objective positions and four permanent spawn approaches. Local geometric translation of the existing Godot scene source, not a native export.",
+      "remaining_map_specific": "Full amphitheatre, edge protection and moving orbital bridges pending. Landmark envelopes noncollidable. The existing Godot source and smoke script remain on PR #62; native Starfall physics not reached.",
+      "local_retest": {
+        "passed": 17,
+        "total": 17,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Starfall_Greybox_V1/Starfall_Arena_Greybox_V1.glb",
+          "sha256": "96d9584c621fe32e0bf21d976bd0f6a6e89f6ad2edec4eec9bf1e224de6986d7"
+        },
+        "collision": {
+          "archive_member": "Starfall_Greybox_V1/Starfall_Arena_Collision_V1.glb",
+          "sha256": "d6c069eb8c4c77da256c460fa32472176c1ce0fd2a902986621cdce2dbbce193"
+        },
+        "proxy": {
+          "archive_member": "Starfall_Greybox_V1/Starfall_Tank_Clearance_Proxy.glb",
+          "sha256": "046deaf1f28961cc77e51b18d2344e4d7d2b3c5991914de828db5c37a63b0044"
+        },
+        "geometry": {
+          "archive_member": "Starfall_Greybox_V1/geometry.json",
+          "sha256": "9ae4d2672d51b8e58bb0f3470faeeeab905f744a607877ab7de66c216b6e566b"
+        },
+        "test_receipt": {
+          "archive_member": "Starfall_Greybox_V1/LOCAL_GEOMETRY_TESTS.txt",
+          "sha256": "1637ef1b561045ea3f9284dfb82ca677922d793aa4b7060521d2636ad66a44d5"
+        },
+        "preview": {
+          "archive_member": "Starfall_Greybox_V1/Starfall_Greybox_V1_Review.png",
+          "sha256": "e7caddf8e9cc7f252176f068dd1df375b42eb0f419ba1296c9cda1a309c10776"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_commit": "c30325950243259fafdd29f8a20361cf61d35283",
+      "source_geometry_blob": "bf466e1091383fb859385c6b73947f4a1876b3ea",
+      "source_path": "game/scripts/levels/starfall_greybox.gd"
+    },
+    {
+      "map_id": "MAP_OSSUARY",
+      "name": "The Ossuary Deep — The Titan’s Rest",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Ossuary_Deep/",
+      "record_path": "evidence/maps/MAP_OSSUARY/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        128,
+        124
+      ],
+      "design_landmark_elevation_m": 38,
+      "export_footprint_m": [
+        128,
+        124
+      ],
+      "export_max_elevation_m": 38,
+      "visual_nodes": 112,
+      "collider_nodes": 58,
+      "placed_visual_triangles": 1760,
+      "ramps": 10,
+      "max_nominal_slope_deg": 11.31,
+      "route_checks": 9,
+      "route_samples": 604,
+      "objective_markers": 3,
+      "mode_proposal": "Domination",
+      "layout": "Fossil spine gallery, branching rib caverns, lower tunnel loop, north bone bridge and excavation ramp.",
+      "remaining_map_specific": "Bone hinge and crystal lift inert; rising bone cover, actual collision and soul-well gameplay pending.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Ossuary_Deep/Greybox_V1.glb",
+          "sha256": "e774a2c8ebc833d697ddec89c491dd72d2896c6a91ae48d2f72fc9cd3d11b6d3"
+        },
+        "collision": {
+          "archive_member": "Ossuary_Deep/Collision_V1.glb",
+          "sha256": "b842ad026d959c833c15e39b30c9ee6bc52146cc5ef8f00a25e6a9fcf2bd998b"
+        },
+        "proxy": {
+          "archive_member": "Ossuary_Deep/Tank_Proxy.glb",
+          "sha256": "212a29c137c3f6d7351eff6b128ae6a31bb1a16761ddc6c8a83b8046852ea41e"
+        },
+        "geometry": {
+          "archive_member": "Ossuary_Deep/geometry.json",
+          "sha256": "68445dc582474d0be674bb996f991654c58953b305535cdc79b58cdecacc0bd1"
+        },
+        "test_receipt": {
+          "archive_member": "Ossuary_Deep/geometry_tests.json",
+          "sha256": "e8aba7528d0cf6dd3703020e6f95ec8acc486fd3f529687aca87ddc8f16ab9c3"
+        },
+        "preview": {
+          "archive_member": "Ossuary_Deep/Model_Isometric.png",
+          "sha256": "057036ebb911b89c6c80e9a7acd9bb96c8100c50738443f8aa505dcdc7496fa6"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_GILDED_COLOSSUS",
+      "name": "The Gilded Colossus",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Gilded_Colossus/",
+      "record_path": "evidence/maps/MAP_GILDED_COLOSSUS/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        152,
+        108
+      ],
+      "design_landmark_elevation_m": 34,
+      "export_footprint_m": [
+        152,
+        108
+      ],
+      "export_max_elevation_m": 34,
+      "visual_nodes": 82,
+      "collider_nodes": 66,
+      "placed_visual_triangles": 1544,
+      "ramps": 12,
+      "max_nominal_slope_deg": 13.633,
+      "route_checks": 9,
+      "route_samples": 747,
+      "objective_markers": 3,
+      "mode_proposal": "Control / rotating objectives",
+      "layout": "Offset stepped saddle, central command approach, two shoulder decks and belly gallery.",
+      "remaining_map_specific": "Freight lift and dock armour bridge inert. Torso and pistons are massing, not a working moving fortress.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Gilded_Colossus/Greybox_V1.glb",
+          "sha256": "f7ff0f31bde51104cbcdea4d6861cb45941ab794e101c00e34f100051c012dcd"
+        },
+        "collision": {
+          "archive_member": "Gilded_Colossus/Collision_V1.glb",
+          "sha256": "f5785d053df71fe0c833afa06f8faa83dad30cc14596e069b157be8ee43057e0"
+        },
+        "proxy": {
+          "archive_member": "Gilded_Colossus/Tank_Proxy.glb",
+          "sha256": "cfb3bade04cd3bb02e5b84fd0adb5622ae38c222458a3297b4120aaa040a8771"
+        },
+        "geometry": {
+          "archive_member": "Gilded_Colossus/geometry.json",
+          "sha256": "273acd2c55059cb705ec31b9b7343c5afd94ef0e3aefa0bcfc75ee895f2885b6"
+        },
+        "test_receipt": {
+          "archive_member": "Gilded_Colossus/geometry_tests.json",
+          "sha256": "8ff15a7116f4421025419b59b7917a2cf5769a4eb7d0d1bfaa74ad36c16fc5e6"
+        },
+        "preview": {
+          "archive_member": "Gilded_Colossus/Model_Isometric.png",
+          "sha256": "5a2ac383a052c161f3552a63c83afa0558559e3a0f60bbc7b77b38a55782ed87"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_FORBIDDEN_ARCHIVE",
+      "name": "The Forbidden Archive",
+      "canon_scope": "LOCKED_CONCEPT_BASELINE_ONLY",
+      "version": "GREYBOX_V1",
+      "archive": "Remaining8",
+      "archive_prefix": "Forbidden_Archive/",
+      "record_path": "evidence/maps/MAP_FORBIDDEN_ARCHIVE/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        136,
+        108
+      ],
+      "design_landmark_elevation_m": 30,
+      "export_footprint_m": [
+        136,
+        108
+      ],
+      "export_max_elevation_m": 30,
+      "visual_nodes": 121,
+      "collider_nodes": 70,
+      "placed_visual_triangles": 1852,
+      "ramps": 9,
+      "max_nominal_slope_deg": 11.31,
+      "route_checks": 9,
+      "route_samples": 628,
+      "objective_markers": 3,
+      "mode_proposal": "Control / rotating objectives",
+      "layout": "Staggered reading courts, upper stack gallery, lower ink-canal promenade and atrium link.",
+      "remaining_map_specific": "Bookcase slider and archive lift inert; actual shifting shortcuts and floating-book effects pending.",
+      "local_retest": {
+        "passed": 15,
+        "total": 15,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Forbidden_Archive/Greybox_V1.glb",
+          "sha256": "0c27285788efa1e5823a5c53d098bf9335b10f7ce01959ebb4c0ee1338d5a2ba"
+        },
+        "collision": {
+          "archive_member": "Forbidden_Archive/Collision_V1.glb",
+          "sha256": "e011792bf8633501cbc2f9304a7c78f547413b89b79ec33f876d23a02994c6bf"
+        },
+        "proxy": {
+          "archive_member": "Forbidden_Archive/Tank_Proxy.glb",
+          "sha256": "834a9474f866a0231947d27846af0f0220d297099ddc0a27c932f09b35138992"
+        },
+        "geometry": {
+          "archive_member": "Forbidden_Archive/geometry.json",
+          "sha256": "b585fec11cbe582cbc1d0253113fa2175b6f5a0012c6a5fe67ac1f7afa203977"
+        },
+        "test_receipt": {
+          "archive_member": "Forbidden_Archive/geometry_tests.json",
+          "sha256": "7be5791292bfb19c1e2be6428f2a58019c1bf1cdad84fbff7178905c1d94888b"
+        },
+        "preview": {
+          "archive_member": "Forbidden_Archive/Model_Isometric.png",
+          "sha256": "1326ed0ae6e3417b82bc477c500974b9a8926bec3271aa14a330d9415996b117"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Exact v0.3 locked master and written specification; local proposed geometry"
+    },
+    {
+      "map_id": "MAP_LAVA_TUBES_PROPOSAL",
+      "name": "Lava Tubes — The Molten Core",
+      "canon_scope": "ADDITIONAL_PROPOSAL_NOT_CANON",
+      "version": "GREYBOX_V1",
+      "archive": "Lava",
+      "archive_prefix": "",
+      "record_path": "evidence/maps/MAP_LAVA_TUBES_PROPOSAL/greybox-v1/README.md",
+      "status": "LOCAL_EXPORT_RETEST_PASS_NATIVE_HOLD",
+      "design_boundary_m": [
+        144,
+        108
+      ],
+      "design_landmark_elevation_m": 26,
+      "export_footprint_m": [
+        144,
+        108
+      ],
+      "export_max_elevation_m": 25.75,
+      "visual_nodes": 131,
+      "collider_nodes": 110,
+      "placed_visual_triangles": 1932,
+      "ramps": 8,
+      "max_nominal_slope_deg": 14.8265,
+      "route_checks": 11,
+      "route_samples": null,
+      "objective_markers": 1,
+      "mode_proposal": "Control marker / proposed escort corridor",
+      "layout": "Volcanic mining complex: lower tubes -2.5 m, main floor 0 m, central marker +2 m, drill gallery +5 m. Two dry enclosed tubes, main bridge and refuge branches; proposed dimensions, not canon.",
+      "remaining_map_specific": "Lava, heat vents, lifts, moving platforms and payload are inert. Tallest landmark +25.75 m; foundation -7 m; total vertical extent 32.75 m. Ten named routes plus escort-corridor check. Separate proposal, no canon addition or replacement.",
+      "local_retest": {
+        "passed": 30,
+        "total": 30,
+        "exit_code": 0
+      },
+      "files": {
+        "visual": {
+          "archive_member": "Lava_Tubes_Greybox_V1.glb",
+          "sha256": "00bebd9e6c8f026c59f08b4b6b15650e417aabf3a885be819b5809acf5a6dc1a"
+        },
+        "collision": {
+          "archive_member": "Lava_Tubes_Collision_V1.glb",
+          "sha256": "336674d3783f3d80335db8bd904575fa1883c1b9fc7a8826f5205ade2dec03bd"
+        },
+        "proxy": {
+          "archive_member": "Lava_Tubes_Tank_Proxy.glb",
+          "sha256": "6c4197d9deaa14dae74bfc17514b236becc392a5fd63555a74860dbdf955e0db"
+        },
+        "geometry": {
+          "archive_member": "geometry.json",
+          "sha256": "a534001225f74bb4a31b3e7baf418d8c863bd2eb9db3f135cc0a33e5ea6cd022"
+        },
+        "test_receipt": {
+          "archive_member": "LOCAL_GEOMETRY_TESTS.txt",
+          "sha256": "ca86d2c314b05198605f6281f86af3d23024c9a135372565eda82cf006f69bd5"
+        },
+        "preview": {
+          "archive_member": "Lava_Tubes_Greybox_V1_Review.png",
+          "sha256": "63deb4984d73de418a21d1ba080218538791c90b1eb2025e888f228642d67c15"
+        }
+      },
+      "native_blender": "NOT_RUN",
+      "native_godot_gameplay": "NOT_RUN",
+      "independent_visual_review": "PENDING",
+      "binary_archive_in_repo": false,
+      "release": "HOLD",
+      "source_basis": "Two earlier lava concept references plus exact v0.3 original roster; independent proposal"
+    }
+  ]
+}
