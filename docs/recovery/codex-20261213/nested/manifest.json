@@ -1,0 +1,1254 @@
+{
+  "schema": "sire.nested-source-recovery/v1",
+  "project": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+  "goal": "Preserve independently inventoried unfinished source and original staging/conflict states for later review.",
+  "authorised_executor": "Owner-authorised ChatGPT follow-up through the existing phone Git workflow.",
+  "requirements": [
+    "Preserve owner worktrees/indexes",
+    "Archive exact reviewed bytes",
+    "Keep stale source out of active code",
+    "No release, merge or deployment"
+  ],
+  "completion_criteria": "All archived bytes reproduce their recorded hashes and the archive commit is independently read back from GitHub.",
+  "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED",
+  "created_at_utc": "2026-12-13T13:20:19.635023+00:00",
+  "archive_parent": "045b544fa435be370dea2582ddf661f9549c1ba2",
+  "records": [
+    {
+      "tag": "01-AETHERFALL_HERO_HUB_VISTA_20261129",
+      "source_path": "/data/data/com.termux/files/home/downloads/AETHERFALL_HERO_HUB_VISTA_20261129",
+      "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "base_commit": "015d7d61c021ea7d87134eca27f097038ae085d5",
+      "branch": "feature/auto-tour-toggle-20261129",
+      "common_git_dir": "/data/data/com.termux/files/home/downloads/AETHERFALL_HERO_HUB_VISTA_20261129/.git",
+      "selected_files": 11,
+      "source_hashes": {
+        "game/scenes/levels/realms/unbound_reach/range_unified.gd": "06d5c4a47a41fa2fe2d64a868eb5aaf601e565b0617d1328c9421ca959152752",
+        "game/scenes/levels/realms/unbound_reach/terrain.gd": "86b85a7a241fa1197c1ab6ef8c4f2d68000bb196ce74a892d85018fafb9175e5",
+        "game/scenes/levels/realms/unbound_reach/unbound_reach.tscn": "ffeea92d08085905502c55e4e1fa3486f33f433d1904c6655262a5deaf37a265",
+        "game/tests/unbound_reach_test.gd": "2ad05af856fba33703147a525f0189951936055851100d667e584ffea1ab8d98",
+        "apply_hub_patch.py": "16423802e3043297cfde06c7d34bcb84ff3801d1bc0e49ba8ac39c7a58731126",
+        "apply_visual_patch.py": "5c6d93ec084ac23c998750777ff1cd6c81cfa7521af91fd8d1ee804c7be3a580",
+        "docs/development/AF_HUB_VISTA_001.md": "1fbcff87731431a8871c2d9a6f2ebecba8f802525c5cf464c98d09f4116e865b",
+        "game/scenes/levels/realms/unbound_reach/hub_cards.gd": "d5d9e8c0be18ba655042fbf55c0693a4c2d740b9ffd850aa960fb690a44db61d",
+        "game/tests/hub_vista_capture.gd": "c9e6b3cc89920710384f22c4dcc932f8bf5fc07066f81fef15458da0d9de0dcd",
+        "game/tests/hub_vista_test.gd": "439798fb0c341b59891109b19fa36e8f55b6b2065148135476ea5282f1e1f65a",
+        "new_hub_method.txt": "01ae02340165713a5b3e7afde2680c1a8fc120f88288ebf87675f9c911772f67"
+      },
+      "deletions": [],
+      "files": [
+        {
+          "path": "game/scenes/levels/realms/unbound_reach/range_unified.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 31223,
+          "sha256": "06d5c4a47a41fa2fe2d64a868eb5aaf601e565b0617d1328c9421ca959152752",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "74ae2f0091001157a90ba581f78b1d01fdd6e493",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scenes/levels/realms/unbound_reach/terrain.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 8656,
+          "sha256": "86b85a7a241fa1197c1ab6ef8c4f2d68000bb196ce74a892d85018fafb9175e5",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "78c3649020587f284b2cbe02ecc5fea55c1d6fbd",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scenes/levels/realms/unbound_reach/unbound_reach.tscn",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 1831,
+          "sha256": "ffeea92d08085905502c55e4e1fa3486f33f433d1904c6655262a5deaf37a265",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "f93fe3afe9d6dc2be6cdb48347d6d6930c455af5",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/tests/unbound_reach_test.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 7846,
+          "sha256": "2ad05af856fba33703147a525f0189951936055851100d667e584ffea1ab8d98",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "6d9c3c8d07bbd21a629e7f7480e7eefa1c6a2757",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "apply_hub_patch.py",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "local patch helper or source fragment",
+          "exists": true,
+          "bytes": 1042,
+          "sha256": "16423802e3043297cfde06c7d34bcb84ff3801d1bc0e49ba8ac39c7a58731126",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "apply_visual_patch.py",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "local patch helper or source fragment",
+          "exists": true,
+          "bytes": 6322,
+          "sha256": "5c6d93ec084ac23c998750777ff1cd6c81cfa7521af91fd8d1ee804c7be3a580",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "docs/development/AF_HUB_VISTA_001.md",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "documentation or source notes",
+          "exists": true,
+          "bytes": 875,
+          "sha256": "1fbcff87731431a8871c2d9a6f2ebecba8f802525c5cf464c98d09f4116e865b",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "game/scenes/levels/realms/unbound_reach/hub_cards.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 5368,
+          "sha256": "d5d9e8c0be18ba655042fbf55c0693a4c2d740b9ffd850aa960fb690a44db61d",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "game/tests/hub_vista_capture.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 2916,
+          "sha256": "c9e6b3cc89920710384f22c4dcc932f8bf5fc07066f81fef15458da0d9de0dcd",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "game/tests/hub_vista_test.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 4649,
+          "sha256": "439798fb0c341b59891109b19fa36e8f55b6b2065148135476ea5282f1e1f65a",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "new_hub_method.txt",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "local patch helper or source fragment",
+          "exists": true,
+          "bytes": 2500,
+          "sha256": "01ae02340165713a5b3e7afde2680c1a8fc120f88288ebf87675f9c911772f67",
+          "git_mode": "100644",
+          "original_index_entries": []
+        }
+      ],
+      "conflicts": [],
+      "artifacts": [
+        {
+          "path": "patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.patch",
+          "bytes": 45160,
+          "sha256": "d9ed3807f8e6f832e65a40b7dfef8b246dda66793c83ee86bcfb894eabbe5d0f"
+        },
+        {
+          "path": "patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.index-stage0.patch",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.unstaged.patch",
+          "bytes": 19262,
+          "sha256": "523b6d501e55f06f79e36558c2814ad74ebccb7a5458db5395e5b7a1677f2765"
+        }
+      ],
+      "suspicious": [],
+      "changed_since_inventory": [],
+      "state": "CAPTURED_NOT_INTEGRATED",
+      "owner_index_before": {
+        "exists": true,
+        "bytes": 26426,
+        "sha256": "b2609eae6de92bd52c59c84876abdd81f94f522954d2c4a12f1030e5819272e0",
+        "mtime_ns": 1795953709660710262
+      },
+      "core_filemode_honored": true,
+      "write_boundary": "Temporary index and object directory inside this capture folder; original common objects read through alternates only.",
+      "patch_file": "01-AETHERFALL_HERO_HUB_VISTA_20261129.patch",
+      "patch_bytes": 45160,
+      "patch_sha256": "d9ed3807f8e6f832e65a40b7dfef8b246dda66793c83ee86bcfb894eabbe5d0f",
+      "reconstructed_tree": "997d338d5d8d060c8549e14b35ff32af0245464e",
+      "working_patch_conflict_marker_lines": [],
+      "patch_reconstruction_mismatches": [],
+      "operation_metadata": {},
+      "source_drift_during_capture": [],
+      "head_unchanged": true,
+      "owner_index_after": {
+        "exists": true,
+        "bytes": 26426,
+        "sha256": "b2609eae6de92bd52c59c84876abdd81f94f522954d2c4a12f1030e5819272e0",
+        "mtime_ns": 1795953709660710262
+      },
+      "owner_index_unchanged": true,
+      "source_and_index_unchanged": true
+    },
+    {
+      "tag": "02-AETHERFALL_RUNTIME_VISUAL_V04",
+      "source_path": "/data/data/com.termux/files/home/downloads/AETHERFALL_RUNTIME_VISUAL_V04",
+      "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "base_commit": "562b006c9548dc3c433006b9f8e55555e960c2c2",
+      "branch": "build/unbound-reach-bridge-drill-v1",
+      "common_git_dir": "/data/data/com.termux/files/home/downloads/AETHERFALL_RUNTIME_VISUAL_V04/.git",
+      "selected_files": 7,
+      "source_hashes": {
+        ".github/workflows/unbound-reach.yml": "8d11355c2994aab1d880a866b4afd38a0fdcbea9cc9a12ae183445e626fc5ab3",
+        "game/scripts/levels/reach/valley.gd": "8c9d2401204de017be6373d36f5639a217a2704381a7fa6c4edb6d572ef7d495",
+        "game/scripts/levels/reach/visual_upgrade.gd": "f90bdc8674e2d8a3344613f0b910fdd74dfdeccc596e9a626db12f307fcdde5c",
+        "docs/development/AF_UNBOUND_REACH_VISUAL_V04.md": "8fa296768ce1ae0c941ff42d50fcb27497482c25826dc7ae514c65715bc8c6a9",
+        "game/scripts/levels/reach/surface_paint.gd": "06ba6ef75787fbaa9b80b499ce4ecd11b011f86285ca014b5e5c01d962c7339c",
+        "relief-fragment.txt": "c2d56ee7e80b2775cd144ed45eac102fda1d27dafe42bb61920a43bac227c6d5",
+        "tests/range/visual_fidelity.gd": "0ff3926ad0f37c0a843a128f6cf1f7023abf1f998e103d56201046e7b224e84b"
+      },
+      "deletions": [],
+      "files": [
+        {
+          "path": ".github/workflows/unbound-reach.yml",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 5548,
+          "sha256": "8d11355c2994aab1d880a866b4afd38a0fdcbea9cc9a12ae183445e626fc5ab3",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "96b057fa953bdda8ce938308c9ded3047121d652",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scripts/levels/reach/valley.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 6647,
+          "sha256": "8c9d2401204de017be6373d36f5639a217a2704381a7fa6c4edb6d572ef7d495",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "7a79fdc3de800d13be0157514a339fdd77bade93",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scripts/levels/reach/visual_upgrade.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 10152,
+          "sha256": "f90bdc8674e2d8a3344613f0b910fdd74dfdeccc596e9a626db12f307fcdde5c",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "a6f57ddd3c2d4e03fc89790891e6e72d8fda94fd",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "docs/development/AF_UNBOUND_REACH_VISUAL_V04.md",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "documentation or source notes",
+          "exists": true,
+          "bytes": 3892,
+          "sha256": "8fa296768ce1ae0c941ff42d50fcb27497482c25826dc7ae514c65715bc8c6a9",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "game/scripts/levels/reach/surface_paint.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 3182,
+          "sha256": "06ba6ef75787fbaa9b80b499ce4ecd11b011f86285ca014b5e5c01d962c7339c",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "relief-fragment.txt",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "local patch helper or source fragment",
+          "exists": true,
+          "bytes": 2164,
+          "sha256": "c2d56ee7e80b2775cd144ed45eac102fda1d27dafe42bb61920a43bac227c6d5",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "tests/range/visual_fidelity.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 3218,
+          "sha256": "0ff3926ad0f37c0a843a128f6cf1f7023abf1f998e103d56201046e7b224e84b",
+          "git_mode": "100644",
+          "original_index_entries": []
+        }
+      ],
+      "conflicts": [],
+      "artifacts": [
+        {
+          "path": "patches/02-AETHERFALL_RUNTIME_VISUAL_V04.patch",
+          "bytes": 18987,
+          "sha256": "a463345a3edc3b7ad4d28e49046e28116ca098b2be461b5e64719a7ea1586675"
+        },
+        {
+          "path": "patches/02-AETHERFALL_RUNTIME_VISUAL_V04.index-stage0.patch",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "patches/02-AETHERFALL_RUNTIME_VISUAL_V04.unstaged.patch",
+          "bytes": 5262,
+          "sha256": "ba00dffdaaceebcb96bc9c99ffeddd836b7c4048fc9a9f225e43664dc33b4908"
+        }
+      ],
+      "suspicious": [],
+      "changed_since_inventory": [],
+      "state": "CAPTURED_NOT_INTEGRATED",
+      "owner_index_before": {
+        "exists": true,
+        "bytes": 26080,
+        "sha256": "d6d278255d6d3d6bb173da4ee1991100528ae1997bbc468073bc94279708fc96",
+        "mtime_ns": 1795944616632412392
+      },
+      "core_filemode_honored": true,
+      "write_boundary": "Temporary index and object directory inside this capture folder; original common objects read through alternates only.",
+      "patch_file": "02-AETHERFALL_RUNTIME_VISUAL_V04.patch",
+      "patch_bytes": 18987,
+      "patch_sha256": "a463345a3edc3b7ad4d28e49046e28116ca098b2be461b5e64719a7ea1586675",
+      "reconstructed_tree": "c9d81c230ee9320f60ec1bd1dab8c2e5b01474e7",
+      "working_patch_conflict_marker_lines": [],
+      "patch_reconstruction_mismatches": [],
+      "operation_metadata": {},
+      "source_drift_during_capture": [],
+      "head_unchanged": true,
+      "owner_index_after": {
+        "exists": true,
+        "bytes": 26080,
+        "sha256": "d6d278255d6d3d6bb173da4ee1991100528ae1997bbc468073bc94279708fc96",
+        "mtime_ns": 1795944616632412392
+      },
+      "owner_index_unchanged": true,
+      "source_and_index_unchanged": true
+    },
+    {
+      "tag": "03-AETHERFALL_RUNTIME_VISUAL_V05",
+      "source_path": "/data/data/com.termux/files/home/downloads/AETHERFALL_RUNTIME_VISUAL_V05",
+      "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "base_commit": "4d70536680764a5787ef0bfad546cd38dd704413",
+      "branch": "build/unbound-reach-bridge-drill-v1",
+      "common_git_dir": "/data/data/com.termux/files/home/downloads/AETHERFALL_RUNTIME_VISUAL_V05/.git",
+      "selected_files": 7,
+      "source_hashes": {
+        ".github/workflows/unbound-reach.yml": "873fb3506001cd2c1bb12f31450eefacb032cb4b42d4abb55dcfa4b8116a724e",
+        "game/scripts/levels/reach/landmarks.gd": "4918d012d447dfbd889248a717cc2a33e022a171010f2a7372c44789061bcdf6",
+        "game/scripts/levels/reach/visual_upgrade.gd": "69a446683ab92bf7a7d470ab60fcc2424bc9f349df7269804ee0cd9f2fc8cfde",
+        "tests/range/capture.gd": "4affe07929fc642f33d0b95b88a94ac4f95c1ac7c433f011de6fe26147a7dcc0",
+        "docs/development/AF_UNBOUND_REACH_VISUAL_V05.md": "78e97e7cacd26aa989b7ac35f59c32eb5352d83914d0ae4df109db8e2b08a6fe",
+        "game/scripts/levels/reach/terrain_depth.gd": "e555cdc024b180497d772738fec3379f579cc9fa3cf2ea7b95551ec189d1f89c",
+        "tests/range/terrain_depth.gd": "447cee62858f7ed4a6a00251d848ca91454b439d1c87776df8dc80eaeddfb77b"
+      },
+      "deletions": [],
+      "files": [
+        {
+          "path": ".github/workflows/unbound-reach.yml",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 6155,
+          "sha256": "873fb3506001cd2c1bb12f31450eefacb032cb4b42d4abb55dcfa4b8116a724e",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "b762340a517a93165007384a5b75ebd786ab407a",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scripts/levels/reach/landmarks.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 3164,
+          "sha256": "4918d012d447dfbd889248a717cc2a33e022a171010f2a7372c44789061bcdf6",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "e357de3ebe290ad8b752585681f850e6829016f0",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scripts/levels/reach/visual_upgrade.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 10482,
+          "sha256": "69a446683ab92bf7a7d470ab60fcc2424bc9f349df7269804ee0cd9f2fc8cfde",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "8b16fbc4f339f73f09c23733e3da6d65d2875e7b",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "tests/range/capture.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 2763,
+          "sha256": "4affe07929fc642f33d0b95b88a94ac4f95c1ac7c433f011de6fe26147a7dcc0",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "8c5d2224e77a2cdcb7823866b6af50de8ec85afa",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "docs/development/AF_UNBOUND_REACH_VISUAL_V05.md",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "documentation or source notes",
+          "exists": true,
+          "bytes": 2982,
+          "sha256": "78e97e7cacd26aa989b7ac35f59c32eb5352d83914d0ae4df109db8e2b08a6fe",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "game/scripts/levels/reach/terrain_depth.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 5180,
+          "sha256": "e555cdc024b180497d772738fec3379f579cc9fa3cf2ea7b95551ec189d1f89c",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "tests/range/terrain_depth.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 3492,
+          "sha256": "447cee62858f7ed4a6a00251d848ca91454b439d1c87776df8dc80eaeddfb77b",
+          "git_mode": "100644",
+          "original_index_entries": []
+        }
+      ],
+      "conflicts": [],
+      "artifacts": [
+        {
+          "path": "patches/03-AETHERFALL_RUNTIME_VISUAL_V05.patch",
+          "bytes": 18113,
+          "sha256": "7db241bd60cbf293d696bd94550e9274a357536c153e39d39f12c4a30033d76d"
+        },
+        {
+          "path": "patches/03-AETHERFALL_RUNTIME_VISUAL_V05.index-stage0.patch",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "patches/03-AETHERFALL_RUNTIME_VISUAL_V05.unstaged.patch",
+          "bytes": 5400,
+          "sha256": "02956735923828ee0ee99171f8c74e2f84adc138a2033c4a04241e81805146f6"
+        }
+      ],
+      "suspicious": [],
+      "changed_since_inventory": [],
+      "state": "CAPTURED_NOT_INTEGRATED",
+      "owner_index_before": {
+        "exists": true,
+        "bytes": 26400,
+        "sha256": "0a00a94eaad3e9837be2f9e9cdcfbfbede6279d0b35fa4674c2972d0fc4c0a71",
+        "mtime_ns": 1795945303192412131
+      },
+      "core_filemode_honored": true,
+      "write_boundary": "Temporary index and object directory inside this capture folder; original common objects read through alternates only.",
+      "patch_file": "03-AETHERFALL_RUNTIME_VISUAL_V05.patch",
+      "patch_bytes": 18113,
+      "patch_sha256": "7db241bd60cbf293d696bd94550e9274a357536c153e39d39f12c4a30033d76d",
+      "reconstructed_tree": "d0bcc314689b14e2d85d2f4656e7f0cdb96f1fde",
+      "working_patch_conflict_marker_lines": [],
+      "patch_reconstruction_mismatches": [],
+      "operation_metadata": {},
+      "source_drift_during_capture": [],
+      "head_unchanged": true,
+      "owner_index_after": {
+        "exists": true,
+        "bytes": 26400,
+        "sha256": "0a00a94eaad3e9837be2f9e9cdcfbfbede6279d0b35fa4674c2972d0fc4c0a71",
+        "mtime_ns": 1795945303192412131
+      },
+      "owner_index_unchanged": true,
+      "source_and_index_unchanged": true
+    },
+    {
+      "tag": "04-AETHERFALL_SIRE_REVIEW_BOUND_20261129",
+      "source_path": "/data/data/com.termux/files/home/downloads/AETHERFALL_SIRE_REVIEW_BOUND_20261129",
+      "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "base_commit": "6127c921d2995231ab396e0349299cdfdde44df4",
+      "branch": "audit/sire-hardened-e2e-20261129",
+      "common_git_dir": "/data/data/com.termux/files/home/downloads/AETHERFALL_SIRE_REVIEW_BOUND_20261129/.git",
+      "selected_files": 5,
+      "source_hashes": {
+        "tools/sire_e2e_hardened.py": "a104d26d3003a79b81ef188cf84a3bf442f302cc35d7535bbe3c4dcb25cf9d42",
+        "verification/sire/test_job_spec_binding.py": "caf8349eda47d0ada7b844c9fee90e1fb134081673c789d2dd23b861b655e3aa",
+        "verification/sire/test_sire_e2e_hardened.py": "8b93da96cf0cfecf067b42994e2adb513634aabcd242c1688d658604a8003932",
+        "apply_signed_review.py": "904f28a576f9bba7232147c0749b4863725a02a61aa46a644487330f144ba3a3",
+        "verification/sire/test_independent_job_approval.py": "6264283c006aa0038461b50fadd8cf56a5ca720f027ce996b0a14536ea05426f"
+      },
+      "deletions": [],
+      "files": [
+        {
+          "path": "tools/sire_e2e_hardened.py",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 31694,
+          "sha256": "a104d26d3003a79b81ef188cf84a3bf442f302cc35d7535bbe3c4dcb25cf9d42",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "f3bc4714dce8e87c27ca57d496a5e461e125dcb7",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "verification/sire/test_job_spec_binding.py",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 5023,
+          "sha256": "caf8349eda47d0ada7b844c9fee90e1fb134081673c789d2dd23b861b655e3aa",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "3f19a9b45d2ed03cc6b8532c59e3a7f262efcc43",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "verification/sire/test_sire_e2e_hardened.py",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 11439,
+          "sha256": "8b93da96cf0cfecf067b42994e2adb513634aabcd242c1688d658604a8003932",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "de05efe8a269254d053473c64a25857c64afd725",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "apply_signed_review.py",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "local patch helper or source fragment",
+          "exists": true,
+          "bytes": 5813,
+          "sha256": "904f28a576f9bba7232147c0749b4863725a02a61aa46a644487330f144ba3a3",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "verification/sire/test_independent_job_approval.py",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 4579,
+          "sha256": "6264283c006aa0038461b50fadd8cf56a5ca720f027ce996b0a14536ea05426f",
+          "git_mode": "100644",
+          "original_index_entries": []
+        }
+      ],
+      "conflicts": [],
+      "artifacts": [
+        {
+          "path": "patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.patch",
+          "bytes": 26600,
+          "sha256": "60a10c8b68c716b47cfdf308e46bb6d3fff76754e5b48da8a66e31c9e5acb94d"
+        },
+        {
+          "path": "patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.index-stage0.patch",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.unstaged.patch",
+          "bytes": 15456,
+          "sha256": "b00cdc601748882712d2d1b9268144f51a9febb1885266b986836f96f772a0e0"
+        }
+      ],
+      "suspicious": [],
+      "changed_since_inventory": [],
+      "state": "CAPTURED_NOT_INTEGRATED",
+      "owner_index_before": {
+        "exists": true,
+        "bytes": 24014,
+        "sha256": "756539113867300824fc93f3ec39d0a0e310097feea19ea45001570599201593",
+        "mtime_ns": 1795963384241914786
+      },
+      "core_filemode_honored": true,
+      "write_boundary": "Temporary index and object directory inside this capture folder; original common objects read through alternates only.",
+      "patch_file": "04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.patch",
+      "patch_bytes": 26600,
+      "patch_sha256": "60a10c8b68c716b47cfdf308e46bb6d3fff76754e5b48da8a66e31c9e5acb94d",
+      "reconstructed_tree": "66cadc8c51efe8e35f50747e395cd83284674073",
+      "working_patch_conflict_marker_lines": [],
+      "patch_reconstruction_mismatches": [],
+      "operation_metadata": {},
+      "source_drift_during_capture": [],
+      "head_unchanged": true,
+      "owner_index_after": {
+        "exists": true,
+        "bytes": 24014,
+        "sha256": "756539113867300824fc93f3ec39d0a0e310097feea19ea45001570599201593",
+        "mtime_ns": 1795963384241914786
+      },
+      "owner_index_unchanged": true,
+      "source_and_index_unchanged": true
+    },
+    {
+      "tag": "05-AETHERFALL_SIRE_WORKER_BINDING_20261129",
+      "source_path": "/data/data/com.termux/files/home/downloads/AETHERFALL_SIRE_WORKER_BINDING_20261129",
+      "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "base_commit": "83b6d15c30bbab7f33834978b94907ccc31dc2b7",
+      "branch": "audit/sire-hardened-e2e-20261129",
+      "common_git_dir": "/data/data/com.termux/files/home/downloads/AETHERFALL_SIRE_WORKER_BINDING_20261129/.git",
+      "selected_files": 4,
+      "source_hashes": {
+        "tools/sire_e2e_hardened.py": "c28bad2ef3d4c96c92595d24111083104223c50e2ed06c59cfce9c78c3f66755",
+        "verification/sire/test_sire_e2e_hardened.py": "6aa8dd7814ff00d58c2201b07e903020769ac35da2e4703d13944e72cafba146",
+        "apply_job_binding.py": "d61592bc9dbaf4defa88e6739d94b773d4e3ba63c86bb4b08798391d2656b09b",
+        "verification/sire/test_job_spec_binding.py": "5d5177a9742849803df894ecb69c1787e8bce88670df181a013171ac87442e69"
+      },
+      "deletions": [],
+      "files": [
+        {
+          "path": "tools/sire_e2e_hardened.py",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 28107,
+          "sha256": "c28bad2ef3d4c96c92595d24111083104223c50e2ed06c59cfce9c78c3f66755",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "2d39c94dcaf3d2abef243a59314b0eb89f72096c",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "verification/sire/test_sire_e2e_hardened.py",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 10943,
+          "sha256": "6aa8dd7814ff00d58c2201b07e903020769ac35da2e4703d13944e72cafba146",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "bb175ee4b8a3c5a0b894c1d1326d9400237b998d",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "apply_job_binding.py",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "local patch helper or source fragment",
+          "exists": true,
+          "bytes": 5191,
+          "sha256": "d61592bc9dbaf4defa88e6739d94b773d4e3ba63c86bb4b08798391d2656b09b",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "verification/sire/test_job_spec_binding.py",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 4537,
+          "sha256": "5d5177a9742849803df894ecb69c1787e8bce88670df181a013171ac87442e69",
+          "git_mode": "100644",
+          "original_index_entries": []
+        }
+      ],
+      "conflicts": [],
+      "artifacts": [
+        {
+          "path": "patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.patch",
+          "bytes": 18672,
+          "sha256": "021320dade3d4efc8163ef3dd613b0bd52d1a765dae30799c06e4d71870f8b5b"
+        },
+        {
+          "path": "patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.index-stage0.patch",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.unstaged.patch",
+          "bytes": 8247,
+          "sha256": "78c67d6f31587fa71252f74d19ff722b5381051d767c4038083c07c023a4f1d2"
+        }
+      ],
+      "suspicious": [],
+      "changed_since_inventory": [],
+      "state": "CAPTURED_NOT_INTEGRATED",
+      "owner_index_before": {
+        "exists": true,
+        "bytes": 23798,
+        "sha256": "2e3cbb2d654cde92e015bb088fdc8a54bf942f871b3d63673cbc9d80a940ffad",
+        "mtime_ns": 1795959757685916170
+      },
+      "core_filemode_honored": true,
+      "write_boundary": "Temporary index and object directory inside this capture folder; original common objects read through alternates only.",
+      "patch_file": "05-AETHERFALL_SIRE_WORKER_BINDING_20261129.patch",
+      "patch_bytes": 18672,
+      "patch_sha256": "021320dade3d4efc8163ef3dd613b0bd52d1a765dae30799c06e4d71870f8b5b",
+      "reconstructed_tree": "2ada66e44555fcdff9d6d90eb3619e1111703dd5",
+      "working_patch_conflict_marker_lines": [],
+      "patch_reconstruction_mismatches": [],
+      "operation_metadata": {},
+      "source_drift_during_capture": [],
+      "head_unchanged": true,
+      "owner_index_after": {
+        "exists": true,
+        "bytes": 23798,
+        "sha256": "2e3cbb2d654cde92e015bb088fdc8a54bf942f871b3d63673cbc9d80a940ffad",
+        "mtime_ns": 1795959757685916170
+      },
+      "owner_index_unchanged": true,
+      "source_and_index_unchanged": true
+    },
+    {
+      "tag": "06-AETHERFALL_VISUAL_PASS_20261129",
+      "source_path": "/data/data/com.termux/files/home/downloads/AETHERFALL_VISUAL_PASS_20261129",
+      "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "base_commit": "3a6ff7a5a2b65dd2a97bdef98d053ec01c004f4a",
+      "branch": "build/unbound-reach-bridge-drill-v1",
+      "common_git_dir": "/data/data/com.termux/files/home/downloads/AETHERFALL_VISUAL_PASS_20261129/.git",
+      "selected_files": 6,
+      "source_hashes": {
+        ".github/workflows/unbound-reach.yml": "d5412f55cdf5b4c2a8683ccb508cf95fad289aedc70b147193eea93f1e4d77e5",
+        "game/scripts/levels/reach/range.gd": "42de58f68a36c596aa63650e11f94b1da85611b9660ea121b81deffad303a307",
+        "docs/development/AF_UNBOUND_REACH_VISUAL_V01.md": "26c3b7aa4651ce2aed0036e740cda31d110e85a1e88f3325b126a181cbd16d42",
+        "docs/superpowers/plans/2026-11-29-unbound-reach-runtime-visuals.md": "376a94b579e0cdd677c9fb782fb12eacccb7859e7b83a4c0c5f8fe9478781b02",
+        "game/scripts/levels/reach/visual_upgrade.gd": "a89580eb9eb7fa871ae253504749b3d492d77b71cec43f29fed63ae5ad25084a",
+        "tests/range/visual_upgrade.gd": "8d3c7d7e6dcfb0da4f0236969650acc0d02ba5c088180d6c4a7cd8cb13329600"
+      },
+      "deletions": [],
+      "files": [
+        {
+          "path": ".github/workflows/unbound-reach.yml",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 4983,
+          "sha256": "d5412f55cdf5b4c2a8683ccb508cf95fad289aedc70b147193eea93f1e4d77e5",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "48b53afafa87299c586f9f94181e54786cb8a416",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "game/scripts/levels/reach/range.gd",
+          "status": " M",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 12046,
+          "sha256": "42de58f68a36c596aa63650e11f94b1da85611b9660ea121b81deffad303a307",
+          "git_mode": "100644",
+          "original_index_entries": [
+            {
+              "mode": "100644",
+              "blob": "ff240a41b2c09d1c9a9e5138a8fc2a8d7c79244d",
+              "stage": 0
+            }
+          ]
+        },
+        {
+          "path": "docs/development/AF_UNBOUND_REACH_VISUAL_V01.md",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "documentation or source notes",
+          "exists": true,
+          "bytes": 3827,
+          "sha256": "26c3b7aa4651ce2aed0036e740cda31d110e85a1e88f3325b126a181cbd16d42",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-29-unbound-reach-runtime-visuals.md",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "documentation or source notes",
+          "exists": true,
+          "bytes": 1609,
+          "sha256": "376a94b579e0cdd677c9fb782fb12eacccb7859e7b83a4c0c5f8fe9478781b02",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "game/scripts/levels/reach/visual_upgrade.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 7987,
+          "sha256": "a89580eb9eb7fa871ae253504749b3d492d77b71cec43f29fed63ae5ad25084a",
+          "git_mode": "100644",
+          "original_index_entries": []
+        },
+        {
+          "path": "tests/range/visual_upgrade.gd",
+          "status": "??",
+          "old_path": null,
+          "selection_kind": "code, tests or project configuration",
+          "exists": true,
+          "bytes": 2256,
+          "sha256": "8d3c7d7e6dcfb0da4f0236969650acc0d02ba5c088180d6c4a7cd8cb13329600",
+          "git_mode": "100644",
+          "original_index_entries": []
+        }
+      ],
+      "conflicts": [],
+      "artifacts": [
+        {
+          "path": "patches/06-AETHERFALL_VISUAL_PASS_20261129.patch",
+          "bytes": 20029,
+          "sha256": "c508be655a36c44a5a5a30f8771dfea19394e252c73f2c1554df097a4921fb1f"
+        },
+        {
+          "path": "patches/06-AETHERFALL_VISUAL_PASS_20261129.index-stage0.patch",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "patches/06-AETHERFALL_VISUAL_PASS_20261129.unstaged.patch",
+          "bytes": 2836,
+          "sha256": "82527396077dcf3de12d92c116af5332b8e81e5bfeebe1f81ffab3445883b7ea"
+        }
+      ],
+      "suspicious": [],
+      "changed_since_inventory": [],
+      "state": "CAPTURED_NOT_INTEGRATED",
+      "owner_index_before": {
+        "exists": true,
+        "bytes": 25558,
+        "sha256": "f09abb5e2da5a84d5472faa21ebfbc62c8cbb8b51585a427d82b6dfab1d0c980",
+        "mtime_ns": 1795943866048412679
+      },
+      "core_filemode_honored": true,
+      "write_boundary": "Temporary index and object directory inside this capture folder; original common objects read through alternates only.",
+      "patch_file": "06-AETHERFALL_VISUAL_PASS_20261129.patch",
+      "patch_bytes": 20029,
+      "patch_sha256": "c508be655a36c44a5a5a30f8771dfea19394e252c73f2c1554df097a4921fb1f",
+      "reconstructed_tree": "09c8ff3f6f7efdafb10e69db14fee8ebe438ad76",
+      "working_patch_conflict_marker_lines": [],
+      "patch_reconstruction_mismatches": [],
+      "operation_metadata": {},
+      "source_drift_during_capture": [],
+      "head_unchanged": true,
+      "owner_index_after": {
+        "exists": true,
+        "bytes": 25558,
+        "sha256": "f09abb5e2da5a84d5472faa21ebfbc62c8cbb8b51585a427d82b6dfab1d0c980",
+        "mtime_ns": 1795943866048412679
+      },
+      "owner_index_unchanged": true,
+      "source_and_index_unchanged": true
+    }
+  ],
+  "archives": [
+    {
+      "tag": "01-AETHERFALL_HERO_HUB_VISTA_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.patch.gz",
+      "raw_path": "patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.patch",
+      "raw_sha256": "d9ed3807f8e6f832e65a40b7dfef8b246dda66793c83ee86bcfb894eabbe5d0f",
+      "raw_bytes": 45160,
+      "compressed_sha256": "15f33ed882b4d8e2893199e3cf59dbaab876ef9de9f13c038c698b6d0c2b5416",
+      "compressed_bytes": 12386,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "01-AETHERFALL_HERO_HUB_VISTA_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.index-stage0.patch.gz",
+      "raw_path": "patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.index-stage0.patch",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compressed_bytes": 20,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "01-AETHERFALL_HERO_HUB_VISTA_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.unstaged.patch.gz",
+      "raw_path": "patches/01-AETHERFALL_HERO_HUB_VISTA_20261129.unstaged.patch",
+      "raw_sha256": "523b6d501e55f06f79e36558c2814ad74ebccb7a5458db5395e5b7a1677f2765",
+      "raw_bytes": 19262,
+      "compressed_sha256": "74db791e969e035c3b5fd83e12c62bced48f759f8181ceecc97c357b0b3ffaa5",
+      "compressed_bytes": 6877,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "02-AETHERFALL_RUNTIME_VISUAL_V04",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/02-AETHERFALL_RUNTIME_VISUAL_V04.patch.gz",
+      "raw_path": "patches/02-AETHERFALL_RUNTIME_VISUAL_V04.patch",
+      "raw_sha256": "a463345a3edc3b7ad4d28e49046e28116ca098b2be461b5e64719a7ea1586675",
+      "raw_bytes": 18987,
+      "compressed_sha256": "df7db5798f83ccc225874fa25051523ddaffbed3fcfa2fe39a7d8e5afffa3be9",
+      "compressed_bytes": 6485,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "02-AETHERFALL_RUNTIME_VISUAL_V04",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/02-AETHERFALL_RUNTIME_VISUAL_V04.index-stage0.patch.gz",
+      "raw_path": "patches/02-AETHERFALL_RUNTIME_VISUAL_V04.index-stage0.patch",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compressed_bytes": 20,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "02-AETHERFALL_RUNTIME_VISUAL_V04",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/02-AETHERFALL_RUNTIME_VISUAL_V04.unstaged.patch.gz",
+      "raw_path": "patches/02-AETHERFALL_RUNTIME_VISUAL_V04.unstaged.patch",
+      "raw_sha256": "ba00dffdaaceebcb96bc9c99ffeddd836b7c4048fc9a9f225e43664dc33b4908",
+      "raw_bytes": 5262,
+      "compressed_sha256": "b977287ba4082184075d0f09326456e88872981f36472f455d4c394ee4f91ef3",
+      "compressed_bytes": 2124,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "03-AETHERFALL_RUNTIME_VISUAL_V05",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/03-AETHERFALL_RUNTIME_VISUAL_V05.patch.gz",
+      "raw_path": "patches/03-AETHERFALL_RUNTIME_VISUAL_V05.patch",
+      "raw_sha256": "7db241bd60cbf293d696bd94550e9274a357536c153e39d39f12c4a30033d76d",
+      "raw_bytes": 18113,
+      "compressed_sha256": "0301f094cebaf2db58f24b330f58ca33b925407a5bf67488ea770c2c04e2681d",
+      "compressed_bytes": 6845,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "03-AETHERFALL_RUNTIME_VISUAL_V05",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/03-AETHERFALL_RUNTIME_VISUAL_V05.index-stage0.patch.gz",
+      "raw_path": "patches/03-AETHERFALL_RUNTIME_VISUAL_V05.index-stage0.patch",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compressed_bytes": 20,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "03-AETHERFALL_RUNTIME_VISUAL_V05",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/03-AETHERFALL_RUNTIME_VISUAL_V05.unstaged.patch.gz",
+      "raw_path": "patches/03-AETHERFALL_RUNTIME_VISUAL_V05.unstaged.patch",
+      "raw_sha256": "02956735923828ee0ee99171f8c74e2f84adc138a2033c4a04241e81805146f6",
+      "raw_bytes": 5400,
+      "compressed_sha256": "67bfd03a9c6038c1b149c98a3d4c3385321bfcc1bca5e2bb210780214126df7a",
+      "compressed_bytes": 2285,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "04-AETHERFALL_SIRE_REVIEW_BOUND_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.patch.gz",
+      "raw_path": "patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.patch",
+      "raw_sha256": "60a10c8b68c716b47cfdf308e46bb6d3fff76754e5b48da8a66e31c9e5acb94d",
+      "raw_bytes": 26600,
+      "compressed_sha256": "d6daf31174bf4c8ff38e167d0b71a456f95aa100813238806e610f384d7d5d9d",
+      "compressed_bytes": 5802,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "04-AETHERFALL_SIRE_REVIEW_BOUND_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.index-stage0.patch.gz",
+      "raw_path": "patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.index-stage0.patch",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compressed_bytes": 20,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "04-AETHERFALL_SIRE_REVIEW_BOUND_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.unstaged.patch.gz",
+      "raw_path": "patches/04-AETHERFALL_SIRE_REVIEW_BOUND_20261129.unstaged.patch",
+      "raw_sha256": "b00cdc601748882712d2d1b9268144f51a9febb1885266b986836f96f772a0e0",
+      "raw_bytes": 15456,
+      "compressed_sha256": "61a0a8735ff03d49f61d702e3cde72e340fb3fbfcb16d2774773da05b137a503",
+      "compressed_bytes": 4132,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "05-AETHERFALL_SIRE_WORKER_BINDING_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.patch.gz",
+      "raw_path": "patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.patch",
+      "raw_sha256": "021320dade3d4efc8163ef3dd613b0bd52d1a765dae30799c06e4d71870f8b5b",
+      "raw_bytes": 18672,
+      "compressed_sha256": "c9c6fe164d51d8a9f5f575b7e5e9fed0c6e847bdb3abb445e5626f2b0f08d1b1",
+      "compressed_bytes": 4464,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "05-AETHERFALL_SIRE_WORKER_BINDING_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.index-stage0.patch.gz",
+      "raw_path": "patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.index-stage0.patch",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compressed_bytes": 20,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "05-AETHERFALL_SIRE_WORKER_BINDING_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.unstaged.patch.gz",
+      "raw_path": "patches/05-AETHERFALL_SIRE_WORKER_BINDING_20261129.unstaged.patch",
+      "raw_sha256": "78c67d6f31587fa71252f74d19ff722b5381051d767c4038083c07c023a4f1d2",
+      "raw_bytes": 8247,
+      "compressed_sha256": "b4c4d1e26700adfde6d543cab3da37655be24b77ef1980ec49f1d9616c33e2e9",
+      "compressed_bytes": 2741,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "06-AETHERFALL_VISUAL_PASS_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/06-AETHERFALL_VISUAL_PASS_20261129.patch.gz",
+      "raw_path": "patches/06-AETHERFALL_VISUAL_PASS_20261129.patch",
+      "raw_sha256": "c508be655a36c44a5a5a30f8771dfea19394e252c73f2c1554df097a4921fb1f",
+      "raw_bytes": 20029,
+      "compressed_sha256": "8aceb7ced1304a9a1a1cff599f7c2a2bbba14f349122b4bc95d6613feece3d3e",
+      "compressed_bytes": 7257,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "06-AETHERFALL_VISUAL_PASS_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/06-AETHERFALL_VISUAL_PASS_20261129.index-stage0.patch.gz",
+      "raw_path": "patches/06-AETHERFALL_VISUAL_PASS_20261129.index-stage0.patch",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "compressed_bytes": 20,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    },
+    {
+      "tag": "06-AETHERFALL_VISUAL_PASS_20261129",
+      "path": "docs/recovery/codex-20261213/nested/candidates/patches/06-AETHERFALL_VISUAL_PASS_20261129.unstaged.patch.gz",
+      "raw_path": "patches/06-AETHERFALL_VISUAL_PASS_20261129.unstaged.patch",
+      "raw_sha256": "82527396077dcf3de12d92c116af5332b8e81e5bfeebe1f81ffab3445883b7ea",
+      "raw_bytes": 2836,
+      "compressed_sha256": "fd5c573e1fb8892671be1a00b49b4d6d725c8286c179ae4c099261ecabdbd13c",
+      "compressed_bytes": 1073,
+      "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED"
+    }
+  ],
+  "review": {
+    "schema": "root-independent-nested-archive-review-v1",
+    "records": [
+      {
+        "tag": "01-AETHERFALL_HERO_HUB_VISTA_20261129",
+        "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+        "patch_sha256": "d9ed3807f8e6f832e65a40b7dfef8b246dda66793c83ee86bcfb894eabbe5d0f",
+        "selected_files": 11,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "02-AETHERFALL_RUNTIME_VISUAL_V04",
+        "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+        "patch_sha256": "a463345a3edc3b7ad4d28e49046e28116ca098b2be461b5e64719a7ea1586675",
+        "selected_files": 7,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "03-AETHERFALL_RUNTIME_VISUAL_V05",
+        "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+        "patch_sha256": "7db241bd60cbf293d696bd94550e9274a357536c153e39d39f12c4a30033d76d",
+        "selected_files": 7,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "04-AETHERFALL_SIRE_REVIEW_BOUND_20261129",
+        "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+        "patch_sha256": "60a10c8b68c716b47cfdf308e46bb6d3fff76754e5b48da8a66e31c9e5acb94d",
+        "selected_files": 5,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "05-AETHERFALL_SIRE_WORKER_BINDING_20261129",
+        "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+        "patch_sha256": "021320dade3d4efc8163ef3dd613b0bd52d1a765dae30799c06e4d71870f8b5b",
+        "selected_files": 4,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "06-AETHERFALL_VISUAL_PASS_20261129",
+        "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+        "patch_sha256": "c508be655a36c44a5a5a30f8771dfea19394e252c73f2c1554df097a4921fb1f",
+        "selected_files": 6,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "07-sire-anti-guiding-trial.yBkDfo",
+        "repository": "brysonandtiff-ops/SIRE",
+        "patch_sha256": "d6ae7646214f191bd3b5550c42fcf5da1d125e9978b698f4fe005513b498866b",
+        "selected_files": 61,
+        "artifacts_hash_verified": 7,
+        "source_index_unchanged": true,
+        "decision": "QUARANTINE_UNRESOLVED_MERGE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "08-sire-healing-baseline.A4TKPj",
+        "repository": "brysonandtiff-ops/SIRE",
+        "patch_sha256": "72d6b8bbea2dd35681b12ada9f17764321a1eafb50be9142a721be5532691e69",
+        "selected_files": 2,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      },
+      {
+        "tag": "09-relay-counter-repair.PSWZa6",
+        "repository": "brysonandtiff-ops/SIRE",
+        "patch_sha256": "9f84b2961dbf94c8666c6dd75169e58f2ca93d005d794de6f554f5468021028b",
+        "selected_files": 4,
+        "artifacts_hash_verified": 3,
+        "source_index_unchanged": true,
+        "decision": "ARCHIVE_ONLY",
+        "scope": "Exact hash, path and high-confidence token checks; no runtime approval; capture agent separately verified selected-file reconstruction."
+      }
+    ],
+    "integration": "NOT_APPLIED",
+    "runtime": "NOT_RUN",
+    "public_repository_review": "AETHERFALL6 records scanned as project-source patches; no personal data/operational credential patterns found.",
+    "conflict": "SIRE07 stages and working patch preserved in quarantine, never applied."
+  },
+  "source_application": "NONE",
+  "runtime_tests": "NOT_RUN_FOR_ARCHIVED_VARIANTS",
+  "limitations": [
+    "Historical test and visual claims inside patches remain historical source documents, not fresh acceptance.",
+    "Quarantined SIRE merge stages remain unresolved; no conflict was silently resolved.",
+    "AETHERFALL visual/workflow variants are archived only and do not alter current artwork, rendering or workflow triggers."
+  ]
+}
