@@ -89,6 +89,49 @@ def glove(m,name,b,s,elbow,p,k):
     m.ball(p+X*s*.075*k,(.027*k,.036*k,.036*k),4,b,8,5)
 
 
+def vambrace(m,name,p,s,b):
+    """Dorsal profiles follow the sloping wrist toward the camera, clear of the aim line."""
+    radial=Vector((s*.976,.218,0))
+    distal=Vector((-.218*s,.976,.37)).normalized()
+    normal=Vector((-.218*s*.37,.976*.37,-1)).normalized()*-1
+    def at(x,y,z):
+        return p+radial*x+distal*y+normal*z
+    for j in range(3):
+        y=-.064-.062*j
+        radius=.102+.009*j
+        # Back of the armored sleeve. Fillets enclose each band of enamel.
+        m.rod(at(0,y-.055,0),at(0,y+.024,0),radius,1,b,radius-.009,12,True)
+        m.rod(at(0,y-.055,0),at(0,y-.044,0),radius+.003,2,b,n=12,flat=True)
+        m.rod(at(0,y-.042,0),at(0,y-.037,0),radius+.003,3,b,n=12,flat=True)
+        for k in (-1,0,1):
+            m.rod(at(k*.062,y-.033,radius-.012*abs(k)),at(k*.057,y+.021,radius-.008-.012*abs(k)),
+                  .006 if k else .004,3 if k else 4,b,.001,6)
+    for j in range(4):
+        finger=(j-1.5)*.041
+        h=.065-.006*abs(j-1.5)
+        base=at(finger,.041,h)
+        joint=at(finger,.113,h*.77)
+        m.ball(base,(.024,.034,.027),2,b,10,7)
+        m.rod(base,joint,.023,1,b,.019,8,True)
+        m.rod(joint,at(finger,.123,-.004),.02,0,b,.016,8)
+        m.ball(joint,(.019,.021,.021),3,b,8,6)
+    m.rod(at(-.063,-.015,.015),at(-.105,.026,.048),.032,2,b,.023,10)
+    m.rod(at(-.105,.026,.048),at(-.094,.082,.046),.024,1,b,.017,10)
+    gem=at(0,-.049,.112)
+    count={'Temporis':12,'Korvex':6,'Pixi':4,'Noxis':8,'Symbion':7,'Solsera':9,
+           'Rookbite':4,'Morrigan':3,'Emberlyn':5,'Hexmire':7,'Orion':8,'Vandalisk':3}.get(name,6)
+    m.rod(gem-normal*.044,gem,.079,2,b,.069,count,True)
+    m.rod(gem,gem+normal*.009,.062,0,b,.058,count,True)
+    m.hoop(gem+normal*.009,.055,.0038,3,b,v=distal,u=radial,n=count*2)
+    for j in range(count):
+        d=radial*sin(tau*j/count)+distal*cos(tau*j/count)
+        m.rod(gem+d*.028+normal*.014,gem+d*.048+normal*.012,.004,3,b,.001,5)
+    m.rod(gem+normal*.009,gem+normal*.026,.029,4,b,.014,count,True)
+    for k in (-1,1):
+        m.ribbon([at(k*.068,.052,.041),at(k*.092,-.018,.067),at(k*.085,-.102,.079),
+                  at(k*.067,-.166,.113)],[.003,.009,.006,.002],2,b,6,True)
+
+
 def companion(m,view):
     if view:
         for s,b in SIDES:
@@ -97,6 +140,9 @@ def companion(m,view):
             m.ball(p,(.097,.117,.08),3,b)
             for i in range(3):m.ball(p+Vector((.046*(i-1),.033,.047)),(.027,.054,.034),1,b)
             m.rod(p-X*.226,p+X*.226,.034,2,b)
+            m.rod(p+Vector((s*.019,-.147,-.081)),p+Vector((s*.009,-.092,-.032)),.111,2,b,.108,12)
+            m.hoop(p+Vector((s*.016,-.133,-.064)),.111,.008,3,b,v=(UP+FRONT*.48).normalized())
+            m.ball(p+Vector((s*.014,-.169,.018)),(.043,.026,.044),4,b,10,6)
         return
     m.ball((0,.12,.48),(.33,.505,.317),1,B,24,14)
     for s,b in SIDES:
@@ -326,8 +372,9 @@ def knight(m,parts,name,view):
         return
     if view:
         for s,b in SIDES:
-            p=Vector((s*.321,.687,-.253))
+            p=Vector((s*.328,.687,-.232))
             glove(m,name,b,s,Vector((s*.46,.18,-.518)),p,1.13)
+            vambrace(m,name,p,s,b)
             focus(m,parts,name,p,.588,s,b,True)
         return
     broad=name in ('Rookbite','Korvex','Bombuckle','Orion')
