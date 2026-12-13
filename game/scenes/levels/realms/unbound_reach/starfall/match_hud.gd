@@ -74,7 +74,8 @@ func refresh() -> void:
 	if mobile != game.touch: _layout()
 	var id := hero.slot
 	var keys := ["LMB","Q","E","F","G"]
-	if game.pad_hints: keys = ["RT","LB","RB","B","↑"]
+	if game.pad_hints:
+		for i in 5: keys[i] = game.pad_skill(i)
 	for i in 5:
 		var hint := "Ready" if mobile else str(keys[i])
 		if i==4 and hero.charge<100.:
@@ -87,7 +88,7 @@ func refresh() -> void:
 	for other in game.fighters:
 		if other==hero or other.hp<=0.: continue
 		if game.clear_line(game.camera.position,other.chest()): sight.append(other)
-	marked = game.aim_target(hero,game.direction(),Fighter.REACH[id],id>=4) if hero.hp>0. else null
+	marked = game.aim_target(hero,game.aim_ray(),Fighter.REACH[id],id>=4) if hero.hp>0. else null
 	queue_redraw()
 
 func _text(p: Vector2, text: String, px: int, color := CREAM, face := false) -> void:
@@ -181,7 +182,7 @@ func _map() -> void:
 			draw_circle(at,3.3,TEAM[f.team])
 
 func _actors() -> void:
-	var used: Array[Rect2] = []
+	var used: Array[Rect2] = [Rect2(center-Vector2(69,48),Vector2(138,96))]
 	var camera: Camera3D = game.camera
 	for other in sight:
 		var point := other.position+Vector3.UP*(2.75 if other.slot<2 else 2.41)
@@ -189,8 +190,11 @@ func _actors() -> void:
 		var pos := camera.unproject_position(point)
 		if pos.y < compass.end.y+16. or pos.y>size.y-76. or absf(pos.x-center.x)>center.x-35.: continue
 		var plate := Rect2(pos-Vector2(57,24),Vector2(114,35))
-		for region in used:
-			if region.intersects(plate): plate.position.y = region.position.y-plate.size.y
+		for attempt in used.size()+1:
+			var prev := plate.position.y
+			for region in used:
+				if region.intersects(plate): plate.position.y = region.position.y-plate.size.y
+			if prev==plate.position.y: break
 		if plate.position.y < compass.end.y: continue
 		used.append(plate)
 		pos.y = plate.position.y+24.
@@ -277,9 +281,14 @@ func _draw() -> void:
 		_text(Vector2(size.x-119,32),"START   /   PAUSE" if game.pad_hints else "V   View     ·     Esc   Pause",16)
 		_text(Vector2(112,32),"STARFALL CROSSING",16,GOLD,true)
 	if hero.hp<=0.:
-		_strip(Rect2(center-Vector2(151,44),Vector2(302,88)))
-		_text(center-Vector2(0,15),game.killer,19,ROSE)
-		_text(center+Vector2(0,16),"Respawn in %.1f" % hero.life,22)
+		var mid := Vector2(center.x,minf(size.y-82.,center.y+size.y*.18))
+		var width := minf(422.,size.x-20.)
+		var card := Rect2(mid-Vector2(width*.5,59),Vector2(width,118))
+		Trim.panel(self,card,ROSE)
+		_text(mid-Vector2(0,33),game.killer,18,ROSE)
+		_text(mid-Vector2(0,5),game.recap,14 if tight else 16)
+		_text(mid+Vector2(0,28),"Respawn in %.1f" % hero.life,21,GOLD)
+		draw_rect(Rect2(card.position+Vector2(11,108),Vector2((width-22.)*clampf(hero.life/5.,0.,1.),3)),GOLD)
 		return
 	_status()
 	_reticle()
@@ -290,6 +299,6 @@ func _draw() -> void:
 			if mobile: tip = "Drag left to move    ·    Drag right to look    ·    Hold your first skill to attack"
 			elif game.pad_hints: tip = "Move LS    ·    Look RS    ·    A jump    ·    RT attack    ·    LT focus"
 			_text(center+Vector2(0,70),tip,18)
-	elif game.message_time>0.: _text(center-Vector2(0,58),game.message,17,GOLD)
+	elif game.message_time>0.: _text(Vector2(center.x,compass.end.y+17.),game.message,17,GOLD)
 	if game.feed_time>0. and not tight:
 		_text(Vector2(size.x-146,64),game.feed,16)

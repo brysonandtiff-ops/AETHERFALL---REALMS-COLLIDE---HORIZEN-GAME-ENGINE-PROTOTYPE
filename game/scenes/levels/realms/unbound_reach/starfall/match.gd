@@ -5,7 +5,33 @@ const HUD := preload("match_hud.gd")
 const View := preload("res://scenes/characters/heroes/TrialViewmodel.tscn")
 const Pad := preload("../range_pad.gd")
 const KEYS := {KEY_R:0,KEY_Q:1,KEY_E:2,KEY_F:3,KEY_G:4}
-const PAD_SKILLS := {JOY_BUTTON_LEFT_SHOULDER:1,JOY_BUTTON_RIGHT_SHOULDER:2,JOY_BUTTON_B:3,JOY_BUTTON_DPAD_UP:4}
+const ACTIONS := ["Fire","Skill1","Skill2","Skill3","Ultimate","Jump","Aim","Sprint","View"]
+var controls := {}
+var landing := 0.
+var shoulder_distance := 1.
+var lean := 0.
+
+# Keep shared actions on the user's bindings. A skill displaced by a saved
+# binding takes the vacated button, including Bumper Jumper's LB/A swap.
+func configure_pad() -> void:
+	controls = {"Fire":"RT","Skill1":"LB","Skill2":"RB","Skill3":"B","Ultimate":"D-up","Jump":"A","Aim":"LT","Sprint":"LS","View":"RS"}
+	for action in ["Jump","Aim","Sprint","Fire"]:
+		var button: String = pad.glyph(action)
+		var prior = controls.find_key(button)
+		if prior != null: controls[prior] = controls[action]
+		controls[action] = button
+
+func pad_skill(i: int) -> String:
+	return controls[ACTIONS[i]]
+
+func switch_camera() -> void:
+	first_person = not first_person
+	shoulder_distance = 1.
+	landing = 0.
+	kick = 0.
+	lean = 0.
+	view.clear_motion()
+
 enum Phase { LOBBY, READY, LIVE, PAUSE, RESULT }
 var phase := Phase.LOBBY
 var previous := Phase.LOBBY
@@ -39,6 +65,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	touch = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
 	pad.load_profile()
+	configure_pad()
 	rng.randomize()
 	build_crossing()
 	add_child(camera)
@@ -60,6 +87,7 @@ func _preview(delta: float) -> void:
 
 func _reset_input() -> void:
 	skill = -1
+	buffer = 0.
 	fire = false
 	zoom = false
 	sprint = false
@@ -85,6 +113,11 @@ func deploy() -> void:
 func begin() -> void:
 	_reset_input()
 	fx.reset()
+	recap = ""
+	killer = ""
+	landing = 0.
+	lean = 0.
+	shoulder_distance = 1.
 	clock = ControlClock.new()
 	paint_ward(2)
 	finished = false
@@ -197,18 +230,24 @@ func _input(event: InputEvent) -> void:
 		_touch_input(event)
 	elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		pad_hints = true
+		var button := ""
+		if event is InputEventJoypadButton: button = Pad.BUTTONS.get(event.button_index,"")
+		elif event.axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]:
+			button = "LT" if event.axis==JOY_AXIS_TRIGGER_LEFT else "RT"
+		var down: bool = pad.held.get(button,false)
 		pad.packet(event)
-		if event is InputEventJoypadButton and event.pressed:
-			if PAD_SKILLS.has(event.button_index): request(PAD_SKILLS[event.button_index])
-			if event.button_index==JOY_BUTTON_A: player.jump_buffer = .15
-			if event.button_index==JOY_BUTTON_RIGHT_STICK: first_person = not first_person
+		if event.device==pad.device and not down and pad.held.get(button,false):
+			var action = controls.find_key(button)
+			if action=="Jump": player.jump_buffer = .15
+			elif action=="View": switch_camera()
+			elif action != null and ACTIONS.find(action)<5: request(ACTIONS.find(action))
 	elif event is InputEventKey and not event.echo:
 		pad_hints = false
 		var key: Key = event.physical_keycode if event.physical_keycode else event.keycode
 		if event.pressed:
 			if KEYS.has(key): request(KEYS[key])
 			elif key==KEY_SPACE: player.jump_buffer = .15
-			elif key==KEY_V: first_person = not first_person
+			elif key==KEY_V: switch_camera()
 		if key in [KEY_W,KEY_S,KEY_A,KEY_D,KEY_R]: keys[key] = event.pressed
 		if key==KEY_SHIFT: sprint = event.pressed
 	elif event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
@@ -237,7 +276,7 @@ func _touch_input(event: InputEvent) -> void:
 			pause_play()
 			return
 		if hud.view_rect.has_point(p):
-			first_person = not first_person
+			switch_camera()
 			return
 		if hud.jump_rect.has_point(p):
 			player.jump_buffer = .15
@@ -260,8 +299,21 @@ func _touch_input(event: InputEvent) -> void:
 func direction() -> Vector3:
 	return -Basis.from_euler(Vector3(pitch,yaw,0)).z
 
+# The HUD and the cast both resolve the shoulder parallax from the eye.
+# Final line-of-sight validation always starts at the fighter, even at a corner.
+func aim_ray() -> Vector3:
+	if first_person: return direction()
+	var origin := camera.position
+	var forward := -camera.basis.z
+	var ray := PhysicsRayQueryParameters3D.create(origin,origin+forward*42.,3,[player.get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	var point: Vector3 = hit.get("position",origin+forward*42.)
+	if (point-player.eye()).dot(forward)<=0.: return forward
+	return (point-player.eye()).normalized()
+
 func _pilot(delta: float) -> void:
 	var look := pad.look()
+	if pad.aiming(): look *= float(pad.settings["ADS multiplier"])
 	if look.length()>0.:
 		turn(look*Vector2(deg_to_rad(pad.settings["Horizontal speed"]),deg_to_rad(pad.settings["Vertical speed"]))*delta)
 	player.rotation.y = yaw
@@ -269,18 +321,13 @@ func _pilot(delta: float) -> void:
 		float(keys.get(KEY_S,false))-float(keys.get(KEY_W,false)))
 	move = (move+pad.move()+touch_move).limit_length()
 	var walking := player.basis*Vector3(move.x,0,move.y)
-	var holding: bool = fire or fingers.values().has("fire") or pad.held.get("RT",false) or keys.get(KEY_R,false)
+	var holding: bool = fire or fingers.values().has("fire") or pad.held.get(controls.Fire,false) or keys.get(KEY_R,false)
 	var slot := skill if skill>=0 else (0 if holding else -1)
-	var focus: bool = zoom or pad.held.get("LT",false)
-	var running: bool = (sprint or pad.held.get("LS",false) or touch_move.length()>.91) and not focus and not holding
+	var focus: bool = zoom or pad.aiming()
+	var running: bool = (sprint or pad.running() or touch_move.length()>.91) and not focus and not holding
 	if slot>=0:
-		var ray := direction()
-		if not first_person:
-			_update_camera(0.)
-			var from := camera.position
-			var result := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from,from+ray*42.,3,[player.get_rid()]))
-			var aim_at: Vector3 = result.get("position",from+ray*22.)
-			ray = (aim_at-player.eye()).normalized()
+		if not first_person: _update_camera(0.)
+		var ray := aim_ray()
 		if cast(player,slot,ray,walking):
 			kick = .016 if slot==0 else .024
 			view.kick(slot==0,SpellLight.HUES[player.slot])
@@ -290,7 +337,13 @@ func _pilot(delta: float) -> void:
 			skill = -1
 	buffer -= delta
 	if buffer<=0.: skill = -1
+	var impact := -player.velocity.y
 	player.drive(walking*(.71 if focus else 1.),running,delta)
+	if player.is_on_floor() and impact>3.:
+		landing = minf(impact*.009,.105)
+		get_node("/root/ReachDisplay").cue("Rush",-29.,.56)
+	landing = move_toward(landing,0.,delta*.48)
+	lean = lerpf(lean,move.x*(.005 if focus else .015),1.-exp(-delta*12.))
 	var pace := Vector2(player.velocity.x,player.velocity.z).length()
 	step += delta*pace*1.7
 	var local := player.basis.inverse()*player.get_real_velocity()
@@ -311,14 +364,17 @@ func _update_camera(delta: float) -> void:
 	camera.rotation = Vector3(pitch,yaw,0.)
 	if first_person:
 		if not Display.reduced:
-			camera.rotation.x += kick
+			camera.rotation.z = -lean
+			camera.position.y -= landing
 			if player.is_on_floor(): camera.position.y += cos(step)*.023*view.local_motion.length()
 	else:
 		var target := camera.position+camera.basis*Vector3(.84,.82,3.85)
 		var ray := PhysicsRayQueryParameters3D.create(camera.position,target,1)
 		var obstacle := get_world_3d().direct_space_state.intersect_ray(ray)
-		if obstacle: target = obstacle.position.lerp(camera.position,.12)
-		camera.position = target
+		var safe := 1.
+		if obstacle: safe = maxf(0.,camera.position.distance_to(obstacle.position)-.25)/camera.position.distance_to(target)
+		shoulder_distance = minf(safe,move_toward(shoulder_distance,1.,delta*3.4))
+		camera.position = camera.position.lerp(target,shoulder_distance)
 		player.body.visible = camera.position.distance_to(player.eye())>1.28
 
 func _physics_process(delta: float) -> void:

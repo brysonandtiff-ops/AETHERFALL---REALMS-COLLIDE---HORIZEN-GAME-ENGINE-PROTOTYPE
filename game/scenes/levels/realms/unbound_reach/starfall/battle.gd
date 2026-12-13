@@ -21,6 +21,27 @@ var message_time := 0.
 var feed := ""
 var feed_time := 0.
 var killer := ""
+var recap := ""
+var spatial_voices: Array[AudioStreamPlayer3D] = []
+var voice := 0
+
+func nearby(f: Fighter, clip: String, pitch: float) -> void:
+	var bank := get_node("/root/ReachDisplay")
+	if not Display.sound or not bank.clips.has(clip): return
+	if spatial_voices.size()<10:
+		var sample := AudioStreamPlayer3D.new()
+		sample.unit_size = 4.
+		sample.max_distance = 26.
+		sample.volume_db = -19.
+		add_child(sample)
+		spatial_voices.append(sample)
+	var cue := spatial_voices[voice]
+	voice = (voice+1)%10
+	cue.position = f.chest()
+	cue.stream = bank.clips[clip]
+	cue.pitch_scale = pitch
+	cue.play()
+
 const SpellLight := preload("spell_light.gd")
 var fx: SpellLight
 
@@ -117,12 +138,21 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 	if source:
 		source.kills += 1
 		feed = Fighter.NAMES[source.slot]+"   ›   "+Fighter.NAMES[f.slot]
-		if source.human: notify("Eliminated "+Fighter.NAMES[f.slot])
+		if source.human:
+			notify("Eliminated "+Fighter.NAMES[f.slot],1.3)
+			sound("Select",1.48)
 	else:
 		feed = Fighter.NAMES[f.slot]+" fell from the crossing"
 	feed_time = 2.7
 	if f.human:
+		recap = recap_for(f,source)
 		killer = "Eliminated by "+Fighter.NAMES[source.slot] if source else "Fell from the crossing"
+
+func recap_for(f: Fighter, source: Fighter) -> String:
+	if not source: return "Lost footing  ·  Return via the bridge"
+	var total := 0.
+	for value in f.incoming.values(): total += value
+	return "%d from %s   /   %d taken this life" % [roundi(f.incoming.get(source.slot,0.)),Fighter.NAMES[source.slot],roundi(total)]
 
 func harm(f: Fighter, target: Fighter, amount: float, critical := false) -> void:
 	if target.hp <= 0. or target.team == f.team or target.immunity > 0.: return
@@ -133,6 +163,7 @@ func harm(f: Fighter, target: Fighter, amount: float, critical := false) -> void
 	target.barrier -= absorbed
 	target.hp = maxf(0.,target.hp-amount+absorbed)
 	target.quiet = 0.
+	target.incoming[f.slot] = target.incoming.get(f.slot,0.)+amount
 	f.damage += amount
 	f.charge_by(amount*.105)
 	target.flash = .14
@@ -309,8 +340,7 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 		fx.shell(ally,color,4 if heal else 3,1.42)
 		fx.pulse(ally.position,1.7,color,id,false)
 	if not f.human and f.position.distance_to(player.position)<16.:
-		var d := f.position.distance_to(player.position)
-		get_node("/root/ReachDisplay").cue("Nova" if i==4 else ("Rush" if i>0 else "Pulse"),-22.-d*.75,.84 if f.team else 1.2)
+		nearby(f,"Nova" if i==4 else ("Rush" if i>0 else "Pulse"),.84 if f.team else 1.2)
 	if f.human:
 		sound("Nova" if i==4 else ("Pulse" if i==0 else "Rush"))
 		if i: notify(Fighter.SPELLS[id][i],.65)

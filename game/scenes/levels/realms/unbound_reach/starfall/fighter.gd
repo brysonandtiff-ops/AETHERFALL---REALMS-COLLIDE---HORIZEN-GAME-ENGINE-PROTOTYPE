@@ -54,6 +54,7 @@ var jump_buffer := 0.
 var combo := 0
 var quiet := 0.
 var cooldown := [0.,0.,0.,0.,0.]
+var incoming := {}
 var kills := 0
 var deaths := 0
 var damage := 0.
@@ -127,13 +128,14 @@ func _fade_near_camera() -> void:
 			if not variants.has(source):
 				var fade := source.duplicate() as BaseMaterial3D
 				fade.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
-				fade.distance_fade_min_distance = 1.35
-				fade.distance_fade_max_distance = 2.4
+				fade.distance_fade_min_distance = 1.75
+				fade.distance_fade_max_distance = 3.35
 				variants[source] = fade
 			part.set_surface_override_material(i,variants[source])
 
 func respawn(at: Vector3, path: Array[Vector3]) -> void:
 	collision_layer = 2
+	incoming.clear()
 	blocked = 0.
 	evasive = 0.
 	position = at+Vector3.UP*.08
@@ -220,9 +222,10 @@ func drive(direction: Vector3, sprint: bool, delta: float) -> void:
 	if slow > 0.: speed *= .51
 	if haste > 0.: speed *= 1.32
 	var grounded := is_on_floor()
-	grace = .105 if grounded else maxf(0.,grace-delta)
+	grace = .115 if grounded else maxf(0.,grace-delta)
 	var planar := Vector3(velocity.x,0,velocity.z)
-	var accel := (52. if not direction.is_zero_approx() else 65.) if grounded else 16.
+	var reversing := planar.dot(direction) < -.01
+	var accel := (79. if direction.is_zero_approx() or reversing else 58.) if grounded else 19.
 	planar = planar.move_toward(direction.limit_length()*speed,accel*delta)
 	if dash_left > 0.:
 		planar = dash*minf(1.,dash_left/delta)

@@ -163,7 +163,7 @@ func choose(id: int) -> void:
 	hero.text = "%s    /    %s    ·    %d HP" % [Fighter.NAMES[id],Fighter.ROLES[id],Fighter.HEALTH[id]]
 	for i in 5:
 		var key: String = "" if game.touch else BINDINGS[i]+"   "
-		if not Input.get_connected_joypads().is_empty(): key = ["RT","LB","RB","B","↑"][i]+"   "
+		if not Input.get_connected_joypads().is_empty(): key = game.pad_skill(i)+"   "
 		loadout[i].text = key+Fighter.SPELLS[id][i]+"   ·   "+Fighter.TIPS[id][i]
 
 func level(index: int) -> void:
