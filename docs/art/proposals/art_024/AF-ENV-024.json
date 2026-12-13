@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-ENV-024",
+  "asset_type": "environment",
+  "display_name": "Moonlit stone",
+  "version": "024-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest aa1b6cd and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png",
+    "image_sha256": "acfe82f3dc13ad8075dad577ccec127df0cb740a2db8af8a5ec12922903da55e",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png"
+      },
+      {
+        "id": "layout_and_landmarks",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png"
+      },
+      {
+        "id": "navigation_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png"
+      },
+      {
+        "id": "readability_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-024/proposals/Art_024.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Lead the eye along gilded stone to the spires. Break up cold shadow with light through the clouds. Reserve the brightest and warmest colours for magic. Frame the north moon from Azure. Keep the side galleries on opposite sides of the seal. In practice, preserve the high hub, the arch, gardens and the descent to the arena. Add changing highlights to the wet stone. Accentuate creases at the foot of walls and where characters meet the floor. Keep the fighting surface legible. Separate the far valley with soft cool haze and pearly shafts below the sky. Pick out highlights around the moon and the waterfall. Preserve dark violet in the foreground. Share lighting across the Reach and Crossing. Leave every path and collider intact. Scale shading by preset. Allow a still sky and preserve sight below the reticle."
+}

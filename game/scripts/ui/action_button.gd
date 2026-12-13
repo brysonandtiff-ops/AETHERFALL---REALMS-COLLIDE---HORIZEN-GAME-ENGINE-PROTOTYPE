@@ -14,6 +14,14 @@ var duration := 0.0
 var ultimate := false
 var practised := false
 var highlight := 0.0
+var charge_fraction := 1.0:
+	set(value):
+		if charge_fraction==value: return
+		if value>=1. and charge_fraction<1. and not Display.reduced:
+			highlight = 1.
+			set_process(true)
+		charge_fraction = value
+		queue_redraw()
 
 func setup(hero: String, token: String, slot: int, seconds: float) -> void:
 	name = token.capitalize()
@@ -65,7 +73,13 @@ func _draw() -> void:
 		draw_arc(center,radius,-PI/2,TAU*clampf(remaining/maxf(duration,0.01),0,1)-PI/2,48,tint,2,true)
 		draw_string(font, Vector2(0,center.y+5),"%.1f" % (ceilf(remaining*10)/10), HORIZONTAL_ALIGNMENT_CENTER,size.x,17)
 	elif ultimate:
-		draw_arc(center,radius,0,TAU,48,GOLD,1.5,true)
+		draw_arc(center,radius,0,TAU,48,Color(GOLD,.34),1.5,true)
+		if charge_fraction>0.:
+			draw_arc(center,radius,-PI*.5,TAU*charge_fraction-PI*.5,48,GOLD,2.4,true)
+		if charge_fraction>=1. and Display.bloom:
+			draw_arc(center,radius-1,0,TAU,48,Color(GOLD,.21),5.,true)
+			for i in 4:
+				draw_circle(center+Vector2.RIGHT.rotated(i*PI*.5)*radius,2.,Color("fffcd9"))
 	if practised:
 		var p := Vector2(size.x-11,11)
 		draw_circle(p,7.,Color("120725"))

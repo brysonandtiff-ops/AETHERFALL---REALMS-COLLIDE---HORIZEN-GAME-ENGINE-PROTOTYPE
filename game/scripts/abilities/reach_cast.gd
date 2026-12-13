@@ -17,6 +17,8 @@ var elapsed := 0.0
 var duration := 0.51
 var flavor := "Pulse"
 var glow: OmniLight3D
+var palette := Color.WHITE
+var sparks_ink := ShaderMaterial.new()
 
 static func signature(key: String, steps: Array, ultimate: bool) -> String:
 	if ultimate:
@@ -44,7 +46,7 @@ func release(trial: Node3D, action: int) -> void:
 	var steps: Array = kit.actions[action].get("steps",[]) if not kit.is_empty() else []
 	flavor = signature(key,steps,action == trial.hud.ultimate_slot)
 	var color := Color(kit.get("color",Runes.COLORS[action%Runes.COLORS.size()]))
-	var palette := color.lerp(Color(Runes.COLORS[action%Runes.COLORS.size()]),.24)
+	palette = color.lerp(Color(Runes.COLORS[action%Runes.COLORS.size()]),.24)
 	get_node("/root/ReachDisplay").cue("Rush" if flavor == "Sweep" else flavor,-16.0,.90+.047*action+.01*(absi(id.hash())%7))
 	if Display.reduced:
 		queue_free()
@@ -100,10 +102,9 @@ func release(trial: Node3D, action: int) -> void:
 	batch.transform_format = MultiMesh.TRANSFORM_3D
 	batch.mesh = Parts.mesh("Spark")
 	batch.instance_count = 18 if flavor == "Nova" else 10
-	var light := StandardMaterial3D.new()
-	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	light.albedo_color = palette.lightened(.3)
-	sparks.material_override = light
+	sparks_ink.shader = preload("spark_light.gdshader")
+	sparks_ink.set_shader_parameter("pigment",palette)
+	sparks.material_override = sparks_ink
 	sparks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sparks.multimesh = batch
 	add_child(sparks)
@@ -130,6 +131,7 @@ func _update_shell(t: float) -> void:
 			volume.scale = Vector3(.79,.46,.79)*(.53+.57*rise)
 
 func _update_sparks(t: float) -> void:
+	sparks_ink.set_shader_parameter("phase",t)
 	var batch: MultiMesh = $Sparks.multimesh
 	for i in batch.instance_count:
 		var a := TAU*i/batch.instance_count

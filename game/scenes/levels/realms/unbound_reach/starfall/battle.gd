@@ -14,13 +14,15 @@ var rng := RandomNumberGenerator.new()
 var hit_time := 0.
 var hit_value := ""
 var damage_time := 0.
+var heal_time := 0.
 var damage_dir := Vector3.ZERO
 var message := ""
 var message_time := 0.
 var feed := ""
 var feed_time := 0.
 var killer := ""
-var fx: Node3D
+const SpellLight := preload("spell_light.gd")
+var fx: SpellLight
 
 func notify(text: String, seconds := 1.45) -> void:
 	message = text
@@ -45,7 +47,7 @@ func spawn(f: Fighter) -> void:
 
 func build_teams(selection: int) -> void:
 	# One tank, damage and support on each side. No duplicate hero.
-	fx = Node3D.new()
+	fx = SpellLight.new()
 	add_child(fx)
 	for team in 2:
 		for role in 3:
@@ -99,30 +101,6 @@ func mark_hit(value: float, heal: bool, critical := false) -> void:
 	hit_time = .32
 	sound("Restore" if heal else "Hit",1.17 if critical else 1.)
 
-func beam(from: Vector3, to: Vector3, hue: Color, width := .043) -> void:
-	if from.distance_to(to)<.09: return
-	var line := MeshInstance3D.new()
-	line.mesh = Parts.mesh("Comet")
-	line.material_override = material(hue,true)
-	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	fx.add_child(line)
-	line.position = (from+to)*.5
-	var d := (to-from).normalized()
-	line.look_at(to,Vector3.UP if absf(d.y)<.99 else Vector3.RIGHT)
-	line.scale = Vector3(width,width,from.distance_to(to))
-	var fade := line.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	fade.tween_property(line,"scale",Vector3(.001,.001,line.scale.z),.15)
-	fade.tween_callback(line.queue_free)
-
-func wave(f: Fighter, size: float, color: Color) -> void:
-	var ripple := ring(f.position+Vector3.UP*.18,size,.11,color)
-	ripple.reparent(fx)
-	if not Display.reduced:
-		ripple.scale = Vector3.ONE*.6
-	var anim := ripple.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	anim.tween_property(ripple,"scale",Vector3.ONE*size,.33).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	anim.tween_callback(ripple.queue_free)
-
 func fall(f: Fighter, source: Fighter = null) -> void:
 	if f.life > 0.: return
 	f.hp = 0.
@@ -171,6 +149,7 @@ func restore(f: Fighter, ally: Fighter, power: float) -> void:
 	if ally.hp <= 0. or ally.team != f.team: return
 	var recovered := minf(Fighter.HEALTH[ally.slot]-ally.hp,power)
 	ally.hp += recovered
+	if ally.human and recovered>=1.: heal_time = .5
 	f.healing += recovered
 	if ally != f: f.charge_by(recovered*.15)
 	ally.burst.trigger(Burst.Kind.HEAL,power,f.position)
@@ -185,7 +164,7 @@ func shield(ally: Fighter, power: float) -> void:
 
 func attack(f: Fighter, target: Fighter, aim: Vector3) -> void:
 	var length: float = Fighter.REACH[f.slot]
-	var hue: Color = AURAS[f.team]
+	var hue: Color = AURAS[f.team].lerp(SpellLight.HUES[f.slot],.39)
 	var start := f.eye()+f.basis.x*.33-Vector3.UP*.28
 	var end := f.eye()+aim*length
 	if target:
@@ -208,13 +187,17 @@ func attack(f: Fighter, target: Fighter, aim: Vector3) -> void:
 		if f.human and not target:
 			var beyond := aim_target(f,aim,20.)
 			if beyond: notify("Close to %.1f m" % length,.55)
-		wave(f,1.47,hue)
+		fx.pulse(f.position,1.47,hue,f.slot,false)
+		fx.shell(f,hue,1,1.84)
 	else:
-		beam(start,end,hue)
+		fx.ray(start,end,hue,.043,f.slot)
 
 func _area(f: Fighter, center: Fighter, radius: float, action: int) -> void:
 	var ultimate := action == 4
-	wave(center,radius,MINT if f.slot>=4 else AURAS[f.team])
+	var tone: Color = MINT if f.slot>=4 else AURAS[f.team]
+	tone = tone.lerp(SpellLight.HUES[f.slot],.54 if ultimate else .26)
+	fx.pulse(center.position,radius,tone,f.slot,ultimate)
+	if ultimate: fx.shell(center,SpellLight.HUES[f.slot],5,3.86)
 	# The blast and caster must both see their recipient. Cover protects both sides.
 	for other in fighters:
 		if not available(center,other,radius) or not clear_line(f.eye(),other.chest()): continue
@@ -280,13 +263,14 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 		if id==3:
 			f.velocity.y = 3.
 			shield(f,32.)
-		wave(f,1.5,AURAS[f.team])
+		fx.wake(f,SpellLight.HUES[id])
+		fx.pulse(f.position,1.5,AURAS[f.team],id,false)
 	elif i==4 or (id==0 and i==3) or (id in [2,4] and i==2) or (id==5 and i==3):
 		var center := enemy if enemy else f
 		_area(f,center,10. if i==4 and id!=2 else 6.,i)
-		if enemy: beam(f.eye()-Vector3.UP*.28,enemy.chest(),GOLD,.092)
+		if enemy: fx.ray(f.eye()-Vector3.UP*.28,enemy.chest(),GOLD,.092,id)
 	elif enemy:
-		beam(f.eye()-Vector3.UP*.28,enemy.chest(),AURAS[f.team],.094)
+		fx.ray(f.eye()-Vector3.UP*.28,enemy.chest(),AURAS[f.team].lerp(SpellLight.HUES[id],.52),.094,id)
 		if i==3 and id in [1,3]:
 			enemy.recoil = ((f.position-enemy.position)*Vector3(1,0,1)).normalized()*24.
 			enemy.slow = 1.35
@@ -319,8 +303,11 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 				else:
 					restore(f,ally,54.)
 					for j in range(1,4): ally.cooldown[j] = maxf(0.,ally.cooldown[j]-2.)
-		if ally != f: beam(f.eye()-Vector3.UP*.28,ally.chest(),MINT,.085)
-		wave(ally,1.7,MINT)
+		if ally != f: fx.ray(f.eye()-Vector3.UP*.28,ally.chest(),MINT,.085,id)
+		var heal := (id==4 and i==1) or (id==5 and i==2)
+		var color := MINT if heal else Color("77cfff")
+		fx.shell(ally,color,4 if heal else 3,1.42)
+		fx.pulse(ally.position,1.7,color,id,false)
 	if not f.human and f.position.distance_to(player.position)<16.:
 		var d := f.position.distance_to(player.position)
 		get_node("/root/ReachDisplay").cue("Nova" if i==4 else ("Rush" if i>0 else "Pulse"),-22.-d*.75,.84 if f.team else 1.2)

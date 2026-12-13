@@ -45,6 +45,9 @@ func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
 	if not surface_materials.has(key):
 		var surface := ShaderMaterial.new()
 		surface.shader = SURFACE_SHADER
+		const Options := preload("res://scripts/ui/reach_display.gd")
+		var wind := 0. if Options.reduced or Options.graphics == Options.Graphics.PERFORMANCE else 1.
+		surface.set_shader_parameter("drift",wind)
 		surface.set_shader_parameter("stone", tint)
 		surface.set_shader_parameter("footings",preload("res://assets/textures/Reach/footings.png"))
 		surface.set_shader_parameter("surface_kind", kind)
@@ -216,6 +219,7 @@ func world_effects() -> void:
 	const Settings := preload("res://scripts/ui/reach_display.gd")
 	if Settings.graphics != Settings.Graphics.PERFORMANCE:
 		add_child(preload("valley_air.gd").new())
+		if Settings.bloom and not Settings.reduced: _dress_rims.call_deferred()
 	if Settings.bloom:
 		var finish := CanvasLayer.new()
 		finish.name = "WorldLight"
@@ -298,3 +302,35 @@ func make_world() -> void:
 		var r := scenery.randf_range(2,5)
 		var rock := piece("HorizonIsle",Parts.mesh("Basalt"),p,STONE,null,false,Vector3(r,r*2.3,r))
 		rock.material_override = surface_material(STONE,Surface.CLIFF)
+
+# A single, camera-facing batch for the whole map. Use a separate sequence
+# so visual density never changes island shapes, routes or bot decisions.
+func _dress_rims() -> void:
+	if rims.is_empty() or is_queued_for_deletion(): return
+	const Options := preload("res://scripts/ui/reach_display.gd")
+	var count := 26 if Options.graphics==Options.Graphics.QUALITY else 14
+	var fire := MultiMeshInstance3D.new()
+	fire.name = "Embers"
+	fire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fire.extra_cull_margin = 2.
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.mesh = Parts.mesh("Veil")
+	batch.instance_count = rims.size()*count
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4107
+	var index := 0
+	for island_rim in rims:
+		var center := Vector3(island_rim.x,island_rim.y,island_rim.z)
+		for i in count:
+			var a := TAU*i/count+rng.randf_range(-.1,.1)
+			var pos := center+Vector3(cos(a),0,sin(a))*island_rim.w*rng.randf_range(.56,1.04)
+			pos.y += rng.randf_range(.9,4.8)
+			var axes := Basis.IDENTITY.scaled(Vector3.ONE*rng.randf_range(.3,.77))
+			batch.set_instance_transform(index,Transform3D(axes,pos))
+			index += 1
+	fire.multimesh = batch
+	var glow := ShaderMaterial.new()
+	glow.shader = preload("embers.gdshader")
+	fire.material_override = glow
+	add_child(fire)

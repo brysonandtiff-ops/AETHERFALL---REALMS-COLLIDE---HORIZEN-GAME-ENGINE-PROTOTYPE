@@ -17,6 +17,10 @@ void fragment() {
 	float petal = target*(.54+.23*sin(a+progress*2.));
 	float lace = exp(-abs(r-petal)*102.) + .36*exp(-abs(r-petal*.87)*72.);
 	float mask = min(1.,outer + inner*.56 + shard + .62*lace + .27*exp(-abs(r-target*.79)*9.));
-	ALBEDO = mix(pigment.rgb,vec3(1.),mask*.5);
+	// Twin tapered filaments just behind the main seal.
+	float thread = abs(r-target*(.89+.042*ray));
+	float needles = pow(ray,22.)*exp(-abs(r-target*.92)*15.);
+	mask = min(1.,mask + .58*exp(-thread*95.) + .43*needles);
+	ALBEDO = mix(pigment.rgb,vec3(1.,.96,.86),mask*.62);
 	ALPHA = mask * (1.-smoothstep(.25,1.,progress));
 }

@@ -4,6 +4,10 @@ uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
 uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian, bridge.
 // XZ pairs of the hero and sentry. A negative sentinel keeps other courts unchanged.
 uniform vec4 actors = vec4(-120.);
+uniform bool crossing = false;
+uniform bool foot_shadows = false;
+uniform vec4 feet[6]; // local world position and visibility
+uniform float drift = 0.;
 uniform sampler2D footings : repeat_disable, filter_linear;
 uniform sampler2D detail_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -259,14 +263,45 @@ void fragment() {
         ALBEDO = mix(ALBEDO,vec3(.52,.58,.82),.83*cap);
         ROUGHNESS = mix(.42,.85,max(wet,slope));
     }
-    if (world_normal.y > .6 && (surface_kind == 0 || surface_kind == 2 || surface_kind == 5 || surface_kind == 6)) {
+    bool pavement = surface_kind == 0 || surface_kind == 2 || surface_kind >= 5;
+    if (pavement && world_normal.y > .6) {
+        // Pearl streaks on polished stone follow the reflected sky direction.
+        // Pooling breaks up the reflection and brings back the dry stone grain.
+        vec3 mirror = mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL);
+        vec2 pos = world_position.xz;
+        float water = smoothstep(.49,.73,surface_noise(pos*.48+wear*.19)+.19*wear);
+        water *= smoothstep(.74,.98,world_normal.y)*(1.-metal_inlay);
+        float fresnel = pow(clamp(1.-dot(NORMAL,VIEW),0.,1.),3.);
+        float moon = max(0.,dot(mirror,normalize(vec3(-.42,.30,-1.))));
+        float sheen = pow(moon,55.)*.24 + pow(moon,360.)*.58;
+        ROUGHNESS = mix(ROUGHNESS,.155,water*.74);
+        ALBEDO *= 1.-.2*water;
+        EMISSION += (water+.13)*(vec3(1.,.67,.47)*sheen+vec3(.08,.126,.22)*fresnel);
+        // Soft travelling cloud shadow. Fixed in world space in still mode.
+        float light = surface_noise(pos*.091+vec2(.009,.014)*TIME*drift);
+        ALBEDO *= mix(vec3(.71,.78,.92),vec3(1.09,1.06,1.),smoothstep(.25,.73,light));
+        if (crossing && foot_shadows) {
+            float shade = 0.;
+            for (int i=0; i<6; i++) {
+                vec3 delta = world_position - feet[i].xyz;
+                float d = dot(delta.xz,delta.xz);
+                float foot = .47*(1.-smoothstep(.02,.25,d)) + .42*(1.-smoothstep(.02,1.38,d));
+                shade = max(shade,feet[i].w*foot*(1.-smoothstep(.1,1.3,abs(delta.y))));
+            }
+            ALBEDO *= 1.-vec3(.85,.86,.65)*shade;
+            SPECULAR *= 1.-shade;
+            EMISSION *= 1.-shade;
+        }
+    }
+    if (world_normal.y > .6 && pavement && (crossing || surface_kind != 7)) {
         vec2 mask_uv = (world_position.xz+vec2(50.,125.))/vec2(100.,200.);
+        if (crossing) mask_uv = world_position.xz/80.+.5;
         vec2 sample_rg = texture(footings,mask_uv).rg;
         float contact = sample_rg.r*(1.-smoothstep(.16,.62,abs(world_position.y-(sample_rg.g*48.-8.))));
         if (surface_kind == 5 && actors.x > -100.) {
-            vec2 feet = (world_position.xz - actors.xy) * vec2(1., 1.48);
+            vec2 trial_feet = (world_position.xz - actors.xy) * vec2(1., 1.48);
             vec2 base = (world_position.xz - actors.zw) * vec2(1., 1.12);
-            float r2 = min(dot(feet,feet),dot(base,base));
+            float r2 = min(dot(trial_feet,trial_feet),dot(base,base));
             // A tight contact core and a much softer ambient skirt.
             float shadow = .48*(1.-smoothstep(.0,.27,r2)) + .46*(1.-smoothstep(.0,1.7,r2));
             contact = max(contact,shadow);

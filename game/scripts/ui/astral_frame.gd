@@ -1,19 +1,22 @@
 extends Control
 ## Non-interactive orbit and illuminated corner details behind the selected model.
 const Display := preload("res://scripts/ui/reach_display.gd")
-var aura := GradientTexture2D.new()
+var light := ShaderMaterial.new()
+var aperture := ColorRect.new()
 var phase := 0.0
-var centered := false
+var centered := false:
+	set(value):
+		centered = value
+		queue_redraw()
 
 func _ready() -> void:
-	aura.gradient = Gradient.new()
-	aura.gradient.colors = PackedColorArray([Color("dd9effb0"),Color("8a31ec77"),Color("6719a000")])
-	aura.gradient.offsets = PackedFloat32Array([0.,.51,1.])
-	aura.fill = GradientTexture2D.FILL_RADIAL
-	aura.fill_from = Vector2(.5,.5)
-	aura.fill_to = Vector2(1.,.5)
-	aura.width = 256
-	aura.height = 256
+	aperture.mouse_filter = MOUSE_FILTER_IGNORE
+	aperture.show_behind_parent = true
+	aperture.material = light
+	add_child(aperture)
+	light.shader = preload("orrery.gdshader")
+	light.set_shader_parameter("filigree",Display.graphics!=Display.Graphics.PERFORMANCE)
+	light.set_shader_parameter("bloom",Display.bloom)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	resized.connect(queue_redraw)
@@ -28,8 +31,15 @@ func _draw() -> void:
 	var middle := size * Vector2(0.5 if centered else 0.71,0.5 if centered else 0.43)
 	var radius := minf(size.y*0.44,size.x*0.42)
 	var gold := Color("ffda98a5")
-	var span := Vector2.ONE*radius*1.39
-	draw_texture_rect(aura,Rect2(middle-span,span*2.),false)
+	aperture.visible = not Display.contrast
+	if aperture.visible:
+		var span := Vector2.ONE*radius*1.36
+		var bounds := Rect2(middle-span,span*2.).intersection(Rect2(Vector2.ZERO,size))
+		aperture.position = bounds.position
+		aperture.size = bounds.size
+		light.set_shader_parameter("center",middle-bounds.position)
+		light.set_shader_parameter("radius",radius)
+		light.set_shader_parameter("phase",phase)
 	for i in 8:
 		var theta := i*PI/4. - phase
 		var start := Vector2.from_angle(theta-.28)
@@ -59,11 +69,13 @@ func _draw() -> void:
 		if j%4 == 0:
 			var tangent := dir.orthogonal()
 			draw_polyline([point-tangent*8,point+dir*19,point+tangent*8],gold,1.1,true)
-	for j in 41:
+	for j in (16 if Display.graphics==Display.Graphics.PERFORMANCE else 41):
 		var drift := Vector2(fposmod(j*.618+.009*sin(phase*3+j),1.0),fposmod(j*.33-phase*.22,1.0))
 		var opacity := .35+.34*sin(j+phase*8)
 		var pos := drift*size
-		draw_circle(pos,1.8,Color(1,.81,.46,opacity))
+		if not Display.contrast and Display.bloom:
+			draw_circle(pos,4.+opacity*2.,Color(1,.65,.36,opacity*.105))
+		draw_circle(pos,1.65,Color(1,.81,.46,opacity))
 		draw_line(pos-Vector2.UP*4,pos+Vector2.UP*4,Color(1,.78,.58,opacity*.57),.9,true)
 	for corner in [Vector2.ZERO,Vector2.RIGHT,Vector2.DOWN,Vector2.ONE]:
 		var d: Vector2 = Vector2.ONE-2*corner

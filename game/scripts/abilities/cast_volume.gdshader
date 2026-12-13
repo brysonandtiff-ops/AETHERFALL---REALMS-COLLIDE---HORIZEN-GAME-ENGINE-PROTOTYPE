@@ -61,7 +61,17 @@ void fragment() {
 		edge = stroke(shock,.029)+.64*stroke(shock-.17,.017);
 		mist = .36*exp(-abs(shock)*5.);
 	}
+	// A second rim follows the live shell, never a screen-space flash.
+	float fresnel = pow(1.-clamp(facing,0.,1.),3.);
+	float glint = pow(max(0.,cos(9.*a+5.*t-3.*y)),6.);
+	mist += (.28+.45*glint)*fresnel*smoothstep(.03,.48,mist+edge);
+	if (form==5) {
+		float rise = .17+.8*t;
+		float crest = exp(-abs(y-rise)*26.);
+		mist += .42*crest+.34*glint*exp(-abs(y-rise+.15)*5.);
+	}
 	float strength = clamp(edge+mist,0.,1.) * (1.-smoothstep(.34,1.,t));
-	ALBEDO = mix(pigment.rgb,vec3(1.,.94,.79),.58*min(1.,edge));
-	ALPHA = strength * .91;
+	strength *= smoothstep(.3,.77,length(VERTEX));
+	ALBEDO = mix(pigment.rgb,vec3(1.,.94,.79),.32*min(1.,edge));
+	ALPHA = strength * (form == 5 ? .51 : .71);
 }

@@ -16,6 +16,10 @@ var halo: Node3D
 var lamp := OmniLight3D.new()
 var beacon: Node3D
 var ward_color := -1
+var court_light := preload("court_light.gd").new()
+
+func update_ward(clock_state, delta: float) -> void:
+	court_light.refresh(self,clock_state,delta)
 
 func home(team: int) -> Vector3:
 	return Vector3(0,0,26 if team == 0 else -26)
@@ -153,6 +157,8 @@ func build_crossing() -> void:
 		for side in [-1,1]:
 			city._place("Reliquary",span.frame*Vector3(side*span.width*.5,.25,0),.61)
 	city._bake(true)
+	add_child(court_light)
+	court_light.setup(self)
 	preload("../reach_clusters.gd").place(self,"Cliffs",Parts.mesh("Basalt"),cliffs,
 		surface_material(Color("484262"),Surface.CLIFF),32.,false)
 	detail._instances("Waterfalls",Parts.mesh("Falls"),falls,detail._animated(preload("../reach_cascade.gdshader")))

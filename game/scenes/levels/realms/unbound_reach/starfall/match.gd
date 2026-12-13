@@ -84,7 +84,7 @@ func deploy() -> void:
 
 func begin() -> void:
 	_reset_input()
-	for child in fx.get_children(): child.queue_free()
+	fx.reset()
 	clock = ControlClock.new()
 	paint_ward(2)
 	finished = false
@@ -92,6 +92,7 @@ func begin() -> void:
 	message_time = 0.
 	hit_time = 0.
 	damage_time = 0.
+	heal_time = 0.
 	feed_time = 0.
 	for f in fighters:
 		f.kills = 0
@@ -113,6 +114,7 @@ func begin() -> void:
 	hud.show()
 	_take_focus()
 	_update_camera(0.)
+	update_ward(clock,0.)
 	sound("Ward")
 
 func _take_focus() -> void:
@@ -130,6 +132,7 @@ func pause_play() -> void:
 	view.hide()
 	for f in fighters:
 		f.motion.pause()
+		f.burst.process_mode = Node.PROCESS_MODE_DISABLED
 	player.arms.pause()
 	fx.process_mode = Node.PROCESS_MODE_DISABLED
 	menu.summary(false)
@@ -141,12 +144,15 @@ func resume_play() -> void:
 	hud.show()
 	fx.process_mode = Node.PROCESS_MODE_INHERIT
 	for f in fighters:
+		f.burst.process_mode = Node.PROCESS_MODE_INHERIT
 		if f.motion.assigned_animation: f.motion.play()
 	if player.arms.assigned_animation: player.arms.play()
 	_take_focus()
 
 func _finish() -> void:
 	phase = Phase.RESULT
+	fx.reset()
+	for f in fighters: f.burst.clear()
 	_reset_input()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.hide()
@@ -277,7 +283,7 @@ func _pilot(delta: float) -> void:
 			ray = (aim_at-player.eye()).normalized()
 		if cast(player,slot,ray,walking):
 			kick = .016 if slot==0 else .024
-			view.kick(slot==0)
+			view.kick(slot==0,SpellLight.HUES[player.slot])
 			skill = -1
 		elif player.cooldown[slot] <= 0.:
 			if slot==4 and player.charge<100.: notify("Ultimate  %d%%" % player.charge,.76)
@@ -334,8 +340,10 @@ func _physics_process(delta: float) -> void:
 			_reset_input()
 			notify("Back in play")
 		if finished:
+			update_ward(clock,delta)
 			_finish()
 			return
 	else: return
 	_update_camera(delta)
+	update_ward(clock,delta)
 	hud.refresh()

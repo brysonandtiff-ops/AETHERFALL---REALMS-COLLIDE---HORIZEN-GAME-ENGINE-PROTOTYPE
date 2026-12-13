@@ -1,5 +1,6 @@
 extends Control
 
+const Trim := preload("res://scripts/ui/reach_trim.gd")
 const Fighter := preload("fighter.gd")
 const Hall := preload("res://scripts/ui/hall_style.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
@@ -78,6 +79,7 @@ func refresh() -> void:
 		var hint := "Ready" if mobile else str(keys[i])
 		if i==4 and hero.charge<100.:
 			hint = "%d%%" % hero.charge
+		if i==4: skills[i].charge_fraction = hero.charge*.01
 		skills[i].refresh(Fighter.SPELLS[id][i],hint,hero.cooldown[i])
 		skills[i].modulate = Color(.67,.62,.78) if (i==4 and hero.charge<100.) or (i>0 and hero.silence>0.) else Color.WHITE
 		skills[i].visible = hero.hp>0.
@@ -103,7 +105,7 @@ func _score() -> void:
 	var mid := box.get_center()
 	var c = game.clock
 	var tiny := box.size.x<285.
-	_strip(box)
+	Trim.panel(self,box,TEAM[c.owner])
 	var half := box.size.x*.5
 	for i in 2:
 		var tint: Color = TEAM[i]
@@ -131,7 +133,7 @@ func _score() -> void:
 
 func _status() -> void:
 	var at := vitals.position
-	_strip(vitals)
+	Trim.panel(self,vitals,ROSE if hero.health_ratio()<.30 else AZURE)
 	draw_texture_rect(portrait,Rect2(at+Vector2(5,5),Vector2(50,50)),false)
 	var hp := hero.health_ratio()
 	var tint := ROSE if hp<.3 else AZURE
@@ -139,12 +141,8 @@ func _status() -> void:
 	var shield := " +%d" % ceili(hero.barrier) if hero.barrier else ""
 	var target := at+Vector2(63+w*.5,16)
 	_text(target,"%s    %d%s / %d" % [Fighter.NAMES[hero.slot],ceili(hero.hp),shield,Fighter.HEALTH[hero.slot]],14 if tight else 16,tint)
-	draw_rect(Rect2(at+Vector2(63,30),Vector2(w,10)),Color("473554"))
-	draw_rect(Rect2(at+Vector2(63,30),Vector2(w*hp,10)),tint)
-	for i in range(1,10):
-		draw_rect(Rect2(at+Vector2(63+w*i/10.,30),Vector2(1.3,10)),INK)
-	draw_rect(Rect2(at+Vector2(63,45),Vector2(w,5)),Color("48344e"))
-	draw_rect(Rect2(at+Vector2(63,45),Vector2(w*hero.charge/100.,5)),GOLD)
+	Trim.meter(self,Rect2(at+Vector2(63,30),Vector2(w,10)),hp,tint,10)
+	Trim.meter(self,Rect2(at+Vector2(63,45),Vector2(w,5)),hero.charge/100.,GOLD)
 	var state := ""
 	if hero.silence>0.: state = "SILENCED"
 	elif hero.immunity>0.: state = "SPAWN WARD"
@@ -220,24 +218,51 @@ func _actors() -> void:
 func _reticle() -> void:
 	var tone := CREAM
 	if marked: tone = HEALTH if marked.team==0 else ROSE
-	var gap: float = 6.+game.kick*240.
+	var gap: float = 6. if Display.reduced else 6.+game.kick*240.
+	var confirm := HEALTH if game.hit_value.begins_with("+") else GOLD
+	var travel := 0. if Display.reduced else clampf(1.-game.hit_time/.32,0.,1.)
 	for i in 4:
 		var axis := Vector2.RIGHT.rotated(i*PI/2.)
 		draw_line(center+axis*gap,center+axis*(gap+6),INK,4.,true)
 		draw_line(center+axis*gap,center+axis*(gap+6),tone,2.,true)
 		if game.hit_time>0.:
 			axis = axis.rotated(PI/4.)
-			draw_line(center+axis*7.,center+axis*16.,GOLD,2.5,true)
+			var start := center+axis*(7.+travel*5.)
+			var end := start+axis*9.
+			draw_line(start,end,INK,4.2,true)
+			draw_line(start,end,confirm,2.4,true)
 	draw_circle(center,2.3,tone)
-	if game.hit_time>0.: _text(center+Vector2(0,32),game.hit_value,18,GOLD)
+	if game.hit_time>0.: _text(center+Vector2(0,32+travel*9.),game.hit_value,18,confirm)
 	if game.damage_time>0.:
 		var dir: Vector3 = hero.basis.inverse()*game.damage_dir
 		var a := Vector2(dir.x,dir.z).angle()
 		draw_arc(center,55.,a-.49,a+.49,24,ROSE,5.,true)
-	if hero.hp>0. and hero.health_ratio()<.3: draw_rect(Rect2(Vector2.ZERO,size),Color(ROSE,.54),false,5.)
+		if not Display.reduced:
+			draw_arc(center,60.,a-.6,a+.6,24,Color(ROSE,.84*game.damage_time),4.,true)
+
+func _edge_light() -> void:
+	if hero.hp<=0.: return
+	var hurt: float = clampf(game.damage_time/.43,0.,1.)
+	var restored: float = clampf(game.heal_time/.5,0.,1.)
+	var danger := hero.health_ratio()<.3
+	var energy := maxf(hurt*.44,maxf(.27 if danger else 0.,restored*.25))
+	if energy<=0.: return
+	var tint := ROSE if danger or hurt>0. else HEALTH
+	if Display.reduced or Display.contrast:
+		draw_rect(Rect2(Vector2.ZERO,size),Color(tint,.76),false,4.)
+		return
+	var span := minf(size.x,size.y)*.115
+	for i in 4:
+		var a := Vector2.RIGHT.rotated(i*PI*.5)
+		var n := a.orthogonal()
+		var start: Vector2 = size*[Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN][i]
+		var end := start+a*(size.x if i%2==0 else size.y)
+		draw_polygon([start,end,end+(n-a)*span,start+(n+a)*span],
+			PackedColorArray([Color(tint,energy),Color(tint,energy),Color(tint,0.),Color(tint,0.)]))
 
 func _draw() -> void:
 	if not hero: return
+	_edge_light()
 	_actors()
 	_score()
 	if mobile:

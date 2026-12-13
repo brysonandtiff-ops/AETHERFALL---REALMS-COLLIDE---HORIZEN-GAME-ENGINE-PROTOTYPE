@@ -39,6 +39,13 @@ void sky() {
 		air = mix(lunar, air, smoothstep(0.106, 0.108, moon));
 		air += vec3(0.38, 0.16, 0.3) * (1.0 - smoothstep(0.0, 0.002, abs(moon - 0.126)));
 	}
+	// Wisps of ionised gas and a thin corona follow the lunar limb.
+	float rim_distance = abs(moon-.111);
+	vec2 disc = d.xy - normalize(vec3(-.42,.30,-1.)).xy;
+	float corona = cloud_noise(disc*17.+cloud_noise(disc*43.)*.27);
+	air += vec3(.34,.135,.195)*exp(-rim_distance*19.)*(.23+corona)*smoothstep(.095,.121,moon);
+	float ember = exp(-abs(disc.y+.19*disc.x)*160.)*exp(-abs(disc.x)*5.8);
+	air += vec3(.31,.12,.09)*ember;
 	// Clouds wrap round the sphere without a panorama seam.
 	// Domain-warped cloud shelves. Gradual density changes break up the
 	// regular horizontal bands when the player looks across the valley.
@@ -58,6 +65,9 @@ void sky() {
 	float veil = exp(-abs(polar)*12.)*smoothstep(.1,.45,h)*smoothstep(.17,.55,moon);
 	float filament = cloud_noise(d.xz*75.+warp)*.4 + cloud_noise(d.xz*19.)*.6;
 	air += mix(vec3(.045,.63,.74),vec3(.57,.12,.69),vapor)*veil*(.32+filament)*.79;
+	// A second, pleated curtain under the ridge of the aurora.
+	float folds = smoothstep(.26,.78,filament)*exp(-abs(polar+.046-.033*warp.x)*24.);
+	air += mix(vec3(.22,.93,1.),vec3(.86,.21,.97),warp.y)*folds*.32*smoothstep(.24,.41,h);
 	float low_cloud = cloud_noise(d.xz * 13.5 + 4.1 * vapor);
 	vec3 mist = mix(vec3(0.055, 0.063, 0.20), vec3(0.38, 0.31, 0.60), low_cloud * 0.42 + 0.58 * vapor);
 	// Sky and far valley share a continuous horizon, including below the

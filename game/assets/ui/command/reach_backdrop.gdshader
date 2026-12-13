@@ -23,5 +23,11 @@ void fragment() {
 	vec3 glass = mix(vec3(.024,.022,.062),mist*vec3(.52,.28,.61),horizon*.74);
 	glass += vec3(.24,.036,.31)*aurora*pulse;
 	glass += vec3(.01,.025,.083)*pow(side,2.)*horizon;
+	float column = p.x+.195*p.y;
+	float silk = sin(16.*column+sin(column*14.+.17*TIME*motion)+.14*TIME*motion);
+	float folds = .47+.28*silk+.25*sin(37.*column+.21*TIME*motion);
+	glass += horizon*side*folds*vec3(.11,.04,.145);
+	glass += vec3(.096,.05,.029)*smoothstep(.48,1.,side)*skyline;
+	glass *= 1.-.51*overlay;
 	COLOR = vec4(glass,1.-exposure*(1.-overlay));
 }

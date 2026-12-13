@@ -655,7 +655,7 @@ func _play_cast_motion(action: int) -> void:
 	add_child(effect)
 	effect.release(self,action)
 	if first_person:
-		viewmodel.kick(action == 0)
+		viewmodel.kick(action == 0,effect.palette)
 	for animation in [world_motion, viewmodel_motion]:
 		if animation:
 			_play_model(animation, viewmodel_actions[action], true)

@@ -6,6 +6,11 @@ const MAX_LOOK_SWAY := Vector2(0.027, 0.019)
 const FOLLOW_RATE := 13.0
 
 @onready var model_camera: Camera3D = $ArmViewport/Camera
+@onready var rim: DirectionalLight3D = $ArmViewport/Rim
+@onready var resting_color := rim.light_color
+@onready var resting_energy := rim.light_energy
+var cast_color := Color.WHITE
+var cast_light := 0.
 var arms: Node3D
 var rig_bounds := AABB()
 var resting_pose := Transform3D.IDENTITY
@@ -47,13 +52,22 @@ func fit_camera() -> void:
 func turn(delta: Vector2) -> void:
 	turn_sway = (turn_sway - delta * 0.32).clamp(-MAX_LOOK_SWAY, MAX_LOOK_SWAY)
 
-func kick(primary: bool) -> void:
+# Reuse the isolated viewport's rim. No additional per-pixel light or
+# exposure change in the playfield, and the glint tracks the cast colour.
+func kick(primary: bool, pigment := Color("79dfff")) -> void:
+	if Display.reduced: return
+	if Display.bloom:
+		cast_color = pigment
+		cast_light = .68 if primary else 1.
 	cast_kick = maxf(cast_kick, 0.057 if primary else 0.034)
 
 func clear_motion() -> void:
 	turn_sway = Vector2.ZERO
 	local_motion = Vector2.ZERO
 	cast_kick = 0.0
+	cast_light = 0.
+	rim.light_color = resting_color
+	rim.light_energy = resting_energy
 	stride = 0.0
 	pace = 0.0
 	arms.transform = resting_pose
@@ -64,6 +78,10 @@ func _process(delta: float) -> void:
 	if Display.reduced:
 		clear_motion()
 		return
+	if cast_light>0.:
+		cast_light = maxf(0.,cast_light-delta*3.35)
+		rim.light_color = resting_color.lerp(cast_color,sqrt(cast_light))
+		rim.light_energy = resting_energy+3.8*cast_light*cast_light
 	var blend := 1.0 - exp(-FOLLOW_RATE * delta)
 	turn_sway *= exp(-8.0 * delta)
 	cast_kick *= exp(-10.0 * delta)

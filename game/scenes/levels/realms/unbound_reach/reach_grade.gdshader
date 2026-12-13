@@ -24,6 +24,13 @@ void fragment() {
 	tone = mix(vec3(luma),tone,.93);
 	tone *= vec3(.991,.995,.984);
 	tone += (1.-tone)*halo;
+	// Roll off small, brilliant sources with a warm core and a violet
+	// fringe. Use the same mip chain, so UI and text stay out of the lens.
+	vec3 narrow = textureLod(scene,uv,1.25).rgb;
+	float pin = smoothstep(.72,1.,max(narrow.r,max(narrow.g,narrow.b)));
+	float soft = smoothstep(.485,.92,max(middle.r,max(middle.g,middle.b)));
+	tone += (1.-tone)*(.14*pin*narrow + .15*soft*broad*vec3(1.,.8,1.19));
+	tone *= vec3(1.015,1.,.985);
 	float corner = smoothstep(.32,.73,length(uv-.5));
 	COLOR = vec4(tone*(1.-corner*.27),1.);
 }

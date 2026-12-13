@@ -9,12 +9,22 @@ var elapsed := 0.
 var kind := Kind.HIT
 var armor: Node3D
 var intensity := 1.
-var ink := StandardMaterial3D.new()
+var ink := ShaderMaterial.new()
+var flare: MeshInstance3D
+var star := ShaderMaterial.new()
 
 func _ready() -> void:
 	name = "ContactBurst"
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ink.shader = preload("spark_light.gdshader")
+	if Display.bloom and Display.graphics != Display.Graphics.PERFORMANCE:
+		flare = MeshInstance3D.new()
+		flare.mesh = Parts.mesh("Veil")
+		flare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		flare.extra_cull_margin = 1.
+		star.shader = preload("star_flare.gdshader")
+		flare.material_override = star
+		add_child(flare)
 	material_override = ink
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -35,7 +45,13 @@ func trigger(effect: Kind, amount: float, origin: Vector3) -> void:
 		return
 	kind = effect
 	intensity = clampf(.48+amount*.03,.48,1.28)
-	ink.albedo_color = COLORS[kind]
+	if Display.reduced:
+		clear()
+		return
+	ink.set_shader_parameter("pigment",COLORS[kind])
+	if flare:
+		star.set_shader_parameter("pigment",COLORS[kind])
+		star.set_shader_parameter("kind",kind)
 	if armor:
 		var normal: Vector3 = (origin-get_parent().global_position).normalized()
 		position = normal*.60 + Vector3.UP*.14
@@ -61,14 +77,28 @@ func _animate(t: float) -> void:
 	var out := 1.-(1.-t)*(1.-t)
 	if armor:
 		armor.position = basis.z*sin(t*TAU)*.11*(1.-t)*intensity
+	ink.set_shader_parameter("phase",t)
+	if flare:
+		star.set_shader_parameter("phase",t)
+		flare.scale = Vector3.ONE*(1.25+1.75*out)*intensity
 	var reach := intensity*(.18+out*.8)
 	for i in multimesh.instance_count:
 		var angle := i*2.4
 		var dir := Vector3(cos(angle),sin(angle),-.37)
 		var at := dir*(reach*(.58+.42*absf(sin(i*7.)))) - Vector3.UP*t*t*.32
 		if not armor:
-			dir = Vector3.UP
-			at = Vector3(cos(angle)*.5,(.8+.6*sin(i*3.))*out,sin(angle)*.5)
+			match kind:
+				Kind.HEAL:
+					var turn := angle+out*1.6
+					dir = Vector3(-sin(turn)*.43,1.,cos(turn)*.43)
+					at = Vector3(cos(turn)*.68,(.91+.6*sin(i*3.))*out-.36,sin(turn)*.68)
+				Kind.SHIELD:
+					dir = Vector3(cos(angle),sin(i*7.)*.84,sin(angle)).normalized()
+					at = dir*(.62+.38*out)
+					dir = Vector3.UP.cross(dir)
+				_:
+					dir = Vector3(cos(angle),sin(i*7.)*.91+.16,sin(angle)).normalized()
+					at = dir*(.34+reach)-Vector3.UP*.71*t*t
 		var length := Vector3(.94,intensity*1.45,.94) * (1.-t*t)
 		var pose := Basis(Quaternion(Vector3.UP,dir.normalized())).scaled_local(length)
 		multimesh.set_instance_transform(i,Transform3D(pose,at))

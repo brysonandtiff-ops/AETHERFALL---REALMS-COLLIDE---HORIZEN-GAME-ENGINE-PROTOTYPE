@@ -84,5 +84,34 @@ void fragment() {
 	float haze = smoothstep(16.,175.,travel)*(.12+.48*rim);
 	vec3 tint = mix(vec3(.415,.389,.63),vec3(1.,.62,.45),rim);
 	color = mix(color,tint,haze*(1.-smoothstep(290.,350.,travel)));
+	// Integrate sky visibility toward the projected moon. Keep the light in
+	// distant air, behind nearby characters, even as the camera turns away.
+	vec3 source = mat3(VIEW_MATRIX)*light;
+	float open_air = smoothstep(5.,48.,travel);
+	if (source.z < -.25 && facing > .56 && open_air > 0.) {
+		vec4 clip = PROJECTION_MATRIX*vec4(source,0.);
+		vec2 moon_uv = clip.xy/clip.w*.5+.5;
+		vec2 radial = moon_uv-uv;
+		float radius = length(radial*vec2(VIEWPORT_SIZE.x/VIEWPORT_SIZE.y,1.));
+		float vault = smoothstep(.56,.98,facing)*(1.-smoothstep(.48,1.15,radius));
+		float visibility = 0.;
+		int steps = contact ? 12 : 6;
+		float seed = fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(.06711056,.00583715))));
+		for (int i=0; i<12; i++) {
+			if (i>=steps) break;
+			float t = (float(i)+seed)/float(steps);
+			vec2 loc = uv + radial*t*.93;
+			vec2 side = min(loc,1.-loc);
+			float in_frame = smoothstep(0.,.07,min(side.x,side.y));
+			float field = textureLod(depth,loc,0.).r;
+			visibility += (1.-smoothstep(.00001,.00027,field))*in_frame*(1.-t*.65);
+		}
+		visibility /= float(steps);
+		vec2 shaft = normalize(radial+vec2(.00001));
+		float silk = textureLod(weather,shaft*.41+vec2(TIME*motion*.0019,.24),.7).r;
+		float scatter = (.042+.41*silk)*visibility*visibility;
+		scatter += .071*exp(-radius*4.)*visibility;
+		color += (1.-color)*vec3(1.,.64,.39)*scatter*vault*open_air*(1.-.59*smoothstep(.42,.82,color.r));
+	}
 	ALBEDO = color;
 }

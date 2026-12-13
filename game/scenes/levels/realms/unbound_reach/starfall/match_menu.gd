@@ -59,13 +59,26 @@ func _draw() -> void:
 	var wash := Color("0a0617")
 	draw_rect(Rect2(Vector2.ZERO,size),Color(wash,.16))
 	draw_rect(Rect2(0,0,side,size.y),Color(wash,.98 if Display.contrast else .89))
-	draw_line(Vector2(side,0),Vector2(side,size.y),Color("967154"),2.)
+	var edge := GOLD if game.phase!=game.Phase.RESULT else (BLUE if game.clock.winner==0 else ROSE)
+	if not Display.contrast:
+		var corners := PackedVector2Array([Vector2.ZERO,Vector2(side,0),Vector2(side,size.y),Vector2(0,size.y)])
+		draw_polygon(corners,PackedColorArray([Color("460d5140"),Color("19398c19"),Color("71205324"),Color("130d3300")]))
+	for i in 5:
+		var half := float(i*3)
+		draw_line(Vector2(side-half,0),Vector2(side-half,size.y),Color(edge,.42 if i==0 else .056),2.)
+	for y in [size.y*.15,size.y*.5,size.y*.85]:
+		var point := Vector2(side,y)
+		draw_colored_polygon([point+Vector2(0,-17),point+Vector2(5,0),point+Vector2(0,17),point-Vector2(5,0)],Color(edge,.8))
+		draw_circle(point,2.8,Color("fff1dd"))
+	draw_line(Vector2(scroll.position.x,dock.position.y-8),Vector2(side-margin,dock.position.y-8),Color(edge,.35),1.)
 	if width+margin*2.>=size.x-.5 and size.y>740.:
 		draw_rect(Rect2(0,size.y-100.,size.x,100.),Color(wash,.32))
 	if size.x-side>315.:
 		var x := size.x-30.-Display.inset.z
 		var y := size.y-40.-Display.inset.w
 		var text := "THE UNBOUND REACH"
+		draw_line(Vector2(x-246,y-35),Vector2(x,y-35),Color(edge,.74),1.4)
+		draw_circle(Vector2(x-246,y-35),3.,edge)
 		draw_string_outline(Hall.title(),Vector2(x-300,y),text,HORIZONTAL_ALIGNMENT_RIGHT,300,20,6,Color("1a0b29"))
 		draw_string(Hall.title(),Vector2(x-300,y),text,HORIZONTAL_ALIGNMENT_RIGHT,300,20,GOLD)
 
@@ -144,7 +157,9 @@ func _lobby() -> void:
 
 func choose(id: int) -> void:
 	game.selection = id
-	for i in faces.size(): faces[i].set_pressed_no_signal(id==i)
+	for i in faces.size():
+		faces[i].set_pressed_no_signal(id==i)
+		faces[i].self_modulate = Color.WHITE if i==id or Display.contrast else Color(.83,.82,.92)
 	hero.text = "%s    /    %s    ·    %d HP" % [Fighter.NAMES[id],Fighter.ROLES[id],Fighter.HEALTH[id]]
 	for i in 5:
 		var key: String = "" if game.touch else BINDINGS[i]+"   "

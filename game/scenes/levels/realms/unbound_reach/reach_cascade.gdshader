@@ -34,6 +34,12 @@ void fragment() {
 	vec3 blue = mix(vec3(.035,.115,.33),vec3(.06,.64,.81),veil);
 	ALBEDO = mix(blue,vec3(.74,1.,1.),clamp(foam*.86+crest*.76,0.,1.));
 	ALBEDO += vec3(.3,.17,.33)*smoothstep(.15,.77,UV.y);
+	// Light gathers on the lip before splitting into strings of spray.
+	float curl = streak(vec2(x*64.,fall*23.-flow*3.8));
+	float spray = smoothstep(.74,.97,curl+.15*threads)*(1.-smoothstep(.002,.018,fwidth(x)));
+	float sheet = exp(-UV.y*9.)*smoothstep(.22,.83,drift);
+	ALBEDO += vec3(.64,.91,1.)*(spray*.94+sheet*.43);
+	ALBEDO *= mix(vec3(1.,.9,.96),vec3(.53,.67,.91),smoothstep(.24,.83,UV.y));
 	float edge = min(x,1.-x);
 	float feather = smoothstep(.015,.12+.08*UV.y,edge);
 	ALPHA = (.36+.54*veil+.13*foam)*feather*(1.-smoothstep(.29,.98,UV.y+.24*(.5-drift)));

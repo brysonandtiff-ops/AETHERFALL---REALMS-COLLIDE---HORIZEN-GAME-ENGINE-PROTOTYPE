@@ -128,8 +128,10 @@ func bot_turn(f: Fighter, delta: float) -> void:
 
 func simulate(delta: float, pilot: Callable) -> void:
 	match_time += delta
+	fx.advance(delta)
 	hit_time -= delta
 	damage_time -= delta
+	heal_time -= delta
 	feed_time -= delta
 	message_time -= delta
 	var counts := [0,0]
