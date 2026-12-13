@@ -100,11 +100,14 @@ func save_profile() -> Error:
 	for k in settings: cfg.set_value("settings",k,settings[k])
 	return cfg.save(file_path)
 
-func stick(first: int, deadzone: float, exponent: float) -> Vector2:
-	var raw := Vector2(axes[first],axes[first+1])
+static func curved_stick(raw: Vector2, deadzone: float, exponent: float) -> Vector2:
 	var length := raw.length()
-	if menu or length <= deadzone: return Vector2.ZERO
-	return raw.normalized() * pow(clampf((length-deadzone)/(1.0-deadzone),0,1),exponent)
+	if length <= deadzone:
+		return Vector2.ZERO
+	return raw.normalized() * pow(clampf((length - deadzone) / (1.0 - deadzone), 0.0, 1.0), exponent)
+
+func stick(first: int, deadzone: float, exponent: float) -> Vector2:
+	return Vector2.ZERO if menu else curved_stick(Vector2(axes[first], axes[first + 1]), deadzone, exponent)
 
 func move() -> Vector2:
 	return stick(2 if settings["Swap sticks"] else 0, settings["Move deadzone"], 1.0)

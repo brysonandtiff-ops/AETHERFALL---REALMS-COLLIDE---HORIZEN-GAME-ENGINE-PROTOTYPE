@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/trial_viewmodel.gd" id="1_presentation"]
 
 [sub_resource type="Environment" id="Environment_ArmViewport"]
 ambient_light_source = 2
@@ -14,6 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 stretch = true
+script = ExtResource("1_presentation")
 
 [node name="ArmViewport" type="SubViewport" parent="."]
 own_world_3d = true
