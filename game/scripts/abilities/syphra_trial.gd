@@ -486,7 +486,7 @@ func _update_hud() -> void:
 	super._update_hud()
 	var extra: PackedStringArray = []
 	if enemy_shield > 0.0:
-		extra.append("Sentry shield %d" % ceili(enemy_shield))
+		hud.resource = "Sentry shield %d" % ceili(enemy_shield)
 	if perch_left > 0.0:
 		extra.append("Perched %.1fs" % perch_left)
 	elif cloak_left > 0.0:
@@ -495,6 +495,6 @@ func _update_hud() -> void:
 		extra.append("Sentry silenced")
 	if beacon_phase != Beacon.STOWED:
 		var phase := "Blink" if beacon_phase == Beacon.PLANTED else "Rewind"
-		buttons[Action.BEACON].text = phase.to_upper() + "\n%.1fs" % beacon_left
+		(buttons[Action.BEACON] as ActionButton).refresh(phase.to_upper(),"%.1fs" % beacon_left,0)
 	if not extra.is_empty():
 		status.text += "\n" + " · ".join(extra)

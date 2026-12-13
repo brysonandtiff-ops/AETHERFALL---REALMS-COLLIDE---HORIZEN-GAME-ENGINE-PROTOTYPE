@@ -10,10 +10,10 @@ void fragment() {
 	float zoom = max(aspect / 1.7778, 1.0);
 	vec2 image_uv = centered / vec2(max(1.7778 / aspect, 1.0), zoom) + vec2(0.5);
 	vec3 original = texture(vista, image_uv).rgb;
-	vec3 grade = original * vec3(0.50, 0.30, 0.75) + vec3(0.025, 0.008, 0.055);
+	vec3 grade = original * vec3(0.73, 0.48, 1.0) + vec3(0.025, 0.008, 0.055);
 	float vignette = clamp(1.2 - length(centered * vec2(1.1, 1.9)), 0.0, 0.9);
-	float shade = 0.30 + 0.70 * smoothstep(0.33, 0.75, point.x);
+	float shade = 0.48 + 0.52 * smoothstep(0.33, 0.75, point.x);
 	float horizon = sin(3.14159 * smoothstep(0.06, 0.90, point.y));
-	vec3 ember = vec3(0.20, 0.04, 0.34) * exp(-13.0 * distance(point, vec2(0.67, 0.41)));
+	vec3 ember = vec3(0.41, 0.06, 0.6) * exp(-13.0 * distance(point, vec2(0.67, 0.41)));
 	COLOR = vec4(mix(vec3(0.025, 0.012, 0.045), grade, vignette * shade * horizon) + ember, 1.0);
 }

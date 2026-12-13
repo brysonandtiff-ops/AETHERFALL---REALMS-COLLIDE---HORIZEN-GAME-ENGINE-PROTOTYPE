@@ -39,8 +39,10 @@ var last_touch_view := Vector2.ZERO
 var touch_actions := {}
 var touch_layer: CanvasLayer
 var hub_cards: Array[Node3D] = []
-var overlay_status: Label
-var overlay_context: Label
+const TrialResult := preload("res://scripts/ui/trial_result.gd")
+const Runes := preload("res://scripts/ui/runes.gd")
+var result: TrialResult
+var touch_layout := false
 var touch_jump_was_down := false
 var touch_dash_was_down := false
 var touch_use_was_down := false
@@ -170,26 +172,19 @@ func _build_interface() -> void:
 	heroes.text = "HERO TRIALS"
 	heroes.focus_mode = Control.FOCUS_NONE
 	normal_hud.add_child(heroes)
-	heroes.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	heroes.offset_left = -151.0
-	heroes.offset_right = -16.0
-	heroes.offset_top = 76.0
-	heroes.offset_bottom = 122.0
+	Display.style_button(heroes,Runes.icon("crown"),20)
+	heroes.add_theme_font_size_override("font_size",13)
 	heroes.pressed.connect(hero_practice.open_picker)
-	overlay_status = Label.new()
-	overlay_context = Label.new()
-	var ui := CanvasLayer.new()
-	ui.name = "UnifiedPlayHUD"
-	add_child(ui)
-	ui.add_child(overlay_status)
-	ui.add_child(overlay_context)
-	overlay_status.position = Vector2(18,48)
-	overlay_context.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	overlay_context.position = Vector2(20,620)
-	for label in [overlay_status,overlay_context]:
-		label.add_theme_color_override("font_color",Color("c3eaf5"))
-		label.add_theme_constant_override("outline_size",5)
-		label.add_theme_color_override("font_outline_color",Color("0a1823"))
+	for line in [hud,portal_hint,control_hint,action_hint]:
+		var plate := line.get_parent() as PanelContainer
+		plate.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		line.clip_text = line != action_hint
+		line.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hud.add_theme_color_override("font_color",Color("ffdf9f"))
+	action_hint.add_theme_color_override("font_color",Color("95edff"))
+	action_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	touch_layer = CanvasLayer.new()
 	touch_layer.name = "TouchActions"
 	add_child(touch_layer)
@@ -205,7 +200,9 @@ func _build_interface() -> void:
 		button.text = action
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_filter = Control.MOUSE_FILTER_STOP
-		button.custom_minimum_size = Vector2(78,52)
+		button.custom_minimum_size = Vector2(78,48)
+		Display.style_button(button)
+		button.add_theme_font_size_override("font_size",14)
 		touch_ui.add_child(button)
 		touch_buttons[action] = button
 		if action=="RETURN": button.pressed.connect(return_to_hub)
@@ -220,8 +217,8 @@ func _build_interface() -> void:
 	touch_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	touch_ui.add_child(touch_pad)
 	var pad_style := StyleBoxFlat.new()
-	pad_style.bg_color = Color(0.05,0.15,0.24,0.42)
-	pad_style.border_color = Color(0.46,0.86,0.93,0.80)
+	pad_style.bg_color = Color("1b0c38a1")
+	pad_style.border_color = Color("ca92ffcd")
 	pad_style.set_border_width_all(2)
 	pad_style.set_corner_radius_all(70)
 	touch_pad.add_theme_stylebox_override("panel",pad_style)
@@ -234,39 +231,60 @@ func _build_interface() -> void:
 	thumb_style.set_corner_radius_all(26)
 	touch_thumb.add_theme_stylebox_override("panel",thumb_style)
 	touch_ui.visible = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
-	if touch_ui.visible: _layout_touch_controls(get_viewport().get_visible_rect().size)
+	_layout_interface(get_viewport().get_visible_rect().size)
+
+func _place(item: Control, x: float, y: float, w: float, h: float) -> void:
+	item.size = Vector2(w,h)
+	item.position = Vector2(x,y)
+
+func _layout_interface(view: Vector2) -> void:
+	if view.x < 320 or view.y < 320:
+		return
+	last_touch_view = view
+	touch_layout = touch_ui.visible
+	var safe := Display.inset + Vector4.ONE*10
+	var w := view.x-safe.x-safe.z
+	var h := view.y-safe.y-safe.w
+	var right := safe.x+w
+	var bottom := safe.y+h
+	var narrow := w < 690
+	var heroes := normal_hud.get_node("HeroTrials") as Button
+	for line in [hud,portal_hint,control_hint,action_hint]:
+		line.add_theme_font_size_override("font_size",13 if narrow or h < 480 else 16)
+	var top := safe.y + (55 if touch_layout and narrow else 0)
+	var stats_w := minf(w-139,230 if touch_layout and w < 900 else 312)
+	_place(hud.get_parent(),safe.x,top,stats_w,62)
+	_place(heroes,right-133,top if narrow or not touch_layout else top+57,133,48)
+	if touch_layout:
+		_layout_touch_controls(view)
+		var context_y := top+68 if narrow else safe.y
+		var context_w := w if narrow else minf(380,w-stats_w-264)
+		_place(action_hint.get_parent(),safe.x if narrow else safe.x+stats_w+5,context_y,context_w,62)
+		_place(control_hint.get_parent(),safe.x,context_y+68,minf(w,305),62)
+	elif narrow:
+		_place(action_hint.get_parent(),safe.x,top+68,w,62)
+		_place(control_hint.get_parent(),safe.x,bottom-62,w,62)
+		_place(portal_hint.get_parent(),safe.x,bottom-130,w,62)
+	else:
+		var side := minf(255,w*0.29)
+		_place(action_hint.get_parent(),safe.x+side+7,bottom-70,w-2*side-14,70)
+		_place(control_hint.get_parent(),right-side,bottom-70,side,70)
+		_place(portal_hint.get_parent(),safe.x,bottom-70,side,70)
 
 func _layout_touch_controls(view: Vector2) -> void:
-	# UI coordinates are viewport-local, not physical screen pixels.
-	if view.x < 320 or view.y < 320: return
-	last_touch_view = view
-	var right := view.x - 94.0
-	var middle := view.x - 180.0
-	var bottom := view.y - 74.0
-	if view.x < 660.0:
-		touch_buttons["FIRE"].position = Vector2(right,bottom)
-		touch_buttons["DASH"].position = Vector2(middle,bottom)
-		touch_buttons["USE"].position = Vector2(right,bottom-62.0)
-		touch_buttons["JUMP"].position = Vector2(right,bottom-124.0)
-		touch_buttons["AIM"].position = Vector2(middle,bottom-62.0)
-	else:
-		touch_buttons["FIRE"].position = Vector2(right,bottom)
-		touch_buttons["DASH"].position = Vector2(middle,bottom)
-		touch_buttons["USE"].position = Vector2(view.x-266.0,bottom)
-		touch_buttons["JUMP"].position = Vector2(right,bottom-62.0)
-		touch_buttons["AIM"].position = Vector2(middle,bottom-62.0)
-	touch_buttons["TITLE"].position = Vector2(view.x-266.0,14)
-	touch_buttons["RETURN"].position = Vector2(right,14)
-	touch_buttons["HINTS"].position = Vector2(middle,14)
-	for button in touch_buttons.values():
-		(button as Button).size = Vector2(78,52)
-	touch_pad.position = Vector2(14,view.y-158.0)
-	touch_pad.size = Vector2(140,140)
+	var safe := Display.inset + Vector4.ONE*10
+	var right := view.x-safe.z
+	var bottom := view.y-safe.w
+	var tiny := right-safe.x < 430
+	for i in 3:
+		_place(touch_buttons[["RETURN","HINTS","TITLE"][i]],right-78-i*84,safe.y,78,48)
+	for i in 5:
+		var cols := 2 if tiny else 3
+		var id: String = ["FIRE","DASH","USE","JUMP","AIM"][i]
+		_place(touch_buttons[id],right-78-84*(i%cols),bottom-50-56*floorf(float(i)/cols),78,50)
+	_place(touch_pad,safe.x,bottom-140,140,140)
 	touch_thumb.size = Vector2(40,40)
 	_update_touch_thumb()
-	# Keep context above the thumb on small landscape displays.
-	overlay_status.position = Vector2(18,77 if view.x<660.0 else 48)
-	overlay_context.position = Vector2(18,maxf(130.0,view.y-180.0))
 
 func _update_touch_thumb() -> void:
 	if touch_pad == null or touch_thumb == null: return
@@ -293,9 +311,19 @@ func _notification(what: int) -> void:
 		_clear_touch_controls()
 
 func _process(_delta: float) -> void:
-	if touch_ui != null and touch_ui.visible:
-		var view := get_viewport().get_visible_rect().size
-		if view != last_touch_view: _layout_touch_controls(view)
+	var view := get_viewport().get_visible_rect().size
+	if view != last_touch_view or touch_ui.visible != touch_layout:
+		_layout_interface(view)
+
+func _use_label() -> String:
+	if is_instance_valid(touch_ui) and touch_ui.visible:
+		return "USE"
+	return super._use_label()
+
+func _dash_label() -> String:
+	if touch_ui.visible:
+		return "DASH"
+	return pad.glyph("Dash") if pad.active else "Q"
 
 func _set_mode(mode: String) -> void:
 	current_drill = mode
@@ -308,9 +336,9 @@ func _set_mode(mode: String) -> void:
 		blocked = 0
 		attack_timers = [1.25,1.85]
 		courier.position = Vector3(-32,3.2,0)
-		message("WARDEN / 01: Stay within 7 m. Hold E to shield the courier.")
+		message("Stay within 7 m of the courier.")
 	elif mode == DRILL_TARGET:
-		message("TARGET / DASH: Move, dash with Q, aim and fire.")
+		message("Aim and fire between dashes.")
 
 func activate_pedestal(index: int) -> void:
 	match index:
@@ -336,8 +364,6 @@ func set_roster_modal(open: bool) -> void:
 	pad.reset_device()
 	normal_hud.visible = not open
 	settings_panel.hide()
-	overlay_status.hide()
-	overlay_context.hide()
 	touch_ui.hide()
 	if not open:
 		camera.make_current()
@@ -490,6 +516,8 @@ func _escort_tick(dt: float) -> void:
 	var f := escort_progress*4.0
 	var seg := mini(int(f),3)
 	courier.position = points[seg].lerp(points[seg+1],f-seg)+Vector3(0,sin(clock*2.0)*0.13,0)
+	# The camera and courier share the arch at spawn. Avoid drawing through the lens.
+	courier_core.visible = camera.global_position.distance_to(courier.global_position) > 1.05
 	courier_core.rotation.y += dt
 	nearby = player.position.distance_to(courier.position)<7.0
 	var defending := nearby and (holding_use or bool(touch_actions.get("USE",false)))
@@ -500,12 +528,31 @@ func _escort_tick(dt: float) -> void:
 			attack_timers[i] += 1.9+i*0.25
 			if defending: blocked += 1
 			else: courier_hp = maxi(0,courier_hp-9)
-	if courier_hp <= 0:
-		message("WARDEN LOST — press K to restart from the hub.")
-		_set_mode("ESCORT_LOST")
-	elif escort_progress >= 1.0:
-		_set_mode("ESCORT_COMPLETE")
-		message("RESCUE / 01 COMPLETE  ·  K returns to Hub")
+	if courier_hp <= 0 or escort_progress >= 1.0:
+		_end_escort(courier_hp > 0)
+
+func _end_escort(won: bool) -> void:
+	_set_mode("ESCORT_COMPLETE" if won else "ESCORT_LOST")
+	set_roster_modal(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	player.velocity = Vector3.ZERO
+	dash_left = 0.0
+	result = TrialResult.new()
+	touch_layer.add_child(result)
+	var summary := "Courier %d HP   ·   %d%%   ·   %d blocked" % [courier_hp,int(escort_progress*100),blocked]
+	result.present(won,"Warden Escort",summary,Runes.icon("Tank"),{
+		"Retry": _close_result.bind(true), "Hub": _close_result.bind(false)
+	})
+
+func _close_result(retry: bool) -> void:
+	result.hide()
+	result.queue_free()
+	result = null
+	set_roster_modal(false)
+	if retry:
+		activate_pedestal(1)
+	else:
+		return_to_hub()
 
 func _physics_process(delta: float) -> void:
 	dash_cooldown = maxf(0.0,dash_cooldown-delta)
@@ -536,7 +583,10 @@ func _physics_process(delta: float) -> void:
 		var movement := Vector3(player.velocity.x,0,player.velocity.z)
 		if movement.length_squared()<0.25: movement = -player.global_basis.z
 		player.move_and_collide(movement.normalized()*17.0*delta)
-	if current_drill == DRILL_ESCORT: _escort_tick(delta)
+	if current_drill == DRILL_ESCORT and not menu_open:
+		_escort_tick(delta)
+		if result:
+			return
 	var pod_id := nearest(pods,3.0)
 	var use_held := holding_use or bool(touch_actions.get("USE",false))
 	if pod_id>=0 and current_drill != DRILL_ESCORT and int(pods[pod_id].get_meta("health",0))<2 and use_held:
@@ -545,29 +595,43 @@ func _physics_process(delta: float) -> void:
 			revive_progress = 0.0
 			super.interact()
 	else: revive_progress = 0.0
-	overlay_status.text = "%s  ·  SHOTS %d  HITS %d  DASH %s" % [current_drill,shots,hits,("READY" if dash_cooldown<=0 else "%.1fs"%dash_cooldown)]
-	var context: String = ("WARDEN HP %d  ·  BLOCKED %d  ·  ESCORT %d%%" % [courier_hp,blocked,int(escort_progress*100)]) if current_drill==DRILL_ESCORT else (("REVIVING  %d%%" % int(100.0*revive_progress/1.2)) if revive_progress>0 else notice)
-	var touch_mode := is_instance_valid(touch_ui) and touch_ui.visible
-	if current_drill == DRILL_PORTAL:
+	if not menu_open:
+		_update_drill_prompts(pod_id)
+
+func _update_drill_prompts(pod_id: int) -> void:
+	var touch := touch_ui.visible
+	var use_label := _use_label()
+	if current_drill == DRILL_ESCORT:
+		hud.text = "WARDEN   ·   %d HP\n%d%% escorted   ·   %d blocked" % [courier_hp,int(escort_progress*100),blocked]
+		action_hint.text = "Stay within 7 m   ·   Hold %s to shield" % use_label
+		if shield_ring.visible:
+			action_hint.text = "Shield active   ·   Keep holding " + use_label
+	elif revive_progress > 0:
+		action_hint.text = "REVIVING  %d%%" % int(100.0*revive_progress/1.2)
+	elif pod_id >= 0 and int(pods[pod_id].get_meta("health",0)) < 2:
+		action_hint.text = "Hold %s to revive or heal" % use_label
+	elif current_drill == DRILL_PORTAL:
 		var next_stop := _portal_destination()
 		portal_hint.text = "PORTAL HOP\nARENA / RESCUE / HUB"
 		if not next_stop.is_empty():
-			var use_label := "USE" if touch_mode else (pad.glyph("Interact") if pad.active else "E")
-			context = "%s   Portal to %s" % [use_label,next_stop]
-		elif revive_progress <= 0.0 and clock >= notice_until:
-			context = ""
-	if is_instance_valid(action_hint) and not pad.menu and not context.is_empty(): action_hint.text = context
-	overlay_context.hide()
-	# Keep separate drill status off the main player statistics at wider sizes.
-	var view_width := get_viewport().get_visible_rect().size.x
-	# Never put keyboard hint plates under phone thumb controls or fire buttons.
-	if is_instance_valid(control_hint): control_hint.visible = not touch_mode and not pad.menu
-	if is_instance_valid(portal_hint): portal_hint.visible = not touch_mode and not pad.menu
-	overlay_status.visible = not pad.menu and not touch_mode and view_width >= 840
-	overlay_status.position = Vector2(view_width-490,18)
-	if is_instance_valid(control_hint) and show_hints and not pad.menu:
-		control_hint.text = "Q / B DASH   E / X HOLD\nK / Y HUB   F1 HINTS"
+			action_hint.text = "%s   Portal to %s" % [use_label,next_stop]
+	elif current_drill == DRILL_TARGET:
+		var timer := "Ready" if dash_cooldown <= 0 else "%.1fs" % dash_cooldown
+		hud.text = "AIM & DASH   ·   %s\nHits %d / %d    ·    Dash %s" % [_dash_label(),hits,shots,timer]
+		if clock >= notice_until:
+			action_hint.text = "Dash with %s between shots" % _dash_label()
+	elif touch and action_hint.text == "USE  •  INTERACT":
+		action_hint.text = "Approach a station and tap USE"
+	var show_controls := not touch or show_hints
+	control_hint.visible = show_controls
+	control_hint.get_parent().visible = show_controls
+	portal_hint.visible = not touch and normal_hud.size.x > 700
+	portal_hint.get_parent().visible = portal_hint.visible
+	if touch and show_hints:
+		control_hint.text = "Drag left to move   ·   Right to look\nHold USE to shield or revive"
+	elif show_hints:
+		var hub := pad.glyph("Hub") if pad.active else "K"
+		control_hint.text = "%s DASH    %s HOLD\n%s HUB    F1 HINTS" % [_dash_label(),use_label,hub]
 
 func update_hud() -> void:
-	# Retain the original range stats, context glyph and aim state.
 	super.update_hud()

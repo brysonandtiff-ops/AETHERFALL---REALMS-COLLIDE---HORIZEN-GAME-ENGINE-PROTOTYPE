@@ -1,6 +1,7 @@
 extends SubViewportContainer
 ## Presentation transforms live in the isolated model viewport.
 
+const Display := preload("res://scripts/ui/reach_display.gd")
 const MAX_LOOK_SWAY := Vector2(0.027, 0.019)
 const FOLLOW_RATE := 13.0
 
@@ -25,9 +26,9 @@ func mount(model: PackedScene) -> AnimationPlayer:
 func fit_camera() -> void:
 	if size.y <= 0.0:
 		return
-	# Back the lens away in portrait while keeping the hands low in the frame.
+	# Back the lens away in portrait to clear the two-row action bar.
 	var framing := clampf(size.aspect() / 1.47, 0.41, 1.0)
-	model_camera.position = Vector3(0.0, 0.65 * (1.0 - framing), 0.54 * (1.0 / framing - 1.0))
+	model_camera.position = Vector3(0.0, 0.29 * (1.0 - framing), 0.58 * (1.0 / framing - 1.0))
 
 func turn(delta: Vector2) -> void:
 	turn_sway = (turn_sway - delta * 0.32).clamp(-MAX_LOOK_SWAY, MAX_LOOK_SWAY)
@@ -43,6 +44,9 @@ func clear_motion() -> void:
 
 func _process(delta: float) -> void:
 	if not visible or arms == null:
+		return
+	if Display.reduced:
+		clear_motion()
 		return
 	var blend := 1.0 - exp(-FOLLOW_RATE * delta)
 	turn_sway *= exp(-8.0 * delta)

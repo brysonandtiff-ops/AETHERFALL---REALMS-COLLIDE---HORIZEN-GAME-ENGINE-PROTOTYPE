@@ -859,10 +859,21 @@ func _update_hud() -> void:
 	var readout: Array[String] = []
 	if not hero_scene:
 		readout.append("Practice avatar")
-	if shield_ring.visible:
-		readout.append("Shield %d" % ceili(shield))
+	if shield_left > 0 and shield > 0:
+		hud.protection = "Shield %d · %.1fs" % [ceili(shield),shield_left]
+	elif link_left > 0:
+		hud.protection = "Linked · %.1fs" % link_left
+	if haste_left > 0:
+		readout.append("Haste %.1fs" % haste_left)
+	if empower_left > 0:
+		readout.append("Empowered %.1fs" % empower_left)
+	if hero_id == "CHR_KRAIT":
+		if vault_charges > 0:
+			hud.resource = "Vault ×1 · %.1fs" % vault_window
+		elif cooldowns[1] <= 0:
+			hud.resource = "Vault ×2"
 	if kit.get("passive", {}).get("event") == "heat":
-		readout.append("Heat %d" % ceili(heat))
+		hud.resource = "Heat %d" % ceili(heat)
 	if hero_id == "CHR_Cupcake":
 		readout.append("Oven %s" % ("+".join(ingredients) if not ingredients.is_empty() else "ready for sprinkles"))
 	for i in range(allies.size()):

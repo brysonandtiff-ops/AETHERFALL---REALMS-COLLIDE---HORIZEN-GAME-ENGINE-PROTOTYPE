@@ -45,9 +45,14 @@ var viewmodel_motion: AnimationPlayer
 var view_button: CheckButton
 var reticle: Reticle
 var navigation: VBoxContainer
-var trial_window: Window
-var original_scale_size: Vector2i
-var original_scale_aspect: Window.ContentScaleAspect
+const Display := preload("res://scripts/ui/reach_display.gd")
+const TrialHUD := preload("res://scripts/ui/trial_hud.gd")
+const ActionButton := preload("res://scripts/ui/action_button.gd")
+const TrialResult := preload("res://scripts/ui/trial_result.gd")
+var hud: TrialHUD
+var result: TrialResult
+var options: HBoxContainer
+var pressure_toggle: CheckButton
 var first_person := false
 var view_pitch := 0.0
 var third_person_fov := 58.0
@@ -100,6 +105,8 @@ func set_picker_paused(paused: bool) -> void:
 			animation.speed_scale = 0.0 if paused else 1.0
 	if paused:
 		_release_pointer()
+	elif result:
+		result.retry.grab_focus()
 	_reset_controls()
 	pending.clear()
 
@@ -177,75 +184,67 @@ func make_trial_sentry(label: String, location: Vector3, size: Vector3) -> Stati
 func _build_controls() -> void:
 	controls_layer = CanvasLayer.new()
 	add_child(controls_layer)
-	var ui := Control.new()
-	ui.name = "TrialHUD"
-	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	controls_layer.add_child(ui)
-	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var summary := VBoxContainer.new()
-	ui.add_child(summary)
-	summary.position = Vector2(16.0, 14.0)
+	hud = TrialHUD.new()
+	controls_layer.add_child(hud)
+	hud.setup(self)
 	status = Label.new()
-	summary.add_child(status)
-	status.add_theme_constant_override("outline_size", 7)
-	status.add_theme_font_size_override("font_size", 20)
 	controls = Label.new()
-	summary.add_child(controls)
-	controls.add_theme_constant_override("outline_size", 6)
-	controls.add_theme_font_size_override("font_size", 14)
+	controls.add_theme_color_override("font_color",Color("dbc9f5"))
+	for line in [status,controls]:
+		line.clip_text = true
+		line.clip_contents = true
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hud.add_child(line)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.max_lines_visible = 3
 	navigation = VBoxContainer.new()
 	navigation.name = "TrialNavigation"
-	ui.add_child(navigation)
-	navigation.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	navigation.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	navigation.offset_top = 14
-	navigation.offset_right = -16
+	hud.add_child(navigation)
 	var nav_row := HBoxContainer.new()
 	navigation.add_child(nav_row)
-	var actions := [["Retry", "RETRY", reset_trial], ["Heroes", return_label, _back_to_title]]
+	var actions := [["Retry", "RETRY", reset_trial], ["Heroes", "HEROES" if open_picker.is_valid() else return_label, _back_to_title]]
 	if return_to_hub.is_valid():
 		actions.append(["Hub", "HUB", return_to_hub])
 	for nav in actions:
 		var button := Button.new()
 		button.name = nav[0]
 		button.text = nav[1]
-		button.custom_minimum_size = Vector2(76, 42)
+		button.custom_minimum_size = Vector2(76, 44)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Display.style_button(button)
 		button.focus_mode = Control.FOCUS_NONE
 		nav_row.add_child(button)
 		button.pressed.connect(nav[2])
+	options = HBoxContainer.new()
+	navigation.add_child(options)
 	if open_picker.is_valid():
-		var pressure := CheckButton.new()
-		pressure.name = "SentryFire"
-		pressure.text = "SENTRY FIRE"
-		pressure.custom_minimum_size.y = 44.0
-		pressure.size_flags_horizontal = Control.SIZE_SHRINK_END
-		pressure.focus_mode = Control.FOCUS_NONE
-		pressure.set_pressed_no_signal(sentry_enabled)
-		pressure.toggled.connect(_set_sentry_fire)
-		navigation.add_child(pressure)
-	var bottom := CenterContainer.new()
-	ui.add_child(bottom)
-	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top = -76.0
-	bottom.offset_bottom = -12.0
+		pressure_toggle = CheckButton.new()
+		pressure_toggle.name = "SentryFire"
+		pressure_toggle.text = "SENTRY FIRE"
+		pressure_toggle.custom_minimum_size.y = 44.0
+		pressure_toggle.size_flags_horizontal = Control.SIZE_SHRINK_END
+		pressure_toggle.focus_mode = Control.FOCUS_NONE
+		pressure_toggle.set_pressed_no_signal(sentry_enabled)
+		pressure_toggle.toggled.connect(_set_sentry_fire)
+		Display.style_button(pressure_toggle)
+		pressure_toggle.add_theme_font_size_override("font_size",13)
+		options.add_child(pressure_toggle)
 	action_grid = GridContainer.new()
-	action_grid.columns = action_labels.size()
 	action_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	bottom.add_child(action_grid)
+	action_grid.add_theme_constant_override("h_separation",4)
+	action_grid.add_theme_constant_override("v_separation",4)
+	hud.add_child(action_grid)
 	for i in range(action_labels.size()):
-		var button := Button.new()
-		button.custom_minimum_size = Vector2(76.0, 54.0)
-		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_font_size_override("font_size", 14)
-		button.name = action_labels[i].capitalize()
+		var button := ActionButton.new()
+		button.setup(hud.hero_id,action_labels[i],i,action_cooldowns[i])
 		button.pressed.connect(_queue_action.bind(i))
 		action_grid.add_child(button)
 		buttons.append(button)
 
 	if first_person_model:
 		_build_first_person()
+	hud.layout()
+	hud.layout.call_deferred()
 
 func _build_first_person() -> void:
 	viewmodel = VIEWMODEL_SCENE.instantiate() as Viewmodel
@@ -255,15 +254,15 @@ func _build_first_person() -> void:
 	viewmodel_motion = viewmodel.mount(first_person_model)
 	_loop_model_movement(viewmodel_motion)
 
-	trial_window = get_tree().root
-	trial_window.size_changed.connect(_fit_trial_layout)
 	view_button = CheckButton.new()
 	view_button.name = "CameraMode"
 	view_button.text = "FIRST PERSON"
 	view_button.custom_minimum_size.y = 44.0
 	view_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	view_button.focus_mode = Control.FOCUS_NONE
-	navigation.add_child(view_button)
+	Display.style_button(view_button)
+	view_button.add_theme_font_size_override("font_size",13)
+	options.add_child(view_button)
 	view_button.toggled.connect(_set_first_person)
 
 	reticle = Reticle.new()
@@ -291,9 +290,6 @@ func _update_sight() -> void:
 func _set_first_person(enabled: bool) -> void:
 	if viewmodel == null or first_person == enabled:
 		return
-	if enabled:
-		original_scale_size = trial_window.content_scale_size
-		original_scale_aspect = trial_window.content_scale_aspect
 	first_person = enabled
 	pending.clear()
 	view_pitch = 0.0
@@ -306,27 +302,8 @@ func _set_first_person(enabled: bool) -> void:
 	var viewport := viewmodel.get_node("ArmViewport") as SubViewport
 	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if enabled else SubViewport.UPDATE_DISABLED
 	camera.fov = FIRST_PERSON_FOV if enabled else third_person_fov
-	if enabled:
-		_fit_trial_layout()
-	else:
-		_restore_trial_layout()
 	_update_view()
 	_update_hud()
-
-func _fit_trial_layout() -> void:
-	if first_person and trial_window.size.x < trial_window.size.y:
-		action_grid.columns = 3 if action_labels.size() > 5 else action_labels.size()
-		navigation.offset_top = 166.0
-		trial_window.content_scale_size = Vector2i(480, 820)
-		trial_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
-	elif first_person:
-		_restore_trial_layout()
-
-func _restore_trial_layout() -> void:
-	action_grid.columns = action_labels.size()
-	navigation.offset_top = 14.0
-	trial_window.content_scale_size = original_scale_size
-	trial_window.content_scale_aspect = original_scale_aspect
 
 func _queue_action(action: int) -> void:
 	if not finished and action < cooldowns.size() and action not in pending:
@@ -334,12 +311,21 @@ func _queue_action(action: int) -> void:
 
 func _set_sentry_fire(enabled: bool) -> void:
 	sentry_enabled = enabled
+	if pressure_toggle:
+		pressure_toggle.set_pressed_no_signal(enabled)
 	until_shot = 2.0
 	if last_event in ["Sentry charging", "Ready to practice"]:
 		last_event = "Sentry charging" if enabled else "Ready to practice"
 	_update_hud()
 
 func reset_trial() -> void:
+	if result:
+		result.hide()
+		result.queue_free()
+		result = null
+		hud.show()
+		if reticle:
+			reticle.visible = first_person
 	player.position = START
 	player.rotation.y = 0.0
 	player.velocity = Vector3.ZERO
@@ -371,8 +357,6 @@ func _back_to_title() -> void:
 
 func _exit_tree() -> void:
 	_release_pointer()
-	if first_person and is_instance_valid(trial_window):
-		_restore_trial_layout()
 
 func _release_pointer() -> void:
 	if owns_pointer:
@@ -456,7 +440,7 @@ func _first_person_input(event: InputEvent) -> bool:
 	return false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if viewmodel and _first_person_input(event):
+	if not finished and viewmodel and _first_person_input(event):
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		pad_active = false
@@ -481,7 +465,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return_to_hub.call()
 		elif event.button_index == JOY_BUTTON_Y:
 			reset_trial()
-	elif event is InputEventScreenTouch:
+	elif event is InputEventScreenTouch and not finished:
 		pad_active = false
 		var view := get_viewport().get_visible_rect().size
 		if event.pressed and touch_index < 0 and event.position.x < view.x * 0.47 and event.position.y > view.y * 0.25:
@@ -606,8 +590,26 @@ func _sentry_fire() -> void:
 		last_event = _cover_message(hit["collider"])
 
 func _finish(won: bool) -> void:
+	if finished:
+		return
 	finished = true
 	_release_pointer()
+	_reset_controls()
+	player.velocity = Vector3.ZERO
+	hud.hide()
+	if reticle:
+		reticle.hide()
+	result = TrialResult.new()
+	controls_layer.add_child(result)
+	var choices := {"Retry": reset_trial}
+	if open_picker.is_valid():
+		choices["Change Hero"] = _back_to_title
+	else:
+		choices[return_label.capitalize()] = _back_to_title
+	if return_to_hub.is_valid():
+		choices["Hub"] = return_to_hub
+	var stats := "Health   %d / %d     ·     Sentry   %d HP" % [maxi(0,ceili(player_hp)),max_hp,maxi(0,ceili(sentry_hp))]
+	result.present(won,character_name,stats,hud.portrait,choices)
 	pending.clear()
 	_animate_movement(0.0, 0.0)
 	last_event = "Sentry defeated" if won else character_name + " down"
@@ -650,23 +652,24 @@ func _physics_process(delta: float) -> void:
 	_update_hud()
 
 func _update_hud() -> void:
-	status.text = "%s  %d HP  |  SENTRY  %d HP\n%s" % [character_name.to_upper(), ceili(player_hp), ceili(sentry_hp), last_event]
+	hud.protection = ""
+	hud.resource = ""
+	hud.queue_redraw()
+	status.text = last_event
 	var touch := DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI") == "1"
 	if finished:
 		controls.text = "Retry to play again"
 	else:
-		var movement := "Drag left side to move" if touch else "WASD to move"
+		var movement := "Drag left to move" if touch else "WASD to move"
 		if pad_active:
 			movement = "Left stick to move"
 		if first_person:
 			movement += ("  ·  Right stick to aim" if pad_active else
-					"  ·  Drag right side to aim" if touch else "  ·  Click to aim")
+					"  ·  Drag right to aim" if touch else "  ·  Esc to release" if owns_pointer else "  ·  Click to aim")
 		controls.text = movement + ("  ·  Next shot %.1fs" % until_shot if sentry_enabled else "  ·  Sentry fire off")
 	for i in range(buttons.size()):
-		var ready := cooldowns[i] <= 0.0
-		var key := _action_hint(i, touch)
-		buttons[i].text = action_labels[i] + "\n" + (key if ready else "%.1fs" % cooldowns[i])
-		buttons[i].disabled = not ready or finished
+		var button := buttons[i] as ActionButton
+		button.refresh(action_labels[i],_action_hint(i,touch),cooldowns[i])
 
 func _action_hint(index: int, touch: bool) -> String:
 	if first_person and index == 0 and pad_active:

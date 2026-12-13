@@ -248,3 +248,5 @@ func _update_hud() -> void:
 	super._update_hud()
 	var mist := " · Mist damaging sentry" if mist_hitting and not finished else ""
 	status.text += "\nAllies aboard %d/%d%s" % [passengers.size(), CARRY_CAPACITY, mist]
+	if barrier_left > 0:
+		hud.protection = "Barrier · %.1fs" % barrier_left

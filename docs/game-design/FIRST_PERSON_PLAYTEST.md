@@ -1,4 +1,4 @@
-# Reach 0.5.13 first-person playtest
+# Reach 0.5.14 first-person playtest
 
 **Design status** `PROPOSAL_PENDING_OWNER_REVIEW`
 
@@ -7,18 +7,20 @@ First-person presentation uses a steady aiming camera and a separate model camer
 | State | Visual feedback |
 | --- | --- |
 | Ready | Four short white marks surround the aiming point. |
-| Sentry or echo in the sightline | Gold marks indicate that the center ray reaches a live target. |
+| Sentry or echo in the sightline | Gold marks and an outer ring indicate that the center ray reaches a live target. |
 | Confirmed impact | Four diagonal marks appear when a cast reduces enemy health or shield. |
 | Primary action on cooldown | The reticle’s center dims while the HUD shows the remaining time. |
 | Portrait | A separate camera fits the models at their original proportions and leaves room for controls. |
 
 Press **V**, click the **right stick**, or tap **First person** to switch views in a Hero Trial. Click the arena to capture the pointer and click again to use the primary action. **Esc** releases the pointer. Press **RT** once per primary action in first person. **X** still works. Trials read saved Reach stick dead zones, speed, aim curve, inversion, stick swap and trigger threshold when the hero loads. Right-side touch aims and left-side touch moves. Release either finger and the other stays active.
 
+**Display → Reduced motion** removes extra sway and kick, menu rotation and the result fade. Ability animations and aim feedback stay active.
+
 ## Try it in the Reach
 
 1. From the Hero Hub, press **F2**, choose K.R.A.I.T.O.R. and enter first person. Disable sentry fire to practice uninterrupted.
 2. Aim at the sentry from spawn. Gold confirms line of sight. Walk closer for Rift Knuckles. A missed punch leaves the ability ready. A hit briefly shows diagonal marks.
-3. Open Heroes and select Syphra. Twin Khopesh can confirm a hit against the shield before the sentry loses health. In portrait, the six actions occupy two rows.
+3. Open Heroes and select Syphra. Twin Khopesh can confirm a hit against the shield before the sentry loses health. On a narrow phone, the six actions occupy two rows. The model camera lifts the hands clear of the controls.
 4. Retry or switch views while moving. The previous drag should stop. Switching views keeps active abilities and cooldowns.
 
 ## Repeatable checks

@@ -2,7 +2,27 @@
 
 Project: AETHERFALL: REALMS COLLIDE. Goal: test the game in the owner's practice range before building any competitive map. Work is under the existing HORIZON/Godot repository and its checks; no external agent or hero asset is asserted. Status: first training blockout, not final environment art. Owner's design source: the conversation's dark technical plate titled THE UNBOUND REACH / PRACTICE RANGE. Original file SHA-256: `a4d29cb7d569a93604127257cef3b3d1dc98f02d9c3e9518b95818d7b8a50109`. The Split Gate board is not a second level in this work order.
 
-## Playtest 0.5.13
+## Playtest 0.5.14
+
+**UI design status** `PROPOSAL_PENDING_OWNER_REVIEW`
+
+Use **Display** from Home to set UI size, increase contrast or reduce motion. Apply returns to Home and saves the choices in `user://reach_display.cfg`. The layout adapts to the available space and limits scaling to keep controls reachable. On narrow screens, choose a portrait to open the profile and use **All heroes** to return to the list. Hero names and roles stay the same. The gallery uses portraits from 26 existing preview models and role emblems for the other six profiles. Vellaris has a second playable loadout on her Damage profile.
+
+The action icons show the binding or touch state. The ring and time count down together. Gold marks the five actions already identified as ultimates in this playtest.
+
+| Hero | Ultimate shown | Separate information |
+| --- | --- | --- |
+| K.R.A.I.T.O.R. | Rescue | Vault charges and remaining second dash window |
+| Dreadhull | Forge | Armor, wall integrity, salvage and Sunken Claim |
+| Syphra | Dominion | Sentry shield, cloak and beacon phase |
+| Temporis | Reset | Current protection and practice ally health |
+| Symbion | Fusion | Current protection and practice ally health |
+
+Ready means the cooldown has expired. Aim, distance and ally requirements still apply. The other kits show their regular actions. Health, timed protection, armor and ultimate cooldowns use their own gameplay values.
+
+Hero trials and Warden Escort end with a result screen. Use **Retry** to restart. In the Reach, **Change Hero** opens the roster after a hero trial and **Hub** returns to the stations. A solo trial offers **Title**. Aim & Dash and Portal Hops remain open practice. Tap **Hints** in the Hub to see the touch controls.
+
+Run `godot --headless --fixed-fps 60 -s tests/reach_ui_test.gd` from the imported game directory to check the HUD across the roster and both outcomes. For desktop layout checks, run the same script without `--headless` and optionally set `AF_REACH_HERO_CAPTURE_DIR` to an existing absolute output folder. The script changes window sizes, simulates input and forces end conditions for repeatable screenshots. These checks do not verify physical devices.
 
 [First-person controls and playtest](FIRST_PERSON_PLAYTEST.md) covers the new camera framing, aim feedback and controller settings.
 

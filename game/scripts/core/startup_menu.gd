@@ -1,5 +1,8 @@
 extends Control
 
+const Display := preload("res://scripts/ui/reach_display.gd")
+const Runes := preload("res://scripts/ui/runes.gd")
+const Astral := preload("res://scripts/ui/astral_frame.gd")
 const RANGE_SCENE := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const THORNDELL_TRIAL := "res://scenes/characters/heroes/ThornDellTrial.tscn"
 const LOCKJAW_TRIAL := "res://scenes/characters/heroes/LockjawTrial.tscn"
@@ -20,6 +23,13 @@ const STATIONS := [
 
 var active_page := ""
 var roster: Control
+var frame := Astral.new()
+var settings_button := Button.new()
+var scale_picker := OptionButton.new()
+var high := CheckButton.new()
+var still := CheckButton.new()
+var save := Button.new()
+var elapsed := 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -30,7 +40,14 @@ func _ready() -> void:
 	var model_count := entries.filter(func(entry: Dictionary): return not Catalog.model_path(entry).is_empty()).size()
 	%Summary.text = "Try all %d hero kits in a shared arena. Switch heroes or retry without leaving the map." % entries.size()
 	%GallerySummary.text = "%d kits  ·  %d imported models" % [entries.size(), model_count]
+	_add_preferences()
+	var stage := %FeaturedViewport.get_parent()
+	stage.add_child(frame)
+	stage.move_child(frame,0)
+	%EnterRange.icon = Runes.icon("wing")
+	%EnterRange.add_theme_constant_override("icon_max_width",30)
 	for page in navigation:
+		Display.style_button(navigation[page])
 		navigation[page].pressed.connect(_show_page.bind(page))
 	enter_button.pressed.connect(_enter_range)
 	%Hub.pressed.connect(_enter_range)
@@ -41,6 +58,10 @@ func _ready() -> void:
 	%KumbraloTrial.pressed.connect(_open_solo_trial.bind(KUMBRALO_TRIAL))
 	for details in STATIONS:
 		_add_station(details)
+	for solo in [%ThornDellTrial,%LockjawTrial,%KumbraloTrial]:
+		Display.style_button(solo,Runes.portrait("CHR_"+solo.text,"Tank"),39)
+	for link in [%BrowseHeroes,%BrowseDrills]:
+		Display.style_button(link)
 	_prepare_portrait()
 	resized.connect(_layout)
 	_layout()
@@ -59,7 +80,9 @@ func _show_page(page: String) -> void:
 			roster.dismissed.connect(_show_page.bind("Home"))
 			%HeroesPage.add_child(roster)
 			roster.get_node("%Heading").add_theme_font_override("font", %ReachTitle.get_theme_font("font"))
-		roster.heroes.grab_focus()
+		roster.focus_list()
+	elif page == "Display":
+		scale_picker.grab_focus()
 	elif page == "Practice":
 		%Hub.grab_focus()
 	else:
@@ -71,9 +94,19 @@ func _add_station(details: Dictionary) -> void:
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.custom_minimum_size.y = 134.0
 	%Drills.add_child(card)
+	card.add_theme_stylebox_override("panel",Display.plate(Color("9660ab"),Color("140b24e3"),12))
+	var row := HBoxContainer.new()
+	card.add_child(row)
+	var art := TextureRect.new()
+	art.texture = Runes.icon(["target","crystal","portal","crown"][details.station])
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.custom_minimum_size.x = 64
+	row.add_child(art)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
-	card.add_child(column)
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(column)
 	var heading := Label.new()
 	heading.text = details.name
 	heading.add_theme_font_size_override("font_size", 23)
@@ -87,8 +120,8 @@ func _add_station(details: Dictionary) -> void:
 	column.add_child(description)
 	var launch := Button.new()
 	launch.name = "Launch"
-	launch.text = "Choose a hero" if details.id == "HeroTrials" else "Start drill"
-	launch.custom_minimum_size.y = 44.0
+	launch.text = ["Start aim drill","Start escort","Open portals","Choose a hero"][details.station]
+	Display.style_button(launch)
 	launch.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	launch.pressed.connect(_enter_station.bind(details.station))
 	column.add_child(launch)
@@ -104,9 +137,10 @@ func _prepare_portrait() -> void:
 	var bounds := ModelBounds.of(model)
 	if bounds.has_volume():
 		var extent := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
-		var fit := 3.06 / extent
+		var fit := 3.56 / extent
 		model.position -= bounds.get_center() * fit
 		model.scale *= fit
+	Display.animate_preview(model)
 	pivot.rotation.y = PI - 0.32 if featured.get("faces_negative_z", false) else -0.32
 	%PortraitCamera.look_at(Vector3(0, 0.10, 0))
 	%FeaturedName.text = featured.name
@@ -115,23 +149,53 @@ func _prepare_portrait() -> void:
 func _layout() -> void:
 	if size.y <= 0.0:
 		return
-	var compact := size.x < 780.0
+	var compact := size.x-Display.inset.x-Display.inset.z < 750.0
+	var short := size.y < 580
+	var small_header := size.x < 980
+	var header := $Shell/Header/Brand
+	header.visible = not short and (size.x >= 870 or size.x < 580)
+	header.get_node("Title").add_theme_font_size_override("font_size",28 if small_header else 37)
+	$Shell.offset_top = (6 if short else 12) + Display.inset.y
+	$Shell.offset_bottom = -8 - Display.inset.w
+	%Header.add_theme_constant_override("separation",6 if small_header else 20)
+	$Shell.add_theme_constant_override("separation",5 if short else 9)
+	%Footer.visible = not short
+	%Header.get_node("Navigation").add_theme_constant_override("separation",3 if small_header else 8)
+	for node in navigation.values():
+		node.add_theme_font_size_override("font_size",14 if small_header else 18)
+	settings_button.custom_minimum_size.x = 76 if small_header else 112
+	%EnterRange.custom_minimum_size.x = 205
+	%Summary.add_theme_font_size_override("font_size",15 if short or compact else 18)
+	%FeaturedCopy.add_theme_constant_override("separation",7 if short or compact else 11)
+	%PortraitCamera.size = 3.72 if compact else 3.48
+	for link in [%BrowseHeroes,%BrowseDrills]:
+		link.custom_minimum_size.x = 100
+		link.add_theme_font_size_override("font_size",14 if compact else 16)
+	for copy in [%GallerySummary,$Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent/LabCopy/LabSummary]:
+		copy.get_parent().get_child(0).add_theme_font_size_override("font_size",18 if compact else 22)
+		copy.add_theme_font_size_override("font_size",13 if compact else 15)
+	%FeaturedViewport.offset_bottom = -53
+	frame.centered = compact
+	frame.anchor_top = 0.48 if compact else 0.0
+	frame.offset_bottom = -48 if compact else 0
+	%PortraitCaption.offset_top = -69
+	%PortraitCaption.add_theme_constant_override("separation",0)
 	var narrow := size.x < 580.0
-	var margin := 16.0 if compact else 42.0
-	$Shell.offset_left = margin
-	$Shell.offset_right = -margin
+	var margin := 10.0 if compact or short else 42.0
+	$Shell.offset_left = margin + Display.inset.x
+	$Shell.offset_right = -margin - Display.inset.z
 	%Header.vertical = narrow
 	%HomeLinks.vertical = compact
 	%Shortcuts.vertical = narrow
 	%Drills.columns = 1 if compact else 2
-	%HomeNav.custom_minimum_size.x = 80.0 if narrow else 110.0
-	%HeroRoster.custom_minimum_size.x = 84.0 if narrow else 110.0
-	%LabNav.custom_minimum_size.x = 126.0 if narrow else 140.0
-	%Feature.custom_minimum_size.y = 510.0 if compact else 390.0
+	%HomeNav.custom_minimum_size.x = 68 if narrow else 110
+	%HeroRoster.custom_minimum_size.x = 70.0 if narrow else 110.0
+	%LabNav.custom_minimum_size.x = 101.0 if narrow else 140.0
+	%Feature.custom_minimum_size.y = 585 if compact else (299 if short else 365)
 	%FeaturedCopy.anchor_right = 1.0 if compact else 0.46
 	%FeaturedCopy.anchor_bottom = 0.53 if compact else 1.0
 	%FeaturedCopy.offset_left = 22.0 if compact else 38.0
-	%ReachTitle.add_theme_font_size_override("font_size", 39 if compact else 59)
+	%ReachTitle.add_theme_font_size_override("font_size", 34 if compact or short else (44 if size.x < 1080 else 58))
 	%FeaturedViewport.anchor_left = 0.0 if compact else 0.42
 	%FeaturedViewport.anchor_top = 0.50 if compact else 0.0
 	%PortraitCaption.anchor_left = 0.0 if compact else 0.51
@@ -164,3 +228,56 @@ func _unhandled_input(event: InputEvent) -> void:
 		_enter_range()
 	elif active_page != "Home" and event.is_action_pressed("ui_cancel"):
 		_show_page("Home")
+
+func _process(delta: float) -> void:
+	if Display.reduced or active_page != "Home":
+		return
+	elapsed += delta
+	%PortraitPivot.rotation.y += (sin(elapsed*0.72)-sin((elapsed-delta)*0.72))*0.26
+	%EnterRange.self_modulate = Color(1,0.92+0.08*cos(elapsed*2),1)
+
+func _add_preferences() -> void:
+	settings_button.text = "Display"
+	settings_button.toggle_mode = true
+	$Shell/Header/Navigation.add_child(settings_button)
+	navigation.Display = settings_button
+	var panel := ScrollContainer.new()
+	panel.follow_focus = true
+	panel.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	$Shell/Pages.add_child(panel)
+	panel.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	pages.Display = panel
+	var choices := VBoxContainer.new()
+	choices.add_theme_constant_override("separation",10)
+	choices.size_flags_horizontal = SIZE_EXPAND_FILL
+	panel.add_child(choices)
+	var title := Label.new()
+	title.text = "Interface settings"
+	title.add_theme_font_override("font",%ReachTitle.get_theme_font("font"))
+	title.add_theme_font_size_override("font_size",28)
+	title.add_theme_color_override("font_color",Color("ffda99"))
+	choices.add_child(title)
+	for value in [85,100,110,125]:
+		scale_picker.add_item("UI scale   ·   %d%%" % value,value)
+	scale_picker.select(scale_picker.get_item_index(roundi(Display.scale_factor*100)))
+	high.text = "High contrast"
+	high.button_pressed = Display.contrast
+	still.text = "Reduced motion"
+	still.button_pressed = Display.reduced
+	save.text = "Apply settings"
+	save.theme_type_variation = &"AccentButton"
+	for item in [scale_picker,high,still,save]:
+		item.custom_minimum_size = Vector2(300,52)
+		item.size_flags_horizontal = SIZE_SHRINK_BEGIN
+		Display.style_button(item)
+		choices.add_child(item)
+	save.pressed.connect(_apply_preferences)
+
+func _apply_preferences() -> void:
+	Display.scale_factor = scale_picker.get_selected_id() / 100.0
+	Display.contrast = high.button_pressed
+	Display.reduced = still.button_pressed
+	if get_node("/root/ReachDisplay").save_preferences() == OK:
+		get_tree().reload_current_scene()
+	else:
+		save.text = "Save failed · Retry"

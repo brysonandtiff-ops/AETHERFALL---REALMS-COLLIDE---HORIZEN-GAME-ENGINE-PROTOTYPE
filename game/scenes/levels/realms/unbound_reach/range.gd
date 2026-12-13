@@ -1,5 +1,6 @@
 extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
 ## Range-only instrumentation. No competitive rules or canonical hero kits.
+const Display := preload("res://scripts/ui/reach_display.gd")
 const DEST := ["Arena","A","Rescue","Arch","B","C","D"]
 var pad := preload("res://scenes/levels/realms/unbound_reach/range_pad.gd").new()
 var stops := STOPS
@@ -116,20 +117,24 @@ func _ready() -> void:
 	settings_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	settings_panel.add_theme_stylebox_override("panel",hud_style())
 	settings_panel.add_child(settings_text)
-	settings_text.add_theme_font_size_override("font_size",20)
+	settings_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	normal_hud.resized.connect(_layout_settings)
+	_layout_settings()
 	settings_text.add_theme_color_override("font_color",Color("f0e5ff"))
 	settings_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	settings_panel.hide()
 	warp("Hub")
 
+func _layout_settings() -> void:
+	var safe := Display.inset
+	var area := normal_hud.size - Vector2(safe.x+safe.z,safe.y+safe.w) - Vector2(20,20)
+	var extent := Vector2(minf(630,area.x),minf(436,area.y))
+	settings_text.add_theme_font_size_override("font_size",clampi(int(minf(extent.x/30,extent.y/23)),12,19))
+	settings_panel.size = extent
+	settings_panel.position = Vector2(safe.x,safe.y)+Vector2(10,10)+(area-extent)*0.5
+
 func hud_style() -> StyleBoxFlat:
-	var box_style := StyleBoxFlat.new()
-	box_style.bg_color = Color(0.035,0.029,0.072,0.88)
-	box_style.border_color = Color("9160cb")
-	box_style.set_border_width_all(2)
-	box_style.set_corner_radius_all(7)
-	box_style.set_content_margin_all(12)
-	return box_style
+	return Display.plate(Color("9d6aba"),Color("110b23ed"),8)
 
 func hud_plate(parent: Control, text_label: Label, anchor: Control.LayoutPreset, rect: Vector4, font_size: int) -> void:
 	var panel := PanelContainer.new()
@@ -254,7 +259,6 @@ func _physics_process(delta: float) -> void:
 		normal_hud.hide()
 		settings_panel.show()
 		settings_text.text = pad.menu_text()
-		hud.text = settings_text.text
 		previous_hud = ""
 	else:
 		settings_panel.hide()
@@ -294,7 +298,7 @@ func interact() -> void:
 	mesh.material_override = material(CYAN if health==0 else Color("d4ffee"),true)
 	if health==0:
 		rescued += 1
-		message("Ally revived. Use %s again to heal." % (pad.glyph("Interact") if pad.active else "E"))
+		message("Ally revived. Use %s again to heal." % _use_label())
 	else: message("Ally healed to full")
 
 func shoot() -> void:
@@ -329,9 +333,12 @@ func message(s: String) -> void:
 func terminal_prompt(index: int) -> String:
 	return ["Choose destination", "Change drone respawn delay", "Enter portal → "+DEST[destination]][index]
 
+func _use_label() -> String:
+	return pad.glyph("Interact") if pad.active else "E"
+
 func update_hud() -> void:
 	var ctx := ""
-	var use_key := pad.glyph("Interact") if pad.active else "E"
+	var use_key := _use_label()
 	var n := nearest(terminals,3.2)
 	if n>=0: ctx = use_key+"   "+terminal_prompt(n)
 	elif nearest(pods,3.0)>=0: ctx = use_key+"   Revive / heal ally"
@@ -346,5 +353,5 @@ func update_hud() -> void:
 		previous_hud = text
 	portal_hint.text = "PRACTICE RANGE\nPORTAL  /  "+DEST[destination].to_upper()
 	control_hint.text = hints
-	action_hint.text = ctx if not ctx.is_empty() else ("MENU  •  CONTROLS" if pad.active else "E  •  INTERACT")
+	action_hint.text = ctx if not ctx.is_empty() else ("MENU  •  CONTROLS" if pad.active else use_key+"  •  INTERACT")
 	sight.add_theme_color_override("font_color",Color("ce8dff") if pad.aiming() else Color("d6faff"))

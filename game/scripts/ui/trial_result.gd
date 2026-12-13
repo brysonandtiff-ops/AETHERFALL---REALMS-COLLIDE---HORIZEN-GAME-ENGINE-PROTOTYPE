@@ -1,0 +1,70 @@
+extends ColorRect
+## One modal for solo trials, Reach trials and escort. The owner suspends gameplay.
+const Display := preload("res://scripts/ui/reach_display.gd")
+const Runes := preload("res://scripts/ui/runes.gd")
+var retry: Button
+
+func present(won: bool, title: String, detail: String, portrait: Texture2D, actions: Dictionary) -> void:
+	name = "TrialResult"
+	color = Color("070410c9")
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var tint := Color("ffdc89") if won else Color("ff8a9b")
+	var center := CenterContainer.new()
+	add_child(center)
+	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel",Display.plate(tint,Color("1b1132") if won else Color("2b0d22"),15))
+	center.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation",9)
+	panel.add_child(box)
+	var crest := TextureRect.new()
+	crest.texture = portrait if portrait else Runes.icon("crown" if won else "crystal")
+	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(crest)
+	var heading := Label.new()
+	heading.name = "Outcome"
+	heading.text = "VICTORY" if won else "DEFEAT"
+	heading.add_theme_color_override("font_color",tint)
+	var serif := SystemFont.new()
+	serif.font_names = PackedStringArray(["Georgia","DejaVu Serif","serif"])
+	serif.font_weight = 700
+	heading.add_theme_font_override("font",serif)
+	box.add_child(heading)
+	for line in [title,detail]:
+		var label := Label.new()
+		label.text = line
+		label.add_theme_font_size_override("font_size",15)
+		box.add_child(label)
+	for label in [heading,box.get_child(2),box.get_child(3)]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var row := BoxContainer.new()
+	box.add_child(row)
+	for caption in actions:
+		var button := Button.new()
+		button.text = caption
+		Display.style_button(button)
+		button.add_theme_font_size_override("font_size",15)
+		button.size_flags_horizontal = SIZE_EXPAND_FILL
+		row.add_child(button)
+		button.pressed.connect(actions[caption])
+		if not retry:
+			retry = button
+	var fit := func():
+		var short := size.y-Display.inset.y-Display.inset.w < 520
+		var narrow := size.x-Display.inset.x-Display.inset.z < 550
+		center.offset_left = Display.inset.x
+		center.offset_top = Display.inset.y
+		center.offset_right = -Display.inset.z
+		center.offset_bottom = -Display.inset.w
+		row.vertical = narrow and not short
+		crest.custom_minimum_size.y = 60 if short else 128
+		heading.add_theme_font_size_override("font_size",38 if short or narrow else 54)
+		panel.custom_minimum_size.x = 310 if narrow else 490
+	resized.connect(fit)
+	fit.call()
+	retry.grab_focus()
+	if not Display.reduced:
+		modulate.a = 0.0
+		create_tween().tween_property(self,"modulate:a",1.0,0.28)

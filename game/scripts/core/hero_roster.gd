@@ -1,5 +1,8 @@
 extends Control
 
+const Display := preload("res://scripts/ui/reach_display.gd")
+const Runes := preload("res://scripts/ui/runes.gd")
+const Astral := preload("res://scripts/ui/astral_frame.gd")
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const Kits := preload("res://scripts/characters/roster_kits.gd")
 const ModelBounds := preload("res://scripts/characters/model_bounds.gd")
@@ -30,7 +33,65 @@ func configure_for_menu() -> void:
 	embedded = true
 	in_menu = true
 
+var detail_open := false
+var list_button := Button.new()
+var heading_row := HBoxContainer.new()
+var split := HBoxContainer.new()
+var ornament := Astral.new()
+@onready var details: PanelContainer = $Layout/Columns/Details
+
 func _ready() -> void:
+	var profile := %HeroName.get_parent()
+	profile.add_child(heading_row)
+	profile.move_child(heading_row,0)
+	%HeroName.reparent(heading_row)
+	%HeroName.size_flags_horizontal = SIZE_EXPAND_FILL
+	%HeroName.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	%Partner.reparent(heading_row)
+	Display.style_button(%Partner,Runes.icon("link"),20)
+	profile.add_child(split)
+	profile.move_child(split,%Scroll.get_index())
+	split.size_flags_vertical = SIZE_EXPAND_FILL
+	%Scroll.reparent(split)
+	%Scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	%Artwork.reparent(split)
+	split.move_child(%Artwork,0)
+	%Artwork.size_flags_vertical = SIZE_EXPAND_FILL
+	%ModelPreview.size_flags_vertical = SIZE_EXPAND_FILL
+	%ModelPreview.add_child(ornament)
+	%ModelPreview.resized.connect(_fit_preview)
+	ornament.show_behind_parent = true
+	ornament.centered = true
+	%Preview.transparent_bg = true
+	%PreviewCamera.size = 3.15
+	list_button.text = "All heroes"
+	list_button.pressed.connect(focus_list)
+	%Heading.get_parent().add_child(list_button)
+	Display.style_button(list_button)
+	Display.style_button(%Title)
+	Display.style_button(play,Runes.icon("wing"))
+	Display.style_button(%BloodshieldTrial,Runes.icon("Tank"))
+	play.size_flags_horizontal = SIZE_EXPAND_FILL
+	%BloodshieldTrial.size_flags_horizontal = SIZE_EXPAND_FILL
+	heroes.fixed_icon_size = Vector2i(59,59)
+	heroes.add_theme_constant_override("icon_margin",12)
+	heroes.add_theme_constant_override("v_separation",4)
+	heroes.add_theme_stylebox_override("panel", Display.plate(Color("392657"),Color("110c1c"),3))
+	for state in ["selected","selected_focus"]:
+		var selected_card := Display.plate(Color("ffcc78"),Color("4d1c59"),3)
+		if Display.contrast:
+			selected_card.bg_color = Color("5b1166")
+		heroes.add_theme_stylebox_override(state,selected_card)
+	for item in [%Index,details]:
+		item.add_theme_stylebox_override("panel",Display.plate())
+	%Scroll.follow_focus = true
+	%Scroll.focus_mode = FOCUS_ALL
+	var info := %Abilities.get_parent()
+	info.move_child(%ModelStatus,info.get_child_count()-1)
+	info.move_child(%KitStatus,info.get_child_count()-1)
+	%KitStatus.add_theme_font_size_override("font_size",14)
+	info.add_theme_constant_override("separation",8)
+	%Abilities.add_theme_constant_override("separation",5)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if in_menu:
 		%Heading.text = "Hero Gallery"
@@ -49,11 +110,20 @@ func _ready() -> void:
 	%BloodshieldTrial.pressed.connect(_launch_bloodshield)
 	%Partner.pressed.connect(_show_partner)
 	heroes.item_selected.connect(_show_hero)
-	heroes.item_activated.connect(func(_index: int): _launch())
+	# Click also fires on the already highlighted first card. Keyboard arrows only browse.
+	heroes.item_clicked.connect(func(index: int,_position: Vector2,button: int):
+		if _compact() and button == MOUSE_BUTTON_LEFT:
+			_pick_card(index))
+	heroes.item_activated.connect(func(index: int):
+		if _compact() and not detail_open:
+			_pick_card(index)
+		else:
+			_launch())
 	var group := ButtonGroup.new()
 	for role in Catalog.GROUPS:
 		var tab := Button.new()
 		tab.text = role
+		Display.style_button(tab,Runes.icon(role),24)
 		tab.custom_minimum_size = Vector2(110, 44)
 		tab.toggle_mode = true
 		tab.button_group = group
@@ -70,16 +140,67 @@ func _ready() -> void:
 	_set_input_active()
 	heroes.grab_focus()
 
+func _compact() -> bool:
+	return size.x < 750.0 or size.y < 380.0
+
+func focus_list() -> void:
+	detail_open = false
+	_layout()
+	heroes.grab_focus()
+	heroes.ensure_current_is_visible.call_deferred()
+
+func _pick_card(index: int) -> void:
+	if selected != current_group[index]:
+		_show_hero(index)
+	if _compact():
+		detail_open = true
+		_layout()
+		play.grab_focus()
+
 func _layout() -> void:
-	var compact := size.x < 770.0
-	var narrow := size.x < 565.0
-	%Index.custom_minimum_size.x = 118.0 if narrow else (182.0 if compact else 260.0)
-	%Body.vertical = compact
-	%Artwork.custom_minimum_size.x = 0.0 if compact else 310.0
-	var art_height := clampf(size.y - 295.0, 195.0, 360.0) if in_menu else 360.0
-	%ModelPreview.custom_minimum_size.y = 218.0 if compact else art_height
+	var compact := _compact()
+	var narrow := size.x < 570
+	var short := size.y < 420
+	var single := size.x < 735
+	var show_list := not compact or not detail_open
+	%Index.visible = show_list
+	details.visible = not compact or detail_open
+	list_button.visible = compact and detail_open
+	%Index.size_flags_horizontal = SIZE_EXPAND_FILL if compact else SIZE_FILL
+	%Index.custom_minimum_size.x = 0 if compact else 252
+	%Index.custom_minimum_size.y = 0
+	%Heading.text = "Heroes" if narrow else ("Hero Gallery" if in_menu else "Hero Trials")
+	%Heading.add_theme_font_size_override("font_size",21 if narrow or short else 29)
+	%BloodshieldTrial.add_theme_font_size_override("font_size",14 if narrow else 16)
+	%BloodshieldTrial.text = "Bloodshield Tank" if narrow else "Bloodshield Tank trial"
+	$Layout.add_theme_constant_override("separation",5 if short else 9)
+	%Roles.add_theme_constant_override("separation",4 if narrow else 10)
+	if not in_menu:
+		$Layout.offset_left = 10 + Display.inset.x
+		$Layout.offset_right = -10 - Display.inset.z
+		$Layout.offset_top = 8 + Display.inset.y
+		$Layout.offset_bottom = -8 - Display.inset.w
+	%Roles.visible = not list_button.visible
 	for tab in role_tabs.values():
-		tab.custom_minimum_size.x = 68.0 if narrow else 110.0
+		tab.custom_minimum_size.x = 0 if narrow else 118
+		tab.size_flags_horizontal = SIZE_EXPAND_FILL if narrow else SIZE_FILL
+		tab.add_theme_font_size_override("font_size",13 if narrow else 16)
+		tab.add_theme_constant_override("icon_max_width",16 if narrow else 24)
+	%HeroName.add_theme_font_size_override("font_size",19 if narrow or short else 26)
+	%Reference.custom_minimum_size.y = 190 if single else 0
+	%Reference.size_flags_vertical = SIZE_EXPAND_FILL
+	%HeroTitle.visible = not short
+	%Partner.add_theme_font_size_override("font_size",12 if narrow else 15)
+	%Title.custom_minimum_size.x = 70
+	%Body.vertical = single
+	var destination := %Body if single else split
+	if %Artwork.get_parent() != destination:
+		%Artwork.reparent(destination)
+		destination.move_child(%Artwork,0)
+	%Artwork.custom_minimum_size.x = 0 if single else clampf(size.x*0.31,218,465)
+	%ModelPreview.custom_minimum_size.y = 230 if single else 0
+	%Artwork.size_flags_horizontal = SIZE_EXPAND_FILL if single else SIZE_FILL
+	%Body.add_theme_constant_override("separation",10)
 
 func _set_input_active() -> void:
 	set_process_unhandled_input(is_visible_in_tree())
@@ -92,21 +213,25 @@ func _find_profile(hero_id: String, fallback: Array = []) -> Array:
 	return fallback
 
 func _select_profile(profile: Array) -> void:
-	role_tabs[profile[0]].set_pressed_no_signal(true)
 	_show_group(profile[0], profile[1])
 
 func _show_partner() -> void:
 	var profile := _find_profile(selected.get("partner", ""))
 	if not profile.is_empty():
 		_select_profile(profile)
-		heroes.grab_focus()
+		if _compact():
+			play.grab_focus()
+		else:
+			heroes.grab_focus()
 
 func _show_group(role: String, index := 0) -> void:
+	for key in role_tabs:
+		role_tabs[key].set_pressed_no_signal(key == role)
 	current_role = role
 	current_group = Catalog.GROUPS[role]
 	heroes.clear()
 	for entry in current_group:
-		heroes.add_item(entry.name)
+		heroes.add_item(entry.name,Runes.portrait(entry.id,role))
 		if entry.has("trial") or Kits.KITS.has(entry.id):
 			heroes.set_item_custom_fg_color(heroes.item_count - 1, Color("ddbbf9"))
 	heroes.select(index)
@@ -146,9 +271,47 @@ func _show_hero(index: int) -> void:
 
 func _add_ability(content: String) -> void:
 	var line := Label.new()
-	line.text = content
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	%Abilities.add_child(line)
+	var row := HBoxContainer.new()
+	var icon := TextureRect.new()
+	var slot := %Abilities.get_child_count()
+	var actions: Array = Kits.KITS.get(selected.id,{}).get("actions",[])
+	var special := {
+		"CHR_Syphra":["KHOPESH","SONAR","GLIDE","BEACON","TETHER","DOMINION"],
+		"CHR_Lockjaw":["BITE","POUNCE","REND","BACKSTEP"],
+		"CHR_Dreadhull":["SNARE","RECALL","BULWARK","DRAG","FORGE"],
+		"CHR_Kumbralo":["BASH","BARRIER","CARRY","RELEASE"],
+		"CHR_ThornDell":["ATTACK","ROOT","VENOM","GUARD"],
+	}
+	var keys: Array = special.get(selected.id,[])
+	var short: String = actions[slot].short if slot < actions.size() else (keys[slot] if slot < keys.size() else "crystal")
+	var live_slot := slot
+	if selected.id == "CHR_Syphra" and slot in [4,5]:
+		live_slot = 9-slot
+	if content.count(" · ") >= 2 and not content.begins_with("Passive"):
+		var description := content.split(" · ",true,1)[1]
+		if OS.get_environment("AF_FORCE_TOUCH_UI") == "1" or DisplayServer.is_touchscreen_available():
+			content = description
+		elif not Input.get_connected_joypads().is_empty():
+			content = ["X","LB","RB","B","↑","→"][live_slot] + " · " + description
+		if Runes.ULTIMATES.get(selected.id,"") == short:
+			content = "Ultimate · " + content
+	line.text = content
+	icon.texture = Runes.icon(short,live_slot,selected.id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(31,31)
+	icon.size_flags_vertical = SIZE_SHRINK_BEGIN
+	line.add_theme_font_size_override("font_size",15)
+	line.size_flags_horizontal = SIZE_EXPAND_FILL
+	row.add_child(icon)
+	row.add_child(line)
+	%Abilities.add_child(row)
+
+func _fit_preview() -> void:
+	var extent: Vector2 = %ModelPreview.size
+	if extent.y > 0:
+		%PreviewCamera.size = 3.0 / minf(1.0,maxf(extent.aspect(),0.1))
 
 func _show_art() -> void:
 	for child in model_pivot.get_children():
@@ -159,7 +322,13 @@ func _show_art() -> void:
 	%Reference.texture = load(reference_path) if ResourceLoader.exists(reference_path) else null
 	%Reference.visible = %Reference.texture != null
 	%ModelPreview.visible = not mesh_path.is_empty() and ResourceLoader.exists(mesh_path, "PackedScene")
-	%Artwork.visible = %Reference.visible or %ModelPreview.visible
+	%Artwork.show()
+	if not %Reference.visible and not %ModelPreview.visible:
+		%Reference.texture = Runes.icon(current_role)
+		%Reference.show()
+		%ModelStatus.text = "Practice avatar · 3D export pending"
+		preview.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		return
 	preview.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if not %ModelPreview.visible:
 		%ModelStatus.text = "Meshy reference · 3D export pending" if %Reference.visible else "3D export pending"
@@ -176,11 +345,14 @@ func _show_art() -> void:
 	model_pivot.rotation.y = PI - 0.24 if selected.get("faces_negative_z", false) else -0.24
 	preview.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	%Reference.hide()
+	Display.animate_preview(model)
 	%ModelStatus.text = selected.get("art", "Optimized Meshy export · 3D preview")
 
 func _process(delta: float) -> void:
-	if %ModelPreview.is_visible_in_tree():
-		model_pivot.rotate_y(delta * 0.32)
+	if %ModelPreview.is_visible_in_tree() and not Display.reduced:
+		model_pivot.rotate_y(delta * 0.20)
+	if %Scroll.has_focus():
+		%Scroll.scroll_vertical += roundi(Input.get_axis("ui_up","ui_down")*delta*380)
 
 func _launch() -> void:
 	_launch_trial(selected, current_role)
@@ -208,7 +380,10 @@ func _back() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_back()
+		if _compact() and detail_open:
+			focus_list()
+		else:
+			_back()
 	elif embedded and event is InputEventJoypadButton and event.pressed:
 		if event.button_index == JOY_BUTTON_BACK:
 			_back()
@@ -218,4 +393,4 @@ func _unhandled_input(event: InputEvent) -> void:
 			var role: String = roles[posmod(roles.find(current_role) + step, roles.size())]
 			role_tabs[role].button_pressed = true
 			_show_group(role)
-			heroes.grab_focus()
+			focus_list()

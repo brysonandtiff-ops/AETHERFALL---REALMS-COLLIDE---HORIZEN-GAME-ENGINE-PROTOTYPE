@@ -40,6 +40,8 @@ func _draw() -> void:
 		draw_line(inner, outer, color, 1.4, true)
 	draw_circle(center, 2.6, OUTLINE, true, -1.0, true)
 	draw_circle(center, 1.3, color if primary_ready else Color("a38a9e"), true, -1.0, true)
+	if aimed:
+		draw_arc(center,12,0,TAU,36,TARGET,1.4,true)
 	if hit_left <= 0.0:
 		return
 	var fade := clampf(hit_left / 0.095, 0.0, 1.0)

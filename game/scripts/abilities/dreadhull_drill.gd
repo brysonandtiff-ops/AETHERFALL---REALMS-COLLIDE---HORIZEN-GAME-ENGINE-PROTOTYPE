@@ -265,4 +265,10 @@ func _animate_movement(speed_ratio: float, delta: float) -> void:
 
 func _update_hud() -> void:
 	super._update_hud()
-	status.text += "\nSalvage %d · Armor %d · Sunken Claim %d/%d" % [salvage, roundi(armor), roundi(charge), MAX_CHARGE]
+	hud.protection = "Armor %d" % ceili(armor)
+	if barrier_time > 0:
+		hud.protection += " · Wall %d" % ceili(barrier_integrity)
+	hud.resource = "Sunken Claim %d/%d" % [roundi(charge),MAX_CHARGE]
+	status.text += "\nSalvage %d" % salvage
+	if forge_time > 0:
+		status.text += " · Forge %.1fs" % forge_time

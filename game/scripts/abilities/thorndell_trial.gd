@@ -118,3 +118,8 @@ func _incoming_damage(damage: float) -> float:
 
 func _cover_message(collider: Object) -> String:
 	return "Root Bulwark blocked the shot" if collider == wall else super._cover_message(collider)
+
+func _update_hud() -> void:
+	super._update_hud()
+	if guard_left > 0:
+		hud.protection = "Guard · %.1fs" % guard_left
