@@ -70,7 +70,7 @@ func spawn(f: Fighter) -> void:
 func build_teams(selection: int) -> void:
 	fx = SpellLight.new()
 	add_child(fx)
-	if picks.is_empty(): picks = Fighter.Kits.lineup(selection)
+	if picks.is_empty(): picks = Fighter.Kits.lineup(selection,-1,0,2*arena)
 	for i in picks.size():
 		var f := Fighter.new()
 		f.setup(picks[i],int(i/3),picks[i]==selection,int(picks.find(selection)/3))
@@ -220,6 +220,12 @@ func attack(f: Fighter, target: Fighter, aim: Vector3) -> void:
 			var height := f.eye().y+aim.y*target.chest().distance_to(f.eye())
 			var critical := length>6. and height-target.position.y>1.74
 			harm(f,target,power,critical)
+			if f.kit=="CHR_Voltex":
+				for rival in fighters:
+					if rival==target or rival.team==f.team or not available(target,rival,6.): continue
+					fx.ray(target.chest(),rival.chest(),SpellLight.HUES[f.slot],.06,f.slot)
+					harm(f,rival,12.)
+					break
 	else:
 		var ray := PhysicsRayQueryParameters3D.create(f.eye(),end,1)
 		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
@@ -284,8 +290,10 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	var id := f.slot
 	var enemy: Fighter
 	var targeted := (i==2 and f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]) or (i==3 and id in [1,2,3,5]) or (i==1 and id==3) or (i in [2,4] and id==2)
+	if (f.kit=="CHR_Voltex" and i in [2,3,4]) or (f.kit=="CHR_Noxis" and i==1): targeted = true
 	if targeted:
-		enemy = aim_target(f,aim,32. if id==2 else (6. if f.kit=="CHR_Lockjaw" else 18.))
+		var reach := 32. if f.kit in ["CHR_Solsera","CHR_Voltex"] else (6. if f.kit=="CHR_Lockjaw" else 18.)
+		enemy = aim_target(f,aim,reach)
 		if not enemy or enemy.immunity>0.:
 			if f.human: notify("Aim at a visible enemy",.7)
 			return false
@@ -297,6 +305,8 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	if i == 0:
 		enemy = aim_target(f,aim,Fighter.REACH[id],f.role=="Support")
 		attack(f,enemy,aim)
+	elif f.kit in ["CHR_Voltex","CHR_Orion","CHR_Noxis"]:
+		arcana(f,i,aim,move,enemy,ally)
 	elif f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]:
 		current_skill(f,i,aim,move,enemy)
 	elif (i==1 and id in [0,2]) or (i==2 and id==3):
@@ -428,11 +438,30 @@ func advance_fields(delta: float) -> void:
 		area.remaining -= 1
 		var f: Fighter = area.source
 		fx.pulse(area.at,area.radius,SpellLight.HUES[f.slot],f.slot,area.action==4)
+		if f.kit=="CHR_Orion" and area.action==1:
+			for rival in fighters:
+				if rival.team==f.team or rival.hp<=0. or rival.position.distance_to(area.at)>area.radius: continue
+				if not clear_line(area.at+Vector3.UP,rival.chest()): continue
+				fx.ray(area.at+Vector3.UP,rival.chest(),SpellLight.HUES[f.slot],.05,f.slot)
+				harm(f,rival,15.)
+				break
+			if area.remaining==0: fields.remove_at(i)
+			continue
 		for other in fighters:
 			if other.hp<=0. or other.position.distance_to(area.at)>area.radius: continue
 			if not clear_line(area.at+Vector3.UP,other.chest()): continue
 			if other.team==f.team:
 				if f.kit=="CHR_Tidebreaker": shield(f,other,48.)
+				elif f.kit=="CHR_Orion":
+					shield(f,other,64. if area.action==4 else 27.)
+					if area.action==3: restore(f,other,14.)
+				elif f.kit=="CHR_Noxis" and area.action>=3:
+					restore(f,other,24. if area.action==4 else 15.)
+					if area.action==4:
+						other.silence = 0.
+						other.marks = 0.
+						other.slow = 0.
+						other.bleed = 0.
 			elif other.immunity<=0.:
 				match f.kit:
 					"CHR_Murkfin":
@@ -442,4 +471,35 @@ func advance_fields(delta: float) -> void:
 						other.recoil = (other.position-area.at).normalized()*11.
 						harm(f,other,15.)
 					"CHR_Lockjaw": harm(f,other,72.)
+					"CHR_Voltex":
+						other.slow = 1.12
+						harm(f,other,29. if area.action==4 else 10.)
+					"CHR_Orion":
+						if area.action==4: harm(f,other,17.)
+					"CHR_Noxis": harm(f,other,19. if area.action==4 else 11.)
 		if area.remaining==0: fields.remove_at(i)
+
+func arcana(f: Fighter, i: int, aim: Vector3, move: Vector3, enemy: Fighter, ally: Fighter) -> void:
+	var hue: Color = SpellLight.HUES[f.slot]
+	if enemy: fx.ray(f.eye(),enemy.chest(),hue,.082,f.slot)
+	match f.kit:
+		"CHR_Voltex":
+			if i==1: launch(f,move if move.length()>.1 else aim,20.)
+			elif i==2:
+				enemy.marks = 3.8
+				harm(f,enemy,14.)
+			else: field(f,enemy.position,6.,4 if i==4 else 3,i)
+		"CHR_Orion":
+			if i==1: field(f,f.position,11.,4,i)
+			elif i==2: restore(f,ally,62.)
+			else: field(f,f.position,8.,4 if i==4 else 3,i)
+		"CHR_Noxis":
+			if i==1: field(f,enemy.position,4.6,3,i)
+			elif i==2:
+				shield(f,ally,59.)
+				ally.regen = 2.5
+			else: field(f,f.position,8. if i==4 else 5.5,4,i)
+	if i==2 and f.role=="Support":
+		fx.ray(f.eye(),ally.chest(),MINT,.07,f.slot)
+		fx.shell(ally,MINT,4,1.8)
+	else: fx.pulse(f.position,2.,hue,f.slot,false)

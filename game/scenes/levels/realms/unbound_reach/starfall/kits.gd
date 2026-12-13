@@ -30,6 +30,15 @@ const ALL := [
 	{"id":"CHR_Lockjaw", "name":"Lockjaw", "role":"Damage", "hp":173.0, "reach":4.1, "power":31.0, "hue":Color("eaff76"),
 	 "spells":["BITE", "POUNCE", "REND", "RETREAT", "HUNT"], "cooldowns":[0.44, 4.0, 5.6, 5.0, 0.0], "finisher":2,
 	 "tips":["Bite at short range.", "Spring forward and strike on contact.", "Wound a nearby enemy over time.", "Leap back from your aim point.", "Roar, damage nearby foes and gain speed."]},
+	{"id":"CHR_Voltex", "name":"Voltex", "role":"Damage", "hp":151.0, "reach":32.0, "power":20.0, "hue":Color("a7bdff"),
+	 "spells":["COIL", "SURGE", "STATIC", "GRID", "STORM"], "cooldowns":[0.55, 4.4, 6.0, 8.0, 0.0], "finisher":4,
+	 "tips":["Arc to a second visible foe.", "Dash in your movement direction.", "Expose a visible enemy.", "Slow enemies in a static field.", "Storm the area around a visible enemy."]},
+	{"id":"CHR_Orion", "name":"Orion", "role":"Support", "hp":174.0, "reach":27.0, "power":18.0, "hue":Color("fff0a1"),
+	 "spells":["ARC", "NODE", "REPAIR", "ARRAY", "AURORA"], "cooldowns":[0.62, 7.0, 5.0, 9.0, 0.0], "finisher":4,
+	 "tips":["Heal allies or fire at an enemy.", "Deploy a conduit that attacks nearby foes.", "Repair a wounded teammate.", "Pulse healing and barriers.", "Shield allies and shock approaching foes."]},
+	{"id":"CHR_Noxis", "name":"Noxis", "role":"Support", "hp":166.0, "reach":23.0, "power":21.0, "hue":Color("b5ff79"),
+	 "spells":["TONIC", "HEX", "MIX", "BREW", "ELIXIR"], "cooldowns":[0.58, 5.0, 6.0, 9.0, 0.0], "finisher":4,
+	 "tips":["Heal allies or corrode enemies.", "Corrode the ground around a visible foe.", "Fortify an ally with a potion.", "Mix a healing and damaging pool.", "Cleanse allies and poison nearby foes."]},
 ]
 
 static func column(key: String) -> Array:

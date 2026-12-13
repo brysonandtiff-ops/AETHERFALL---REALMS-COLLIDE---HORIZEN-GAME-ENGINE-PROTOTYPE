@@ -33,6 +33,7 @@ func switch_camera() -> void:
 	view.clear_motion()
 
 enum Phase { LOBBY, READY, LIVE, PAUSE, RESULT }
+var records := preload("record.gd").new()
 var local_menu := false
 var fly_in := false
 var outro := 0.
@@ -44,7 +45,16 @@ var menu: Front
 var hud: HUD
 var view
 var pad := Pad.new()
+static var next_choice := -1
+static var next_level := 1
 var selection := 2
+
+func swap_arena() -> void:
+	if room.peer or phase!=Phase.LOBBY: return
+	next_choice = selection
+	next_level = difficulty
+	get_tree().change_scene_to_file(PATHS[1-arena])
+
 var countdown := 3.
 var yaw := 0.
 var pitch := 0.
@@ -67,6 +77,10 @@ var touch := false
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	touch = DisplayServer.is_touchscreen_available() or OS.get_environment("AF_FORCE_TOUCH_UI")=="1"
+	if next_choice>=0:
+		selection = next_choice
+		difficulty = next_level
+		next_choice = -1
 	pad.load_profile()
 	configure_pad()
 	rng.randomize()
@@ -79,13 +93,14 @@ func _ready() -> void:
 	overlay.layer = 4
 	menu = Front.new()
 	overlay.add_child(menu)
+	if get_tree().get_script()==null: records.open()
 	room.game = self
 	menu.setup(self)
 	_preview(0.)
 
 func _preview(delta: float) -> void:
 	if not Display.reduced: intro += delta
-	camera.position = Vector3(-11.+sin(intro*.17)*3.2,24.,33.)
+	camera.position = Vector3(-11.+sin(intro*.17)*3.2,29. if arena else 24.,42. if arena else 33.)
 	var aside := 1. if get_viewport().get_visible_rect().size.x>690. else 0.
 	camera.look_at(Vector3(-16.*aside,2.,-3.))
 	camera.fov = 62.
@@ -126,6 +141,7 @@ func begin() -> void:
 	clock = ControlClock.new()
 	paint_ward(2)
 	fields.clear()
+	records.saved = false
 	finished = false
 	next_ultimate.fill(0.)
 	match_time = 0.
@@ -212,6 +228,7 @@ func resume_play() -> void:
 func _finish() -> void:
 	local_menu = false
 	phase = Phase.RESULT
+	records.result(player,clock.winner==player.team)
 	fx.reset()
 	for f in fighters: f.burst.clear()
 	_reset_input()

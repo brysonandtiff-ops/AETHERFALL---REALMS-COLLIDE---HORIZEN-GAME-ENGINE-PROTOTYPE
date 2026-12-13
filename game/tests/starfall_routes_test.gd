@@ -3,7 +3,12 @@ extends "res://tests/reach_hero_playtest_test.gd"
 const MAP := "res://scenes/levels/realms/unbound_reach/starfall/starfall.tscn"
 
 func run() -> void:
-	change_scene_to_file(MAP)
+	await traverse(MAP,24)
+	await traverse(MAP.replace("starfall.tscn","vesper.tscn"),36)
+	quit(int(failures>0))
+
+func traverse(path: String, expected: int) -> void:
+	change_scene_to_file(path)
 	await scene_changed
 	var world = current_scene
 	world.set_physics_process(false)
@@ -13,7 +18,12 @@ func run() -> void:
 	for team in 2:
 		var home: Vector3 = world.home(team)
 		var lane := Vector3(-2.1,0,0)
-		links.append([home+lane,lane])
+		if world.arena:
+			links.append([home+lane,world.gate(team)+lane])
+			links.append([world.gate(team)+lane,lane])
+			for side in [-1,1]:
+				links.append([world.gate(team)+Vector3(side*2.,0,0),world.wing(side,team)])
+		else: links.append([home+lane,lane])
 		for side in [-1,1]:
 			var wing: Vector3 = world.wing(side,team)
 			links.append([home,wing])
@@ -45,12 +55,11 @@ func run() -> void:
 			var success: bool = f.position.distance_to(link[1])<.8
 			check(success,"Traversal %s stalled at %s" % [link,f.position])
 			if success: arrived += 1
-	check(arrived==24,"All 12 spans traversable both ways")
+	check(arrived==expected,"All lanes traversable both ways")
 	for object in world.find_children("*","MeshInstance3D",true,false):
 		check(object.mesh and ".glb::" in object.mesh.resource_path,"Imported GLB at "+str(object.get_path()))
 	for batch in world.find_children("*","MultiMeshInstance3D",true,false):
 		check(".glb::" in batch.multimesh.mesh.resource_path,"Batched GLB at "+str(batch.get_path()))
 	current_scene.queue_free()
 	await ticks(5)
-	print("STARFALL_TRAVERSALS ",arrived,"/24")
-	quit(int(failures>0))
+	print("TRAVERSALS ",path," ",arrived,"/",expected)

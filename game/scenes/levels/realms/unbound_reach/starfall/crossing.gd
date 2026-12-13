@@ -9,7 +9,15 @@ const COURT := 11.5
 const BASE := 8.5
 const GARDEN := 6.
 const GALLERY := 7.
-var arena := 0
+@export_enum("Starfall Crossing","Vesper Crown") var arena := 0
+const ARENAS := ["Starfall Crossing","Vesper Crown"]
+const PATHS := ["res://scenes/levels/realms/unbound_reach/starfall/starfall.tscn",
+	"res://scenes/levels/realms/unbound_reach/starfall/vesper.tscn"]
+const GATE := 4.6
+
+func gate(team: int) -> Vector3:
+	return Vector3(0,0,18.4 if team==0 else -18.4)
+
 var stops := {}
 var city := City.new()
 var detail := Detail.new()
@@ -23,22 +31,25 @@ func update_ward(clock_state, delta: float) -> void:
 	court_light.refresh(self,clock_state,delta)
 
 func home(team: int) -> Vector3:
-	return Vector3(0,0,26 if team == 0 else -26)
+	return Vector3(0,0,(33. if arena else 26.)*(1. if team==0 else -1.))
 
 func wing(side: int, team: int) -> Vector3:
+	if arena: return Vector3(21.*side,1.65,23.*signf(home(team).z))
 	return Vector3(side*17,0,home(team).z/26.*17.)
 
 func gallery(side: int) -> Vector3:
+	if arena: return Vector3(27.*side,4.25,0.)
 	return Vector3(24*side,3.6 if side < 0 else 1.8,0.)
 
 func route(team: int, flank: int, lane: int) -> Array[Vector3]:
-	var z := home(team).z/26.
+	var z := signf(home(team).z)
 	var path: Array[Vector3] = []
 	if flank:
 		path.append(wing(flank,team))
 		path.append(gallery(flank))
 		path.append(Vector3(flank*9.6,0,0))
 	else:
+		if arena: path.append(Vector3(2.12*lane,0,z*25.))
 		path.append(Vector3(2.12*lane,0,z*19.))
 		path.append(Vector3(2.12*lane,0,z*11.))
 		path.append(Vector3(.96*lane,0,z*5.))
@@ -71,7 +82,7 @@ func _sanctuary(team: int) -> void:
 	ring(at+Vector3.UP*.06,4.25,.078,tint)
 	ring(at+Vector3.UP*.06,8.15,.08,GOLD)
 	city._pool(at+Vector3.UP*2.,tint,8.4)
-	_cover(Vector3(0,0,sign_z*15.2),2.,2.35,0.)
+	if not arena: _cover(Vector3(0,0,sign_z*15.2),2.,2.35,0.)
 	for side in [-1,1]:
 		for i in 3:
 			var p := at+Vector3(side*(7.1-i*1.28),0,sign_z*(.9+i*2.55))
@@ -90,7 +101,31 @@ func _sanctuary(team: int) -> void:
 		stops[["A","B","C","D"][team*2+int(side>0)]] = p
 	city._place("Rosette",at+Vector3(0,5,sign_z*7.6),1.18)
 	_cover(at+Vector3(0,0,sign_z*7.35),6.,2.5,0.)
-	_span(at,BASE,Vector3.ZERO,COURT,7.5)
+	if arena: _gatehouse(team,at)
+	else: _span(at,BASE,Vector3.ZERO,COURT,7.5)
+
+func _gatehouse(team: int, start: Vector3) -> void:
+	# The high cloisters also have lateral ramps into a low staging court.
+	var g := gate(team)
+	var z := signf(start.z)
+	island(g,GATE,22.,Color("66465d"),Surface.MASONRY)
+	ring(g+Vector3.UP*.055,GATE-.22,.075,GOLD)
+	_span(start,BASE,g,GATE,7.6)
+	_span(g,GATE,Vector3.ZERO,COURT,7.)
+	_cover(g,1.78,2.16,0.)
+	for side in [-1,1]:
+		_span(g,GATE,wing(side,team),GARDEN,4.65)
+		var guard := start + Vector3(3.65*side,0,-z*5.1)
+		_cover(guard,1.8,2.5,.35*side*z)
+		city._place("Corinth",guard,1.78)
+		city._place("Reliquary",guard+Vector3.UP*8.55,1.4)
+		var pier := g+Vector3(side*3.04,0,z*2.47)
+		box("PierShaft",pier+Vector3.UP*3.,Vector3(.79,6.,.79),STONE)
+		city._place("Corinth",pier,1.43)
+		city._place("Belfry",Vector3(side*15.4,-6.,z*13.8),1.57)
+	box("ArchLintel",g+Vector3(0,6.46,z*2.47),Vector3(7.75,.6,1.2),STONE,false)
+	city._place("Rosette",g+Vector3(0,7.96,z*2.47),.89)
+	city._pool(g+Vector3.UP*3.,Color("ffae50"),6.)
 
 func _gallery(side: int) -> void:
 	var p := gallery(side)
@@ -111,7 +146,8 @@ func _court() -> void:
 	ring(Vector3.UP*.05,COURT-.3,.09,GOLD)
 	for x in [-1,1]:
 		for z in [-1,1]:
-			_cover(Vector3(x*5.17,0,z*5.17),4.1,2.15,-x*z*.7854)
+			if arena: _cover(Vector3(x*6.85,0,z*4.1),3.3,1.56,-x*z*.4)
+			else: _cover(Vector3(x*5.17,0,z*5.17),4.1,2.15,-x*z*.7854)
 			var corner := Vector3(x*7.34,0,z*7.34)
 			city._place("Corinth",corner,1.34)
 			city._place("Nightbloom",corner+Vector3(-x*.94,0,0),1.16)
@@ -144,6 +180,23 @@ func build_crossing() -> void:
 	add_child(city)
 	add_child(detail)
 	_court()
+	if arena:
+		var env: Environment = $ValleyAtmosphere.environment.duplicate()
+		env.fog_light_color = Color("e09a83")
+		env.fog_density = .0075
+		$ValleyAtmosphere.environment = env
+		$Sun.light_color = Color("ffe1b5")
+		$Sun.rotation_degrees = Vector3(-33.,47.,0.)
+		$ValleyFill.light_color = Color("baa0ff")
+		# Suspended double corona with inward-facing tracery.
+		for level in 2:
+			ring(Vector3.UP*(10.6+level*1.3),9.58-level*.5,.125,GOLD)
+		for i in 12:
+			var angle := i*TAU/12.
+			var at := Vector3(sin(angle)*9.25,10.5,cos(angle)*9.25)
+			city._place("Corinth",at,.58+.24*(i%2),angle)
+			city._place("Rosette",at+Vector3.UP*1.3, .56,angle)
+			shard(at+Vector3.UP*(3.7+1.15*(i%2)),.43,1.57,Color("ffbf73"),true)
 	for i in 2:
 		_sanctuary(i)
 	for side in [-1,1]:

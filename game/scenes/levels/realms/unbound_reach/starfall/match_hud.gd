@@ -156,7 +156,7 @@ func _status() -> void:
 func _map() -> void:
 	# North is fixed. Teammates share their location, opponents require sight.
 	var origin := Vector2(103+Display.inset.x,129+Display.inset.y)
-	var factor := 2.07
+	var factor := 1.68 if game.arena else 2.07
 	_strip(Rect2(origin-Vector2(78,74),Vector2(156,148)))
 	for span in game.spans:
 		var frame: Transform3D = span.frame
@@ -267,7 +267,7 @@ func _edge_light() -> void:
 func _draw() -> void:
 	if not hero: return
 	if game.phase==game.Phase.READY and game.fly_in:
-		_text(center-Vector2(0,25),"STARFALL CROSSING",23 if tight else 38,GOLD,true)
+		_text(center-Vector2(0,25),game.ARENAS[game.arena].to_upper(),23 if tight else 38,GOLD,true)
 		_text(center+Vector2(0,22),"CONTROL     /     "+str(ceili(game.countdown))+"     /     "+("Tap to skip" if mobile else ("A to skip" if game.pad_hints else "Enter to skip")),16)
 		return
 	_edge_light()
@@ -283,7 +283,7 @@ func _draw() -> void:
 	elif not tight:
 		if size.x>940. and size.y>580.: _map()
 		_text(Vector2(size.x-119,32),"START   /   PAUSE" if game.pad_hints else "V   View     ·     Esc   Pause",16)
-		_text(Vector2(112,32),"STARFALL CROSSING",16,GOLD,true)
+		_text(Vector2(112,32),game.ARENAS[game.arena].to_upper(),16,GOLD,true)
 	if hero.hp<=0.:
 		var mid := Vector2(center.x,minf(size.y-82.,center.y+size.y*.18))
 		var width := minf(422.,size.x-20.)

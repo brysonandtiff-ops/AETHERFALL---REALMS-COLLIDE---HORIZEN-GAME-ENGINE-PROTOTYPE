@@ -3,7 +3,7 @@ extends RefCounted
 ## movement intent and actions, never hit reports, health, positions or scores.
 const Kits := preload("kits.gd")
 const PORT := 25460
-const VERSION := 529
+const VERSION := 600
 const STATS := ["hp","barrier","life","charge","immunity","silence","slow","marks","boost","regen","haste","kills","deaths","assists","damage","healing","objective","mitigated","captures","flash"]
 const CLOCK := ["remaining","points","owner","challenger","progress","contested","overtime","winner"]
 var peer: ENetMultiplayerPeer
@@ -46,8 +46,9 @@ func _change(note: String) -> void:
 
 func close() -> void:
 	if peer:
-		if connected and not lost: _send(["bye"])
-		peer.poll()
+		if connected and not lost and peer.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED:
+			_send(["bye"])
+			peer.poll()
 		peer.close()
 		peer = null
 	connected = 0
@@ -142,7 +143,7 @@ func confirm() -> void:
 	elif not conflict():
 		if host:
 			if ready:
-				game.picks = Kits.lineup(game.selection,partner,side)
+				game.picks = Kits.lineup(game.selection,partner,side,2*game.arena)
 				game.deploy()
 		else:
 			ready = not ready
@@ -212,7 +213,7 @@ func receive(m: Array) -> void:
 		elif m[0]=="intent" and in_game and m.size()==10 and m[1]==round_id and game.phase==game.Phase.LIVE:
 			_intent(m)
 	elif m[0]=="start" and m.size()==5 and m[1] is int and m[1]>round_id and m[4]==game.arena:
-		if partner<0 or conflict() or m[2]!=Kits.lineup(partner,game.selection,side): return
+		if partner<0 or conflict() or m[2]!=Kits.lineup(partner,game.selection,side,2*game.arena): return
 		round_id = m[1]
 		game.picks.assign(m[2])
 		game.difficulty = clampi(int(m[3]),0,2)

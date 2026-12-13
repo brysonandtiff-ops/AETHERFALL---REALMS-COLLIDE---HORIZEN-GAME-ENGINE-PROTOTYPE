@@ -1,17 +1,17 @@
 # AETHERFALL: REALMS COLLIDE
 
-**Status:** Repository foundation / pre-production. This is not yet a playable game.
+**0.6.0 private playtest** • Select **Bot Match** on Home for 3v3 control in Starfall Crossing or Vesper Crown. Choose from 12 match heroes and three bot difficulties. Play solo or join a second desktop on a trusted LAN. See the [playtest guide](docs/game-design/REACH_0600.md) for controls, room setup and local progress.
 
-AETHERFALL is a 3D game project intended for **Godot 4.x**, with editable character and world source art created in **Blender**. It follows the existing S.I.R.E. / HORIZON GAME ENGINE / GENESIS AI workflow; those systems are external integrations, not additional agents inside this repository.
+AETHERFALL is a 3D game built in Godot with editable source art in Blender. S.I.R.E., HORIZON GAME ENGINE and GENESIS AI are external parts of the wider workflow.
 
 ## Open the game project
 
 1. Clone this repository.
-2. In Godot 4.x, choose **Import** and select `game/project.godot`.
-3. Run the project (F5) to see the **placeholder bootstrap screen**. It confirms only that the starter scene loads; it is **not gameplay evidence**.
+2. In Godot 4.6.3, import `game/project.godot` and wait for the assets to load.
+3. Press **F5** and choose **Bot Match**. For an offline match, pick a hero and select **Start match**.
 4. Run the offline structure check with `python3 tools/validate_structure.py` from the repository root.
 
-Engine target for the wider S.I.R.E. workflow: **Godot 4.7.2**, pending verification in a connected native runner. This scaffold uses basic Godot 4 syntax and has not yet been opened in that engine.
+The wider S.I.R.E. workflow targets Godot 4.7.2. Verification on that engine version remains pending.
 
 ## Repository map
 

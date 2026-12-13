@@ -16,6 +16,7 @@ var faces: Array[Button] = []
 var levels: Array[Button] = []
 var loadout: Array[Label] = []
 var hero: Label
+var ledger: Label
 var tip: Label
 var heading: Label
 var subtitle: Label
@@ -23,6 +24,9 @@ var confirm: Button
 var margin := 0.
 var width := 0.
 var dock: HBoxContainer
+var arena_button: Button
+var quick_lan: Button
+var rule: Label
 var room_info: Label
 var address := LineEdit.new()
 var host_button: Button
@@ -51,11 +55,17 @@ func _layout() -> void:
 	scroll.size = Vector2(width,height-88.)
 	dock.position = Vector2(scroll.position.x,size.y-Display.inset.w-64.)
 	dock.size = Vector2(width,48.)
-	column.add_theme_constant_override("separation",6 if size.y<670 else 11)
+	column.add_theme_constant_override("separation",5 if size.y<760 else 8)
 	if heading:
 		heading.add_theme_font_size_override("font_size",28 if width<440 or size.y<620 else 41)
+	if not faces.is_empty():
+		rule.visible = size.y>=585.
+		arena_button.add_theme_font_size_override("font_size",17)
+		for button in [host_button,join_button,side_button]:
+			button.add_theme_font_size_override("font_size",16 if width<450. else 19)
+		for button in dock.get_children(): button.add_theme_font_size_override("font_size",17 if width<450. else 20)
 	for face in faces:
-		face.custom_minimum_size.y = 58 if size.y<620 else (65 if width<450 else 84)
+		face.custom_minimum_size.y = 52 if size.y<490 else (62 if width<450 or size.y<760 else 73)
 	for label in loadout:
 		label.add_theme_font_size_override("font_size",15 if width<460 or size.y<600 else 17)
 	queue_redraw()
@@ -128,11 +138,17 @@ func _title(kicker: String, title: String) -> void:
 	Hall.heading(heading)
 
 func _lobby() -> void:
-	_title("3v3    /    CONTROL    /    OFFLINE BOT MATCH","Starfall Crossing")
-	_label(column,"Hold the central ward to score. First to 100 wins. A contest stops scoring.",18)
+	_title("3v3    /    CONTROL    /    OFFLINE BOT MATCH",game.ARENAS[game.arena])
+	rule = _label(column,"Hold the ward to score. First to 100 wins.",17)
+	var tools := _row()
+	arena_button = _button(tools,"Map   ›   "+game.ARENAS[1-game.arena],game.swap_arena)
 	var row := _row()
-	for i in Fighter.IDS.size():
-		if i>0 and i%6==0: row = _row()
+	faces.resize(Fighter.IDS.size())
+	var order := []
+	for role in Fighter.Kits.ROLES: order.append_array(Fighter.Kits.role_slots(role))
+	for j in order.size():
+		var i: int = order[j]
+		if j>0 and j%6==0: row = _row()
 		var card := _button(row,"",choose.bind(i))
 		card.name = Fighter.IDS[i]
 		card.toggle_mode = true
@@ -142,11 +158,12 @@ func _lobby() -> void:
 		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.accessibility_name = Fighter.NAMES[i]+" "+Fighter.ROLES[i]
 		card.tooltip_text = card.accessibility_name
-		faces.append(card)
+		faces[i] = card
 	hero = _label(column,"",21,GOLD)
+	ledger = _label(column,"",15,BLUE)
 	for i in 5:
 		loadout.append(_label(column,"",17,BLUE if i==4 else PALE))
-	_label(column,"ENEMY BOTS",15,GOLD)
+	_label(column,"BOT DIFFICULTY",15,GOLD)
 	row = _row()
 	for i in 3:
 		var button := _button(row,LEVELS[i],level.bind(i))
@@ -168,6 +185,10 @@ func _lobby() -> void:
 	side_button.hide()
 	row = _dock()
 	_button(row,"Home",home)
+	quick_lan = _button(row,"LAN",func():
+		scroll.ensure_control_visible(lan_row)
+		host_button.grab_focus())
+	quick_lan.size_flags_stretch_ratio = .74
 	confirm = _button(row,"Start match",game.room.confirm,true)
 	confirm.size_flags_stretch_ratio = 1.95
 	choose(game.selection)
@@ -191,6 +212,7 @@ func _side() -> void:
 func room_state() -> void:
 	var r = game.room
 	var offline: bool = r.peer==null
+	arena_button.disabled = not offline
 	for b in levels: b.disabled = r.guest()
 	host_button.text = "Host Match" if offline else "Leave LAN"
 	address.visible = offline
@@ -202,6 +224,7 @@ func room_state() -> void:
 	confirm.text = ("Cancel ready" if r.ready else "Ready") if r.guest() else "Start match"
 	confirm.disabled = not offline and (r.conflict() or (r.host and not r.ready))
 	if not offline: scroll.ensure_control_visible(lan_row)
+	quick_lan.text = "LAN" if offline else "Room"
 
 func choose(id: int) -> void:
 	game.selection = id
@@ -210,6 +233,7 @@ func choose(id: int) -> void:
 		faces[i].set_pressed_no_signal(id==i)
 		faces[i].self_modulate = Color.WHITE if i==id or Display.contrast else Color(.83,.82,.92)
 	hero.text = "%s    /    %s    ·    %d HP" % [Fighter.NAMES[id],Fighter.ROLES[id],Fighter.HEALTH[id]]
+	ledger.text = game.records.summary(Fighter.IDS[id])
 	for i in 5:
 		var key: String = "" if game.touch else BINDINGS[i]+"   "
 		if not Input.get_connected_joypads().is_empty(): key = game.pad_skill(i)+"   "
@@ -238,7 +262,7 @@ func summary(results: bool) -> void:
 	_clear()
 	show()
 	var win: int = game.clock.winner
-	_title("STARFALL CROSSING     /     CONTROL",("Victory" if win==game.player.team else "Defeat") if results else ("Match continues" if game.room.in_game else "Paused"))
+	_title(game.ARENAS[game.arena].to_upper()+"     /     CONTROL",("Victory" if win==game.player.team else "Defeat") if results else ("Match continues" if game.room.in_game else "Paused"))
 	_label(column,"AZURE   %d     /     %d   ROSE        ·        %d:%02d played" % [
 			game.clock.points[0],game.clock.points[1],int(game.match_time/60.),int(game.match_time)%60],20,GOLD)
 	for team in 2:
@@ -257,7 +281,10 @@ func summary(results: bool) -> void:
 			if f.mitigated>0. or f.captures>0:
 				_label(column,"    %d absorbed    ·    %d captures" % [roundi(f.mitigated),f.captures],14,color)
 	if results:
-		_label(column,"Select Rematch to keep your team or Heroes to change your pick and bot difficulty.",17)
+		_label(column,game.records.summary(game.player.kit),16,GOLD)
+		var hint := "Select Rematch to keep your team or Heroes to change your pick and bot difficulty."
+		if game.room.in_game: hint = "Guest requests a rematch first. The host starts the next round. Heroes leaves this room."
+		_label(column,hint,17)
 	else:
 		var help := "WASD move  ·  Shift sprint  ·  Space jump  ·  V camera  ·  Right click focus  ·  Hold left click to attack  ·  Q / E / F / G skills"
 		if game.touch: help = "Drag left to run and right to look. Hold the first skill and drag to attack while aiming."

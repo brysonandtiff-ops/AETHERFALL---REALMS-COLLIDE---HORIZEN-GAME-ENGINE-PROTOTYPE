@@ -76,10 +76,18 @@ func _bot_skill(f: Fighter, enemy: Fighter, aim: Vector3, distance: float) -> bo
 	var needs_help := weak.health_ratio() < .66
 	var id := f.slot
 	if f.charge>=100. and (match_time>=next_ultimate[f.team] or _urgent(f)):
-		if (f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"] and distance<6.) or (id in [1,3] and distance < 8.) or (id==2 and distance<30.) or (id in [0,4,5] and needs_help):
+		if (f.kit=="CHR_Voltex" and distance<31.) or (f.kit in ["CHR_Noxis","CHR_Orion"] and (needs_help or distance<6.)) or (f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"] and distance<6.) or (id in [1,3] and distance < 8.) or (id==2 and distance<30.) or (id in [0,4,5] and needs_help):
 			if cast(f,4,aim):
 				next_ultimate[f.team] = match_time+1.4
 				return true
+	if f.kit=="CHR_Voltex":
+		if distance<29. and cast(f,2,aim): return true
+		if distance<25. and cast(f,3,aim): return true
+		return distance<3. and f.position.length()<4. and cast(f,1,aim,-aim*Vector3(1,0,1))
+	if f.kit in ["CHR_Orion","CHR_Noxis"]:
+		if needs_help and cast(f,2,aim): return true
+		if distance<14. and cast(f,1,aim): return true
+		return (needs_help or distance<5.) and cast(f,3,aim)
 	if f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]:
 		if f.kit=="CHR_Lockjaw":
 			if distance<4. and cast(f,2,aim): return true
