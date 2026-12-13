@@ -2,7 +2,7 @@
 
 ## Play a match
 
-Open `game/project.godot` in Godot 4.6.3. Wait for the asset import, press **F5** and select **Bot Match** on Home. Pick a portrait, read the five abilities, set enemy difficulty and select **Start match**. Solsera on Relaxed is a good first match. Hold the primary attack on a visible opponent. Mark them with **F** and follow up with **E** when two enemies group up.
+Open `game/project.godot` in Godot 4.7.2. Wait for the asset import, press **F5** and select **Bot Match** on Home. Pick a portrait, read the five abilities, set enemy difficulty and select **Start match**. Solsera on Relaxed is a good first match. Hold the primary attack on a visible opponent. Mark them with **F** and follow up with **E** when two enemies group up.
 
 You play for **Azure** with two bots against three **Rose** bots. Each side has a tank, a damage hero and a support. The game runs locally. This version has no network session, matchmaking, accounts or ranking. It leaves the existing 32-hero practice roster and training routes available separately.
 

@@ -1,6 +1,6 @@
 # The Unbound Reach 0.5.22
 
-Open `game/project.godot` in Godot 4.6.3. Once assets finish importing, press **F5**.
+Open `game/project.godot` in Godot 4.7.2. Once assets finish importing, press **F5**.
 
 ## Take the tour
 

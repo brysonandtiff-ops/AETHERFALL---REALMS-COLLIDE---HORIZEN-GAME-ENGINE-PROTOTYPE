@@ -1,6 +1,6 @@
 # Hero mastery in the Unbound Reach 0.5.19
 
-Open `game/project.godot` in Godot 4.6.3. Wait for the import, press F5 and choose **Heroes**. Select a hero and press **Play trial**. The same records are available through **Hero Trials** in the hub. Press **V** to change camera on supported rigs.
+Open `game/project.godot` in Godot 4.7.2. Wait for the import, press F5 and choose **Heroes**. Select a hero and press **Play trial**. The same records are available through **Hero Trials** in the hub. Press **V** to change camera on supported rigs.
 
 ## Earn the three seals
 

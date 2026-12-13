@@ -7,11 +7,17 @@ AETHERFALL is a 3D game built in Godot with editable source art in Blender. S.I.
 ## Open the game project
 
 1. Clone this repository.
-2. In Godot 4.6.3, import `game/project.godot` and wait for the assets to load.
+2. In the approved Godot **4.7.2**, import `game/project.godot` and wait for the assets to load.
 3. Press **F5** and choose **Bot Match**. For an offline match, pick a hero and select **Start match**.
 4. Run the offline structure check with `python3 tools/validate_structure.py` from the repository root.
 
-The wider S.I.R.E. workflow targets Godot 4.7.2. Verification on that engine version remains pending.
+Use Godot **4.7.2.stable.official.ed1daf0bf**, matching the version and archive checksum pinned in `.github/workflows/foundation-check.yml`. Earlier 4.6.3 recordings remain historical evidence for their recorded source; they do not certify the current source. Native test results, graphical capture and physical-device acceptance are separate gates.
+
+## Historical foundation evidence
+
+The three mainline documentation commits through `01495af93cf89b55c9c06c375501b6cbcb08893e` are retained in this candidate's history. Their foundation checks apply to `b99d862070926d73d7c698399445e9c2baf273e5`, including 172 Python tests and headless Godot startup; they are not a current v0.6.0 certification.
+
+The original [5 December cloud-capture receipt](docs/evidence/FLEET_CAPTURE_2026-12-05.md) is preserved unchanged. Its 20-second idle recording proves import/render for that historical source, with no player input or phone acceptance. Current repair results are described in the integration work order above.
 
 ## Repository map
 
@@ -32,11 +38,11 @@ Blender source belongs in `art/blender/`. Exported `.glb` assets and supporting 
 
 ## Completion truth
 
-- **Repository structure:** populated and checkable.
-- **Main Godot scene:** starter scene exists, native engine launch not yet verified.
-- **Real characters, combat, levels, saves and multiplayer:** not implemented by this scaffold.
-- **Blender/Godot screenshots and gameplay video:** not captured.
-- **Real Android/iPhone/device acceptance:** not run.
+- **Current source:** a v0.6.0 private desktop playtest with a Home-to-Hero-Hub route, hero trials, two bot-match arenas, local progression and experimental two-peer LAN. See the current playtest guide for the implemented scope.
+- **Approved engine:** Godot 4.7.2. Native import, source checks and focused input regressions are recorded in the [13 December integration work order](docs/development/AF_V060_INTEGRATION_2026-12-13.md).
+- **Evidence boundaries:** native headless checks and synthetic input tests establish only the behavior they exercise. Two loopback processes do not establish two-device LAN, physical controllers or same-device Together Mode.
+- **Current graphical evidence:** a fresh capture of this repair candidate remains pending; older captures belong to their recorded versions.
+- **Physical-device and release acceptance:** outstanding. This branch is a review candidate, not a release certificate.
 
 No builds, deployments, merges, subscriptions or paid API calls are needed to use this foundation. Read `AGENTS.md` before modifying gameplay or locked art.
 

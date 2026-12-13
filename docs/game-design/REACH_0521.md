@@ -1,6 +1,6 @@
 # The Unbound Reach 0.5.21
 
-Open `game/project.godot` in Godot 4.6.3, allow the import to finish and press **F5**. Choose **Heroes → Play trial**. From the Reach hub, **F2** opens the same roster. **V** or a right-stick click switches between the full model and first-person arms where available.
+Open `game/project.godot` in Godot 4.7.2, allow the import to finish and press **F5**. Choose **Heroes → Play trial**. From the Reach hub, **F2** opens the same roster. **V** or a right-stick click switches between the full model and first-person arms where available.
 
 ## Three trials to try
 

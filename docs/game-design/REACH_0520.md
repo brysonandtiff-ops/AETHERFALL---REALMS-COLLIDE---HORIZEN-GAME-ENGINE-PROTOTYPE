@@ -1,6 +1,6 @@
 # The Unbound Reach 0.5.20
 
-Open `game/project.godot` in Godot 4.6.3, let the assets import and press F5. Choose **Display**, set **Graphics** and **Look speed**, then choose **Apply settings**. Enter the hub or select **Heroes → Play trial**. Press **V** or click the right stick to switch cameras on supported heroes.
+Open `game/project.godot` in Godot 4.7.2, let the assets import and press F5. Choose **Display**, set **Graphics** and **Look speed**, then choose **Apply settings**. Enter the hub or select **Heroes → Play trial**. Press **V** or click the right stick to switch cameras on supported heroes.
 
 ## Find a comfortable setting
 

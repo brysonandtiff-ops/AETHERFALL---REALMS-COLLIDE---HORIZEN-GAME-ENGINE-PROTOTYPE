@@ -308,6 +308,12 @@ func _clear_touch_controls() -> void:
 	if is_instance_valid(shield_ring): shield_ring.visible = false
 	_update_touch_thumb()
 
+func pad_reset() -> void:
+	super.pad_reset()
+	# Disconnect and focus loss must also release the Reach's held interactions.
+	_clear_touch_controls()
+	revive_progress = 0.0
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_clear_touch_controls()
@@ -464,6 +470,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventJoypadButton or e is InputEventJoypadMotion:
 		var was_menu: bool = pad.menu
 		super._unhandled_input(e)
+		# A rejected pad must not bypass the adapter through these extra actions.
+		if e.device != pad.device:
+			return
 		if pad.menu:
 			_clear_touch_controls()
 			return

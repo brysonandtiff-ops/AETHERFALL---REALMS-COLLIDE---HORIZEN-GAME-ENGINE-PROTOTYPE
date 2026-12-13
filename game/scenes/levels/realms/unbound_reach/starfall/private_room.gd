@@ -4,6 +4,7 @@ extends RefCounted
 const Kits := preload("kits.gd")
 const PORT := 25460
 const VERSION := 600
+const MAX_PENDING_ACTIONS := 64 # At most one pump's packet budget.
 const STATS := ["hp","barrier","life","charge","immunity","silence","slow","marks","boost","regen","haste","kills","deaths","assists","damage","healing","objective","mitigated","captures","flash"]
 const CLOCK := ["remaining","points","owner","challenger","progress","contested","overtime","winner"]
 var peer: ENetMultiplayerPeer
@@ -20,6 +21,7 @@ var game
 var round_id := 0
 var seq := 0
 var received := -1
+var received_action := -1
 var elapsed := 0.
 var idle := 0.
 var move := Vector3.ZERO
@@ -27,8 +29,7 @@ var facing := Vector3.FORWARD
 var running := false
 var focus := false
 var held := false
-var action := -1
-var jump := false
+var pending_actions: Array[Array] = []
 var target_positions := {}
 var correction := Vector3.ZERO
 var peak_packet := 0
@@ -60,6 +61,10 @@ func close() -> void:
 	lost = false
 	status = ""
 	side = 0
+	seq = 0
+	received = -1
+	received_action = -1
+	reset_intent()
 
 func open(world, server: bool, ip := "") -> void:
 	close()
@@ -156,7 +161,10 @@ func begin() -> void:
 	peer.refuse_new_connections = true
 	ready = false
 	received = -1
+	received_action = -1
 	seq = 0
+	elapsed = 0.
+	idle = 0.
 	reset_intent()
 	last_guest_killer = ""
 	last_recap = ""
@@ -231,13 +239,16 @@ func _set_pick(id, team) -> void:
 	ready = false
 	refresh()
 
-func reset_intent() -> void:
+func reset_intent(clear_actions := true) -> void:
 	move = Vector3.ZERO
 	held = false
 	running = false
 	focus = false
-	action = -1
-	jump = false
+	if clear_actions:
+		pending_actions.clear()
+		# An explicit reset also closes the gap behind already observed state,
+		# so delayed actions from before an elimination cannot cross that reset.
+		received_action = maxi(received_action,received)
 
 func input(walk: Vector3, aim: Vector3, sprint: bool, zoom: bool, fire: bool, slot: int, up: bool) -> void:
 	elapsed += 1.
@@ -247,34 +258,55 @@ func input(walk: Vector3, aim: Vector3, sprint: bool, zoom: bool, fire: bool, sl
 	_send(["intent",round_id,seq,walk,aim,sprint,zoom,fire,slot,up],slot>=0 or up)
 
 func _intent(m: Array) -> void:
-	if not m[2] is int or m[2]<=received: return
+	if not m[2] is int or m[2]<0: return
 	if not m[3] is Vector3 or not m[3].is_finite() or not m[4] is Vector3 or not m[4].is_finite(): return
 	if not m[5] is bool or not m[6] is bool or not m[7] is bool or not m[9] is bool: return
 	if not m[8] is int or m[8]<-1 or m[8]>4 or not is_equal_approx(m[4].length(),1.): return
-	received = m[2]
-	idle = 0.
-	if remote.hp<=0.: return
-	move = Vector3(m[3].x,0.,m[3].z).limit_length()
-	facing = m[4]
-	focus = m[6]
-	held = m[7]
-	running = m[5] and not held and not focus
-	if m[8]>=0: action = m[8]
-	jump = jump or m[9]
+	var discrete: bool = m[8]>=0 or m[9]
+	if m[2]<=received and (not discrete or m[2]<=received_action): return
+	if remote.hp<=0.:
+		received = maxi(received,m[2])
+		if discrete: received_action = maxi(received_action,m[2])
+		reset_intent()
+		return
+	var walking: Vector3 = Vector3(m[3].x,0.,m[3].z).limit_length()
+	# Reliable actions and unreliable movement use separately ordered ENet
+	# streams. A newer movement snapshot must not cancel an earlier action.
+	if m[2]>received:
+		received = m[2]
+		idle = 0.
+		move = walking
+		facing = m[4]
+		focus = m[6]
+		held = m[7]
+		running = m[5] and not held and not focus
+	if discrete and m[2]>received_action:
+		received_action = m[2]
+		if pending_actions.size()<MAX_PENDING_ACTIONS:
+			pending_actions.append([m[8],m[4],walking,m[9]])
 
 func drive(delta: float) -> void:
+	if remote.hp<=0.:
+		reset_intent()
+		return
 	idle += delta
-	if idle>.28: reset_intent()
+	if idle>.28: reset_intent(false)
 	remote.rotation.y = atan2(-facing.x,-facing.z)
-	if jump: remote.jump_buffer = .15
-	if action>=0 or held:
-		game.cast(remote,action if action>=0 else 0,facing,move)
-	action = -1
-	jump = false
+	var cast_requested := false
+	for command in pending_actions:
+		if command[3]: remote.jump_buffer = .15
+		if command[0]>=0:
+			cast_requested = true
+			game.cast(remote,command[0],command[1],command[2])
+	pending_actions.clear()
+	if held and not cast_requested: game.cast(remote,0,facing,move)
 	remote.drive(move*(.71 if focus else 1.),running,delta)
 
 func broadcast(force := false) -> void:
 	if not in_game or not host: return
+	# A killed guest is skipped by the simulation; discard commands before a
+	# later respawn instead of letting the queue survive that missing drive.
+	if remote and remote.hp<=0.: reset_intent()
 	seq += 1
 	if not force and seq%3: return
 	var frames := []

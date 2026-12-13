@@ -63,4 +63,4 @@ Finish a match for one mastery point. Win for another point and spend at least t
 
 ### Testing scope and rollback
 
-This private desktop test uses Godot 4.6.3. Test each arena offline first. For LAN, check both team choices, a rematch and each player's departure. Two local processes can exercise the network protocol. Separate machines, Wi-Fi conditions, controllers, real touchscreens and GPU frame times need hardware testing. For the earlier offline build use the 0.5.24 source at `40db13253951b226b17fc051636cdc01b27d2478` in a separate folder. Keep the new local record for the next 0.6.0 session.
+This private desktop test uses Godot 4.7.2. Test each arena offline first. For LAN, check both team choices, a rematch and each player's departure. Two local processes can exercise the network protocol. Separate machines, Wi-Fi conditions, controllers, real touchscreens and GPU frame times need hardware testing. For the earlier offline build use the 0.5.24 source at `40db13253951b226b17fc051636cdc01b27d2478` in a separate folder. Keep the new local record for the next 0.6.0 session.
