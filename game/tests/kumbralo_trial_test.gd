@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const TITLE := "res://scenes/bootstrap/main.tscn"
 const TRIAL := "res://scenes/characters/heroes/KumbraloTrial.tscn"
 const MODEL := "res://assets/characters/heroes/CHR_Kumbralo/Kumbralo_Trial.glb"
@@ -136,7 +138,7 @@ func test_combat(level: Node3D) -> void:
 
 func run() -> void:
 	if change_scene_to_file(TITLE) != OK:
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	await process_frame
 	await process_frame
@@ -144,7 +146,7 @@ func run() -> void:
 	var launch := current_scene.get_node_or_null("%KumbraloTrial") as Button
 	if launch == null:
 		check(false, "Title exposes the Kumbralo trial")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	launch.pressed.emit()
 	await process_frame
@@ -152,7 +154,7 @@ func run() -> void:
 	var level := current_scene
 	if level == null or level.scene_file_path != TRIAL:
 		check(false, "Title button opens the Kumbralo trial")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	await ticks(8)
 	check(FileAccess.get_sha256(MODEL) == MODEL_SHA, "Tank trial uses the expected Blender export")
@@ -168,4 +170,4 @@ func run() -> void:
 	check(current_scene != null and current_scene.scene_file_path == TITLE, "Kumbralo returns to the title")
 	if failures == 0:
 		print("KUMBRALO_TRIAL_PASS: exact prototype mesh, title route, consent and cover, two moving passengers, safe release, mist, bash, barrier expiry and reset")
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

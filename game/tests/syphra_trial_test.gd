@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const HOME := "res://scenes/bootstrap/main.tscn"
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 var failures := 0
@@ -274,11 +276,11 @@ func run() -> void:
 	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
 	if phase not in ["", "model_sonar", "perch", "beacon_return", "beacon_expiry", "combat"]:
 		check(false, "Unknown Syphra capture phase: " + phase)
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var trial := await open_from_partner(phase in ["", "model_sonar"])
 	if trial == null:
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	check(trial.character_name == "Syphra" and trial.hero_scene != null and trial.player.is_on_floor() and
 			trial.buttons.size() == 6, "Syphra starts grounded with all six actions")
@@ -300,4 +302,4 @@ func run() -> void:
 			print("SYPHRA_TRIAL_PASS: V4 wing relief, five clips, inverted ceiling perch and landing, partner profiles and all abilities")
 		else:
 			print("SYPHRA_TRIAL_PHASE_PASS: phase=" + phase)
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

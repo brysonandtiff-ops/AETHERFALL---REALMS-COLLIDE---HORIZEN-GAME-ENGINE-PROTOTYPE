@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const HOME := "res://scenes/bootstrap/main.tscn"
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const CLIPS := [&"RiftKnuckles", &"VaultDrive", &"GuardianIntercept", &"Breakthrough", &"Rescue"]
@@ -285,12 +287,12 @@ func run() -> void:
 	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
 	if phase not in ["", "third_person", "first_person", "motion"]:
 		check(false, "Unknown K.R.A.I.T.O.R. capture phase: " + phase)
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var directory := OS.get_environment("AF_KRAITOR_MOTION_DIR")
 	if phase == "motion" and (directory.is_empty() or not DirAccess.dir_exists_absolute(directory)):
 		check(false, "K.R.A.I.T.O.R. motion phase requires an existing AF_KRAITOR_MOTION_DIR")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	change_scene_to_file(HOME)
 	await scene_changed
@@ -308,14 +310,14 @@ func run() -> void:
 	await ticks(12)
 	if current_scene.scene_file_path != REACH:
 		check(false, "K.R.A.I.T.O.R. starts on the shared Reach deck")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var trial: Node = current_scene.hero_practice.trial
 	check(trial.hero_scene.resource_path.ends_with("/Kraitor_V4.glb"), "The V5 trial uses V4 for its third-person view")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null or trial.motion == null:
 		check(false, "V4 exposes the live armature and animation player")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	check(rig.get_bone_count() == 20 and rig.find_bone("WingFan.L") >= 0 and rig.find_bone("Cape.R") >= 0,
 			"V4 imports 20 joints including the wings and split cape")
@@ -334,4 +336,4 @@ func run() -> void:
 			print("KRAITOR_TRIAL_PASS: V5 dual cameras, aim, strafe, seven synchronized clips and five abilities")
 		else:
 			print("KRAITOR_TRIAL_PHASE_PASS: phase=" + phase)
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

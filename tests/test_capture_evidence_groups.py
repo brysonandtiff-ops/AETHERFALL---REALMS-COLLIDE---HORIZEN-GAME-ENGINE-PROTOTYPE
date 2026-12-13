@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import re
 import struct
 import tempfile
 import unittest
@@ -69,6 +70,47 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         self.assertIn('res://tests/capture_audio_shutdown_test.gd',shell)
         self.assertIn('"$OUT/capture_audio_shutdown.log"',shell)
         self.assertIn("if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):'",shell)
+
+    def test_every_graphical_exit_awaits_audio_teardown(self):
+        # Follow the real plan and GDScript inheritance, including Tank -> Damage.
+        # A newly added capture driver cannot silently reintroduce bare quit().
+        suites={op['suite'] for target in groups.plan() for op in target['operations']}
+        for suite in sorted(suites):
+            with self.subTest(suite=suite):
+                path=ROOT/'game/tests'/(suite+'.gd')
+                source=path.read_text()
+                self.assertNotRegex(source,r'\bquit\s*\(')
+                calls=list(re.finditer(r'\bShutdown\.finish\(',source))
+                self.assertTrue(calls,'Every capture driver must finalize explicitly')
+                for call in calls:
+                    self.assertRegex(source[:call.start()],r'\bawait\s*$')
+                inherited=source
+                seen={path}
+                while not re.search(r'^const Shutdown := preload\("res://tests/capture_audio_shutdown.gd"\)',inherited,re.M):
+                    parent=re.search(r'^extends "res://([^\"]+)"',inherited,re.M)
+                    self.assertIsNotNone(parent,'Capture finalizer must resolve to the real helper')
+                    path=ROOT/'game'/parent.group(1)
+                    self.assertNotIn(path,seen,'GDScript inheritance must not cycle')
+                    seen.add(path)
+                    inherited=path.read_text()
+
+    def test_async_failure_and_shard_callers_are_awaited(self):
+        helpers={
+            'unified_playtest_capture': ['fail'],
+            'thorndell_motion_capture': ['_fail'],
+            'tank_reach_views_test': ['configure_capture_shard'],
+            'damage_reach_views_test': ['configure_capture_shard'],
+            'reach_hero_playtest_test': ['open_hub_and_picker'],
+        }
+        for suite,names in helpers.items():
+            source=(ROOT/'game/tests'/(suite+'.gd')).read_text()
+            for line in source.splitlines():
+                if line.lstrip().startswith(('func ','#')):
+                    continue
+                for name in names:
+                    for call in re.finditer(r'\b'+name+r'\(',line):
+                        with self.subTest(suite=suite,call=line.strip()):
+                            self.assertRegex(line[:call.start()],r'\bawait\s*$')
 
     def test_sequential_touch_ui_contract_is_preserved(self):
         targets={t['id']:t for t in groups.plan()}

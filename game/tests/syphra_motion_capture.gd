@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const CLIPS := {"Idle": "Idle", "Stride": "Stride", "Glide": "Wing-Cloak", "Perch": "Inverted perch pose", "CrossSlash": "Twin Khopesh"}
@@ -11,7 +13,7 @@ func run() -> void:
 	var directory := OS.get_environment("AF_SYPHRA_MOTION_DIR")
 	if not DirAccess.dir_exists_absolute(directory) or DisplayServer.get_name() == "headless":
 		push_error("Syphra capture requires an existing output directory and a graphical viewport")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	change_scene_to_file(REACH)
 	await scene_changed
@@ -37,7 +39,7 @@ func run() -> void:
 	for clip in CLIPS:
 		if not motion.has_animation(clip):
 			push_error("Missing Syphra animation: " + clip)
-			quit(1)
+			await Shutdown.finish(self, 1)
 			return
 		label.text = "SYPHRA V4  ·  " + CLIPS[clip]
 		motion.stop()
@@ -57,9 +59,9 @@ func run() -> void:
 			var frame := root.get_texture().get_image()
 			if frame.save_png(directory.path_join("frame-%03d.png" % frame_index)) != OK:
 				push_error("Could not save viewport frame")
-				quit(1)
+				await Shutdown.finish(self, 1)
 				return
 			frame_index += 1
 			motion.advance(1.0 / 24.0)
 	print("SYPHRA_V4_MOTION_PASS: %d native Godot frames across all five imported animations" % frame_index)
-	quit()
+	await Shutdown.finish(self, 0)

@@ -60,7 +60,7 @@ func run() -> void:
 	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
 	if phase not in ["", "gallery", "practice", "aimdash", "escort", "portals", "compact"]:
 		check(false, "Unknown command-menu capture phase: " + phase)
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var menu: Control
 	var reach: Node
@@ -74,7 +74,7 @@ func run() -> void:
 		check(current_scene == menu and menu.active_page == "Heroes" and menu.roster.selected.id == "CHR_KRAIT",
 				"Home opens the shared gallery and keeps the active role order")
 		if menu.active_page != "Heroes":
-			quit(1)
+			await Shutdown.finish(self, 1)
 			return
 		click(menu.roster.role_tabs["Damage"])
 		await settle()
@@ -87,7 +87,7 @@ func run() -> void:
 				reach.hero_practice.trial.get_world_3d() == reach.get_world_3d(),
 				"Gallery starts the selected hero on the shared Reach deck")
 		if reach.scene_file_path != REACH:
-			quit(1)
+			await Shutdown.finish(self, 1)
 			return
 		var hub := reach.hero_practice.trial.controls_layer.find_child("Hub", true, false) as Button
 		click(hub)
@@ -142,4 +142,4 @@ func run() -> void:
 			print("COMMAND_MENU_PASS: Home, Heroes, selected hero in the Reach, four Lab routes, and compact layout")
 		else:
 			print("COMMAND_MENU_PHASE_PASS: phase=" + phase)
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

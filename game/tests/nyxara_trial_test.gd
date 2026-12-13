@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const HOME := "res://scenes/bootstrap/main.tscn"
 const REACH := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const CLIPS := [&"EclipseCrescent", &"UmbraScreen", &"Moonward", &"TotalEclipse", &"VoidGrasp"]
@@ -168,24 +170,24 @@ func run() -> void:
 	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
 	if phase not in ["", "combat", "motion"]:
 		check(false, "Unknown Nyxara capture phase: " + phase)
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var directory := OS.get_environment("AF_NYXARA_MOTION_DIR")
 	if phase == "motion" and (directory.is_empty() or not DirAccess.dir_exists_absolute(directory)):
 		check(false, "Nyxara motion phase requires an existing AF_NYXARA_MOTION_DIR")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var trial := await open_trial(phase in ["", "combat"])
 	if trial == null:
 		check(false, "Nyxara opens from the Tank gallery into the shared Reach")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	check(trial.hero_scene.resource_path.ends_with("/Nyxara_V4.glb") and trial.buttons.size() == 5,
 			"The Reach uses Nyxara V4 and exposes five action buttons")
 	var rig := trial.hero.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null or rig.get_bone_count() != 20 or rig.find_bone("Shield") < 0 or trial.motion == null:
 		check(false, "Nyxara imports the twenty-joint rig and separate shield joint")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	for clip in [&"Idle", &"Stride"] + CLIPS:
 		check(trial.motion.has_animation(clip), "V4 contains " + clip)
@@ -198,4 +200,4 @@ func run() -> void:
 			print("NYXARA_TRIAL_PASS: V4 eclipse rig, five live abilities, projectile interception, ally warding, cover-limited pull and retry")
 		else:
 			print("NYXARA_TRIAL_PHASE_PASS: phase=" + phase)
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

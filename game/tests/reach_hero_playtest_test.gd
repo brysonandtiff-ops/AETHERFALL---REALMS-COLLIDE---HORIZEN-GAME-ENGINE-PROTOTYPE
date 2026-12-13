@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
+
 const Catalog := preload("res://scripts/characters/hero_roster_catalog.gd")
 const Kits := preload("res://scripts/characters/roster_kits.gd")
 
@@ -139,7 +141,7 @@ func open_hub_and_picker(capture_images := true) -> Node3D:
 	await ticks(4)
 	check(practice.picker != null, "Interact at the Hero Trials station opens the roster")
 	if practice.picker == null:
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return null
 	press_pad(JOY_BUTTON_RIGHT_SHOULDER)
 	check(practice.picker.current_role == "Damage", "Controller can switch roster role")
@@ -194,7 +196,7 @@ func run() -> void:
 	var phase := OS.get_environment("AF_SECONDARY_CAPTURE_PHASE")
 	if phase not in ["", "hub", "roster_tank_damage", "roster_support_archive", "controls"]:
 		check(false, "Unknown Reach hero-playtest capture phase: " + phase)
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var reach := await open_hub_and_picker(phase in ["", "hub"])
 	if reach == null:
@@ -237,4 +239,4 @@ func run() -> void:
 			print("REACH_HERO_PLAYTEST_PASS: %d roster slots, %d models, %d prototype casts, live authored cover, retry, switching and hub return" % [hero_count, model_count, action_count])
 		else:
 			print("REACH_HERO_PLAYTEST_PHASE_PASS: phase=%s roster_slots=%d models=%d prototype_casts=%d seed_slots=%d seed_models=%d seed_casts=%d" % [phase, hero_count, model_count, action_count, seed_counts[0], seed_counts[1], seed_counts[2]])
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

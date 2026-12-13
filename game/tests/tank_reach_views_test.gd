@@ -21,12 +21,12 @@ func configure_capture_shard(role: String) -> bool:
 	var cases: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://tests/reach_capture_cases.json"))
 	if not cases is Dictionary or not cases.has(role) or not cases[role] is Dictionary or not cases[role].has(capture_hero):
 		check(false, "Unknown capture shard: " + role + "/" + capture_hero)
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return false
 	capture_expected_casts = int(cases[role][capture_hero])
 	if capture_expected_casts <= 0:
 		check(false, "Capture shard must require positive action coverage")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return false
 	print("REACH_CAPTURE_PROGRESS: role=%s hero=%s expected_casts=%d" % [role, capture_hero, capture_expected_casts])
 	return true
@@ -166,7 +166,7 @@ func test_views(trial: Node3D, id: String) -> void:
 func run() -> void:
 	capture_dir = OS.get_environment("AF_TANK_CAPTURE_DIR")
 	frame_dir = OS.get_environment("AF_TANK_FRAME_DIR")
-	if not configure_capture_shard("Tank"):
+	if not (await configure_capture_shard("Tank")):
 		return
 	if not capture_dir.is_empty():
 		root.content_scale_size = root.size
@@ -193,7 +193,7 @@ func run() -> void:
 		var trial := await choose(practice, "Tank", entry.id)
 		if trial == null or trial.viewmodel == null:
 			check(false, entry.name + " launches with first-person support")
-			quit(1)
+			await Shutdown.finish(self, 1)
 			return
 		trial._set_sentry_fire(false)
 		await test_views(trial, entry.id)
@@ -221,4 +221,4 @@ func run() -> void:
 			print("TANK_REACH_VIEWS_PASS: 10 roster tanks and Vellaris, 52 live casts synchronized across both rigs, %d rendered frames" % frame)
 		else:
 			print("TANK_REACH_VIEWS_SHARD_PASS: hero=%s casts=%d rendered_frames=%d" % [capture_hero, casts, frame])
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

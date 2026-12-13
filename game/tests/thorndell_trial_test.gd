@@ -64,7 +64,7 @@ func check_bind_pose(level: Node) -> void:
 
 func run() -> void:
 	if change_scene_to_file(TITLE) != OK:
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	await process_frame
 	await process_frame
@@ -72,7 +72,7 @@ func run() -> void:
 	var launch := current_scene.get_node_or_null("%ThornDellTrial") as Button
 	if launch == null:
 		check(false, "Title exposes the ThornDell trial")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	launch.pressed.emit()
 	await process_frame
@@ -80,7 +80,7 @@ func run() -> void:
 	var level = current_scene
 	if level == null or level.scene_file_path != TRIAL:
 		check(false, "Title button opens the playable ThornDell scene")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	await ticks(8)
 	check(FileAccess.get_sha256(MODEL) == MODEL_SHA, "Trial uses the exact archived GLB bytes")
@@ -185,4 +185,4 @@ func run() -> void:
 	check(audio_drained, "Audio playback drained before test shutdown")
 	if failures == 0:
 		print("THORNDELL_TRIAL_PASS: exact GLB and bind pose, layered gait and gestures, Root cover, Venom DoT, Guard mitigation, attack, victory and retry")
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)

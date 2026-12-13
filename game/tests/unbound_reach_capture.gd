@@ -1,4 +1,6 @@
 extends SceneTree
+
+const Shutdown := preload("res://tests/capture_audio_shutdown.gd")
 ## Graphical evidence recorder. No source artwork, compositing or placeholder frames.
 ## Run at --fixed-fps 24 with AF_CAPTURE_DIR set to an existing output directory.
 func _initialize() -> void:
@@ -16,14 +18,14 @@ func run() -> void:
 	var out := OS.get_environment("AF_CAPTURE_DIR")
 	if DisplayServer.get_name()=="headless" or out.is_empty() or not DirAccess.dir_exists_absolute(out):
 		push_error("A real renderer and AF_CAPTURE_DIR are required")
-		quit(1)
+		await Shutdown.finish(self, 1)
 		return
 	var packed := load("res://scenes/levels/realms/unbound_reach/unbound_reach.tscn") as PackedScene
 	var level = packed.instantiate()
 	root.add_child(level)
 	await process_frame
 	if not level.has_method("warp"):
-		push_error("Wrong startup scene"); quit(1); return
+		push_error("Wrong startup scene"); await Shutdown.finish(self, 1); return
 	for i in range(180):
 		match i:
 			20: key(KEY_W,true)
@@ -46,9 +48,9 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
 		if image==null or image.is_empty() or image.save_png(out.path_join("frame-%03d.png"%i))!=OK:
-			push_error("Could not write actual viewport frame %d"%i); quit(1); return
+			push_error("Could not write actual viewport frame %d"%i); await Shutdown.finish(self, 1); return
 	if level.hits!=1 or level.rescued!=1 or level.player.position.distance_to(level.stops.Hub)>2.0:
 		push_error("Capture interactions failed; do not treat this as passing interaction proof")
-		quit(1); return
+		await Shutdown.finish(self, 1); return
 	print("UNBOUND_REACH_GRAPHICAL_CAPTURE: 180 actual viewport frames; scripted walker, hit, hold-to-revive, hub return; renderer=", RenderingServer.get_video_adapter_name())
-	quit(0)
+	await Shutdown.finish(self, 0)

@@ -37,3 +37,9 @@ static func drain(tree: SceneTree) -> bool:
 	await tree.process_frame
 	print("CAPTURE_AUDIO_DRAIN_PASS: stopped=%d real_mix_period=%.6f" % [stopped, period])
 	return true
+
+static func finish(tree: SceneTree, exit_code := 0) -> void:
+	# Every capture exit, including failed setup/assertions, awaits real teardown.
+	# Preserve the requested code; a cleanup failure can never turn into success.
+	var drained := await drain(tree)
+	tree.quit(exit_code if drained or exit_code != 0 else 1)

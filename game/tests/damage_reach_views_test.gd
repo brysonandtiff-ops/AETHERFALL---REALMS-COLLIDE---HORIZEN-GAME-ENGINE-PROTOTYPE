@@ -59,7 +59,7 @@ func check_live_effects(trial: Node3D, id: String) -> void:
 func run() -> void:
 	capture_dir = OS.get_environment("AF_DAMAGE_CAPTURE_DIR")
 	frame_dir = OS.get_environment("AF_DAMAGE_FRAME_DIR")
-	if not configure_capture_shard("Damage"):
+	if not (await configure_capture_shard("Damage")):
 		return
 	if not capture_dir.is_empty():
 		root.content_scale_size = root.size
@@ -91,7 +91,7 @@ func run() -> void:
 		var trial := await choose(practice, "Damage", entry.id)
 		if trial == null or trial.viewmodel == null:
 			check(false, entry.name + " launches with first-person support")
-			quit(1)
+			await Shutdown.finish(self, 1)
 			return
 		trial._set_sentry_fire(false)
 		check(trial.sentry.get_node_or_null("SentryArmor") != null and
@@ -112,4 +112,4 @@ func run() -> void:
 			print("DAMAGE_REACH_VIEWS_PASS: 12 heroes, 53 ability slots, both rigs, live hit and utility checks, %d rendered frames" % frame)
 		else:
 			print("DAMAGE_REACH_VIEWS_SHARD_PASS: hero=%s casts=%d rendered_frames=%d" % [capture_hero, casts, frame])
-	quit(0 if failures == 0 else 1)
+	await Shutdown.finish(self, 0 if failures == 0 else 1)
