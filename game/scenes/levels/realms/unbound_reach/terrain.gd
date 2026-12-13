@@ -21,6 +21,7 @@ var rims: Array[Vector4] = []
 var falls: Array[Transform3D] = []
 var materials := {}
 var surface_materials := {}
+var arena_stone: ShaderMaterial
 var scenery := RandomNumberGenerator.new()
 
 func material(c: Color, glow: bool = false) -> StandardMaterial3D:
@@ -141,6 +142,7 @@ func ring(p: Vector3, radius: float, thickness: float, c: Color, upright: bool =
 func label3(p: Vector3, words: String, c: Color, pixels: float = 0.016) -> void:
 	var t := Label3D.new()
 	t.text = words
+	t.layers = 2 # Navigation labels are for free exploration.
 	t.font_size = 42
 	t.pixel_size = pixels
 	t.modulate = c.lightened(0.31)
@@ -187,6 +189,8 @@ func bridge(a: Vector3, b: Vector3, w: float) -> void:
 func island(p: Vector3, radius: float, depth: float, top: Color, kind := Surface.GROUND) -> void:
 	var deck := drum("Deck",p-Vector3.UP*0.5,radius,1,top,true)
 	deck.get_child(1).material_override = surface_material(top, kind)
+	if kind == Surface.MARBLE:
+		arena_stone = deck.get_child(1).material_override
 	rims.append(Vector4(p.x,p.y,p.z,radius))
 	for i in range(15):
 		var a := TAU*i/15

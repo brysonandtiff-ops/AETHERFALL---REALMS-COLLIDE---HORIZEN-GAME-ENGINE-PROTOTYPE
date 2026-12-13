@@ -4,6 +4,7 @@ const Display := preload("res://scripts/ui/reach_display.gd")
 const Hall := preload("res://scripts/ui/hall_style.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 var retry: Button
+var actor_anchor := .5
 
 func present(won: bool, title: String, detail: String, portrait: Texture2D, actions: Dictionary, review := {}) -> void:
 	name = "TrialResult"
@@ -73,13 +74,19 @@ func present(won: bool, title: String, detail: String, portrait: Texture2D, acti
 	var fit := func():
 		var short := size.y-Display.inset.y-Display.inset.w < 520
 		var narrow := size.x-Display.inset.x-Display.inset.z < 550
-		center.offset_left = Display.inset.x
+		var available := size.x - Display.inset.x - Display.inset.z
+		var split: bool = review.get("stage",false) and available >= 800. and available >= size.y*1.19
+		var reserve := minf(available*.56,available-518.) if split else 0.
+		actor_anchor = (Display.inset.x+reserve*.5)/size.x if split else .5
+		dial.visible = not split
+		color = Color("0704100a") if split else Color("070410c9")
+		center.offset_left = Display.inset.x+reserve
 		center.offset_top = Display.inset.y
 		center.offset_right = -Display.inset.z
 		center.offset_bottom = -Display.inset.w
 		row.vertical = narrow and not short
 		box.add_theme_constant_override("separation",4 if short else 9)
-		crest.visible = not short or review.is_empty()
+		crest.visible = not split and (not short or review.is_empty())
 		crest.custom_minimum_size.y = 60 if short else 128
 		heading.add_theme_font_size_override("font_size",38 if short or narrow else 54)
 		panel.custom_minimum_size.x = 310 if narrow else 490

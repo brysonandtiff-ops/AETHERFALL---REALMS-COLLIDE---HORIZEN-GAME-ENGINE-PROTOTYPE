@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-UI-021",
+  "asset_type": "ui",
+  "display_name": "The final pose",
+  "version": "021-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest f5b4c12 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png",
+    "image_sha256": "e77baa1618a5f8b0aaa5f1b8aadf714bf277e4aa22123b8c272c2bb43ff17e3b",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-021/proposals/Art_021.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Show the hero alongside their trial record. Keep the retry and hero buttons immediately available. Preserve the current portrait for compact views. Pair the outcome panel with live scenery on wide displays. Centre the review on tall displays. Keep mastery and the record in view. Gold for victory, red for defeat. Cinzel headings and Barlow text. Keep the silhouettes clearly separated from the review. Focus Retry first. Keep all actions reachable by controller or touch. A new trial clears the outcome and restores the chosen view. Test a desktop, a short landscape screen, a square Fold and a portrait screen. Retain the original review outside hero practice."
+}

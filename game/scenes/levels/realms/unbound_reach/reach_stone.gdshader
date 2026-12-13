@@ -2,6 +2,8 @@ shader_type spatial;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
 uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian, bridge.
+// XZ pairs of the hero and sentry. A negative sentinel keeps other courts unchanged.
+uniform vec4 actors = vec4(-120.);
 uniform sampler2D footings : repeat_disable, filter_linear;
 uniform sampler2D detail_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -211,6 +213,14 @@ void fragment() {
         vec2 mask_uv = (world_position.xz+vec2(50.,125.))/vec2(100.,200.);
         vec2 sample_rg = texture(footings,mask_uv).rg;
         float contact = sample_rg.r*(1.-smoothstep(.16,.62,abs(world_position.y-(sample_rg.g*48.-8.))));
+        if (surface_kind == 5 && actors.x > -100.) {
+            vec2 feet = (world_position.xz - actors.xy) * vec2(1., 1.48);
+            vec2 base = (world_position.xz - actors.zw) * vec2(1., 1.12);
+            float r2 = min(dot(feet,feet),dot(base,base));
+            // A tight contact core and a much softer ambient skirt.
+            float shadow = .48*(1.-smoothstep(.0,.27,r2)) + .46*(1.-smoothstep(.0,1.7,r2));
+            contact = max(contact,shadow);
+        }
         ALBEDO *= mix(vec3(1.),vec3(.22,.21,.38),contact);
         AO *= 1.-contact*.68;
         SPECULAR *= 1.-contact*.91;

@@ -44,6 +44,7 @@ var supply_label: Label3D
 var sentry_guard: Node3D
 var blade_trail: Node3D
 var beacon_marker: Node3D
+var dome_ink := ShaderMaterial.new()
 var dome: Node3D
 var marked_targets: Dictionary = {}
 var reset_targets: Array[StaticBody3D] = []
@@ -67,6 +68,7 @@ func _ready() -> void:
 
 func _setup_kit() -> void:
 	super._setup_kit()
+	primary_range = 3.55
 	var actors := hero.find_children("*", "AnimationPlayer", true, false)
 	if not actors.is_empty():
 		motion = actors[0] as AnimationPlayer
@@ -103,11 +105,10 @@ func _setup_kit() -> void:
 	var edge := MeshInstance3D.new()
 	edge.mesh = Parts.mesh("Dome")
 	edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var tint_material := StandardMaterial3D.new()
-	tint_material.albedo_color = Color(0.65, 0.15, 0.79, 0.12)
-	tint_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	tint_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	edge.material_override = tint_material
+	dome_ink.shader = FIELD_TIME
+	dome_ink.set_shader_parameter("dome",true)
+	dome_ink.set_shader_parameter("pigment",ECLIPSE)
+	edge.material_override = dome_ink
 	dome.add_child(edge)
 
 	for target in [sentry] + echoes:
@@ -230,12 +231,13 @@ func _use_action(action: int) -> void:
 func _damage(target: StaticBody3D, amount: float, use_mark := true) -> void:
 	if target == sentry and enemy_shield > 0.0:
 		var absorbed := minf(enemy_shield, amount)
+		_contact(target,Contact.Kind.SHIELD,absorbed)
 		enemy_shield -= absorbed
 		amount -= absorbed
 	super._damage(target, amount, use_mark)
 
 func _twin_khopesh() -> bool:
-	var target := _aimed_enemy(3.55, 0.54)
+	var target := _aimed_enemy(primary_range, 0.54)
 	var ambush := cloak_left > 0.0
 	_set_cloak(0.0)
 	_play_motion(&"CrossSlash")
@@ -268,6 +270,7 @@ func _hijack() -> bool:
 		var stolen := enemy_shield
 		enemy_shield = 0.0
 		if stolen > 0.0:
+			_contact(sentry,Contact.Kind.SHIELD,stolen)
 			_protect(stolen, 4.4, false, 0.0)
 		last_event = "Sonar hijacked the sentry · %d shield stolen" % roundi(stolen)
 	elif target:
@@ -409,12 +412,17 @@ func _eclipse_dominion() -> bool:
 	dome.position = center + Vector3.UP * 0.085
 	dome.show()
 	dome_left = 5.0
+	_update_dominion()
 	reset_targets.clear()
 	if _inside_dome(sentry):
 		enemy_shield = 0.0
 	cooldowns[Action.GLIDE] = 0.0
 	last_event = "Eclipse Dominion · nearby sentry silenced"
 	return true
+
+func _update_dominion() -> void:
+	dome_ink.set_shader_parameter("remaining",dome_left/5.)
+	dome_ink.set_shader_parameter("pulse",0. if Display.reduced else fmod(5.-dome_left,1.))
 
 func _inside_dome(target: Node3D) -> bool:
 	return dome_left > 0.0 and dome.position.distance_to(target.position) <= DOME_RADIUS
@@ -430,6 +438,8 @@ func _tick_kit(delta: float) -> void:
 	rig_left = maxf(0.0, rig_left - delta)
 	dome_left = maxf(0.0, dome_left - delta)
 	dome.visible = dome_left > 0.0
+	if dome.visible:
+		_update_dominion()
 	if _inside_dome(sentry):
 		enemy_shield = 0.0
 	sentry_guard.visible = enemy_shield > 0.0

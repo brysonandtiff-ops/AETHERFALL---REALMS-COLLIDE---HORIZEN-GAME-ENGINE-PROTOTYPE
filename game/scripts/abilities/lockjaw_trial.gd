@@ -22,6 +22,7 @@ var leg_rest: Array[Vector3] = []
 var gait_phase := 0.0
 
 func _setup_kit() -> void:
+	primary_range = MELEE_REACH
 	if not world_motion:
 		for name in LEG_NAMES:
 			var leg := hero.find_child(name, true, false) as Node3D

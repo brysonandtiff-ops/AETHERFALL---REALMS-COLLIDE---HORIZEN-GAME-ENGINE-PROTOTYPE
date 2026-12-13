@@ -215,6 +215,7 @@ func _prepare_portrait() -> void:
 	var pivot: Node3D = %PortraitPivot
 	var model := portrait.instantiate() as Node3D
 	pivot.add_child(model)
+	preload("res://scripts/characters/hero_finish.gd").apply(model)
 	var bounds := ModelBounds.of(model)
 	if bounds.has_volume():
 		var extent := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))

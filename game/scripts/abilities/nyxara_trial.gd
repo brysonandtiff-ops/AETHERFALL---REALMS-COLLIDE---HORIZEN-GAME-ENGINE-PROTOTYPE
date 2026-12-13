@@ -81,7 +81,8 @@ func _cast(action: int) -> bool:
 		_style_screen()
 	elif action == 3:
 		var zone: Dictionary = fields.back()
-		var orbit := ring(Vector3.UP * 0.035, float(zone.radius) * 0.80, 0.026, AMETHYST)
+		# The field already inherits the full radius in XZ.
+		var orbit := ring(Vector3.UP * 0.035, .80, .026, AMETHYST)
 		orbit.reparent(zone.effect, false)
 	return true
 

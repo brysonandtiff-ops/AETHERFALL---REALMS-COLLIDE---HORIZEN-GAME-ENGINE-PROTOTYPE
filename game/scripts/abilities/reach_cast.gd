@@ -3,32 +3,49 @@ extends Node3D
 const Parts := preload("res://scenes/levels/realms/unbound_reach/reach_parts.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
-const Kits := preload("res://scripts/characters/roster_kits.gd")
 const SIGIL := preload("res://scripts/abilities/release.gdshader")
-const WAVE := {"heart":"Restore", "potion":"Restore", "bloom":"Restore", "hour":"Restore",
-	"shield":"Ward", "snare":"Ward", "portal":"Ward", "Tank":"Ward", "moon":"Ward",
-	"dash":"Rush", "wing":"Rush", "claw":"Rush", "Damage":"Rush", "bat":"Rush",
-	"blast":"Nova", "sun":"Nova", "flame":"Nova"}
+const VOLUME := preload("res://scripts/abilities/cast_volume.gdshader")
+const FORMS := ["Pulse","Sweep","Rush","Ward","Restore","Nova"]
+# Dedicated trials use custom logic instead of declarative kit steps.
+const SPECIAL := {"KHOPESH":"Sweep", "GLIDE":"Rush", "BASH":"Sweep", "BITE":"Sweep",
+	"POUNCE":"Rush", "REND":"Sweep", "BACKSTEP":"Rush", "CARRY":"Rush", "RELEASE":"Rush",
+	"BARRIER":"Ward", "BULWARK":"Ward", "ROOT":"Ward", "GUARD":"Ward", "VENOM":"Nova"}
+var shell := ShaderMaterial.new()
+var volume: MeshInstance3D
 var ink := ShaderMaterial.new()
 var elapsed := 0.0
 var duration := 0.51
 var flavor := "Pulse"
 var glow: OmniLight3D
 
+static func signature(key: String, steps: Array, ultimate: bool) -> String:
+	if ultimate:
+		return "Nova"
+	for step in steps:
+		match step.kind:
+			"shot":
+				return "Sweep" if step.get("reach",12.) <= 4.5 else "Pulse"
+			"dash","speed":
+				return "Rush"
+			"deploy","guard","plant":
+				return "Ward"
+			"heal":
+				return "Restore"
+			"ally":
+				return "Ward" if step.get("type","heal") in ["guard","link","anchor","forge"] else "Restore"
+			"field":
+				return "Restore" if step.has("heal") else "Nova"
+	return SPECIAL.get(key,"Pulse")
+
 func release(trial: Node3D, action: int) -> void:
-	var key: String = trial.action_labels[action]
 	var id: String = trial.hud.hero_id
-	var motif := ""
-	for group in Runes.MOTIFS:
-		if key in Runes.MOTIFS[group].split(" "):
-			motif = group
-			break
-	flavor = WAVE.get(motif,"Pulse")
-	if action == trial.hud.ultimate_slot:
-		flavor = "Nova"
-	var color := Color(Kits.KITS.get(id,{}).get("color",Runes.COLORS[action%Runes.COLORS.size()]))
+	var key: String = trial.action_labels[action]
+	var kit: Dictionary = trial.kit
+	var steps: Array = kit.actions[action].get("steps",[]) if not kit.is_empty() else []
+	flavor = signature(key,steps,action == trial.hud.ultimate_slot)
+	var color := Color(kit.get("color",Runes.COLORS[action%Runes.COLORS.size()]))
 	var palette := color.lerp(Color(Runes.COLORS[action%Runes.COLORS.size()]),.24)
-	get_node("/root/ReachDisplay").cue(flavor,-16.0,.90+.047*action+.01*(absi(id.hash())%7))
+	get_node("/root/ReachDisplay").cue("Rush" if flavor == "Sweep" else flavor,-16.0,.90+.047*action+.01*(absi(id.hash())%7))
 	if Display.reduced:
 		queue_free()
 		return
@@ -64,6 +81,19 @@ func release(trial: Node3D, action: int) -> void:
 	medallion.material_override = ink
 	medallion.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(medallion)
+	volume = MeshInstance3D.new()
+	volume.name = "CastVolume"
+	volume.mesh = Parts.mesh("Dome")
+	volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shell.shader = VOLUME
+	shell.set_shader_parameter("pigment",palette)
+	shell.set_shader_parameter("form",FORMS.find(flavor))
+	volume.material_override = shell
+	add_child(volume)
+	if flavor in ["Rush","Pulse"]:
+		volume.rotation.x = PI*.5 if flavor == "Rush" else -PI*.5
+		volume.position.y = trial.shot_height-.08
+	_update_shell(0.)
 	var sparks := MultiMeshInstance3D.new()
 	sparks.name = "Sparks"
 	var batch := MultiMesh.new()
@@ -78,6 +108,26 @@ func release(trial: Node3D, action: int) -> void:
 	sparks.multimesh = batch
 	add_child(sparks)
 	_update_sparks(0)
+
+func _update_shell(t: float) -> void:
+	var rise := 1.-pow(1.-t,3.)
+	shell.set_shader_parameter("progress",t)
+	match flavor:
+		"Sweep":
+			volume.scale = Vector3(1.8,2.05,1.28)*(.73+.34*rise)
+			volume.position.z = -.3-.58*rise
+		"Rush":
+			volume.scale = Vector3(.84,1.3+rise*1.85,.91)
+		"Ward":
+			volume.scale = Vector3(1.5,2.6,1.5)*(.86+.14*rise)
+		"Restore":
+			volume.scale = Vector3(1.13,2.68,1.13)
+		"Nova":
+			var spread := .96+2.04*rise
+			volume.scale = Vector3(spread,1.93,spread)
+		_:
+			volume.position.z = -.86-.91*rise
+			volume.scale = Vector3(.79,.46,.79)*(.53+.57*rise)
 
 func _update_sparks(t: float) -> void:
 	var batch: MultiMesh = $Sparks.multimesh
@@ -114,4 +164,5 @@ func _physics_process(delta: float) -> void:
 	if glow:
 		glow.light_energy = 1.75*pow(1.-elapsed/duration,2.)
 	ink.set_shader_parameter("progress",elapsed/duration)
+	_update_shell(elapsed/duration)
 	_update_sparks(elapsed/duration)

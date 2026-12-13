@@ -1,6 +1,12 @@
 extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
 ## Common player input, sentry, and arena controls for the hero trials.
 
+const TrialStage := preload("res://scripts/abilities/trial_stage.gd")
+const Contact := preload("res://scripts/abilities/contact_burst.gd")
+var stage: TrialStage
+var contacts := {}
+var primary_range := 0.0
+var actor_motion: AnimationPlayer
 const ReachCast := preload("res://scripts/abilities/reach_cast.gd")
 const VIEWMODEL_SCENE := preload("res://scenes/characters/heroes/TrialViewmodel.tscn")
 const FIRST_PERSON_FOV := 66.0
@@ -34,6 +40,7 @@ const PAD_ACTIONS := {JOY_BUTTON_X: 0, JOY_BUTTON_LEFT_SHOULDER: 1,
 
 @export var first_person_model: PackedScene
 var use_world_clips := false
+var kit: Dictionary
 var world_motion: AnimationPlayer
 var viewmodel_actions: Array[StringName] = [&"Cast1", &"Cast2", &"Cast3", &"Cast4", &"Cast5"]
 const Viewmodel := preload("res://scripts/abilities/trial_viewmodel.gd")
@@ -83,7 +90,11 @@ var cooldowns := PackedFloat32Array()
 var pending: Array[int] = []
 var buffered_action := -1
 var player_hp := 100.0
-var sentry_hp := 100.0
+var sentry_hp := 100.0:
+	set(value):
+		if value < sentry_hp and sentry:
+			_contact(sentry,Contact.Kind.HIT,sentry_hp-value)
+		sentry_hp = value
 var until_shot := 2.0
 var trace_left := 0.0
 var last_event := "Sentry charging"
@@ -127,12 +138,22 @@ func _ready() -> void:
 	if not open_picker.is_valid():
 		make_world()
 	_build_combatants()
+	preload("res://scripts/characters/hero_finish.gd").apply(hero)
+	if open_picker.is_valid():
+		camera_offset *= .71
+		camera_focus.x += .52
 	if use_world_clips:
 		world_motion = hero.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		_loop_model_movement(world_motion)
 	trace = box("ShotTrace", Vector3.ZERO, Vector3.ONE, RED, false, true) as MeshInstance3D
 	trace.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_setup_kit()
+	actor_motion = hero.find_child("AnimationPlayer",true,false) as AnimationPlayer
+	if not kit.is_empty():
+		for step in kit.actions[0].get("steps",[]):
+			if step.kind == "shot":
+				primary_range = step.get("reach",12.)
+				break
 	_build_controls()
 	reset_trial()
 
@@ -156,6 +177,8 @@ func _build_combatants() -> void:
 	camera = Camera3D.new()
 	camera.fov = 58.0
 	camera.current = true
+	if open_picker.is_valid():
+		camera.set_cull_mask_value(2,false)
 	add_child(camera)
 	sentry = make_trial_sentry("PracticeSentry", SENTRY_POSITION, Vector3(1.15, 2.4, 1.1))
 
@@ -273,9 +296,23 @@ func _live_target(body: Object) -> bool:
 func _enemy_health() -> float:
 	return sentry_hp
 
+func _contact(target: Node3D, kind: Contact.Kind, amount: float) -> void:
+	if Display.reduced or finished or amount <= 0.:
+		return
+	if not contacts.has(target):
+		var batch := Contact.new()
+		target.add_child(batch)
+		contacts[target] = batch
+	contacts[target].trigger(kind,amount,_eye())
+
 func _update_sight() -> void:
 	var hit := _ray(_eye(), _eye() + _aim_direction() * 100.0)
-	reticle.update_sight(not finished and _live_target(hit.get("collider")), not finished and cooldowns[0] <= 0.0)
+	var target := hit.get("collider") as Node3D
+	var aimed := not finished and _live_target(target)
+	var gap := 0
+	if aimed and primary_range > 0.:
+		gap = maxi(0,ceili((_eye().distance_to(target.global_position)-primary_range)*10.))
+	reticle.update_sight(aimed,not finished and cooldowns[0] <= 0.,gap)
 
 func _set_first_person(enabled: bool) -> void:
 	if viewmodel == null or first_person == enabled:
@@ -331,9 +368,14 @@ func reset_trial() -> void:
 	timed_run = sentry_enabled
 	_refresh_mastery()
 	initial_seals = mastery.seals.duplicate()
+	for burst in contacts.values():
+		burst.clear()
 	for pulse in get_children():
 		if pulse is ReachCast:
 			pulse.queue_free()
+	if stage:
+		stage.restore(self)
+		stage = null
 	if result:
 		result.hide()
 		result.queue_free()
@@ -353,6 +395,7 @@ func reset_trial() -> void:
 	view_pitch = 0.0
 	for animation in [world_motion, viewmodel_motion]:
 		if animation:
+			animation.speed_scale = 1.
 			animation.stop()
 			_play_model(animation, &"Idle")
 	finished = false
@@ -360,6 +403,7 @@ func reset_trial() -> void:
 	trace.hide()
 	last_event = "Sentry charging" if sentry_enabled else "Ready to practice"
 	_reset_kit()
+	_ground_actors()
 	_update_view()
 	_update_hud()
 
@@ -369,7 +413,18 @@ func _back_to_title() -> void:
 	else:
 		get_tree().change_scene_to_file(return_scene)
 
+func _ground_actors() -> void:
+	if not arena_stone:
+		return
+	var feet := TrialStage.MARK if stage else player.position
+	if absf(feet.y) > .26:
+		feet.x = 120.
+	var base := sentry.position if sentry.visible else Vector3.ONE*120.
+	arena_stone.set_shader_parameter("actors",Vector4(feet.x,feet.z,base.x,base.z))
+
 func _exit_tree() -> void:
+	if arena_stone:
+		arena_stone.set_shader_parameter("actors",Vector4.ONE*-120.)
 	_release_pointer()
 
 func _release_pointer() -> void:
@@ -538,6 +593,12 @@ func _move_player(delta: float) -> void:
 	for animation in [world_motion, viewmodel_motion]:
 		if animation and (not animation.is_playing() or animation.current_animation in VIEW_MOVEMENT):
 			_play_model(animation, &"March" if speed > 0.13 else &"Idle")
+	# The gait follows actual displacement, including analog input and haste.
+	for animation in [actor_motion,viewmodel_motion]:
+		if animation and animation.current_animation in [&"March",&"Stride"]:
+			animation.speed_scale = clampf(speed/move_speed,.38,1.42)
+		elif animation:
+			animation.speed_scale = 1.
 
 func _intended_velocity(move: Vector2) -> Vector2:
 	if first_person:
@@ -585,6 +646,9 @@ func _use_action(action: int) -> void:
 func _play_cast_motion(action: int) -> void:
 	# All kits reach this hook after the cast is accepted, including repeat casts.
 	cast_count += 1
+	for animation in [actor_motion,viewmodel_motion]:
+		if animation:
+			animation.speed_scale = 1.
 	if journal.learn(mastery_key,action_labels[action]):
 		_refresh_mastery()
 	var effect := ReachCast.new()
@@ -655,17 +719,28 @@ func _finish(won: bool) -> void:
 	var review := {"summary":mastery,"gained":gained,"record":record,
 			"casts":cast_count,"time":Journal.clock(ms),"timed":timed_run}
 	var title := character_name + (" · Bloodshield Tank" if bloodshield_loadout else "")
+	review.stage = open_picker.is_valid() and hero_scene != null
 	result.present(won,title,stats,hud.portrait,choices,review)
 	_animate_movement(0.0, 0.0)
 	var outcome := &"Victory" if won else &"Defeat"
 	if not Display.reduced and world_motion and world_motion.has_animation(outcome):
 		_play_model(world_motion,outcome)
+	if review.stage:
+		if actor_motion:
+			actor_motion.speed_scale = 1.
+			if (Display.reduced or not actor_motion.has_animation(outcome)) and actor_motion.has_animation(&"Idle"):
+				_play_model(actor_motion,&"Idle")
+		stage = TrialStage.new()
+		stage.begin(self,won)
 	last_event = "Sentry defeated" if won else character_name + " down"
 	if won:
 		sentry.hide()
+	_ground_actors()
 
 func _physics_process(delta: float) -> void:
 	if finished:
+		if stage:
+			stage.frame(self,delta)
 		return
 	elapsed += delta
 	if first_person:
@@ -699,11 +774,12 @@ func _physics_process(delta: float) -> void:
 		_sentry_fire()
 		if player_hp <= 0.0:
 			_finish(false)
-	if first_person:
+	if first_person and not finished:
 		_update_view()
 		_update_sight()
 		if _enemy_health() < before:
 			reticle.confirm_hit()
+	_ground_actors()
 	_update_hud()
 
 func _update_hud() -> void:

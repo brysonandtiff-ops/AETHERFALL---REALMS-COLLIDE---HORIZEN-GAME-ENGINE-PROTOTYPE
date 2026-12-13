@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-FX-021",
+  "asset_type": "vfx",
+  "display_name": "Casting in the Reach",
+  "version": "021-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest f5b4c12 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png",
+    "image_sha256": "28e1553b6e3361f15c58fc278c3bd232f0207f551398a67050a2d1330337c6df",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png"
+      },
+      {
+        "id": "time_based_sequence",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png"
+      },
+      {
+        "id": "materials_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png"
+      },
+      {
+        "id": "triggers_and_telegraph",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png"
+      },
+      {
+        "id": "accessibility_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-021/proposals/Art_021.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Signal the kind of ability that fired. Let the flash at a struck sentry confirm contact independently of the caster’s release. Separate the path of a close arc, a guardian shell and a rising restorative spiral. Maintain an open centre around the aim point in both views. Use existing GLB meshes for the volume and sparks. Use the hero palette, a luminous moving edge and a transparent tail. Begin on a successful cast. Emit a separate brief contact cue when health falls. Do not create damage from the visuals. Limit active instances. Clear the effect on retry and pause with the picker. Retain text and sound cues under reduced motion."
+}

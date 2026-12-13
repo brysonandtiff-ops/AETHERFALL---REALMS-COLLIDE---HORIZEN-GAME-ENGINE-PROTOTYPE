@@ -5,13 +5,15 @@ const OUTLINE := Color("121124")
 const DETAIL := Color("ece5f5")
 const TARGET := Color("ffd390")
 
+var gap_tenths := 0
 var aimed := false
 var primary_ready := true
 var hit_left := 0.0
 
-func update_sight(target_visible: bool, ready: bool) -> void:
-	if aimed == target_visible and primary_ready == ready:
+func update_sight(target_visible: bool, ready: bool, gap := 0) -> void:
+	if aimed == target_visible and primary_ready == ready and gap_tenths == gap:
 		return
+	gap_tenths = gap
 	aimed = target_visible
 	primary_ready = ready
 	queue_redraw()
@@ -44,7 +46,13 @@ func _draw() -> void:
 		draw_line(inner, outer, color, 1.4, true)
 	draw_circle(center, 2.6, OUTLINE, true, -1.0, true)
 	draw_circle(center, 1.3, color if primary_ready else Color("a38a9e"), true, -1.0, true)
-	if aimed:
+	if gap_tenths > 0:
+		var face := preload("res://scripts/ui/hall_style.gd").body()
+		var caption := "MOVE %.1f m CLOSER" % (gap_tenths*.1)
+		var start := center + Vector2(-64,34)
+		draw_string_outline(face,start,caption,HORIZONTAL_ALIGNMENT_CENTER,128,14,4,OUTLINE)
+		draw_string(face,start,caption,HORIZONTAL_ALIGNMENT_CENTER,128,14,TARGET)
+	elif aimed:
 		draw_arc(center,12,0,TAU,36,TARGET,1.4,true)
 	if hit_left <= 0.0:
 		return

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-ENV-021",
+  "asset_type": "environment",
+  "display_name": "The arena at dusk",
+  "version": "021-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest f5b4c12 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png",
+    "image_sha256": "ab3124d3f6ee0c24c3121b768db2b8baaa25a812f38ba7bfc183734a6eed625c",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png"
+      },
+      {
+        "id": "layout_and_landmarks",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png"
+      },
+      {
+        "id": "navigation_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png"
+      },
+      {
+        "id": "readability_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-021/proposals/Art_021.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Bring the camera closer to the hero. Ground each combatant in the stone. Let the polished inlay catch light from the sky without obscuring the path. Use the existing Reach and imported rigs. Frame the player and the sentry together during play. Show the hero from the front when the trial ends. Soft contact shadows beneath the combatants. Keep the glyphs visible at the edge of the shadow. No change to the platform height. Separate the hero from the spires with a warm key and cool edge. Keep the finish and hues of the original GLB surfaces intact. Frame the pose with a slow settling camera. Stop camera motion in reduced mode. Preserve aim, arena routes and collision bounds."
+}

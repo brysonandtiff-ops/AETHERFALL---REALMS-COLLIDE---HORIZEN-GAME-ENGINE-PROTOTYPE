@@ -22,6 +22,8 @@ func mount(model: PackedScene) -> AnimationPlayer:
 	arms = model.instantiate() as Node3D
 	arms.name = "Arms"
 	$ArmViewport.add_child(arms)
+	$ArmViewport.msaa_3d = Display.antialiasing()
+	preload("res://scripts/characters/hero_finish.gd").apply(arms)
 	resting_pose = arms.transform
 	rig_bounds = preload("res://scripts/characters/model_bounds.gd").of(arms)
 	fit_camera()

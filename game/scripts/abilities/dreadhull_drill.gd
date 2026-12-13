@@ -27,6 +27,7 @@ var forge_cover: Array[StaticBody3D] = []
 var stride := 0.0
 
 func _setup_kit() -> void:
+	primary_range = 9.
 	var halo := ring(Vector3(0, 0.065, 0), 0.96, 0.038, BRINE)
 	halo.reparent(hero, false)
 	for pad in DEBRIS_STARTS:
@@ -103,7 +104,7 @@ func _in_dredge_cone(target: Vector3, reach: float) -> bool:
 func _pull_sentry(damage: float, distance: float) -> bool:
 	var target := sentry.global_position
 	var origin := _dredge_origin()
-	if not _in_dredge_cone(target, 9.0) or _ray(origin, target).get("collider") != sentry:
+	if not _in_dredge_cone(target, primary_range) or _ray(origin, target).get("collider") != sentry:
 		return false
 	var offset := Vector3(origin.x - target.x, 0.0, origin.z - target.z)
 	var pull := offset.normalized() * clampf(offset.length() - 1.8, 0.0, distance)

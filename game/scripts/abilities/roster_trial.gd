@@ -1,5 +1,6 @@
 extends "res://scripts/abilities/hero_arena_trial.gd"
 
+const FIELD_TIME := preload("res://scripts/abilities/field_time.gdshader")
 const ModelBounds := preload("res://scripts/characters/model_bounds.gd")
 const ALLY_PADS := [Vector3(-1.9, 0.0, 2.25), Vector3(1.9, 0.0, 2.25)]
 const ECHO_PADS := [Vector3(-2.65, 0.9, -4.7), Vector3(2.65, 0.9, -4.7)]
@@ -19,7 +20,6 @@ class PracticeAlly:
 	var sprinkle_left := 0.0
 	var wounds: Array[Vector2] = []
 
-var kit: Dictionary
 var hero_id := ""
 var faces_negative_z := false
 var tint := Color("b78be9")
@@ -237,6 +237,7 @@ func _damage(target: StaticBody3D, amount: float, use_mark := true) -> void:
 	if target == sentry:
 		sentry_hp = maxf(0.0, sentry_hp - amount)
 	else:
+		_contact(target,Contact.Kind.HIT,amount)
 		echo_hp[target] = maxf(0.0, float(echo_hp[target]) - amount)
 		if echo_hp[target] <= 0.0:
 			target.collision_layer = 0
@@ -337,9 +338,18 @@ func _field(step: Dictionary, label: String) -> bool:
 	if center == null:
 		return false
 	var radius := float(step.get("radius", 2.5))
-	var effect := ring(center + Vector3.UP * 0.075, radius, 0.055, tint)
+	var effect := MeshInstance3D.new()
+	effect.mesh = Parts.mesh("Sigil")
+	effect.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	effect.position = center + Vector3.UP*.075
+	effect.scale = Vector3(radius,1.,radius)
+	add_child(effect)
+	var ink := ShaderMaterial.new()
+	ink.shader = FIELD_TIME
+	ink.set_shader_parameter("pigment",tint)
+	effect.material_override = ink
 	fields.append({
-		"effect": effect, "center": center, "radius": radius, "label": label,
+		"ink": ink, "effect": effect, "center": center, "radius": radius, "label": label,
 		"life": float(step.get("life", 3.0)), "pulse": float(step.get("delay", 0.1)),
 		"rule": step
 	})
@@ -399,6 +409,7 @@ func _heal(target: PracticeAlly, amount: float) -> float:
 		return 0.0
 	var gained := minf(amount, ALLY_MAX - target.hp)
 	target.hp += gained
+	_contact(target.body,Contact.Kind.HEAL,gained)
 	var remaining := gained
 	while remaining > 0.0 and not target.wounds.is_empty():
 		var wound: Vector2 = target.wounds.back()
@@ -419,6 +430,7 @@ func _rewind(ally: PracticeAlly, limit: float) -> float:
 	return _heal(ally, minf(eligible, limit))
 
 func _ally_shield(target: PracticeAlly, amount: float, duration: float) -> void:
+	_contact(target.body,Contact.Kind.SHIELD,amount-target.shield)
 	target.shield = maxf(target.shield, amount)
 	target.shield_left = maxf(target.shield_left, duration)
 
@@ -634,6 +646,9 @@ func _tick_fields(delta: float) -> void:
 			zone.effect.queue_free()
 			fields.remove_at(i)
 			continue
+		zone.ink.set_shader_parameter("remaining",zone.life/float(rule.get("life",3.)))
+		if not Display.reduced:
+			zone.ink.set_shader_parameter("pulse",clampf(1.-zone.pulse/float(rule.get("period",.75)),0.,1.))
 		if zone.pulse > 0.0:
 			continue
 		zone.pulse = float(rule.get("period", 0.75))

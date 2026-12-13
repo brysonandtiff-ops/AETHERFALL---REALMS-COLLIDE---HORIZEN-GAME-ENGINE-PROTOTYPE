@@ -29,6 +29,7 @@ var stride := 0.0
 var arrival_shape := BoxShape3D.new()
 
 func _setup_kit() -> void:
+	primary_range = 2.9
 	arrival_shape.size = Vector3(ALLY_RADIUS * 2.0, 1.1, ALLY_RADIUS * 2.0)
 	if not world_motion:
 		for label in LEGS:
@@ -111,7 +112,7 @@ func _cast(action: int) -> bool:
 		Action.BASH:
 			var origin := player.global_position + Vector3.UP * shot_height
 			var direction := sentry.global_position - origin
-			if direction.length() <= 2.9 and direction.normalized().dot(_aim_direction()) > 0.55 \
+			if direction.length() <= primary_range and direction.normalized().dot(_aim_direction()) > 0.55 \
 					and _ray(origin, sentry.global_position).get("collider") == sentry:
 				sentry_hp = maxf(0.0, sentry_hp - 22.0)
 				last_event = "Body Bash hit for 22"
