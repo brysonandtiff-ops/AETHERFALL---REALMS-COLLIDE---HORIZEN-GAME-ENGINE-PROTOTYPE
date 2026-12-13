@@ -11,6 +11,28 @@ var frame := 0
 var casts := 0
 var frame_dir := ""
 var title: Label
+var capture_hero := ""
+var capture_expected_casts := 0
+
+func configure_capture_shard(role: String) -> bool:
+	capture_hero = OS.get_environment("AF_REACH_CAPTURE_HERO")
+	if capture_hero.is_empty():
+		return true
+	var cases: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://tests/reach_capture_cases.json"))
+	if not cases is Dictionary or not cases.has(role) or not cases[role] is Dictionary or not cases[role].has(capture_hero):
+		check(false, "Unknown capture shard: " + role + "/" + capture_hero)
+		quit(1)
+		return false
+	capture_expected_casts = int(cases[role][capture_hero])
+	if capture_expected_casts <= 0:
+		check(false, "Capture shard must require positive action coverage")
+		quit(1)
+		return false
+	print("REACH_CAPTURE_PROGRESS: role=%s hero=%s expected_casts=%d" % [role, capture_hero, capture_expected_casts])
+	return true
+
+func selected_capture_hero(id: String) -> bool:
+	return capture_hero.is_empty() or capture_hero == id
 
 func warm_up(trial: Node3D, id: String, slot: int) -> void:
 	trial.reset_trial()
@@ -48,6 +70,7 @@ func record_cast(clip: String) -> void:
 		var file := frame_dir.path_join("frame-%03d.png" % frame)
 		check(root.get_texture().get_image().save_png(file) == OK, "Save native tank clip frame")
 		frame += 1
+	print("REACH_CAPTURE_PROGRESS: %s saved_frames=%d" % [clip, frame])
 
 func world_action_clips(trial: Node3D, id: String) -> Array:
 	return WORLD_CLIPS.get(id, trial.viewmodel_actions)
@@ -143,6 +166,8 @@ func test_views(trial: Node3D, id: String) -> void:
 func run() -> void:
 	capture_dir = OS.get_environment("AF_TANK_CAPTURE_DIR")
 	frame_dir = OS.get_environment("AF_TANK_FRAME_DIR")
+	if not configure_capture_shard("Tank"):
+		return
 	if not capture_dir.is_empty():
 		root.content_scale_size = root.size
 	change_scene_to_file("res://scenes/bootstrap/main.tscn")
@@ -163,6 +188,8 @@ func run() -> void:
 		title.add_theme_constant_override("outline_size", 5)
 		overlay.add_child(title)
 	for entry in Catalog.GROUPS.Tank:
+		if not selected_capture_hero(entry.id):
+			continue
 		var trial := await choose(practice, "Tank", entry.id)
 		if trial == null or trial.viewmodel == null:
 			check(false, entry.name + " launches with first-person support")
@@ -172,22 +199,26 @@ func run() -> void:
 		await test_views(trial, entry.id)
 		nav(trial, "Heroes").pressed.emit()
 		await process_frame
-	var picker: Control = practice.picker
-	picker.role_tabs.Damage.pressed.emit()
-	var index: int = picker.current_group.find_custom(func(entry: Dictionary): return entry.id == "CHR_Vellaris_Bloodshield")
-	picker.heroes.select(index)
-	picker.heroes.item_selected.emit(index)
-	var bloodshield := picker.get_node("%BloodshieldTrial") as Button
-	check(bloodshield.visible, "Vellaris exposes a Bloodshield trial beside her Damage trial")
-	bloodshield.pressed.emit()
-	await ticks(8)
-	var vellaris: Node3D = practice.trial
-	check(vellaris.kit.has("passive") and vellaris.kit.passive.name == "Royal Ichor",
-			"The alternate button selects Vellaris's Tank kit")
-	await test_views(vellaris, "CHR_Vellaris_Bloodshield")
-	check(casts == 52, "All 52 Tank action slots executed")
+	if selected_capture_hero("CHR_Vellaris_Bloodshield"):
+		var picker: Control = practice.picker
+		picker.role_tabs.Damage.pressed.emit()
+		var index: int = picker.current_group.find_custom(func(entry: Dictionary): return entry.id == "CHR_Vellaris_Bloodshield")
+		picker.heroes.select(index)
+		picker.heroes.item_selected.emit(index)
+		var bloodshield := picker.get_node("%BloodshieldTrial") as Button
+		check(bloodshield.visible, "Vellaris exposes a Bloodshield trial beside her Damage trial")
+		bloodshield.pressed.emit()
+		await ticks(8)
+		var vellaris: Node3D = practice.trial
+		check(vellaris.kit.has("passive") and vellaris.kit.passive.name == "Royal Ichor",
+				"The alternate button selects Vellaris's Tank kit")
+		await test_views(vellaris, "CHR_Vellaris_Bloodshield")
+	check(casts == (52 if capture_hero.is_empty() else capture_expected_casts), "Required Tank action slots executed")
 	if not frame_dir.is_empty():
 		check(frame == casts * 14, "Captured every live Tank cast")
 	if failures == 0:
-		print("TANK_REACH_VIEWS_PASS: 10 roster tanks and Vellaris, 52 live casts synchronized across both rigs, %d rendered frames" % frame)
+		if capture_hero.is_empty():
+			print("TANK_REACH_VIEWS_PASS: 10 roster tanks and Vellaris, 52 live casts synchronized across both rigs, %d rendered frames" % frame)
+		else:
+			print("TANK_REACH_VIEWS_SHARD_PASS: hero=%s casts=%d rendered_frames=%d" % [capture_hero, casts, frame])
 	quit(0 if failures == 0 else 1)

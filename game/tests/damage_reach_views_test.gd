@@ -59,6 +59,8 @@ func check_live_effects(trial: Node3D, id: String) -> void:
 func run() -> void:
 	capture_dir = OS.get_environment("AF_DAMAGE_CAPTURE_DIR")
 	frame_dir = OS.get_environment("AF_DAMAGE_FRAME_DIR")
+	if not configure_capture_shard("Damage"):
+		return
 	if not capture_dir.is_empty():
 		root.content_scale_size = root.size
 	change_scene_to_file("res://scenes/bootstrap/main.tscn")
@@ -70,7 +72,8 @@ func run() -> void:
 	check(reach.has_node("ValleyFill") and reach.has_node("ValleyAtmosphere"), "The Reach loads its twilight lighting")
 	check(reach.get_node("ValleyAtmosphere").environment.fog_sky_affect == 0.0,
 			"The distance fog leaves the moon and clouds readable")
-	await capture("Reach_Twilight_Hub")
+	if capture_hero.is_empty() or capture_hero == "CHR_Lockjaw":
+		await capture("Reach_Twilight_Hub")
 	press_key(KEY_F2)
 	await process_frame
 	if not frame_dir.is_empty():
@@ -83,6 +86,8 @@ func run() -> void:
 		title.add_theme_constant_override("outline_size", 5)
 		overlay.add_child(title)
 	for entry in Catalog.GROUPS.Damage:
+		if not selected_capture_hero(entry.id):
+			continue
 		var trial := await choose(practice, "Damage", entry.id)
 		if trial == null or trial.viewmodel == null:
 			check(false, entry.name + " launches with first-person support")
@@ -99,9 +104,12 @@ func run() -> void:
 			await check_live_effects(trial, entry.id)
 		nav(trial, "Heroes").pressed.emit()
 		await process_frame
-	check(casts == 53, "All 53 Damage action slots executed")
+	check(casts == (53 if capture_hero.is_empty() else capture_expected_casts), "Required Damage action slots executed")
 	if not frame_dir.is_empty():
 		check(frame == casts * 14, "Captured every live Damage cast")
 	if failures == 0:
-		print("DAMAGE_REACH_VIEWS_PASS: 12 heroes, 53 ability slots, both rigs, live hit and utility checks, %d rendered frames" % frame)
+		if capture_hero.is_empty():
+			print("DAMAGE_REACH_VIEWS_PASS: 12 heroes, 53 ability slots, both rigs, live hit and utility checks, %d rendered frames" % frame)
+		else:
+			print("DAMAGE_REACH_VIEWS_SHARD_PASS: hero=%s casts=%d rendered_frames=%d" % [capture_hero, casts, frame])
 	quit(0 if failures == 0 else 1)

@@ -1,0 +1,912 @@
+{
+  "schema": "aetherfall.capture-groups-local-verification.v1",
+  "observed_at_utc": "2026-12-13T13:50:53.528383+00:00",
+  "state": "LOCAL_COMPONENT_CHECKS_PASS_HOSTED_COMPLETE_CAPTURE_PENDING",
+  "baseline_commit": "adb2b7db97d5a54418be9ddcbbb135503cc361d2",
+  "baseline_tree": "687474fe847ea9456e392722ec250b6cccb5488d",
+  "candidate_identity": "Baseline plus the seven implementation/test file hashes below; no candidate commit exists at this local verification point.",
+  "candidate_files": [
+    {
+      "path": ".github/workflows/foundation-check.yml",
+      "bytes": 8491,
+      "sha256": "a81748488e559c365be5c736c3de902878bb9d5d821744cfa1f41fb1b559a61f"
+    },
+    {
+      "path": "tools/unbound_reach_evidence.sh",
+      "bytes": 18512,
+      "sha256": "0acf0609b32a7da8be878e27370972258094aada439d3e288ebb8ac9db5ed547"
+    },
+    {
+      "path": "tools/unbound_reach_evidence_shards.py",
+      "bytes": 25146,
+      "sha256": "0054140a0cba142dd0b17e4c595065acb5da2b2049ddf9c737e54037afb45c73"
+    },
+    {
+      "path": "game/tests/reach_capture_cases.json",
+      "bytes": 588,
+      "sha256": "f33b8573c235e76463e76581f6f66bf68dc816d0d3852b8a33e4da081a137b9e"
+    },
+    {
+      "path": "game/tests/tank_reach_views_test.gd",
+      "bytes": 10291,
+      "sha256": "0243c8743cf9d2c2a6c4106df4413ded5d6a8ed73e00655fe75ebec501cacc12"
+    },
+    {
+      "path": "game/tests/damage_reach_views_test.gd",
+      "bytes": 4701,
+      "sha256": "a2282ec8e7898f2decb746c67f4ffd72e0bd8f744e7a9a5908fb10bdcf8e8805"
+    },
+    {
+      "path": "tests/test_capture_evidence_groups.py",
+      "bytes": 12085,
+      "sha256": "dfeab28a3cd99c886aab436fa33b7cbddce8956c234aedd7669fc6ea35b13cad"
+    }
+  ],
+  "scope": "CI orchestration and capture-test selection only; no product gameplay, canonical art, engine version, rendering resolution, sampling rate or acceptance totals changed.",
+  "triggering_failure": {
+    "run": 49113132708,
+    "url": "https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE/actions/runs/49113132708",
+    "conclusion": "cancelled",
+    "tested_merge": "884501cee29556fdc77059f2e6f27ecf46a3baca",
+    "source_head": "adb2b7db97d5a54418be9ddcbbb135503cc361d2",
+    "equal_tree_verified": true,
+    "native_starfall_suites_passed": 9,
+    "new_input_assertions": 45,
+    "first_damage_graphics_start_utc": "2026-12-13T13:09:18Z",
+    "cancelled_utc": "2026-12-13T13:19:30Z",
+    "partial_pngs": 6,
+    "finished_videos": 0,
+    "artifact_id": 16676042905,
+    "artifact_bytes": 271946435,
+    "artifact_sha256": "b26a6d396af2601cb3161424683f40b470059bd6386b459f89ef0b6484e15588"
+  },
+  "native_component_checks": {
+    "engine": "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "scope": "Actual native headless driver/filter tests; zero graphical or device proof. Unknown filters are expected failures.",
+    "expected_jobs": 28,
+    "results": [
+      {
+        "tag": "damage-CHR_Lockjaw",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Lockjaw",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.928,
+        "accepted": true,
+        "log_sha256": "b9f3bad91d359760c8b961edd7f4d33224d0059f513621301469ef4184ebb944",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Lockjaw expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Lockjaw casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Syphra",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Syphra",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.018,
+        "accepted": true,
+        "log_sha256": "9b5fde9954cee32b4f7cebb7cfb3b2c26979e9fab93a8a4604f827d219d3a421",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Syphra expected_casts=6\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Syphra casts=6 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Raven",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Raven",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.828,
+        "accepted": true,
+        "log_sha256": "bbee4548790de1f906391ea002774b56cc38dbddf59f59375ebfa7ebfa7c9d28",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Raven expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Raven casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Voltex",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Voltex",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.848,
+        "accepted": true,
+        "log_sha256": "ed50ea1452eaa45505e46b0ab0968873ed8e71d4cd77f43dee151e6ef057362c",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Voltex expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Voltex casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Rookbite",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Rookbite",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.677,
+        "accepted": true,
+        "log_sha256": "a369f01a07e881089c7e4f1187e99933f57092022d6793f646b17e8b0cf91bc4",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Rookbite expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Rookbite casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Bombuckle",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Bombuckle",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.026,
+        "accepted": true,
+        "log_sha256": "78337490627b458c6ad968d537b03ec634a0a86445a7a5f965571410737bc20c",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Bombuckle expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Bombuckle casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Hexmire",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Hexmire",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.928,
+        "accepted": true,
+        "log_sha256": "824cc1a99563d2ebfdbefea972deb1000686d1207033e45ca3ab3657d7329264",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Hexmire expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Hexmire casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Vellaris_Bloodshield",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Vellaris_Bloodshield",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.923,
+        "accepted": true,
+        "log_sha256": "e5127110de3dd0c2ad75a6103367421dcbdc2b7842cdaf34abddd2fc9e44ad58",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Vellaris_Bloodshield expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Vellaris_Bloodshield casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Solsera",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Solsera",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.926,
+        "accepted": true,
+        "log_sha256": "43ee83cd3ccdc5d01a1a7d3b935d7862e2b9b886acd0c8af4be8d3cb576d5d13",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Solsera expected_casts=5\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Solsera casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Vandalisk",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Vandalisk",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.119,
+        "accepted": true,
+        "log_sha256": "cb342402ba0823526e031e5c9ef8d8b049cae5c9ad78a3a629341c0b7fc63538",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Vandalisk expected_casts=5\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Vandalisk casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_Emberlyn",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_Emberlyn",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.03,
+        "accepted": true,
+        "log_sha256": "f4823421c7d0d7d1f81c6a85b16b39eaff1582e7289ed99631df04004233f53d",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_Emberlyn expected_casts=5\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_Emberlyn casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-CHR_BonewheelRider",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_BonewheelRider",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.652,
+        "accepted": true,
+        "log_sha256": "ba02cd064465b3b7056ba29a5e7c34afa7086e2c837bc68f18394e9e3ac45aa3",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Damage hero=CHR_BonewheelRider expected_casts=4\nDAMAGE_REACH_VIEWS_SHARD_PASS: hero=CHR_BonewheelRider casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_KRAIT",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_KRAIT",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.33,
+        "accepted": true,
+        "log_sha256": "24ef6581e0524433898ac56e0d8af5301d99bae3d048fa7ed35700956d16f2c5",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_KRAIT expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_KRAIT casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_ThornDell",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_ThornDell",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.121,
+        "accepted": true,
+        "log_sha256": "b6dab1edea7a3434e1a99d082bdc3d1d4bd9e7359be441db0b02bd493036305f",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_ThornDell expected_casts=4\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_ThornDell casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Nyxara",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Nyxara",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.126,
+        "accepted": true,
+        "log_sha256": "7af1f7230e00c16288a532e0a8b938e23ac3347e5db9166b9da5128564be9ccb",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Nyxara expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Nyxara casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Dreadhull",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Dreadhull",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.31,
+        "accepted": true,
+        "log_sha256": "9c74d3db3866da8036b78dfe42423309134bb966ba69b562264192a33b80dcd9",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Dreadhull expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Dreadhull casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Murkfin",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Murkfin",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.12,
+        "accepted": true,
+        "log_sha256": "61835082a09cc43e61d122de7ef8efd156e01f311d9fe7953421387a9d146d29",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Murkfin expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Murkfin casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Tidebreaker",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Tidebreaker",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.495,
+        "accepted": true,
+        "log_sha256": "dc02eaa40d15ced9c6ba02495a8ec69e8147f0837baa4f00ee2561a557cc695e",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Tidebreaker expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Tidebreaker casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Mawbriar",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Mawbriar",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.024,
+        "accepted": true,
+        "log_sha256": "2ff71b055bed7d9ac73cf3cb62af703f06fa1faa59252809bf5e702112fd6efa",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Mawbriar expected_casts=4\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Mawbriar casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Kumbralo",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Kumbralo",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.94,
+        "accepted": true,
+        "log_sha256": "b3e30361fcecb75ce27bd706c621993ad16b7be37a3a98f5554aa19b8e1a283f",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Kumbralo expected_casts=4\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Kumbralo casts=4 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Jesterlock",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Jesterlock",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.184,
+        "accepted": true,
+        "log_sha256": "f637660a5051a81e222060b01fe56b36f6738f0181e77726a5202f39d23c8dc8",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Jesterlock expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Jesterlock casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_ZulKari",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_ZulKari",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.764,
+        "accepted": true,
+        "log_sha256": "fca36a1b8e7ae3ab82f907c1cedbc46c5f7fb53a476658f8f171d2e65e44cc7a",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_ZulKari expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_ZulKari casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "tank-CHR_Vellaris_Bloodshield",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_Vellaris_Bloodshield",
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 2.117,
+        "accepted": true,
+        "log_sha256": "e7d410435f8c2e85e06d81ab1130b7bd4314f7ddc3efbdee82706b9926c4ef11",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREACH_CAPTURE_PROGRESS: role=Tank hero=CHR_Vellaris_Bloodshield expected_casts=5\nTANK_REACH_VIEWS_SHARD_PASS: hero=CHR_Vellaris_Bloodshield casts=5 rendered_frames=0\n"
+      },
+      {
+        "tag": "damage-all",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": null,
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 3.53,
+        "accepted": true,
+        "log_sha256": "e89e5697ede5e5b805404901631681ebb0ab5ee1fee710da985c92360d426bb5",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nDAMAGE_REACH_VIEWS_PASS: 12 heroes, 53 ability slots, both rigs, live hit and utility checks, 0 rendered frames\n"
+      },
+      {
+        "tag": "tank-all",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": null,
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 3.999,
+        "accepted": true,
+        "log_sha256": "5f4708d32bf44fe82417e8f1dbab63702d4b8f789002334554298161e0aef686",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nTANK_REACH_VIEWS_PASS: 10 roster tanks and Vellaris, 52 live casts synchronized across both rigs, 0 rendered frames\n"
+      },
+      {
+        "tag": "reject-unknown-damage",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/damage_reach_views_test.gd"
+        ],
+        "filter": "CHR_NOT_A_HERO",
+        "expected_exit": 1,
+        "actual_exit": 1,
+        "seconds": 0.247,
+        "accepted": true,
+        "log_sha256": "f28d789306f14497bdeed7d5b5c0b4bec81bc247c835f9e1bf6f88847b393b29",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nERROR: Unknown capture shard: Damage/CHR_NOT_A_HERO\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] configure_capture_shard (res://tests/tank_reach_views_test.gd:23)\n       [2] run (res://tests/damage_reach_views_test.gd:62)\n"
+      },
+      {
+        "tag": "reject-unknown-tank",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/tank_reach_views_test.gd"
+        ],
+        "filter": "CHR_NOT_A_HERO",
+        "expected_exit": 1,
+        "actual_exit": 1,
+        "seconds": 0.243,
+        "accepted": true,
+        "log_sha256": "c44725d99dcd5025ae3853b6bb29f71d932e7a614af74d5abaca763af15fe433",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nERROR: Unknown capture shard: Tank/CHR_NOT_A_HERO\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] configure_capture_shard (res://tests/tank_reach_views_test.gd:23)\n       [2] run (res://tests/tank_reach_views_test.gd:169)\n"
+      },
+      {
+        "tag": "input-regression",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/harness/source/game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_input_recovery_test.gd"
+        ],
+        "filter": null,
+        "expected_exit": 0,
+        "actual_exit": 0,
+        "seconds": 1.843,
+        "accepted": true,
+        "log_sha256": "553fd84dfbfb71541f5bb1cfd9292a6ab4f13a43135ee7fec0c3488b91695f47",
+        "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_INPUT_RECOVERY_RESULT assertions=45 failures=0\nSTARFALL_INPUT_RECOVERY_PASS: assertions=45\n"
+      }
+    ],
+    "complete": true
+  },
+  "python_tests": {
+    "original": 173,
+    "new_adversarial": 21,
+    "total_passed": 194,
+    "failed": 0,
+    "log": "execution/full-python-final.log"
+  },
+  "structure": "PASS",
+  "workflow_shell_steps_checked": 11,
+  "collector_media_test": {
+    "scope": "Disposable synthetic PNG/H.264 fixtures exercise decoder/coverage/concat logic only. No Godot rendering, gameplay, device or release proof.",
+    "complete_fixture_assembly": "COMPLETE_PASS",
+    "groups": 31,
+    "screenshots": 89,
+    "videos": 8,
+    "damage_frames": 742,
+    "tank_frames": 728,
+    "short_resealed_video_rejected": "Video frame coverage mismatch",
+    "corrupt_png_rejected": "Media verification failed: c:png @ 0x564ca1b69140] Error processing packet in decoder: Invalid data found when processing input\n[vist#0:0/png @ 0x564ca1b6a400] [dec:png @ 0x564ca1b69140] Task finished",
+    "corrupt_video_probe": {
+      "exit": 0,
+      "stderr_present": true,
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 854,
+            "height": 480,
+            "duration": "2.333333",
+            "nb_read_frames": "56"
+          }
+        ]
+      }
+    },
+    "corrupt_full_count_video_rejected": "Media verification failed: [h264 @ 0x558514ca3000] top block unavailable for requested intra mode -1\n[h264 @ 0x558514ca3000] error while decoding MB 2 0, bytestream 12163\n[h264 @ 0x558514ca3000] top b",
+    "elapsed_seconds": 22.297,
+    "complete": true
+  },
+  "review_findings_repaired": [
+    "Thorndell trial explicitly retains forced touch UI from sequential predecessor; motion remains off.",
+    "Videos require full ffmpeg error-failing decode; media stderr is rejected even when probe exits0 with expected metadata."
+  ],
+  "coverage_contract": {
+    "groups": 31,
+    "damage_heroes": 12,
+    "damage_casts": 53,
+    "damage_video_frames": 742,
+    "tank_heroes_including_alternate": 11,
+    "tank_casts": 52,
+    "tank_video_frames": 728,
+    "complete_screenshots": 89,
+    "complete_videos": 8,
+    "headless_suites": 27
+  },
+  "workflow_limits": {
+    "standard_runner": "ubuntu-latest",
+    "job_timeout_minutes": 14,
+    "max_parallel_capture_jobs": 12,
+    "artifact_retention_days": 1,
+    "source_zip_uploaded_once": true,
+    "paid_runner_or_resource_purchase": false,
+    "publication_owner": "root after independent review"
+  },
+  "fresh_graphical_runs": 0,
+  "physical_device_tests": 0,
+  "release_certified": false,
+  "remaining": [
+    "Independent final review and parent publication/readback",
+    "All31graphical groups and final same-source coverage gate must complete in hosted CI",
+    "Physical controllers/devices, same-device Together Mode, two-machine Wi-Fi, exports and release remain separate acceptance gates"
+  ],
+  "raw_execution_artifacts": [
+    {
+      "path": "execution/adversarial-groups.log",
+      "bytes": 3222,
+      "sha256": "144cb2832fd6d1bd1a70097dfe011841239aaa18f19799596171aab53c7ab777"
+    },
+    {
+      "path": "execution/full-python-final.log",
+      "bytes": 25811,
+      "sha256": "e1b1299074841bc691b70241a4705986f7d2cdf5ad373e09cd48efb49258bad9"
+    },
+    {
+      "path": "execution/full-python.log",
+      "bytes": 25493,
+      "sha256": "e6543ecae3ae41f51785936471813af301b3c469b3eb532c49ec7eac11e1f158"
+    },
+    {
+      "path": "execution/media_collection_fixture-final.log",
+      "bytes": 1308,
+      "sha256": "5b13b5837f26e14075e1da5a84be2a2f7548d74e87bacfcdffc1db59e000dc52"
+    },
+    {
+      "path": "execution/media_collection_fixture.json",
+      "bytes": 1207,
+      "sha256": "f806b67829efc87bfaa4f2ed2f91f51b3abdc53abcfc49fc96b62c8e88b8074d"
+    },
+    {
+      "path": "execution/media_collection_fixture.log",
+      "bytes": 752,
+      "sha256": "4e74fc635ac7cb0dd81660e1201f54937849de9ba3c03048ddc55cfe550f6e00"
+    },
+    {
+      "path": "execution/native-contract-runner.log",
+      "bytes": 12772,
+      "sha256": "257c0e544b0a91d4e2dd57e4dc326353214d63d052cea26844efa03fd34ee5e0"
+    },
+    {
+      "path": "execution/native-import/output.log",
+      "bytes": 136534,
+      "sha256": "64df44dd90e7325581778e51c4696ee236284b8bc41ff5d083b8963330ec126f"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Bombuckle.log",
+      "bytes": 221,
+      "sha256": "78337490627b458c6ad968d537b03ec634a0a86445a7a5f965571410737bc20c"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_BonewheelRider.log",
+      "bytes": 231,
+      "sha256": "ba02cd064465b3b7056ba29a5e7c34afa7086e2c837bc68f18394e9e3ac45aa3"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Emberlyn.log",
+      "bytes": 219,
+      "sha256": "f4823421c7d0d7d1f81c6a85b16b39eaff1582e7289ed99631df04004233f53d"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Hexmire.log",
+      "bytes": 217,
+      "sha256": "824cc1a99563d2ebfdbefea972deb1000686d1207033e45ca3ab3657d7329264"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Lockjaw.log",
+      "bytes": 217,
+      "sha256": "b9f3bad91d359760c8b961edd7f4d33224d0059f513621301469ef4184ebb944"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Raven.log",
+      "bytes": 213,
+      "sha256": "bbee4548790de1f906391ea002774b56cc38dbddf59f59375ebfa7ebfa7c9d28"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Rookbite.log",
+      "bytes": 219,
+      "sha256": "a369f01a07e881089c7e4f1187e99933f57092022d6793f646b17e8b0cf91bc4"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Solsera.log",
+      "bytes": 217,
+      "sha256": "43ee83cd3ccdc5d01a1a7d3b935d7862e2b9b886acd0c8af4be8d3cb576d5d13"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Syphra.log",
+      "bytes": 215,
+      "sha256": "9b5fde9954cee32b4f7cebb7cfb3b2c26979e9fab93a8a4604f827d219d3a421"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Vandalisk.log",
+      "bytes": 221,
+      "sha256": "cb342402ba0823526e031e5c9ef8d8b049cae5c9ad78a3a629341c0b7fc63538"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Vellaris_Bloodshield.log",
+      "bytes": 243,
+      "sha256": "e5127110de3dd0c2ad75a6103367421dcbdc2b7842cdaf34abddd2fc9e44ad58"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-CHR_Voltex.log",
+      "bytes": 215,
+      "sha256": "ed50ea1452eaa45505e46b0ab0968873ed8e71d4cd77f43dee151e6ef057362c"
+    },
+    {
+      "path": "execution/native_capture_contracts/damage-all.log",
+      "bytes": 185,
+      "sha256": "e89e5697ede5e5b805404901631681ebb0ab5ee1fee710da985c92360d426bb5"
+    },
+    {
+      "path": "execution/native_capture_contracts/input-regression.log",
+      "bytes": 173,
+      "sha256": "553fd84dfbfb71541f5bb1cfd9292a6ab4f13a43135ee7fec0c3488b91695f47"
+    },
+    {
+      "path": "execution/native_capture_contracts/reject-unknown-damage.log",
+      "bytes": 429,
+      "sha256": "f28d789306f14497bdeed7d5b5c0b4bec81bc247c835f9e1bf6f88847b393b29"
+    },
+    {
+      "path": "execution/native_capture_contracts/reject-unknown-tank.log",
+      "bytes": 426,
+      "sha256": "c44725d99dcd5025ae3853b6bb29f71d932e7a614af74d5abaca763af15fe433"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Dreadhull.log",
+      "bytes": 217,
+      "sha256": "9c74d3db3866da8036b78dfe42423309134bb966ba69b562264192a33b80dcd9"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Jesterlock.log",
+      "bytes": 219,
+      "sha256": "f637660a5051a81e222060b01fe56b36f6738f0181e77726a5202f39d23c8dc8"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_KRAIT.log",
+      "bytes": 209,
+      "sha256": "24ef6581e0524433898ac56e0d8af5301d99bae3d048fa7ed35700956d16f2c5"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Kumbralo.log",
+      "bytes": 215,
+      "sha256": "b3e30361fcecb75ce27bd706c621993ad16b7be37a3a98f5554aa19b8e1a283f"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Mawbriar.log",
+      "bytes": 215,
+      "sha256": "2ff71b055bed7d9ac73cf3cb62af703f06fa1faa59252809bf5e702112fd6efa"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Murkfin.log",
+      "bytes": 213,
+      "sha256": "61835082a09cc43e61d122de7ef8efd156e01f311d9fe7953421387a9d146d29"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Nyxara.log",
+      "bytes": 211,
+      "sha256": "7af1f7230e00c16288a532e0a8b938e23ac3347e5db9166b9da5128564be9ccb"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_ThornDell.log",
+      "bytes": 217,
+      "sha256": "b6dab1edea7a3434e1a99d082bdc3d1d4bd9e7359be441db0b02bd493036305f"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Tidebreaker.log",
+      "bytes": 221,
+      "sha256": "dc02eaa40d15ced9c6ba02495a8ec69e8147f0837baa4f00ee2561a557cc695e"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_Vellaris_Bloodshield.log",
+      "bytes": 239,
+      "sha256": "e7d410435f8c2e85e06d81ab1130b7bd4314f7ddc3efbdee82706b9926c4ef11"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-CHR_ZulKari.log",
+      "bytes": 213,
+      "sha256": "fca36a1b8e7ae3ab82f907c1cedbc46c5f7fb53a476658f8f171d2e65e44cc7a"
+    },
+    {
+      "path": "execution/native_capture_contracts/tank-all.log",
+      "bytes": 189,
+      "sha256": "5f4708d32bf44fe82417e8f1dbab63702d4b8f789002334554298161e0aef686"
+    },
+    {
+      "path": "execution/native_capture_contracts.json",
+      "bytes": 16747,
+      "sha256": "b0cd2a0f650f0c6a13f766b87b3dc244fcba2a8ece8c21e5e18b69d9c7f62d5d"
+    },
+    {
+      "path": "execution/structure.log",
+      "bytes": 163,
+      "sha256": "3117ca272e1fe41f241ab0b5a9b807990439daf2848a9e35363e792bf429c5a2"
+    },
+    {
+      "path": "execution/workflow-syntax-final.json",
+      "bytes": 1683,
+      "sha256": "0b60c7c274200da6aa811164194e4ce2e20e0f71f6ef9111a0cb977916d455db"
+    },
+    {
+      "path": "execution/workflow-syntax.json",
+      "bytes": 1910,
+      "sha256": "f41005f11a3aebf12949941993f1cc3036e9f5cb05644847cc8ca7277c810ffd"
+    }
+  ],
+  "final_component_logs": {
+    "full-python-final.log": "test_1p_cannot_borrow_other_heros_glb (test_blender_handoff.BlenderHandoffTests.test_1p_cannot_borrow_other_heros_glb) ... ok\ntest_1p_identical_3p_not_accepted (test_blender_handoff.BlenderHandoffTests.test_1p_identical_3p_not_accepted) ... ok\ntest_bad_production_status_type_fails_closed (test_blender_handoff.BlenderHandoffTests.test_bad_production_status_type_fails_closed) ... ok\ntest_bad_stage_type_fails_closed (test_blender_handoff.BlenderHandoffTests.test_bad_stage_type_fails_closed) ... ok\ntest_bool_schema_version_rejected (test_blender_handoff.BlenderHandoffTests.test_bool_schema_version_rejected) ... ok\ntest_empty_animation_clip_rejected (test_blender_handoff.BlenderHandoffTests.test_empty_animation_clip_rejected) ... ok\ntest_gameplay_requires_video (test_blender_handoff.BlenderHandoffTests.test_gameplay_requires_video) ... ok\ntest_glb_declared_length_mismatch_rejected (test_blender_handoff.BlenderHandoffTests.test_glb_declared_length_mismatch_rejected) ... ok\ntest_glb_wrong_header_rejected (test_blender_handoff.BlenderHandoffTests.test_glb_wrong_header_rejected) ... ok\ntest_honestly_formatted_synthetic_game_ready_static_pass (test_blender_handoff.BlenderHandoffTests.test_honestly_formatted_synthetic_game_ready_static_pass) ... ok\ntest_incomplete_mesh_metrics_rejected (test_blender_handoff.BlenderHandoffTests.test_incomplete_mesh_metrics_rejected) ... ok\ntest_invalid_fbx_raw_source_rejected (test_blender_handoff.BlenderHandoffTests.test_invalid_fbx_raw_source_rejected) ... ok\ntest_lod_out_of_order_rejected (test_blender_handoff.BlenderHandoffTests.test_lod_out_of_order_rejected) ... ok\ntest_malformed_plan_reference_does_not_crash (test_blender_handoff.BlenderHandoffTests.test_malformed_plan_reference_does_not_crash) ... ok\ntest_malformed_stage_does_not_crash_game_ready (test_blender_handoff.BlenderHandoffTests.test_malformed_stage_does_not_crash_game_ready) ... ok\ntest_missing_approval_gate_blocks_promotion (test_blender_handoff.BlenderHandoffTests.test_missing_approval_gate_blocks_promotion) ... ok\ntest_missing_plan_rejected (test_blender_handoff.BlenderHandoffTests.test_missing_plan_rejected) ... ok\ntest_no_manifests_does_not_assert_model (test_blender_handoff.BlenderHandoffTests.test_no_manifests_does_not_assert_model) ... ok\ntest_no_source_commit_with_pass_rejected (test_blender_handoff.BlenderHandoffTests.test_no_source_commit_with_pass_rejected) ... ok\ntest_nonapproved_legacy_char_cannot_promote (test_blender_handoff.BlenderHandoffTests.test_nonapproved_legacy_char_cannot_promote) ... ok\ntest_other_heros_evidence_rejected (test_blender_handoff.BlenderHandoffTests.test_other_heros_evidence_rejected) ... ok\ntest_oversized_manifest_rejected (test_blender_handoff.BlenderHandoffTests.test_oversized_manifest_rejected) ... ok\ntest_owner_approval_without_matching_review_receipt_rejected (test_blender_handoff.BlenderHandoffTests.test_owner_approval_without_matching_review_receipt_rejected) ... ok\ntest_raw_source_outside_scoped_folder_rejected (test_blender_handoff.BlenderHandoffTests.test_raw_source_outside_scoped_folder_rejected) ... ok\ntest_ready_cannot_already_assert_approved (test_blender_handoff.BlenderHandoffTests.test_ready_cannot_already_assert_approved) ... ok\ntest_ready_requires_pending_owner_review (test_blender_handoff.BlenderHandoffTests.test_ready_requires_pending_owner_review) ... ok\ntest_reference_inconsistent_with_immutable_lock_rejected (test_blender_handoff.BlenderHandoffTests.test_reference_inconsistent_with_immutable_lock_rejected) ... ok\ntest_reference_inconsistent_with_plan_rejected (test_blender_handoff.BlenderHandoffTests.test_reference_inconsistent_with_plan_rejected) ... ok\ntest_stage_binary_disguised_as_png_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_binary_disguised_as_png_rejected) ... ok\ntest_stage_no_evidence_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_no_evidence_rejected) ... ok\ntest_stage_order_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_order_rejected) ... ok\ntest_stage_path_traversal_rejected (test_blender_handoff.BlenderHandoffTests.test_stage_path_traversal_rejected) ... ok\ntest_stage_source_commit_mismatch (test_blender_handoff.BlenderHandoffTests.test_stage_source_commit_mismatch) ... ok\ntest_stage_tool_type_mismatch (test_blender_handoff.BlenderHandoffTests.test_stage_tool_type_mismatch) ... ok\ntest_symlinked_parent_asset_rejected (test_blender_handoff.BlenderHandoffTests.test_symlinked_parent_asset_rejected) ... ok\ntest_unarchived_source_blocks_promotion (test_blender_handoff.BlenderHandoffTests.test_unarchived_source_blocks_promotion) ... ok\ntest_unregistered_hero_rejected (test_blender_handoff.BlenderHandoffTests.test_unregistered_hero_rejected) ... ok\ntest_unverified_registered_manifest_allowed (test_blender_handoff.BlenderHandoffTests.test_unverified_registered_manifest_allowed) ... ok\ntest_wrong_identity_rejected (test_blender_handoff.BlenderHandoffTests.test_wrong_identity_rejected) ... ok\ntest_art_root_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_art_root_glb_is_rejected) ... ok\ntest_case_changed_extension_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_case_changed_extension_is_rejected) ... ok\ntest_missing_registry_does_not_allow_raw (test_blender_raw_archive.RawSculptArchivePathTests.test_missing_registry_does_not_allow_raw) ... ok\ntest_noncharacter_raw_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_noncharacter_raw_glb_is_rejected) ... ok\ntest_registered_raw_glb_is_allowed (test_blender_raw_archive.RawSculptArchivePathTests.test_registered_raw_glb_is_allowed) ... ok\ntest_symlinked_raw_source_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_symlinked_raw_source_rejected) ... ok\ntest_unregistered_hero_raw_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_unregistered_hero_raw_glb_is_rejected) ... ok\ntest_wrong_folder_glb_is_rejected (test_blender_raw_archive.RawSculptArchivePathTests.test_wrong_folder_glb_is_rejected) ... ok\ntest_collector_rejects_duplicate_groups (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_collector_rejects_duplicate_groups) ... ok\ntest_collector_rejects_missing_groups_and_records_incomplete (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_collector_rejects_missing_groups_and_records_incomplete) ... ok\ntest_dynamic_motion_requires_native_count_marker (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_dynamic_motion_requires_native_count_marker) ... ok\ntest_failed_or_inconsistent_lane_never_becomes_pass (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_failed_or_inconsistent_lane_never_becomes_pass) ... ok\ntest_invalid_png_fails_before_external_decoder (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_invalid_png_fails_before_external_decoder) ... ok\ntest_lane_requires_same_source_and_unchanged_files (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_lane_requires_same_source_and_unchanged_files) ... ok\ntest_missing_or_reduced_hero_case_is_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_missing_or_reduced_hero_case_is_rejected) ... ok\ntest_native_markers_cannot_be_substrings_or_wrong_prefixes (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_native_markers_cannot_be_substrings_or_wrong_prefixes) ... ok\ntest_omitted_native_receipt_is_not_accepted (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_omitted_native_receipt_is_not_accepted) ... ok\ntest_original_full_media_and_action_coverage_is_explicit (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_original_full_media_and_action_coverage_is_explicit) ... ok\ntest_prepared_archive_and_all_native_logs_are_bound (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_prepared_archive_and_all_native_logs_are_bound) ... ok\ntest_rendered_frame_count_cannot_omit_raw_frames (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_rendered_frame_count_cannot_omit_raw_frames) ... ok\ntest_resealed_log_with_error_is_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_resealed_log_with_error_is_rejected) ... ok\ntest_sequential_touch_ui_contract_is_preserved (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_sequential_touch_ui_contract_is_preserved) ... ok\ntest_traversal_and_symlink_paths_are_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_traversal_and_symlink_paths_are_rejected) ... ok\ntest_unknown_group_cannot_launch_engine (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_unknown_group_cannot_launch_engine) ... ok\ntest_video_frame_resolution_and_duration_must_all_match (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_video_frame_resolution_and_duration_must_all_match) ... ok\ntest_workflow_expected_sha_must_match_archive (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_workflow_expected_sha_must_match_archive) ... ok\ntest_wrong_source_zip_commit_is_rejected_even_with_resealed_hash (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_wrong_source_zip_commit_is_rejected_even_with_resealed_hash) ... ok\ntest_zero_exit_media_decoder_error_is_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_zero_exit_media_decoder_error_is_rejected) ... ok\ntest_zip_slip_and_zip_symlink_are_rejected (test_capture_evidence_groups.CaptureEvidenceGroupsTests.test_zip_slip_and_zip_symlink_are_rejected) ... ok\ntest_bad_origin_fails (test_git_preflight.GitPreflightTests.test_bad_origin_fails) ... ok\ntest_canon_change_requires_review (test_git_preflight.GitPreflightTests.test_canon_change_requires_review) ... ok\ntest_ci_detached_head_is_ok (test_git_preflight.GitPreflightTests.test_ci_detached_head_is_ok) ... ok\ntest_clean_new_script_passes (test_git_preflight.GitPreflightTests.test_clean_new_script_passes) ... ok\ntest_conflict_markers_fail (test_git_preflight.GitPreflightTests.test_conflict_markers_fail) ... ok\ntest_dirty_tree_fails (test_git_preflight.GitPreflightTests.test_dirty_tree_fails) ... ok\ntest_doctor_does_not_invent_approval (test_git_preflight.GitPreflightTests.test_doctor_does_not_invent_approval) ... ok\ntest_gitkeep_removal_allows_new_model (test_git_preflight.GitPreflightTests.test_gitkeep_removal_allows_new_model) ... ok\ntest_incomplete_merge_blocks (test_git_preflight.GitPreflightTests.test_incomplete_merge_blocks) ... ok\ntest_invalid_base_fails (test_git_preflight.GitPreflightTests.test_invalid_base_fails) ... ok\ntest_missing_base_fails (test_git_preflight.GitPreflightTests.test_missing_base_fails) ... ok\ntest_original_art_delete_fails (test_git_preflight.GitPreflightTests.test_original_art_delete_fails) ... ok\ntest_protected_scene_delete_fails (test_git_preflight.GitPreflightTests.test_protected_scene_delete_fails) ... ok\ntest_sha_mismatch_fails (test_git_preflight.GitPreflightTests.test_sha_mismatch_fails) ... ok\ntest_ssh_remote_accepted (test_git_preflight.GitPreflightTests.test_ssh_remote_accepted) ... ok\ntest_token_pattern_fails_without_leaking_token (test_git_preflight.GitPreflightTests.test_token_pattern_fails_without_leaking_token) ... ok\ntest_trailing_whitespace_fails (test_git_preflight.GitPreflightTests.test_trailing_whitespace_fails) ... ok\ntest_untracked_file_fails (test_git_preflight.GitPreflightTests.test_untracked_file_fails) ... ok\ntest_art_source_separation_fails (test_hardening.HardenedStructureTests.test_art_source_separation_fails) ... ok\ntest_candidate_concept_approval_forgery_fails (test_hardening.HardenedStructureTests.test_candidate_concept_approval_forgery_fails) ... ok\ntest_case_collision_fails (test_hardening.HardenedStructureTests.test_case_collision_fails) ... ok\ntest_character_role_forgery_fails (test_hardening.HardenedStructureTests.test_character_role_forgery_fails) ... ok\ntest_corrupted_master_source_hash_fails (test_hardening.HardenedStructureTests.test_corrupted_master_source_hash_fails) ... ok\ntest_duplicate_id_case_insensitive_fails (test_hardening.HardenedStructureTests.test_duplicate_id_case_insensitive_fails) ... ok\ntest_duplicate_unique_hook_fails (test_hardening.HardenedStructureTests.test_duplicate_unique_hook_fails) ... ok\ntest_escape_main_scene_fails (test_hardening.HardenedStructureTests.test_escape_main_scene_fails) ... ok\ntest_large_binary_without_policy_fails (test_hardening.HardenedStructureTests.test_large_binary_without_policy_fails) ... ok\ntest_large_webp_without_policy_fails (test_hardening.HardenedStructureTests.test_large_webp_without_policy_fails) ... ok\ntest_master_image_cannot_arrive_unreviewed (test_hardening.HardenedStructureTests.test_master_image_cannot_arrive_unreviewed) ... ok\ntest_missing_character_plan_fails (test_hardening.HardenedStructureTests.test_missing_character_plan_fails) ... ok\ntest_missing_external_resource_fails (test_hardening.HardenedStructureTests.test_missing_external_resource_fails) ... ok\ntest_missing_first_level_fails (test_hardening.HardenedStructureTests.test_missing_first_level_fails) ... ok\ntest_positive_layout_and_legacy_hold (test_hardening.HardenedStructureTests.test_positive_layout_and_legacy_hold) ... ok\ntest_registry_traversal_fails (test_hardening.HardenedStructureTests.test_registry_traversal_fails) ... ok\ntest_secret_env_fails (test_hardening.HardenedStructureTests.test_secret_env_fails) ... ok\ntest_signing_key_fails (test_hardening.HardenedStructureTests.test_signing_key_fails) ... ok\ntest_skipped_godot_gate_fails (test_hardening.HardenedStructureTests.test_skipped_godot_gate_fails) ... ok\ntest_symlink_fails (test_hardening.HardenedStructureTests.test_symlink_fails) ... ok\ntest_unarchived_reference_cannot_fake_section_verification (test_hardening.HardenedStructureTests.test_unarchived_reference_cannot_fake_section_verification) ... ok\ntest_undocumented_waiver_fails (test_hardening.HardenedStructureTests.test_undocumented_waiver_fails) ... ok\ntest_unregistered_character_folder_fails (test_hardening.HardenedStructureTests.test_unregistered_character_folder_fails) ... ok\ntest_unverified_source_deletion_claim_fails (test_hardening.HardenedStructureTests.test_unverified_source_deletion_claim_fails) ... ok\ntest_unverified_status_fails (test_hardening.HardenedStructureTests.test_unverified_status_fails) ... ok\ntest_all_asset_families_must_be_covered (test_infographic_policy.InfographicPolicyTests.test_all_asset_families_must_be_covered) ... ok\ntest_complete_unapproved_policy_is_accepted_as_metadata (test_infographic_policy.InfographicPolicyTests.test_complete_unapproved_policy_is_accepted_as_metadata) ... ok\ntest_generated_concept_cannot_claim_runtime_proof (test_infographic_policy.InfographicPolicyTests.test_generated_concept_cannot_claim_runtime_proof) ... ok\ntest_missing_policy_is_not_a_pass (test_infographic_policy.InfographicPolicyTests.test_missing_policy_is_not_a_pass) ... ok\ntest_owner_approval_flag_cannot_be_removed (test_infographic_policy.InfographicPolicyTests.test_owner_approval_flag_cannot_be_removed) ... ok\ntest_reference_hash_cannot_silently_change (test_infographic_policy.InfographicPolicyTests.test_reference_hash_cannot_silently_change) ... ok\ntest_template_cannot_forge_native_engine_proof (test_infographic_policy.InfographicPolicyTests.test_template_cannot_forge_native_engine_proof) ... ok\ntest_template_cannot_self_approve (test_infographic_policy.InfographicPolicyTests.test_template_cannot_self_approve) ... ok\ntest_weapon_panel_cannot_be_removed (test_infographic_policy.InfographicPolicyTests.test_weapon_panel_cannot_be_removed) ... ok\ntest_ability_passes_as_not_implemented_fixture (test_production_contract.ContractTests.test_ability_passes_as_not_implemented_fixture) ... ok\ntest_ability_rejects_client_damage_auth (test_production_contract.ContractTests.test_ability_rejects_client_damage_auth) ... ok\ntest_ability_rejects_double_commit_allowed (test_production_contract.ContractTests.test_ability_rejects_double_commit_allowed) ... ok\ntest_ability_rejects_missing_telegraph_caption (test_production_contract.ContractTests.test_ability_rejects_missing_telegraph_caption) ... ok\ntest_ability_rejects_zero_active (test_production_contract.ContractTests.test_ability_rejects_zero_active) ... ok\ntest_bad_lod_fraction_type_is_rejected_not_crash (test_production_contract.ContractTests.test_bad_lod_fraction_type_is_rejected_not_crash) ... ok\ntest_integrity_detects_case_collision (test_production_contract.ContractTests.test_integrity_detects_case_collision) ... ok\ntest_integrity_detects_mismatch (test_production_contract.ContractTests.test_integrity_detects_mismatch) ... ok\ntest_integrity_happy_path (test_production_contract.ContractTests.test_integrity_happy_path) ... ok\ntest_missing_locomotion_states_rejected (test_production_contract.ContractTests.test_missing_locomotion_states_rejected) ... ok\ntest_path_refuses_windows_drive_absolute_and_symlink_style (test_production_contract.ContractTests.test_path_refuses_windows_drive_absolute_and_symlink_style) ... ok\ntest_rejects_1p_reusing_3p (test_production_contract.ContractTests.test_rejects_1p_reusing_3p) ... ok\ntest_rejects_bad_orientation (test_production_contract.ContractTests.test_rejects_bad_orientation) ... ok\ntest_rejects_doubled_sockets (test_production_contract.ContractTests.test_rejects_doubled_sockets) ... ok\ntest_rejects_fake_blender_evidence (test_production_contract.ContractTests.test_rejects_fake_blender_evidence) ... ok\ntest_rejects_traversal (test_production_contract.ContractTests.test_rejects_traversal) ... ok\ntest_rejects_unverified_promotion (test_production_contract.ContractTests.test_rejects_unverified_promotion) ... ok\ntest_rejects_vfx_as_collision (test_production_contract.ContractTests.test_rejects_vfx_as_collision) ... ok\ntest_rejects_visual_canonless_name (test_production_contract.ContractTests.test_rejects_visual_canonless_name) ... ok\ntest_release_gate_always_needs_external_proof (test_production_contract.ContractTests.test_release_gate_always_needs_external_proof) ... ok\ntest_rig_proof_cannot_be_faked_in_spec (test_production_contract.ContractTests.test_rig_proof_cannot_be_faked_in_spec) ... ok\ntest_spec_only_rejects_false_signed_receipt (test_production_contract.ContractTests.test_spec_only_rejects_false_signed_receipt) ... ok\ntest_spec_passes_structurally_only (test_production_contract.ContractTests.test_spec_passes_structurally_only) ... ok\ntest_canon_override_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_canon_override_rejected) ... ok\ntest_cli_missing_files_blocked (test_raw_sculpt_intake.OwnerSculptSealTests.test_cli_missing_files_blocked) ... ok\ntest_duplicate_screenshot_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_duplicate_screenshot_rejected) ... ok\ntest_eight_exact_screens (test_raw_sculpt_intake.OwnerSculptSealTests.test_eight_exact_screens) ... ok\ntest_fake_glb_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_fake_glb_rejected) ... ok\ntest_fake_godot_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_fake_godot_rejected) ... ok\ntest_false_final_model_gate_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_false_final_model_gate_rejected) ... ok\ntest_false_github_binary_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_false_github_binary_rejected) ... ok\ntest_missing_screenshot_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_missing_screenshot_rejected) ... ok\ntest_missing_source_files_fails_closed (test_raw_sculpt_intake.OwnerSculptSealTests.test_missing_source_files_fails_closed) ... ok\ntest_path_traversal_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_path_traversal_rejected) ... ok\ntest_razor_humanoid_identity_swap_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_razor_humanoid_identity_swap_rejected) ... ok\ntest_readonly_manifest_cli_passes_without_source (test_raw_sculpt_intake.OwnerSculptSealTests.test_readonly_manifest_cli_passes_without_source) ... ok\ntest_stat_ui_promotion_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_stat_ui_promotion_rejected) ... ok\ntest_unnamed_hero_misassigned_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_unnamed_hero_misassigned_rejected) ... ok\ntest_valid_spec_only (test_raw_sculpt_intake.OwnerSculptSealTests.test_valid_spec_only) ... ok\ntest_wrong_dimensions_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_dimensions_rejected) ... ok\ntest_wrong_mime_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_mime_rejected) ... ok\ntest_wrong_original_size_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_original_size_rejected) ... ok\ntest_wrong_source_sha_rejected (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_source_sha_rejected) ... ok\ntest_wrong_webp_payload_fails_closed (test_raw_sculpt_intake.OwnerSculptSealTests.test_wrong_webp_payload_fails_closed) ... ok\ntest_asset_ids_are_unique_and_unfinished (test_repository.ScaffoldTests.test_asset_ids_are_unique_and_unfinished) ... ok\ntest_bootstrap_instances_only_the_first_practice_level (test_repository.ScaffoldTests.test_bootstrap_instances_only_the_first_practice_level) ... ok\ntest_each_character_has_a_registered_blueprint (test_repository.ScaffoldTests.test_each_character_has_a_registered_blueprint) ... ok\ntest_structure_validator (test_repository.ScaffoldTests.test_structure_validator) ... ok\ntest_canonical_source_false_claim_is_rejected (test_visual_canon.VisualCanonTests.test_canonical_source_false_claim_is_rejected) ... ok\ntest_changed_hero_face_anchor_is_rejected (test_visual_canon.VisualCanonTests.test_changed_hero_face_anchor_is_rejected) ... ok\ntest_changed_thorndell_weapon_is_rejected (test_visual_canon.VisualCanonTests.test_changed_thorndell_weapon_is_rejected) ... ok\ntest_changed_vellaris_ability_is_rejected (test_visual_canon.VisualCanonTests.test_changed_vellaris_ability_is_rejected) ... ok\ntest_current_source_archive_states_are_valid (test_visual_canon.VisualCanonTests.test_current_source_archive_states_are_valid) ... ok\ntest_dreadhull_ability_mechanics_cannot_be_replaced_under_same_name (test_visual_canon.VisualCanonTests.test_dreadhull_ability_mechanics_cannot_be_replaced_under_same_name) ... ok\ntest_dreadhull_approval_cannot_be_downgraded (test_visual_canon.VisualCanonTests.test_dreadhull_approval_cannot_be_downgraded) ... ok\ntest_dreadhull_dredge_cannot_be_replaced (test_visual_canon.VisualCanonTests.test_dreadhull_dredge_cannot_be_replaced) ... ok\ntest_dreadhull_kit_cannot_be_replaced (test_visual_canon.VisualCanonTests.test_dreadhull_kit_cannot_be_replaced) ... ok\ntest_dreadhull_mime_cannot_be_changed (test_visual_canon.VisualCanonTests.test_dreadhull_mime_cannot_be_changed) ... ok\ntest_dreadhull_passive_mechanics_are_pinned (test_visual_canon.VisualCanonTests.test_dreadhull_passive_mechanics_are_pinned) ... ok\ntest_dreadhull_reference_is_immutable (test_visual_canon.VisualCanonTests.test_dreadhull_reference_is_immutable) ... ok\ntest_dreadhull_visual_identity_cannot_be_rewritten (test_visual_canon.VisualCanonTests.test_dreadhull_visual_identity_cannot_be_rewritten) ... ok\ntest_dreadhull_visual_traits_cannot_be_silently_extended (test_visual_canon.VisualCanonTests.test_dreadhull_visual_traits_cannot_be_silently_extended) ... ok\ntest_dreadhull_weapon_keyword_cannot_hide_replacement (test_visual_canon.VisualCanonTests.test_dreadhull_weapon_keyword_cannot_hide_replacement) ... ok\ntest_extra_lock_cannot_approve_unregistered_hero (test_visual_canon.VisualCanonTests.test_extra_lock_cannot_approve_unregistered_hero) ... ok\ntest_infographic_hierarchy_cannot_be_dropped (test_visual_canon.VisualCanonTests.test_infographic_hierarchy_cannot_be_dropped) ... ok\ntest_new_owner_approved_character_requires_own_canon_lock (test_visual_canon.VisualCanonTests.test_new_owner_approved_character_requires_own_canon_lock) ... ok\ntest_original_webp_filename_and_format_are_pinned (test_visual_canon.VisualCanonTests.test_original_webp_filename_and_format_are_pinned) ... ok\ntest_reviewed_proposal_still_cannot_self_promote (test_visual_canon.VisualCanonTests.test_reviewed_proposal_still_cannot_self_promote) ... ok\ntest_swapped_image_digest_is_rejected (test_visual_canon.VisualCanonTests.test_swapped_image_digest_is_rejected) ... ok\ntest_unregistered_art_in_canonical_directory_fails (test_visual_canon.VisualCanonTests.test_unregistered_art_in_canonical_directory_fails) ... ok\ntest_unresolved_corvex_korvex_duplicate_fails (test_visual_canon.VisualCanonTests.test_unresolved_corvex_korvex_duplicate_fails) ... ok\ntest_untracked_proposal_fails (test_visual_canon.VisualCanonTests.test_untracked_proposal_fails) ... ok\ntest_valid_unapproved_proposal_can_be_kept_for_review (test_visual_canon.VisualCanonTests.test_valid_unapproved_proposal_can_be_kept_for_review) ... ok\ntest_webp_bytes_mislabelled_as_png_fail_canon_byte_checks (test_visual_canon.VisualCanonTests.test_webp_bytes_mislabelled_as_png_fail_canon_byte_checks) ... ok\n\n----------------------------------------------------------------------\nRan 194 tests in 2.665s\n\nOK\n{\n  \"check\": \"AETHERFALL_SPEC_OR_INTEGRITY_ONLY\",\n  \"errors\": [\n    \"native engine + independent LAW-108 signature + real owner-phone evidence required; offline validator cannot certify\"\n  ],\n  \"gameplay_certified\": false,\n  \"native_certified\": false,\n  \"release_certified\": false,\n  \"result\": \"BLOCKED\"\n}\nBLOCKED: missing/unreadable source screenshot: 40174.jpg; missing/unreadable source screenshot: 40166.jpg; missing/unreadable source screenshot: 40168.jpg; missing/unreadable source screenshot: 40170.jpg; missing/unreadable source screenshot: 40149.jpg; missing/unreadable source screenshot: 40151.jpg; missing/unreadable source screenshot: 40136.jpg; missing/unreadable source screenshot: 40132.jpg\nMETADATA_VALIDATED_ONLY \u2014 no raw 3D or gameplay proof\n",
+    "structure.log": "PASS: structure, infographic policy, character/canon gates, Blender handoff claims, Godot refs and migration safety (STATIC ONLY; NO NATIVE ART OR GAMEPLAY PROOF)\n",
+    "media_collection_fixture-final.log": "AETHERFALL_COMPLETE_CAPTURE_PASS: 31 groups, 89 screenshots, 8 videos; same-source coverage verified\n{\n  \"scope\": \"Disposable synthetic PNG/H.264 fixtures exercise decoder/coverage/concat logic only. No Godot rendering, gameplay, device or release proof.\",\n  \"complete_fixture_assembly\": \"COMPLETE_PASS\",\n  \"groups\": 31,\n  \"screenshots\": 89,\n  \"videos\": 8,\n  \"damage_frames\": 742,\n  \"tank_frames\": 728,\n  \"short_resealed_video_rejected\": \"Video frame coverage mismatch\",\n  \"corrupt_png_rejected\": \"Media verification failed: c:png @ 0x564ca1b69140] Error processing packet in decoder: Invalid data found when processing input\\n[vist#0:0/png @ 0x564ca1b6a400] [dec:png @ 0x564ca1b69140] Task finished\",\n  \"corrupt_video_probe\": {\n    \"exit\": 0,\n    \"stderr_present\": true,\n    \"metadata\": {\n      \"programs\": [],\n      \"stream_groups\": [],\n      \"streams\": [\n        {\n          \"width\": 854,\n          \"height\": 480,\n          \"duration\": \"2.333333\",\n          \"nb_read_frames\": \"56\"\n        }\n      ]\n    }\n  },\n  \"corrupt_full_count_video_rejected\": \"Media verification failed: [h264 @ 0x558514ca3000] top block unavailable for requested intra mode -1\\n[h264 @ 0x558514ca3000] error while decoding MB 2 0, bytestream 12163\\n[h264 @ 0x558514ca3000] top b\",\n  \"elapsed_seconds\": 22.297,\n  \"complete\": true\n}\n",
+    "workflow-syntax-final.json": "{\n  \"all_shell_steps_parse\": true,\n  \"steps\": [\n    {\n      \"job\": \"static-source-security\",\n      \"step\": \"Validate source and migration boundary\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"static-source-security\",\n      \"step\": \"Run adversarial standard-library tests\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-source-preparation\",\n      \"step\": \"Declare complete capture coverage\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-source-preparation\",\n      \"step\": \"Download and SHA256-verify official native Godot 4.7.2\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-source-preparation\",\n      \"step\": \"Genuine headless import and five-frame project boot (not visual/gameplay proof)\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-source-preparation\",\n      \"step\": \"Exercise all native suites and prepare one immutable source archive\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-capture-groups\",\n      \"step\": \"Prepare exact engine and media tools on this disposable runner\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-capture-groups\",\n      \"step\": \"Capture this bounded group with all native assertions\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-godot-4-7-2-smoke\",\n      \"step\": \"Require every source and capture job to succeed\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-godot-4-7-2-smoke\",\n      \"step\": \"Prepare media verification tools on this disposable runner\",\n      \"exit\": 0\n    },\n    {\n      \"job\": \"native-godot-4-7-2-smoke\",\n      \"step\": \"Verify all coverage and assemble genuine captured clips\",\n      \"exit\": 0\n    }\n  ],\n  \"max_parallel\": 12,\n  \"job_caps_unchanged\": true,\n  \"artifact_retention_days\": 1\n}\n"
+  }
+}

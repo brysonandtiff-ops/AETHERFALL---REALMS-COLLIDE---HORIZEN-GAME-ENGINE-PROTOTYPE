@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # From the repository root: GODOT=/path/to/Godot bash tools/unbound_reach_evidence.sh /tmp/new-evidence-directory
 set -euo pipefail
+MODE="${AF_EVIDENCE_MODE:-all}"
+case "$MODE" in all|prepare) ;; *) echo 'AF_EVIDENCE_MODE must be all or prepare' >&2; exit 2 ;; esac
+if [[ -n "${AF_REACH_CAPTURE_HERO:-}" ]]; then
+  echo 'Full/prepare evidence cannot inherit a partial hero filter' >&2
+  exit 2
+fi
 GODOT="${GODOT:-godot}"
 OUT="${1:?Supply a new output directory}"
 tested_commit=$(git rev-parse --verify HEAD)
@@ -80,6 +86,10 @@ for suite in starfall_match starfall_alpha starfall_kit starfall_team starfall_f
   grep -Eq "^${suite^^}_PASS([ :]|$)" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
+if [[ "$MODE" == prepare ]]; then
+  python3 tools/unbound_reach_evidence_shards.py seal-prepared "$OUT"
+  exit 0
+fi
 export LIBGL_ALWAYS_SOFTWARE=1
 mkdir "$OUT/frames/damage" "$OUT/damage-views"
 AF_DAMAGE_CAPTURE_DIR="$OUT/damage-views" AF_DAMAGE_FRAME_DIR="$OUT/frames/damage" \
