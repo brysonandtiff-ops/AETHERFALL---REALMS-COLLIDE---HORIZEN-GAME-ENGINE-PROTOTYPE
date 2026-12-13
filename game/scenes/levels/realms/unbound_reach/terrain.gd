@@ -211,8 +211,7 @@ func island(p: Vector3, radius: float, depth: float, top: Color, kind := Surface
 		var size := Vector3(radius*0.16,drop,1)
 		falls.append(Transform3D(Basis.looking_at(-out).scaled_local(size),p+out*(radius-0.24)))
 
-func make_world() -> void:
-	scenery.seed = 775103
+func world_effects() -> void:
 	# Standalone trials share this entry point. The embedded ones use the range layer.
 	const Settings := preload("res://scripts/ui/reach_display.gd")
 	if Settings.graphics != Settings.Graphics.PERFORMANCE:
@@ -229,6 +228,10 @@ func make_world() -> void:
 		screen.material = grade
 		finish.add_child(screen)
 		screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func make_world() -> void:
+	scenery.seed = 775103
+	world_effects()
 	island(Vector3.ZERO,15,25,Color("635b77"),Surface.MARBLE)
 	ring(Vector3(0,0.045,0),4.7,0.038,Color("af492a"))
 	ring(Vector3(0,0.045,0),14.4,0.05,Color("996737"))

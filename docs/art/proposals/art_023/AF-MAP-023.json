@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-MAP-023",
+  "asset_type": "level",
+  "display_name": "Starfall Crossing",
+  "version": "023-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 3ad0ece and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png",
+    "image_sha256": "479a73952de19e9df8654fb9504893fc48c09c7e2654a032495729314fc64a48",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      },
+      {
+        "id": "top_down_map",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      },
+      {
+        "id": "routes_cover_and_sightlines",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      },
+      {
+        "id": "spawns_objectives_and_exits",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      },
+      {
+        "id": "traversal_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-MAP-023/proposals/Art_023.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "A control match above the clouds. From the two sanctuaries, cross the gold causeways or take a garden flank to the high galleries. The central ward decides the match. Spawn on the north or south island. The short route goes towards the seal. Reach the gallery by ramp. Low walls interrupt the longest sightlines. Return to the hall from pause or results. Start level with the court. West rises 3.6 m, east 1.8 m. Sloped viaducts link both heights to the ward. Use the parapets for cover. Frame the amber moon with belfries. Dress the blue and rose sanctuaries in onyx and bronze. Contrast garden paths with a pale marble court. Run, jump and use mobility skills on the bridges. Recover from a fall at base. Instance distant GLBs. Keep a lighter graphics setting for mobile."
+}

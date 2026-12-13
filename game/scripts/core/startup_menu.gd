@@ -116,6 +116,9 @@ func _ready() -> void:
 		Hall.tab(navigation[page],Display.contrast)
 		navigation[page].text = navigation[page].text.to_upper()
 		navigation[page].pressed.connect(_show_page.bind(page))
+	Display.style_button(%BotMatch)
+	%BotMatch.pressed.connect(func():
+		get_tree().change_scene_to_file("res://scenes/levels/realms/unbound_reach/starfall/starfall.tscn"))
 	enter_button.pressed.connect(_enter_range)
 	%Hub.pressed.connect(_enter_range)
 	%BrowseHeroes.pressed.connect(_show_page.bind("Heroes"))
@@ -255,7 +258,13 @@ func _layout() -> void:
 	%Header.get_node("Navigation").add_theme_constant_override("separation",3 if small_header else 8)
 	for node in navigation.values():
 		node.add_theme_font_size_override("font_size",16 if small_header else 20)
-	settings_button.custom_minimum_size.x = 76 if small_header else 112
+	var tight := size.x-Display.inset.x-Display.inset.z < 784.
+	for tab in navigation.values():
+		if tight:
+			tab.add_theme_font_size_override("font_size",14)
+	%BotMatch.custom_minimum_size.x = 79 if tight else 130
+	%BotMatch.add_theme_font_size_override("font_size",14 if tight else 19)
+	settings_button.custom_minimum_size.x = 60 if tight else (76 if small_header else 112)
 	%Summary.add_theme_font_size_override("font_size",17 if short or compact else 21)
 	%FeaturedCopy.add_theme_constant_override("separation",7 if short or compact else 11)
 	for link in [%BrowseHeroes,%BrowseDrills]:
@@ -279,9 +288,9 @@ func _layout() -> void:
 	%HomeLinks.vertical = compact
 	%Shortcuts.vertical = narrow
 	%Drills.columns = 1 if compact else 2
-	%HomeNav.custom_minimum_size.x = 68 if narrow else 110
-	%HeroRoster.custom_minimum_size.x = 70.0 if narrow else 110.0
-	%LabNav.custom_minimum_size.x = 101.0 if narrow else 140.0
+	%HomeNav.custom_minimum_size.x = 52 if tight else 110
+	%HeroRoster.custom_minimum_size.x = 57.0 if tight else 110.0
+	%LabNav.custom_minimum_size.x = 90.0 if tight else 140.0
 	%Feature.custom_minimum_size.y = 585 if compact else (299 if short else 365)
 	%FeaturedCopy.anchor_right = 1.0 if compact else 0.46
 	%FeaturedCopy.anchor_bottom = 0.53 if compact else 1.0

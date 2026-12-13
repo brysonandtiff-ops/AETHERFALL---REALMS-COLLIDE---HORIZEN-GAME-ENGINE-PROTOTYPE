@@ -116,6 +116,14 @@ size_flags_vertical = 4
 toggle_mode = true
 text = "Home"
 
+[node name="BotMatch" type="Button" parent="Shell/Header/Navigation"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"AccentButton"
+text = "BOT MATCH"
+
 [node name="HeroRoster" type="Button" parent="Shell/Header/Navigation"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 48)

@@ -1,0 +1,270 @@
+extends Control
+
+const Fighter := preload("fighter.gd")
+const Hall := preload("res://scripts/ui/hall_style.gd")
+const Display := preload("res://scripts/ui/reach_display.gd")
+const Runes := preload("res://scripts/ui/runes.gd")
+const Action := preload("res://scripts/ui/action_button.gd")
+const INK := Color("0a0619")
+const CREAM := Color("fff1ce")
+const AZURE := Color("69e6ff")
+const ROSE := Color("ff7696")
+const GOLD := Color("ffd582")
+const HEALTH := Color("89ffce")
+const TEAM := [AZURE,ROSE,GOLD]
+var game
+var hero: Fighter
+var portrait: Texture2D
+var skills: Array[Action] = []
+var pause_rect := Rect2()
+var view_rect := Rect2()
+var jump_rect := Rect2()
+var vitals := Rect2()
+var compass := Rect2()
+var marked: Fighter
+var sight: Array[Fighter] = []
+var tight := false
+var mobile := false
+var center := Vector2.ZERO
+
+func setup(world) -> void:
+	game = world
+	hero = game.player
+	portrait = Runes.portrait(Fighter.IDS[hero.slot],Fighter.ROLES[hero.slot])
+	mouse_filter = MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	for i in 5:
+		var button := Action.new()
+		var label: String = Fighter.SPELLS[hero.slot][i]
+		button.setup(Fighter.IDS[hero.slot],label,i,Fighter.COOLDOWNS[hero.slot][i])
+		button.ultimate = i==4
+		button.mouse_filter = MOUSE_FILTER_IGNORE
+		if i==4: button.add_theme_stylebox_override("normal",Hall.panel("wine"))
+		skills.append(button)
+		add_child(button)
+	resized.connect(_layout)
+	_layout()
+
+func _layout() -> void:
+	var inset := Display.inset
+	var w := size.x-inset.x-inset.z
+	var h := size.y-inset.y-inset.w
+	center = size*.5
+	tight = w<765. or h<490.
+	mobile = game.touch
+	var right := size.x-inset.z-12.
+	var bottom := size.y-inset.w-12.
+	var top := inset.y+10.
+	var bar := minf(366.,w-(122 if mobile else 28))
+	compass = Rect2(inset.x+(w-bar)/2.,top,bar,65 if tight else 78)
+	var slot := minf(82.,(w-24.)/5.) if w<730. else (64. if tight else 78.)
+	var height := 66. if tight else 82.
+	var x := right-slot*5.
+	for i in 5:
+		skills[i].position = Vector2(x+slot*i,bottom-height)
+		skills[i].size = Vector2(slot-4.,height)
+	var y := bottom-(height+65. if w<730. else 66.)
+	vitals = Rect2(inset.x+12.,y,222. if tight else 271.,60.)
+	pause_rect = Rect2(right-48.,top,48,46)
+	view_rect = Rect2(inset.x+12.,top,48,46)
+	jump_rect = Rect2(right-65.,bottom-height-61.,61,52)
+
+func refresh() -> void:
+	if mobile != game.touch: _layout()
+	var id := hero.slot
+	var keys := ["LMB","Q","E","F","G"]
+	if game.pad_hints: keys = ["RT","LB","RB","B","↑"]
+	for i in 5:
+		var hint := "Ready" if mobile else str(keys[i])
+		if i==4 and hero.charge<100.:
+			hint = "%d%%" % hero.charge
+		skills[i].refresh(Fighter.SPELLS[id][i],hint,hero.cooldown[i])
+		skills[i].modulate = Color(.67,.62,.78) if (i==4 and hero.charge<100.) or (i>0 and hero.silence>0.) else Color.WHITE
+		skills[i].visible = hero.hp>0.
+	sight.clear()
+	for other in game.fighters:
+		if other==hero or other.hp<=0.: continue
+		if game.clear_line(game.camera.position,other.chest()): sight.append(other)
+	marked = game.aim_target(hero,game.direction(),Fighter.REACH[id],id>=4) if hero.hp>0. else null
+	queue_redraw()
+
+func _text(p: Vector2, text: String, px: int, color := CREAM, face := false) -> void:
+	var font: Font = Hall.title() if face else Hall.body()
+	var x := p.x-font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x*.5
+	var at := Vector2(x,p.y+px*.34).round()
+	draw_string_outline(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,4,INK)
+	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
+
+func _strip(rect: Rect2, tone := "glass") -> void:
+	draw_style_box(Hall.panel("focus" if Display.contrast else tone,3),rect)
+
+func _score() -> void:
+	var box := compass
+	var mid := box.get_center()
+	var c = game.clock
+	var tiny := box.size.x<285.
+	_strip(box)
+	var half := box.size.x*.5
+	for i in 2:
+		var tint: Color = TEAM[i]
+		var x := box.position.x+10. if i==0 else box.end.x-half+38.
+		var width := half-48.
+		var label := ("AZURE  " if i==0 else "ROSE  ") if not tiny else ("A  " if i==0 else "R  ")
+		_text(Vector2(x+width*.5,box.position.y+17.),label+str(int(c.points[i])),16 if tight else 20,tint)
+		draw_rect(Rect2(x,box.position.y+33,width,4),Color(tint,.25))
+		var amount: float = c.points[i]*width/100.
+		draw_rect(Rect2(x if not i else x+width-amount,box.position.y+33,amount,4),tint)
+	var seconds := ceili(c.remaining)
+	_text(Vector2(mid.x,box.position.y+19),"OT" if c.overtime else "%d:%02d" % [int(seconds/60.),seconds%60],18,GOLD)
+	var title := "WARD OPEN"
+	var color: Color = TEAM[c.owner]
+	if c.contested:
+		title = "CONTESTED"
+		color = CREAM
+	elif c.challenger!=2 and c.progress>0.:
+		title = "SECURING" if c.challenger==0 else "LOSING WARD"
+		color = TEAM[c.challenger]
+	elif c.owner!=2: title = "AZURE HOLDS" if c.owner==0 else "ROSE HOLDS"
+	_text(Vector2(mid.x,box.position.y+49+(0 if tight else 5)),title,15 if tight else 18,color)
+	if c.progress>0.:
+		draw_rect(Rect2(mid.x-(half-18.)*c.progress,box.end.y-6,(box.size.x-36.)*c.progress,3),TEAM[c.challenger])
+
+func _status() -> void:
+	var at := vitals.position
+	_strip(vitals)
+	draw_texture_rect(portrait,Rect2(at+Vector2(5,5),Vector2(50,50)),false)
+	var hp := hero.health_ratio()
+	var tint := ROSE if hp<.3 else AZURE
+	var w := vitals.size.x-74.
+	var shield := " +%d" % ceili(hero.barrier) if hero.barrier else ""
+	var target := at+Vector2(63+w*.5,16)
+	_text(target,"%s    %d%s / %d" % [Fighter.NAMES[hero.slot],ceili(hero.hp),shield,Fighter.HEALTH[hero.slot]],14 if tight else 16,tint)
+	draw_rect(Rect2(at+Vector2(63,30),Vector2(w,10)),Color("473554"))
+	draw_rect(Rect2(at+Vector2(63,30),Vector2(w*hp,10)),tint)
+	for i in range(1,10):
+		draw_rect(Rect2(at+Vector2(63+w*i/10.,30),Vector2(1.3,10)),INK)
+	draw_rect(Rect2(at+Vector2(63,45),Vector2(w,5)),Color("48344e"))
+	draw_rect(Rect2(at+Vector2(63,45),Vector2(w*hero.charge/100.,5)),GOLD)
+	var state := ""
+	if hero.silence>0.: state = "SILENCED"
+	elif hero.immunity>0.: state = "SPAWN WARD"
+	elif hero.slow>0.: state = "SLOWED"
+	elif hero.boost>0.: state = "EMPOWERED"
+	elif hero.marks>0.: state = "EXPOSED"
+	elif hero.regen>0.: state = "REGENERATING"
+	if state: _text(Vector2(vitals.get_center().x,vitals.position.y-15),state,15,GOLD)
+
+func _map() -> void:
+	# North is fixed. Teammates share their location, opponents require sight.
+	var origin := Vector2(103+Display.inset.x,129+Display.inset.y)
+	var factor := 2.07
+	_strip(Rect2(origin-Vector2(78,74),Vector2(156,148)))
+	for span in game.spans:
+		var frame: Transform3D = span.frame
+		var part: Vector3 = frame.basis.z*span.length*.5
+		var a := Vector2(frame.origin.x+part.x,frame.origin.z+part.z)
+		var b := Vector2(frame.origin.x-part.x,frame.origin.z-part.z)
+		draw_line(origin+a*factor,origin+b*factor,Color("856e95"),span.width*factor,true)
+	for rim in game.rims:
+		var at := origin+Vector2(rim.x,rim.z)*factor
+		draw_circle(at,rim.w*factor,Color("57436e"))
+		draw_arc(at,rim.w*factor,0,TAU,32,Color("ae92b2"),1.,true)
+	var tone: Color = TEAM[game.clock.owner]
+	draw_circle(origin,game.WARD_RADIUS*factor,Color(tone,.36))
+	draw_arc(origin,game.WARD_RADIUS*factor,0,TAU,28,tone,1.8,true)
+	for f in game.fighters:
+		if f.hp<=0 or (f.team==1 and not f in sight): continue
+		var at := origin+Vector2(f.position.x,f.position.z)*factor
+		if f==hero:
+			var dir := Vector2.UP.rotated(-game.yaw)
+			draw_colored_polygon(PackedVector2Array([at+dir*8.,at+dir.rotated(2.43)*6.,at-dir*2.,at+dir.rotated(-2.43)*6.]),CREAM)
+		else:
+			draw_circle(at,4.3,INK)
+			draw_circle(at,3.3,TEAM[f.team])
+
+func _actors() -> void:
+	var used: Array[Rect2] = []
+	var camera: Camera3D = game.camera
+	for other in sight:
+		var point := other.position+Vector3.UP*(2.75 if other.slot<2 else 2.41)
+		if camera.is_position_behind(point): continue
+		var pos := camera.unproject_position(point)
+		if pos.y < compass.end.y+16. or pos.y>size.y-76. or absf(pos.x-center.x)>center.x-35.: continue
+		var plate := Rect2(pos-Vector2(57,24),Vector2(114,35))
+		for region in used:
+			if region.intersects(plate): plate.position.y = region.position.y-plate.size.y
+		if plate.position.y < compass.end.y: continue
+		used.append(plate)
+		pos.y = plate.position.y+24.
+		var ink: Color = Color.WHITE if other.flash>0. else TEAM[other.team]
+		var w := 72. if tight else 91.
+		var prefix := "+ " if other.team==0 else ""
+		var focus := marked==other
+		var tag: String = prefix+Fighter.NAMES[other.slot]
+		if focus: tag += "  %d" % ceili(other.hp)
+		_text(pos-Vector2(0,12),tag,14 if tight else 16,ink)
+		draw_rect(Rect2(pos.x-w*.5-2,pos.y-2,w+4,10),INK)
+		draw_rect(Rect2(pos.x-w*.5,pos.y,w*other.health_ratio(),6),ink)
+		if other.barrier: draw_rect(Rect2(pos.x-w*.5,pos.y+6,w*other.barrier/100.,3),GOLD)
+	var distance := hero.position.length()
+	if distance>6.:
+		var objective := Vector3.UP*3.92
+		var local := camera.to_local(objective)
+		var marker := camera.unproject_position(objective) if local.z<-.1 else Vector2(-1,0)
+		var outside := local.z>=-.1 or marker.x<28 or marker.x>size.x-28
+		if outside: marker = Vector2(54 if local.x<0. else size.x-54,center.y)
+		marker.y = clampf(marker.y,compass.end.y+25.,size.y-145.)
+		var arrow := ("‹  " if local.x<0 else "  ›") if outside else ""
+		_text(marker,arrow+"◆  %dm" % ceili(distance),17,TEAM[game.clock.owner])
+
+func _reticle() -> void:
+	var tone := CREAM
+	if marked: tone = HEALTH if marked.team==0 else ROSE
+	var gap: float = 6.+game.kick*240.
+	for i in 4:
+		var axis := Vector2.RIGHT.rotated(i*PI/2.)
+		draw_line(center+axis*gap,center+axis*(gap+6),INK,4.,true)
+		draw_line(center+axis*gap,center+axis*(gap+6),tone,2.,true)
+		if game.hit_time>0.:
+			axis = axis.rotated(PI/4.)
+			draw_line(center+axis*7.,center+axis*16.,GOLD,2.5,true)
+	draw_circle(center,2.3,tone)
+	if game.hit_time>0.: _text(center+Vector2(0,32),game.hit_value,18,GOLD)
+	if game.damage_time>0.:
+		var dir: Vector3 = hero.basis.inverse()*game.damage_dir
+		var a := Vector2(dir.x,dir.z).angle()
+		draw_arc(center,55.,a-.49,a+.49,24,ROSE,5.,true)
+	if hero.hp>0. and hero.health_ratio()<.3: draw_rect(Rect2(Vector2.ZERO,size),Color(ROSE,.54),false,5.)
+
+func _draw() -> void:
+	if not hero: return
+	_actors()
+	_score()
+	if mobile:
+		for pair in [[pause_rect,"II"],[view_rect,"VIEW"],[jump_rect,"JUMP"]]:
+			_strip(pair[0])
+			_text(pair[0].get_center(),pair[1],15)
+		if game.fingers.values().has("move"):
+			draw_circle(game.drag_start,55.,Color(INK,.4))
+			draw_circle(game.drag_start+game.touch_move*45.,21.,Color(AZURE,.6))
+	elif not tight:
+		if size.x>940. and size.y>580.: _map()
+		_text(Vector2(size.x-119,32),"START   /   PAUSE" if game.pad_hints else "V   View     ·     Esc   Pause",16)
+		_text(Vector2(112,32),"STARFALL CROSSING",16,GOLD,true)
+	if hero.hp<=0.:
+		_strip(Rect2(center-Vector2(151,44),Vector2(302,88)))
+		_text(center-Vector2(0,15),game.killer,19,ROSE)
+		_text(center+Vector2(0,16),"Respawn in %.1f" % hero.life,22)
+		return
+	_status()
+	_reticle()
+	if game.countdown>0.:
+		_text(center-Vector2(0,51),"DEPLOY   %d" % ceili(game.countdown),27,GOLD,true)
+		if not tight:
+			var tip := "WASD move    ·    Shift sprint    ·    Space jump    ·    Hold LMB to attack    ·    RMB focus"
+			if mobile: tip = "Drag left to move    ·    Drag right to look    ·    Hold your first skill to attack"
+			elif game.pad_hints: tip = "Move LS    ·    Look RS    ·    A jump    ·    RT attack    ·    LT focus"
+			_text(center+Vector2(0,70),tip,18)
+	elif game.message_time>0.: _text(center-Vector2(0,58),game.message,17,GOLD)
+	if game.feed_time>0. and not tight:
+		_text(Vector2(size.x-146,64),game.feed,16)

@@ -1,0 +1,206 @@
+extends Control
+const Fighter := preload("fighter.gd")
+const Hall := preload("res://scripts/ui/hall_style.gd")
+const Runes := preload("res://scripts/ui/runes.gd")
+const Display := preload("res://scripts/ui/reach_display.gd")
+const LEVELS := ["Relaxed","Standard","Veteran"]
+const BINDINGS := ["LMB","Q","E","F","G"]
+const GOLD := Color("ffda8d")
+const PALE := Color("e4d8f8")
+const BLUE := Color("91edff")
+const ROSE := Color("ff97b2")
+var game
+var scroll := ScrollContainer.new()
+var column := VBoxContainer.new()
+var faces: Array[Button] = []
+var levels: Array[Button] = []
+var loadout: Array[Label] = []
+var hero: Label
+var tip: Label
+var heading: Label
+var subtitle: Label
+var confirm: Button
+var margin := 0.
+var width := 0.
+var dock: HBoxContainer
+
+func setup(world) -> void:
+	game = world
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	add_child(scroll)
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.add_child(column)
+	column.size_flags_horizontal = SIZE_EXPAND_FILL
+	column.size_flags_vertical = SIZE_SHRINK_CENTER
+	resized.connect(_layout)
+	_lobby()
+
+func _layout() -> void:
+	var available := size.x-Display.inset.x-Display.inset.z
+	margin = 16. if available<720. or size.y<570 else 38.
+	width = minf(520.,available-2.*margin)
+	scroll.position = Vector2(margin+Display.inset.x,Display.inset.y+12.)
+	var height := size.y-Display.inset.y-Display.inset.w
+	scroll.size = Vector2(width,height-88.)
+	dock.position = Vector2(scroll.position.x,size.y-Display.inset.w-64.)
+	dock.size = Vector2(width,48.)
+	column.add_theme_constant_override("separation",6 if size.y<670 else 11)
+	if heading:
+		heading.add_theme_font_size_override("font_size",28 if width<440 or size.y<620 else 41)
+	for face in faces:
+		face.custom_minimum_size.y = 58 if size.y<620 else (65 if width<450 else 84)
+	for label in loadout:
+		label.add_theme_font_size_override("font_size",15 if width<460 or size.y<600 else 17)
+	queue_redraw()
+
+func _draw() -> void:
+	var side := margin*2+width+Display.inset.x
+	var wash := Color("0a0617")
+	draw_rect(Rect2(Vector2.ZERO,size),Color(wash,.16))
+	draw_rect(Rect2(0,0,side,size.y),Color(wash,.98 if Display.contrast else .89))
+	draw_line(Vector2(side,0),Vector2(side,size.y),Color("967154"),2.)
+	if width+margin*2.>=size.x-.5 and size.y>740.:
+		draw_rect(Rect2(0,size.y-100.,size.x,100.),Color(wash,.32))
+	if size.x-side>315.:
+		var x := size.x-30.-Display.inset.z
+		var y := size.y-40.-Display.inset.w
+		var text := "THE UNBOUND REACH"
+		draw_string_outline(Hall.title(),Vector2(x-300,y),text,HORIZONTAL_ALIGNMENT_RIGHT,300,20,6,Color("1a0b29"))
+		draw_string(Hall.title(),Vector2(x-300,y),text,HORIZONTAL_ALIGNMENT_RIGHT,300,20,GOLD)
+
+func _dock() -> HBoxContainer:
+	dock = HBoxContainer.new()
+	add_child(dock)
+	dock.add_theme_constant_override("separation",8)
+	return dock
+
+func _row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation",6)
+	column.add_child(row)
+	return row
+
+func _label(parent: Control, text: String, n := 18, color := PALE) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.size_flags_horizontal = SIZE_EXPAND_FILL
+	label.add_theme_font_override("font",Hall.body())
+	label.add_theme_font_size_override("font_size",n)
+	label.add_theme_color_override("font_color",color)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(label)
+	return label
+
+func _button(parent: Control, text: String, callback: Callable, primary := false) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.size_flags_horizontal = SIZE_EXPAND_FILL
+	if primary: button.theme_type_variation = &"AccentButton"
+	Display.style_button(button)
+	button.add_theme_font_size_override("font_size",20 if primary else 17)
+	button.pressed.connect(callback)
+	parent.add_child(button)
+	return button
+
+func _title(kicker: String, title: String) -> void:
+	subtitle = _label(column,kicker,17,BLUE)
+	heading = _label(column,title,38)
+	Hall.heading(heading)
+
+func _lobby() -> void:
+	_title("3v3    /    CONTROL    /    OFFLINE BOT MATCH","Starfall Crossing")
+	_label(column,"Hold the central ward to score. First to 100 wins. A contest stops scoring.",18)
+	var row := _row()
+	for i in Fighter.IDS.size():
+		var card := _button(row,"",choose.bind(i))
+		card.name = Fighter.IDS[i]
+		card.toggle_mode = true
+		card.icon = Runes.portrait(Fighter.IDS[i],Fighter.ROLES[i])
+		card.add_theme_constant_override("icon_max_width",72)
+		card.expand_icon = true
+		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card.accessibility_name = Fighter.NAMES[i]+" "+Fighter.ROLES[i]
+		card.tooltip_text = card.accessibility_name
+		faces.append(card)
+	hero = _label(column,"",21,GOLD)
+	for i in 5:
+		loadout.append(_label(column,"",17,BLUE if i==4 else PALE))
+	_label(column,"ENEMY BOTS",15,GOLD)
+	row = _row()
+	for i in 3:
+		var button := _button(row,LEVELS[i],level.bind(i))
+		button.toggle_mode = true
+		levels.append(button)
+	tip = _label(column,"",16)
+	row = _dock()
+	_button(row,"Home",home)
+	confirm = _button(row,"Start match",game.deploy,true)
+	confirm.size_flags_stretch_ratio = 1.95
+	choose(game.selection)
+	level(game.difficulty)
+	_layout()
+	faces[game.selection].grab_focus()
+
+func choose(id: int) -> void:
+	game.selection = id
+	for i in faces.size(): faces[i].set_pressed_no_signal(id==i)
+	hero.text = "%s    /    %s    ·    %d HP" % [Fighter.NAMES[id],Fighter.ROLES[id],Fighter.HEALTH[id]]
+	for i in 5:
+		var key: String = "" if game.touch else BINDINGS[i]+"   "
+		if not Input.get_connected_joypads().is_empty(): key = ["RT","LB","RB","B","↑"][i]+"   "
+		loadout[i].text = key+Fighter.SPELLS[id][i]+"   ·   "+Fighter.TIPS[id][i]
+
+func level(index: int) -> void:
+	game.difficulty = index
+	for i in 3: levels[i].set_pressed_no_signal(i==index)
+	tip.text = ["Slower reactions and looser aim.","Balanced reactions and aim.","Faster reactions and steadier aim."][index]
+
+func home() -> void:
+	get_tree().change_scene_to_file("res://scenes/bootstrap/main.tscn")
+
+func _clear() -> void:
+	remove_child(dock)
+	dock.queue_free()
+	scroll.scroll_vertical = 0
+	faces.clear()
+	levels.clear()
+	loadout.clear()
+	for child in column.get_children():
+		column.remove_child(child)
+		child.queue_free()
+
+func summary(results: bool) -> void:
+	_clear()
+	show()
+	var win: int = game.clock.winner
+	_title("STARFALL CROSSING     /     CONTROL",("Victory" if win==0 else "Defeat") if results else "Paused")
+	_label(column,"AZURE   %d     /     %d   ROSE        ·        %d:%02d played" % [
+			game.clock.points[0],game.clock.points[1],int(game.match_time/60.),int(game.match_time)%60],20,GOLD)
+	for team in 2:
+		var row := _row()
+		var color := BLUE if team==0 else ROSE
+		for label in ["AZURE" if team==0 else "ROSE","K / D","DMG","HEAL","HOLD"]:
+			var cell := _label(row,label,15,color)
+			if row.get_child_count()==1: cell.size_flags_stretch_ratio = 2.18
+		for f in game.fighters:
+			if f.team!=team: continue
+			row = _row()
+			var tag: String = Fighter.NAMES[f.slot]
+			for text in [tag+(" •" if f.human else ""),"%d / %d" % [f.kills,f.deaths],str(roundi(f.damage)),str(roundi(f.healing)),str(int(f.objective))+"s"]:
+				var cell := _label(row,text,16,GOLD if f.human else PALE)
+				if row.get_child_count()==1: cell.size_flags_stretch_ratio = 2.18
+	if results:
+		_label(column,"Select Rematch to keep your team or Heroes to change your pick and bot difficulty.",17)
+	else:
+		var help := "WASD move  ·  Shift sprint  ·  Space jump  ·  V camera  ·  Right click focus  ·  Hold left click to attack  ·  Q / E / F / G skills"
+		if game.touch: help = "Drag left to run and right to look. Hold the first skill and drag to attack while aiming."
+		elif game.pad_hints: help = "Sticks move and look  ·  LS sprint  ·  RS camera  ·  A jump  ·  LT focus  ·  RT attack  ·  LB / RB / B / ↑ skills"
+		_label(column,help,17)
+	var row := _dock()
+	_button(row,"Home",home)
+	_button(row,"Heroes",func(): get_tree().reload_current_scene())
+	confirm = _button(row,"Rematch" if results else "Resume",game.begin if results else game.resume_play,true)
+	confirm.size_flags_stretch_ratio = 1.45
+	_layout()
+	confirm.grab_focus()

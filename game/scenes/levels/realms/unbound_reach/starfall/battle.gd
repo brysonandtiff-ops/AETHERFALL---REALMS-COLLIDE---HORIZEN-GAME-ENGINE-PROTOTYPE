@@ -1,0 +1,330 @@
+extends "crossing.gd"
+## Shared match rules. The input source supplies intent, never a damage result.
+const Fighter := preload("fighter.gd")
+const Burst := preload("res://scripts/abilities/contact_burst.gd")
+const ControlClock := preload("control.gd")
+const MINT := Color("6dffc8")
+var fighters: Array[Fighter] = []
+var player: Fighter
+var clock := ControlClock.new()
+var difficulty := 1
+var finished := false
+var match_time := 0.
+var rng := RandomNumberGenerator.new()
+var hit_time := 0.
+var hit_value := ""
+var damage_time := 0.
+var damage_dir := Vector3.ZERO
+var message := ""
+var message_time := 0.
+var feed := ""
+var feed_time := 0.
+var killer := ""
+var fx: Node3D
+
+func notify(text: String, seconds := 1.45) -> void:
+	message = text
+	message_time = seconds
+
+func sound(clip: String, pitch := 1.) -> void:
+	get_node("/root/ReachDisplay").cue(clip,-16.,pitch)
+
+func spawn(f: Fighter) -> void:
+	var flank := 0
+	if (f.slot==2 and f.deaths%2 == 0) or (f.slot==3 and f.deaths%3==2):
+		flank = 1 if f.team == 0 else -1
+	var lane := -1 if f.slot<2 else 1
+	# Keep the player's straight approach open. Shift earlier roles one
+	# place to the right when the player takes the left spawn.
+	var column := (f.slot >> 1)-1
+	if f.human: column = -1
+	elif f.team == 0 and f.slot < player.slot: column += 1
+	var start := home(f.team)+Vector3(2.1*column,0,0)
+	f.respawn(start,route(f.team,flank,lane))
+	if f.human: f.rotation.y = 0.
+
+func build_teams(selection: int) -> void:
+	# One tank, damage and support on each side. No duplicate hero.
+	fx = Node3D.new()
+	add_child(fx)
+	for team in 2:
+		for role in 3:
+			var id := role*2
+			if selection in [id,id+1]: id = selection
+			if team == 1: id = id ^ 1
+			var f := Fighter.new()
+			f.setup(id,team,id == selection)
+			add_child(f)
+			fighters.append(f)
+			if f.human: player = f
+	# begin() places everyone once the full roster is known.
+
+func clear_line(a: Vector3, b: Vector3) -> bool:
+	if a.is_equal_approx(b): return true
+	var ray := PhysicsRayQueryParameters3D.create(a,b,1)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+func available(f: Fighter, target: Fighter, reach: float) -> bool:
+	return target.hp > 0. and f.position.distance_squared_to(target.position) < reach*reach \
+		and clear_line(f.eye(),target.chest())
+
+func aim_target(f: Fighter, aim: Vector3, reach: float, friendly := false) -> Fighter:
+	var closest: Fighter
+	var best := INF
+	for other in fighters:
+		if other == f or other.hp <= 0.: continue
+		if f.team == other.team and (not friendly or other.health_ratio() >= 1.): continue
+		var offset := other.chest()-f.eye()
+		var along := offset.dot(aim)
+		if along <= 0. or along > reach: continue
+		var miss := (offset-aim*along)*Vector3(1,.56,1)
+		var width := .56 + minf(.27,along*.013)
+		if reach < 6.: width = 1.24
+		var score := miss.length()/width+along*.006
+		if score < best and miss.length()<width and clear_line(f.eye(),other.chest()):
+			closest = other
+			best = score
+	return closest
+
+func aid_target(f: Fighter, include_self := true) -> Fighter:
+	var best: Fighter
+	for ally in fighters:
+		if ally.team != f.team or ally == f or not available(f,ally,20.): continue
+		if not best or ally.health_ratio() < best.health_ratio(): best = ally
+	if include_self and (not best or f.health_ratio()+.16 < best.health_ratio()): return f
+	return best
+
+func mark_hit(value: float, heal: bool, critical := false) -> void:
+	hit_value = ("+" if heal else "") + str(roundi(value)) + ("  CRIT" if critical else "")
+	hit_time = .32
+	sound("Restore" if heal else "Hit",1.17 if critical else 1.)
+
+func beam(from: Vector3, to: Vector3, hue: Color, width := .043) -> void:
+	if from.distance_to(to)<.09: return
+	var line := MeshInstance3D.new()
+	line.mesh = Parts.mesh("Comet")
+	line.material_override = material(hue,true)
+	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.add_child(line)
+	line.position = (from+to)*.5
+	var d := (to-from).normalized()
+	line.look_at(to,Vector3.UP if absf(d.y)<.99 else Vector3.RIGHT)
+	line.scale = Vector3(width,width,from.distance_to(to))
+	var fade := line.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	fade.tween_property(line,"scale",Vector3(.001,.001,line.scale.z),.15)
+	fade.tween_callback(line.queue_free)
+
+func wave(f: Fighter, size: float, color: Color) -> void:
+	var ripple := ring(f.position+Vector3.UP*.18,size,.11,color)
+	ripple.reparent(fx)
+	if not Display.reduced:
+		ripple.scale = Vector3.ONE*.6
+	var anim := ripple.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	anim.tween_property(ripple,"scale",Vector3.ONE*size,.33).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	anim.tween_callback(ripple.queue_free)
+
+func fall(f: Fighter, source: Fighter = null) -> void:
+	if f.life > 0.: return
+	f.hp = 0.
+	# Regroup teammates who fell together. Each still spends at least three
+	# seconds out of play. This avoids a string of isolated respawns.
+	f.life = 5.
+	f.collision_layer = 0
+	for ally in fighters:
+		if ally != f and ally.team==f.team and ally.life >= 3.:
+			f.life = minf(f.life,ally.life)
+	f.deaths += 1
+	f.hide()
+	f.burst.clear()
+	if source:
+		source.kills += 1
+		feed = Fighter.NAMES[source.slot]+"   ›   "+Fighter.NAMES[f.slot]
+		if source.human: notify("Eliminated "+Fighter.NAMES[f.slot])
+	else:
+		feed = Fighter.NAMES[f.slot]+" fell from the crossing"
+	feed_time = 2.7
+	if f.human:
+		killer = "Eliminated by "+Fighter.NAMES[source.slot] if source else "Fell from the crossing"
+
+func harm(f: Fighter, target: Fighter, amount: float, critical := false) -> void:
+	if target.hp <= 0. or target.team == f.team or target.immunity > 0.: return
+	amount *= (1.28 if f.boost>0. else 1.)*(1.25 if target.marks>0. else 1.)
+	if critical: amount *= 1.45
+	amount = minf(amount,target.hp+target.barrier)
+	var absorbed := minf(amount,target.barrier)
+	target.barrier -= absorbed
+	target.hp = maxf(0.,target.hp-amount+absorbed)
+	target.quiet = 0.
+	f.damage += amount
+	f.charge_by(amount*.105)
+	target.flash = .14
+	target.burst.trigger(Burst.Kind.SHIELD if absorbed else Burst.Kind.HIT,amount,f.position)
+	target.burst.position = Vector3.UP*1.25
+	if f.human: mark_hit(amount,false,critical)
+	if target.human:
+		damage_dir = f.position-target.position
+		damage_time = .43
+		sound("Hit",.72)
+	if target.hp <= .0001: fall(target,f)
+
+func restore(f: Fighter, ally: Fighter, power: float) -> void:
+	if ally.hp <= 0. or ally.team != f.team: return
+	var recovered := minf(Fighter.HEALTH[ally.slot]-ally.hp,power)
+	ally.hp += recovered
+	f.healing += recovered
+	if ally != f: f.charge_by(recovered*.15)
+	ally.burst.trigger(Burst.Kind.HEAL,power,f.position)
+	ally.burst.position = Vector3.UP*1.15
+	if f.human and recovered>0.: mark_hit(recovered,true)
+
+func shield(ally: Fighter, power: float) -> void:
+	ally.ward_left = 4.
+	ally.barrier = maxf(power,ally.barrier)
+	ally.burst.trigger(Burst.Kind.SHIELD,power,ally.position)
+	ally.burst.position = Vector3.UP*1.3
+
+func attack(f: Fighter, target: Fighter, aim: Vector3) -> void:
+	var length: float = Fighter.REACH[f.slot]
+	var hue: Color = AURAS[f.team]
+	var start := f.eye()+f.basis.x*.33-Vector3.UP*.28
+	var end := f.eye()+aim*length
+	if target:
+		end = target.chest()
+		if target.team == f.team:
+			restore(f,target,25.)
+			hue = MINT
+		else:
+			f.combo += 1
+			var power: float = Fighter.POWER[f.slot]
+			if f.slot == 0 and f.combo%3 == 0: power *= 1.6
+			var height := f.eye().y+aim.y*target.chest().distance_to(f.eye())
+			var critical := length>6. and height-target.position.y>1.74
+			harm(f,target,power,critical)
+	else:
+		var ray := PhysicsRayQueryParameters3D.create(f.eye(),end,1)
+		var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+		if hit: end = hit.position
+	if length<6.:
+		if f.human and not target:
+			var beyond := aim_target(f,aim,20.)
+			if beyond: notify("Close to %.1f m" % length,.55)
+		wave(f,1.47,hue)
+	else:
+		beam(start,end,hue)
+
+func _area(f: Fighter, center: Fighter, radius: float, action: int) -> void:
+	var ultimate := action == 4
+	wave(center,radius,MINT if f.slot>=4 else AURAS[f.team])
+	# The blast and caster must both see their recipient. Cover protects both sides.
+	for other in fighters:
+		if not available(center,other,radius) or not clear_line(f.eye(),other.chest()): continue
+		if other.team == f.team:
+			match f.slot:
+				0:
+					if ultimate:
+						restore(f,other,90.)
+						shield(other,72.)
+				1: shield(other,68.)
+				4:
+					restore(f,other,83. if ultimate else 43.)
+					other.slow = 0.
+					other.silence = 0.
+					other.marks = 0.
+					if ultimate: other.boost = 6.
+				5:
+					if ultimate:
+						restore(f,other,114.)
+						for i in range(1,4): other.cooldown[i] = 0.
+		elif other.immunity <= 0.:
+			match f.slot:
+				0:
+					if not ultimate:
+						harm(f,other,42.)
+						other.recoil = ((other.position-f.position)*Vector3(1,0,1)).normalized()*15.
+				1:
+					other.slow = 3.
+					harm(f,other,52.)
+				2: harm(f,other,84. if ultimate else 29.)
+				3:
+					other.barrier = 0.
+					other.silence = 3.
+					harm(f,other,64.)
+				5:
+					if not ultimate:
+						other.slow = 3.6
+						harm(f,other,24.)
+
+func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
+	if f.hp<=0. or finished or f.cooldown[i]>0. or (i>0 and f.silence>0.): return false
+	if i==4 and f.charge<100.: return false
+	var id := f.slot
+	var enemy: Fighter
+	var targeted := (i==3 and id in [1,2,3,5]) or (i==1 and id==3) or (i in [2,4] and id==2)
+	if targeted:
+		enemy = aim_target(f,aim,32. if id==2 else 18.)
+		if not enemy or enemy.immunity>0.:
+			if f.human: notify("Aim at a visible enemy",.7)
+			return false
+	var ally := aid_target(f)
+	f.immunity = 0.
+	f.cooldown[i] = Fighter.COOLDOWNS[id][i]
+	if i == 4: f.charge = 0.
+	f.cast_motion(i)
+	if i == 0:
+		attack(f,aim_target(f,aim,Fighter.REACH[id],id>=4),aim)
+	elif (i==1 and id in [0,2]) or (i==2 and id==3):
+		var flat := move if move.length()>.1 else aim*Vector3(1,0,1)
+		f.dash = flat.normalized()*(24. if id==3 else 19.)
+		f.dash_left = .26
+		if id==2: f.haste = 1.2
+		if id==3:
+			f.velocity.y = 3.
+			shield(f,32.)
+		wave(f,1.5,AURAS[f.team])
+	elif i==4 or (id==0 and i==3) or (id in [2,4] and i==2) or (id==5 and i==3):
+		var center := enemy if enemy else f
+		_area(f,center,10. if i==4 and id!=2 else 6.,i)
+		if enemy: beam(f.eye()-Vector3.UP*.28,enemy.chest(),GOLD,.092)
+	elif enemy:
+		beam(f.eye()-Vector3.UP*.28,enemy.chest(),AURAS[f.team],.094)
+		if i==3 and id in [1,3]:
+			enemy.recoil = ((f.position-enemy.position)*Vector3(1,0,1)).normalized()*24.
+			enemy.slow = 1.35
+		elif id==2: enemy.marks = 4.5
+		else:
+			f.barrier = minf(72.,f.barrier+enemy.barrier+24.)
+			f.ward_left = 4.
+			enemy.barrier = 0.
+			enemy.silence = 2.
+		harm(f,enemy,9. if id==2 else (28. if id==3 else 18.))
+	else:
+		match id:
+			0:
+				shield(f,52.)
+				shield(ally,52.)
+			1:
+				if i==1: ally = f
+				shield(ally,91. if i==1 else 61.)
+			4:
+				if i==1:
+					ally.regen = 4.
+					restore(f,ally,23.)
+				else:
+					ally.boost = 4.
+					shield(ally,48.)
+			5:
+				if i==1:
+					ally.haste = 3.5
+					shield(ally,58.)
+				else:
+					restore(f,ally,54.)
+					for j in range(1,4): ally.cooldown[j] = maxf(0.,ally.cooldown[j]-2.)
+		if ally != f: beam(f.eye()-Vector3.UP*.28,ally.chest(),MINT,.085)
+		wave(ally,1.7,MINT)
+	if not f.human and f.position.distance_to(player.position)<16.:
+		var d := f.position.distance_to(player.position)
+		get_node("/root/ReachDisplay").cue("Nova" if i==4 else ("Rush" if i>0 else "Pulse"),-22.-d*.75,.84 if f.team else 1.2)
+	if f.human:
+		sound("Nova" if i==4 else ("Pulse" if i==0 else "Rush"))
+		if i: notify(Fighter.SPELLS[id][i],.65)
+	return true

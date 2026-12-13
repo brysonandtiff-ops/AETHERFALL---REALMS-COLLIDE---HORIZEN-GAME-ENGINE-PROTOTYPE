@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-FX-023",
+  "asset_type": "vfx",
+  "display_name": "The control seal",
+  "version": "023-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 3ad0ece and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png",
+    "image_sha256": "09059e1de83de9e9e222940b135ab7cabc4df2c4fd2e9e61c1c02928b7ca3688",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png"
+      },
+      {
+        "id": "time_based_sequence",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png"
+      },
+      {
+        "id": "materials_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png"
+      },
+      {
+        "id": "triggers_and_telegraph",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png"
+      },
+      {
+        "id": "accessibility_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-023/proposals/Art_023.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Show who owns the objective through a changing floor seal and a light above the centre. Trace attacks from the casting hand. Highlight shields and healing. Use the existing world meshes and sounds. Show a clear impact at contact and a short response on the reticle. Reserve gold for the neutral seal and charged skills. Warm up the point. Intensify light as a team captures. Hold the score under contest. Fade the announcement on return to play. Use short streaks to link attacks to their impact. Recovery cues use mint, protection uses cool light. Mark incoming damage and confirm contact with a short sound. Keep the centre free of opaque effects. Short lifetimes bound temporary geometry. Suppress extra animation under reduced motion and reuse imported meshes."
+}
