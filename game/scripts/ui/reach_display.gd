@@ -7,6 +7,13 @@ static var reduced := false
 static var inset := Vector4.ZERO
 
 func _ready() -> void:
+	# Some Godot desktop builds ship keyboard-only accept and cancel events.
+	for action in [&"ui_accept",&"ui_cancel"]:
+		var event := InputEventJoypadButton.new()
+		event.device = -1
+		event.button_index = JOY_BUTTON_A if action == &"ui_accept" else JOY_BUTTON_B
+		if not InputMap.action_has_event(action,event):
+			InputMap.action_add_event(action,event)
 	var cfg := ConfigFile.new()
 	if cfg.load(FILE) == OK:
 		scale_factor = clampf(float(cfg.get_value("ui", "scale", 1.0)), 0.85, 1.25)

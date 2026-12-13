@@ -79,9 +79,11 @@ func escort(reach: Node) -> void:
 	press_key(KEY_F2)
 	await ticks(2)
 	check(reach.hero_practice.picker == null and shots == reach.shots,"No gameplay input behind result")
-	reach.result.retry.pressed.emit()
+	press_pad(JOY_BUTTON_A)
 	await ticks(3)
-	check(reach.courier_hp == 100 and reach.is_physics_processing(),"Retry restarts escort")
+	check(not reach.result and reach.courier_hp == 100 and reach.is_physics_processing(),"A activates focused Retry")
+	if reach.result:
+		reach.result.retry.pressed.emit()
 	reach.escort_progress = 1.0
 	await ticks(4)
 	check(reach.result.find_child("Outcome",true,false).text == "VICTORY","Escort victory")
@@ -139,9 +141,15 @@ func trial_results(reach: Node) -> void:
 	await ticks(3)
 	check(not trial.result and trial.hud.visible and not ult.disabled and trial.reticle.visible,"Keyboard retry restores HUD")
 	trial._finish(false)
-	trial.result.retry.get_parent().get_child(1).pressed.emit()
 	await ticks(3)
-	check(practice.picker != null,"Change Hero opens gallery")
+	press_pad(JOY_BUTTON_DPAD_RIGHT)
+	await ticks(2)
+	check(trial.result.retry.get_parent().get_child(1).has_focus(),"D-pad focuses Change Hero")
+	press_pad(JOY_BUTTON_A)
+	await ticks(3)
+	check(practice.picker != null,"A opens Change Hero")
+	if practice.picker == null:
+		return
 	practice._cancel()
 	await ticks(4)
 	check(trial.result.retry.has_focus(),"Cancel restores result focus")
