@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-ENV-017",
+  "asset_type": "environment",
+  "display_name": "Night gardens",
+  "version": "018-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 110c1e4 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png",
+    "image_sha256": "375ba196f342f9d10f33ad62f96bffed7ffcc097265c2a0f182f49de3c1cccfa",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png"
+      },
+      {
+        "id": "layout_and_landmarks",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png"
+      },
+      {
+        "id": "navigation_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png"
+      },
+      {
+        "id": "readability_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-017/proposals/Art_018.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Deepen the skyline with pale, misty summits. Let the sky turn from midnight overhead to warm rose at the horizon. Keep cosmic clouds behind the sanctuary."
+}

@@ -7,18 +7,18 @@ uniform float motion = 1.0;
 
 void fragment() {
 	vec2 p = UV;
-	float zoom = max(aspect / 1.7778, 1.0);
-	vec2 image_uv = (p-.5) / vec2(max(1.7778 / aspect, 1.0), zoom) + .5;
-	vec3 mist = texture(vista, image_uv).rgb;
-	float side = smoothstep(.09,.66,p.x);
-	float horizon = smoothstep(.08,.27,p.y)*(1.-smoothstep(.64,.91,p.y));
-	float exposure = horizon*(.12+.75*side);
-	if (aspect < 1.0) {
-		exposure *= smoothstep(.31,.66,p.y);
+	vec2 scale = vec2(max(1.7778/aspect,1.),max(aspect/1.7778,1.));
+	vec3 mist = texture(vista,(p-.5)/scale+.5).rgb;
+	float side = smoothstep(.04,.82,p.x);
+	float horizon = smoothstep(.06,.29,p.y)*(1.-smoothstep(.58,.91,p.y));
+	float exposure = horizon*(.054+.82*side);
+	if (aspect < 1.) {
+		exposure = .69*horizon*smoothstep(.36,.65,p.y);
 	}
-	float aurora = pow(max(0.,1.-distance(p,vec2(.69,.45))*1.95),2.);
-	float pulse = .85+.15*cos(TIME*.85*motion);
-	vec3 glass = mix(vec3(.028,.013,.061),mist*vec3(.35,.18,.44),horizon*.58);
-	glass += vec3(.33,.07,.51)*aurora*pulse;
+	float pulse = .9+.1*cos(TIME*.71*motion);
+	float aurora = pow(max(0.,1.-distance(p,vec2(.68,.43))*1.91),1.75);
+	vec3 glass = mix(vec3(.024,.022,.062),mist*vec3(.52,.28,.61),horizon*.74);
+	glass += vec3(.33,.048,.39)*aurora*pulse;
+	glass += vec3(.01,.025,.083)*pow(side,2.)*horizon;
 	COLOR = vec4(glass,1.-exposure*(1.-overlay));
 }

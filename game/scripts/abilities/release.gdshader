@@ -14,7 +14,9 @@ void fragment() {
 	float outer = exp(-abs(r-target)*84.) * smoothstep(.13,.28,ray);
 	float inner = exp(-abs(r-target*.75)*130.);
 	float shard = smoothstep(.88,.99,ray) * smoothstep(.31,.76,r/target) * (1.-smoothstep(.75,.98,r/target));
-	float mask = min(1.,outer + inner*.56 + shard + .27*exp(-abs(r-target*.79)*9.));
+	float petal = target*(.54+.23*sin(a+progress*2.));
+	float lace = exp(-abs(r-petal)*102.) + .36*exp(-abs(r-petal*.87)*72.);
+	float mask = min(1.,outer + inner*.56 + shard + .62*lace + .27*exp(-abs(r-target*.79)*9.));
 	ALBEDO = mix(pigment.rgb,vec3(1.),mask*.5);
 	ALPHA = mask * (1.-smoothstep(.25,1.,progress));
 }

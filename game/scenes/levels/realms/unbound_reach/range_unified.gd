@@ -88,7 +88,8 @@ func _rebuild_hub() -> void:
 		l.name = ["PracticeMode","CustomDrills","QuickPortals","HeroTrialsSign"][i]
 		# Keep each diegetic legend within its own 2.62 m wide glass card.
 		l.text = ["PRACTICE\nAIM / DASH","CUSTOM\nESCORT","PORTALS\nHUB / MAP","HERO\nTRIALS"][i]
-		l.font_size = 40
+		l.font = Hall.body()
+		l.font_size = 48
 		l.pixel_size = 0.010
 		l.outline_size = 4
 		# Pale lettering stays clear on dark glass from the arrival point.
@@ -150,7 +151,7 @@ func _build_interface() -> void:
 	heroes.focus_mode = Control.FOCUS_NONE
 	normal_hud.add_child(heroes)
 	Display.style_button(heroes,Runes.icon("crown"),20)
-	heroes.add_theme_stylebox_override("normal",Display.plate(Color("ffc56d"),Color("39123ff2"),5))
+	heroes.add_theme_stylebox_override("normal",Hall.panel("focus" if Display.contrast else "wine",5))
 	heroes.add_theme_color_override("font_color",Color("ffdf9f"))
 	heroes.add_theme_font_size_override("font_size",13)
 	heroes.pressed.connect(hero_practice.open_picker)

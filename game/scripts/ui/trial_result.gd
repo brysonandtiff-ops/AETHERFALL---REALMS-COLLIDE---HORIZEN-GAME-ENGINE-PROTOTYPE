@@ -1,6 +1,7 @@
 extends ColorRect
 ## One modal for solo trials, Reach trials and escort. The owner suspends gameplay.
 const Display := preload("res://scripts/ui/reach_display.gd")
+const Hall := preload("res://scripts/ui/hall_style.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 var retry: Button
 
@@ -18,7 +19,7 @@ func present(won: bool, title: String, detail: String, portrait: Texture2D, acti
 	add_child(center)
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel",Display.plate(tint,Color("1b1132") if won else Color("2b0d22"),15))
+	panel.add_theme_stylebox_override("panel",Hall.panel("focus" if Display.contrast else ("selected" if won else "loss"),18))
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation",9)
@@ -31,16 +32,13 @@ func present(won: bool, title: String, detail: String, portrait: Texture2D, acti
 	var heading := Label.new()
 	heading.name = "Outcome"
 	heading.text = "VICTORY" if won else "DEFEAT"
-	heading.add_theme_color_override("font_color",tint)
-	var serif := SystemFont.new()
-	serif.font_names = PackedStringArray(["Georgia","DejaVu Serif","serif"])
-	serif.font_weight = 700
-	heading.add_theme_font_override("font",serif)
+	Hall.heading(heading,tint)
 	box.add_child(heading)
 	for line in [title,detail]:
 		var label := Label.new()
 		label.text = line
-		label.add_theme_font_size_override("font_size",15)
+		label.add_theme_font_override("font",Hall.body())
+		label.add_theme_font_size_override("font_size",18 if box.get_child_count()==2 else 16)
 		box.add_child(label)
 	for label in [heading,box.get_child(2),box.get_child(3)]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -49,6 +47,8 @@ func present(won: bool, title: String, detail: String, portrait: Texture2D, acti
 	for caption in actions:
 		var button := Button.new()
 		button.text = caption
+		if not retry:
+			button.theme_type_variation = &"AccentButton"
 		Display.style_button(button)
 		button.add_theme_font_size_override("font_size",15)
 		button.size_flags_horizontal = SIZE_EXPAND_FILL

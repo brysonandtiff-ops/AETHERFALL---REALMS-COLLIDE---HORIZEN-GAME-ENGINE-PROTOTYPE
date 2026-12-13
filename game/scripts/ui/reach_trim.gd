@@ -25,12 +25,17 @@ static func panel(canvas: Control, area: Rect2, tint: Color) -> void:
 	canvas.draw_polyline(PackedVector2Array([b-Vector2(1,cut+4),b-Vector2(cut+4,1),
 		b-Vector2(span,1)]),tint,1.8,true)
 
-static func meter(canvas: Control, area: Rect2, fraction: float, tint: Color, cuts := 0) -> void:
+static func meter(canvas: Control, area: Rect2, fraction: float, tint: Color, cuts := 0,
+		tail := 0., tail_tint := GLACIER) -> void:
 	var start := area.position
 	var w := area.size.x
 	var h := area.size.y
 	var tip := w*clampf(fraction,0.,1.)
 	canvas.draw_rect(area,Color("433354"))
+	if tail > fraction:
+		var span := Vector2(w*clampf(tail,0.,1.)-tip,h)
+		canvas.draw_rect(Rect2(start+Vector2(tip,0),span),tail_tint)
+		canvas.draw_line(start+Vector2(tip,0),start+Vector2(tip+span.x,0),tail_tint.lightened(.45),1.5)
 	if tip > 0.0:
 		canvas.draw_rect(Rect2(start,Vector2(tip,h)),tint.darkened(.18))
 		canvas.draw_rect(Rect2(start,Vector2(tip,h*.4)),tint.lightened(.29))

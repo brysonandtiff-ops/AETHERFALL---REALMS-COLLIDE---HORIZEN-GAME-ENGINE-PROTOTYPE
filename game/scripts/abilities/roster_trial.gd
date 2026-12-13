@@ -857,6 +857,7 @@ func _update_hud() -> void:
 	if not hero_scene:
 		readout.append("Practice avatar")
 	if shield_left > 0 and shield > 0:
+		hud.reserve_hp = shield
 		hud.protection = "Shield %d · %.1fs" % [ceili(shield),shield_left]
 	elif link_left > 0:
 		hud.protection = "Linked · %.1fs" % link_left

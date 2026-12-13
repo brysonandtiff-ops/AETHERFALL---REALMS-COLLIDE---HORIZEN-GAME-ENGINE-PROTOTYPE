@@ -643,6 +643,7 @@ func _physics_process(delta: float) -> void:
 	_update_hud()
 
 func _update_hud() -> void:
+	hud.reserve_hp = 0.
 	hud.protection = ""
 	hud.resource = ""
 	hud.queue_redraw()

@@ -28,7 +28,7 @@ func fit_camera() -> void:
 		return
 	# Back the lens away in portrait to clear the two-row action bar.
 	var framing := clampf(size.aspect() / 1.47, 0.41, 1.0)
-	model_camera.position = Vector3(0.0, 0.29 * (1.0 - framing), 0.58 * (1.0 / framing - 1.0))
+	model_camera.position = Vector3(0.0, 0.29 * (1.0 - framing) - .052 * framing, 0.58 * (1.0 / framing - 1.0))
 
 func turn(delta: Vector2) -> void:
 	turn_sway = (turn_sway - delta * 0.32).clamp(-MAX_LOOK_SWAY, MAX_LOOK_SWAY)

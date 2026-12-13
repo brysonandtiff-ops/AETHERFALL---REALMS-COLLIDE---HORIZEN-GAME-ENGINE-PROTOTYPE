@@ -1,5 +1,6 @@
 extends "res://scenes/levels/realms/unbound_reach/terrain.gd"
 ## Range-only instrumentation. No competitive rules or canonical hero kits.
+const Hall := preload("res://scripts/ui/hall_style.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
 const DEST := ["Arena","A","Rescue","Arch","B","C","D"]
 var pad := preload("res://scenes/levels/realms/unbound_reach/range_pad.gd").new()
@@ -108,6 +109,7 @@ func _ready() -> void:
 	settings_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	settings_panel.add_theme_stylebox_override("panel",hud_style())
 	settings_panel.add_child(settings_text)
+	settings_text.add_theme_font_override("font",Hall.body())
 	settings_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	normal_hud.resized.connect(_layout_settings)
 	_layout_settings()
@@ -124,8 +126,8 @@ func _layout_settings() -> void:
 	settings_panel.size = extent
 	settings_panel.position = Vector2(safe.x,safe.y)+Vector2(10,10)+(area-extent)*0.5
 
-func hud_style() -> StyleBoxFlat:
-	return Display.plate(Color("9d6aba"),Color("110b23ed"),8)
+func hud_style() -> StyleBox:
+	return Hall.panel("focus" if Display.contrast else "glass",8)
 
 func hud_plate(parent: Control, text_label: Label, anchor: Control.LayoutPreset, rect: Vector4, font_size: int) -> void:
 	var panel := PanelContainer.new()
@@ -140,6 +142,7 @@ func hud_plate(parent: Control, text_label: Label, anchor: Control.LayoutPreset,
 	var tint := Trim.GOLD if text_label == hud else (Trim.GLACIER if text_label == action_hint else Trim.VIOLET)
 	Trim.decorate(panel,symbols[text_label],tint)
 	panel.add_child(text_label)
+	text_label.add_theme_font_override("font",Hall.body())
 	text_label.add_theme_font_size_override("font_size",font_size)
 	text_label.add_theme_color_override("font_color",Color("f3eeff"))
 	text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

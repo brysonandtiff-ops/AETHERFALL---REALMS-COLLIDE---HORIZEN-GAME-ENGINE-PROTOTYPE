@@ -1,5 +1,6 @@
 extends Control
 
+const Hall := preload("res://scripts/ui/hall_style.gd")
 const Display := preload("res://scripts/ui/reach_display.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
 const Astral := preload("res://scripts/ui/astral_frame.gd")
@@ -33,6 +34,8 @@ func configure_for_menu() -> void:
 	embedded = true
 	in_menu = true
 
+var turntable := 0.0
+var bearing := 0.0
 var detail_open := false
 var list_button := Button.new()
 var heading_row := HBoxContainer.new()
@@ -41,6 +44,15 @@ var ornament := Astral.new()
 @onready var details: PanelContainer = $Layout/Columns/Details
 
 func _ready() -> void:
+	Hall.studio(preview)
+	Hall.heading(%Heading)
+	Hall.heading(%HeroName)
+	for item in [%HeroTitle,%Hook,%ModelStatus,%KitStatus,%Note,heroes]:
+		item.add_theme_font_override("font",Hall.body())
+	%HeroTitle.add_theme_color_override("font_color",Color("9defff"))
+	heroes.add_theme_font_size_override("font_size",19)
+	heroes.add_theme_color_override("font_selected_color",Color("ffebb9"))
+	play.theme_type_variation = &"AccentButton"
 	var profile := %HeroName.get_parent()
 	profile.add_child(heading_row)
 	profile.move_child(heading_row,0)
@@ -76,14 +88,11 @@ func _ready() -> void:
 	heroes.fixed_icon_size = Vector2i(59,59)
 	heroes.add_theme_constant_override("icon_margin",12)
 	heroes.add_theme_constant_override("v_separation",4)
-	heroes.add_theme_stylebox_override("panel", Display.plate(Color("392657"),Color("110c1c"),3))
+	heroes.add_theme_stylebox_override("panel", Hall.panel("focus" if Display.contrast else "glass",4))
 	for state in ["selected","selected_focus"]:
-		var selected_card := Display.plate(Color("ffcc78"),Color("4d1c59"),3)
-		if Display.contrast:
-			selected_card.bg_color = Color("5b1166")
-		heroes.add_theme_stylebox_override(state,selected_card)
+		heroes.add_theme_stylebox_override(state,Hall.panel("selected",4))
 	for item in [%Index,details]:
-		item.add_theme_stylebox_override("panel",Display.plate())
+		item.add_theme_stylebox_override("panel",Hall.panel("focus" if Display.contrast else "glass",10))
 	%Scroll.follow_focus = true
 	%Scroll.focus_mode = FOCUS_ALL
 	var info := %Abilities.get_parent()
@@ -132,7 +141,7 @@ func _ready() -> void:
 		role_tabs[role] = tab
 	preview.msaa_3d = Viewport.MSAA_2X
 	var camera: Camera3D = %PreviewCamera
-	camera.position = Vector3(1.4, 0.9, 5.4)
+	camera.position = Vector3(0.75, 0.45, 5.4)
 	camera.look_at(Vector3.ZERO)
 	_select_profile(_find_profile(preferred_hero, ["Tank", 0]))
 	resized.connect(_layout)
@@ -297,16 +306,32 @@ func _add_ability(content: String) -> void:
 			content = ["X","LB","RB","B","↑","→"][live_slot] + " · " + description
 		if Runes.ULTIMATES.get(selected.id,"") == short:
 			content = "Ultimate · " + content
+	var copy := VBoxContainer.new()
+	copy.size_flags_horizontal = SIZE_EXPAND_FILL
+	copy.add_theme_constant_override("separation",0)
+	var split_at := content.rfind(" · ")
+	if split_at > 0:
+		var header := Label.new()
+		header.text = content.left(split_at)
+		header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		header.add_theme_color_override("font_color",Color("ffe391") if content.begins_with("Ultimate") else Color("b4eaff"))
+		header.add_theme_font_size_override("font_size",17)
+		header.add_theme_font_override("font",Hall.body())
+		copy.add_child(header)
+		content = content.substr(split_at+3)
 	line.text = content
+	line.add_theme_font_override("font",Hall.body())
 	icon.texture = Runes.icon(short,live_slot,selected.id)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(31,31)
+	icon.custom_minimum_size = Vector2(37,37)
 	icon.size_flags_vertical = SIZE_SHRINK_BEGIN
 	line.add_theme_font_size_override("font_size",15)
 	line.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(icon)
-	row.add_child(line)
+	copy.add_child(line)
+	row.add_theme_constant_override("separation",8)
+	row.add_child(copy)
 	%Abilities.add_child(row)
 
 func _fit_preview() -> void:
@@ -343,7 +368,9 @@ func _show_art() -> void:
 		var fit := 2.93 / extent
 		model.position -= bounds.get_center() * fit
 		model.scale *= fit
-	model_pivot.rotation.y = PI - 0.24 if selected.get("faces_negative_z", false) else -0.24
+	turntable = 0.0
+	bearing = PI if selected.get("faces_negative_z", false) else 0.0
+	model_pivot.rotation.y = bearing
 	preview.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	%Reference.hide()
 	Display.animate_preview(model)
@@ -351,7 +378,8 @@ func _show_art() -> void:
 
 func _process(delta: float) -> void:
 	if %ModelPreview.is_visible_in_tree() and not Display.reduced:
-		model_pivot.rotate_y(delta * 0.20)
+		turntable += delta * .57
+		model_pivot.rotation.y = bearing + sin(turntable)*.5
 	if %Scroll.has_focus():
 		%Scroll.scroll_vertical += roundi(Input.get_axis("ui_up","ui_down")*delta*380)
 

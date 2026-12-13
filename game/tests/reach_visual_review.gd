@@ -43,6 +43,36 @@ func trial_results(reach: Node) -> void:
 		await capture(label)
 
 func capture(label: String) -> void:
+	if label.begins_with("Home-") or label.begins_with("Syphra-"):
+		# A hidden viewport is first sampled by the main canvas on the next draw.
+		# Let its visibility propagate before reading the completed frame.
+		for frame in 15:
+			await process_frame
+		RenderingServer.force_draw(true)
+		await process_frame
+		if label.begins_with("Home-"):
+			await save_view(label)
+			for page in ["Practice","Display"]:
+				current_scene._show_page(page)
+				for frame in 15:
+					await process_frame
+				await save_view(page+"-"+str(root.size.x))
+			current_scene._show_page("Home")
+			return
+	if label.begins_with("Trial-"):
+		# The isolated first-person camera is also updated on demand.
+		RenderingServer.force_draw(true)
+	await save_view(label)
+	if label.begins_with("Trial-"):
+		var hands: Image = current_scene.hero_practice.trial.viewmodel.get_node("ArmViewport").get_texture().get_image()
+		check(hands.get_used_rect().has_area(),"First-person model renders at "+label)
+	if label.begins_with("Syphra-"):
+		var preview: Image = current_scene.roster.preview.get_texture().get_image()
+		var box := preview.get_used_rect()
+		check(box.size.x > preview.get_width()*.08 and box.size.y > preview.get_height()*.08,
+				"Gallery model renders at "+label)
+
+func save_view(label: String) -> void:
 	await process_frame
 	RenderingServer.force_draw(true)
 	var img := root.get_texture().get_image()

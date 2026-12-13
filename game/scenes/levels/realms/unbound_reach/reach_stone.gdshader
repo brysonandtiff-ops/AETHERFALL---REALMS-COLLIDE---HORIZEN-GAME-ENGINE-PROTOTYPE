@@ -2,6 +2,7 @@ shader_type spatial;
 
 uniform vec4 stone : source_color = vec4(0.55, 0.54, 0.48, 1.0);
 uniform int surface_kind = 0; // Masonry, cliff, planted ground, alloy, training armor, marble, obsidian, bridge.
+uniform sampler2D footings : repeat_disable, filter_linear;
 uniform sampler2D detail_color : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_orm : repeat_enable, filter_linear_mipmap_anisotropic;
@@ -125,6 +126,11 @@ void fragment() {
         float grout = 1.0 - smoothstep(0.003, 0.012 + aa, seam);
         float edge = 1.0 - smoothstep(0.017, 0.027 + aa, seam);
         float marble = surface_noise(uv * 0.48 + 0.42 * wear);
+        // Fine gilding follows each radial joint, including the curved lip.
+        float scroll = sin(arc*6.2831853*24. + .34*sin(arc*6.2831853*48.));
+        float engraving = abs(radius-(surface_kind==5 ? 6.62 : 7.91) - scroll*.16);
+        float gilt = 1. - smoothstep(.006,.019+aa,engraving);
+        float lip = 1. - smoothstep(.002,.009+aa,abs(fract(radius/1.65)-.972));
         float vein = 1.0 - smoothstep(0.005, 0.055, abs(marble - 0.42));
         float variation = hash_cell(floor(cell));
         color *= 0.81 + 0.14 * variation + grain * 0.08 + marble * 0.17;
@@ -133,7 +139,8 @@ void fragment() {
             color += vec3(0.18, 0.087, 0.29) * (vein * 0.42 + marble * 0.30);
             color += vec3(0.14, 0.06, 0.22) * exp(-abs(radius - 6.8) * 1.05);
         }
-        color = mix(color + (edge - grout) * 0.09, color * 0.4, grout);
+        color = mix(color + (edge - grout) * 0.048, color * 0.39, grout);
+        color += vec3(.82,.44,.115)*(gilt*.77+lip*.31);
         ROUGHNESS = 0.60 + 0.19 * wear;
         SPECULAR = 0.14;
     } else {
@@ -171,4 +178,28 @@ void fragment() {
     SPECULAR = mix(SPECULAR, 0.51, 0.64);
     ROUGHNESS = mix(ROUGHNESS,finish.g,0.85);
     AO = finish.r;
+    if (surface_kind == 5) {
+        // Keep the training figures readable when the key reflects off marble.
+        ALBEDO *= vec3(.68,.68,.72);
+        ROUGHNESS = max(.49,ROUGHNESS);
+        SPECULAR *= .60;
+    }
+    if (surface_kind == 1) {
+        // Cold damp faces, lighter on the shelves facing the sky.
+        vec3 up = vec3(.35,.47,.55);
+        float slope = smoothstep(.33,.86,world_normal.y);
+        float wet = surface_noise(uv*vec2(1.6,.065)+wear*.28);
+        ALBEDO *= mix(vec3(.62,.75,.86),vec3(1.),wet);
+        ALBEDO = mix(ALBEDO,up,slope*max(wet-.33,0.)*.42);
+        ROUGHNESS = mix(.42,.85,max(wet,slope));
+    }
+    if (world_normal.y > .6 && (surface_kind == 0 || surface_kind == 2 || surface_kind == 5 || surface_kind == 6)) {
+        vec2 mask_uv = (world_position.xz+vec2(50.,125.))/vec2(100.,200.);
+        vec2 sample_rg = texture(footings,mask_uv).rg;
+        float contact = sample_rg.r*(1.-smoothstep(.16,.62,abs(world_position.y-(sample_rg.g*48.-8.))));
+        ALBEDO *= mix(vec3(1.),vec3(.22,.21,.38),contact);
+        AO *= 1.-contact*.68;
+        SPECULAR *= 1.-contact*.91;
+        ROUGHNESS = min(1.,ROUGHNESS+contact*.36);
+    }
 }

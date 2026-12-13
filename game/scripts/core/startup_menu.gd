@@ -2,6 +2,7 @@ extends Control
 
 const Display := preload("res://scripts/ui/reach_display.gd")
 const Runes := preload("res://scripts/ui/runes.gd")
+const Hall := preload("res://scripts/ui/hall_style.gd")
 const Astral := preload("res://scripts/ui/astral_frame.gd")
 const RANGE_SCENE := "res://scenes/levels/realms/unbound_reach/unbound_reach.tscn"
 const THORNDELL_TRIAL := "res://scenes/characters/heroes/ThornDellTrial.tscn"
@@ -28,6 +29,10 @@ var settings_button := Button.new()
 var scale_picker := OptionButton.new()
 var high := CheckButton.new()
 var still := CheckButton.new()
+var light_fx := CheckButton.new()
+var insignia := TextureRect.new()
+var settings_guide := Label.new()
+var settings_preview := TextureRect.new()
 var save := Button.new()
 var music_toggle := CheckButton.new()
 var sound_toggle := CheckButton.new()
@@ -50,6 +55,25 @@ func _ready() -> void:
 	%Backdrop.material = %Backdrop.material.duplicate()
 	%Backdrop.material.set_shader_parameter("motion",0.0 if Display.reduced else 1.0)
 	%Studio.msaa_3d = Viewport.MSAA_2X
+	Hall.studio(%Studio)
+	%FeaturedViewport.resized.connect(_fit_feature)
+	insignia.texture = preload("res://assets/ui/command/Wingmark.svg")
+	insignia.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	insignia.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	insignia.custom_minimum_size.x = 98
+	%Header.add_child(insignia)
+	%Header.move_child(insignia,0)
+	for heading in [$Shell/Header/Brand/Title,%ReachTitle,%FeaturedName,$Shell/Pages/Practice/LabLayout/Title]:
+		Hall.heading(heading)
+	%FeaturedRole.add_theme_font_override("font",Hall.body())
+	%FeaturedRole.add_theme_font_size_override("font_size",17)
+	%ReachTitle.add_theme_constant_override("line_spacing",-8)
+	%FeaturedCopy.get_node("Context").text = "T R A I N I N G    G R O U N D S"
+	%FeaturedCopy.get_node("Context").add_theme_font_override("font",Hall.body())
+	%FeaturedCopy.get_node("Context").add_theme_font_size_override("font_size",17)
+	%Summary.add_theme_font_override("font",Hall.body())
+	%Footer.add_theme_font_override("font",Hall.body())
+	%Footer.add_theme_font_size_override("font_size",15)
 	%FeaturedCopy.get_node("Context").add_theme_color_override("font_color", Color("ffcf85"))
 	for pair in [[%BrowseHeroes,"crown"],[%BrowseDrills,"target"]]:
 		var row: HBoxContainer = pair[0].get_parent()
@@ -62,21 +86,32 @@ func _ready() -> void:
 		row.add_child(emblem)
 		row.move_child(emblem,0)
 		row.add_theme_constant_override("separation",12)
+		var tile: PanelContainer = row.get_parent()
+		tile.add_theme_stylebox_override("panel",Hall.panel("glass",10))
+		var title: Label = row.get_child(1).get_child(0)
+		Hall.heading(title)
+		if not Display.contrast:
+			Hall.scene_art(tile,"North" if pair[0]==%BrowseHeroes else "Crossing",.66)
 	%Footer.text = "Offline playtest  ·  v%s" % ProjectSettings.get_setting("application/config/version")
 	var entries: Array = []
 	for group in Catalog.GROUPS.values():
 		entries.append_array(group)
 
-	%Summary.text = "Master %d heroes in the floating citadel. Switch heroes between trials and test every ability." % entries.size()
-	%GallerySummary.text = "%d heroes  ·  View abilities" % entries.size()
+	%Summary.text = "Choose from %d heroes. Learn their abilities and take on the trials of the floating citadel." % entries.size()
+	%GallerySummary.text = "%d heroes  ·  Explore abilities" % entries.size()
 	_add_preferences()
 	var stage := %FeaturedViewport.get_parent()
 	stage.add_child(frame)
 	stage.move_child(frame,0)
-	%EnterRange.icon = Runes.icon("wing")
+	Display.style_button(%EnterRange,Runes.icon("wing"),30)
+	Display.style_button(%Hub,Runes.icon("wing"),24)
+	%EnterRange.add_theme_font_size_override("font_size",22)
+	%EnterRange.text = "ENTER HERO HUB"
 	%EnterRange.add_theme_constant_override("icon_max_width",30)
 	for page in navigation:
 		Display.style_button(navigation[page])
+		Hall.tab(navigation[page],Display.contrast)
+		navigation[page].text = navigation[page].text.to_upper()
 		navigation[page].pressed.connect(_show_page.bind(page))
 	enter_button.pressed.connect(_enter_range)
 	%Hub.pressed.connect(_enter_range)
@@ -119,8 +154,10 @@ func _show_page(page: String) -> void:
 		roster.focus_list()
 	elif page == "Display":
 		scale_picker.grab_focus()
+		pages.Display.scroll_vertical = 0
 	elif page == "Practice":
-		%Hub.grab_focus()
+		%Drills.get_node("HeroTrials").find_child("Launch",true,false).grab_focus()
+		%Practice.scroll_vertical = 0
 	else:
 		enter_button.grab_focus()
 
@@ -128,9 +165,9 @@ func _add_station(details: Dictionary) -> void:
 	var card := PanelContainer.new()
 	card.name = details.id
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size.y = 134.0
+	card.custom_minimum_size.y = 155.0
 	%Drills.add_child(card)
-	card.add_theme_stylebox_override("panel",Display.plate(Color("9660ab"),Color("140b24e3"),12))
+	card.add_theme_stylebox_override("panel",Hall.panel("focus" if Display.contrast else "glass",10))
 	var row := HBoxContainer.new()
 	card.add_child(row)
 	var art := TextureRect.new()
@@ -143,14 +180,20 @@ func _add_station(details: Dictionary) -> void:
 	column.add_theme_constant_override("separation", 6)
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(column)
+	if not Display.contrast:
+		Hall.scene_art(card,["Arena","Garden","West","North"][details.station],.87)
 	var heading := Label.new()
+	Hall.heading(heading)
 	heading.text = details.name
 	heading.add_theme_font_size_override("font_size", 23)
 	heading.add_theme_color_override("font_color", Color("f4d4a6"))
 	column.add_child(heading)
 	var description := Label.new()
 	description.text = details.hint
-	description.add_theme_font_size_override("font_size", 16)
+	description.add_theme_constant_override("shadow_outline_size",5)
+	description.add_theme_color_override("font_shadow_color",Color("0c071b"))
+	description.add_theme_font_override("font",Hall.body())
+	description.add_theme_font_size_override("font_size", 18)
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(description)
@@ -182,6 +225,13 @@ func _prepare_portrait() -> void:
 	%FeaturedName.text = featured.name
 	%FeaturedRole.text = "Tank  ·  " + featured.title
 
+func _fit_feature() -> void:
+	var extent: Vector2 = %FeaturedViewport.size
+	if extent.y > 0. and extent.x > 0.:
+		# Keep the widest idle pose in frame on near-square windows.
+		var height := 3.88 if frame.centered else 3.48
+		%PortraitCamera.size = maxf(height,4.64/extent.aspect())
+
 func _layout() -> void:
 	if size.y <= 0.0:
 		return
@@ -189,27 +239,28 @@ func _layout() -> void:
 	var short := size.y < 580
 	var small_header := size.x < 980
 	var header := $Shell/Header/Brand
+	insignia.visible = size.x >= 980 and not short
+	settings_preview.get_parent().visible = size.x >= 935 and not short and not Display.contrast
 	header.visible = not short and (size.x >= 870 or size.x < 580)
-	header.get_node("Title").add_theme_font_size_override("font_size",28 if small_header else 37)
+	header.get_node("Title").add_theme_font_size_override("font_size",26 if small_header else 34)
 	$Shell.offset_top = (6 if short else 12) + Display.inset.y
 	$Shell.offset_bottom = -8 - Display.inset.w
-	%Header.add_theme_constant_override("separation",6 if small_header else 20)
+	%Header.add_theme_constant_override("separation",6 if small_header else 10)
 	$Shell.add_theme_constant_override("separation",5 if short else 9)
 	%Footer.visible = not short
 	%Header.get_node("Navigation").add_theme_constant_override("separation",3 if small_header else 8)
 	for node in navigation.values():
-		node.add_theme_font_size_override("font_size",14 if small_header else 18)
+		node.add_theme_font_size_override("font_size",16 if small_header else 20)
 	settings_button.custom_minimum_size.x = 76 if small_header else 112
-	%EnterRange.custom_minimum_size.x = 205
-	%Summary.add_theme_font_size_override("font_size",15 if short or compact else 18)
+	%EnterRange.custom_minimum_size.x = 230
+	%Summary.add_theme_font_size_override("font_size",17 if short or compact else 21)
 	%FeaturedCopy.add_theme_constant_override("separation",7 if short or compact else 11)
-	%PortraitCamera.size = 3.97 if compact else 3.30
 	for link in [%BrowseHeroes,%BrowseDrills]:
 		link.get_parent().get_node("Emblem").visible = size.x >= 1060 and not compact
-		link.custom_minimum_size.x = 100
-		link.add_theme_font_size_override("font_size",14 if compact else 16)
+		link.custom_minimum_size.x = 97 if compact else 122
+		link.add_theme_font_size_override("font_size",16 if compact else 18)
 	for copy in [%GallerySummary,$Shell/Pages/Home/HomeContent/HomeLinks/LabCard/LabContent/LabCopy/LabSummary]:
-		copy.get_parent().get_child(0).add_theme_font_size_override("font_size",18 if compact else 22)
+		copy.get_parent().get_child(0).add_theme_font_size_override("font_size",16 if compact else 21)
 		copy.add_theme_font_size_override("font_size",13 if compact else 15)
 	%FeaturedViewport.offset_bottom = -53
 	frame.centered = compact
@@ -232,9 +283,14 @@ func _layout() -> void:
 	%FeaturedCopy.anchor_right = 1.0 if compact else 0.46
 	%FeaturedCopy.anchor_bottom = 0.53 if compact else 1.0
 	%FeaturedCopy.offset_left = 22.0 if compact else 38.0
-	%ReachTitle.add_theme_font_size_override("font_size", 34 if compact or short else (44 if size.x < 1080 else 58))
+	var heading_size := 36 if compact or short else (42 if size.x < 1080 else 59)
+	var available := (size.x-margin*2)*(1. if compact else .46)-55.
+	while heading_size > 25 and Hall.title().get_string_size("The Unbound",HORIZONTAL_ALIGNMENT_LEFT,-1,heading_size).x > available:
+		heading_size -= 1
+	%ReachTitle.add_theme_font_size_override("font_size",heading_size)
 	%FeaturedViewport.anchor_left = 0.0 if compact else 0.42
 	%FeaturedViewport.anchor_top = 0.50 if compact else 0.0
+	_fit_feature()
 	%PortraitCaption.anchor_left = 0.0 if compact else 0.51
 	%PortraitCaption.offset_right = 0.0 if compact else -24.0
 	%CaptionFade.anchor_left = 0.0 if compact else 0.44
@@ -285,13 +341,33 @@ func _add_preferences() -> void:
 	$Shell/Pages.add_child(panel)
 	panel.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	pages.Display = panel
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation",40)
+	panel.add_child(row)
 	var choices := VBoxContainer.new()
 	choices.add_theme_constant_override("separation",10)
 	choices.size_flags_horizontal = SIZE_EXPAND_FILL
-	panel.add_child(choices)
+	choices.size_flags_stretch_ratio = 1.15
+	row.add_child(choices)
+	var preview := VBoxContainer.new()
+	preview.size_flags_horizontal = SIZE_EXPAND_FILL
+	preview.size_flags_stretch_ratio = 1.6
+	preview.add_theme_constant_override("separation",22)
+	preview.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(preview)
+	settings_preview.texture = preload("res://assets/ui/command/Realms/North.webp")
+	settings_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	settings_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	settings_preview.custom_minimum_size.y = 242
+	preview.add_child(settings_preview)
+	settings_guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	settings_guide.add_theme_font_size_override("font_size",19)
+	settings_guide.add_theme_font_override("font",Hall.body())
+	preview.add_child(settings_guide)
 	var title := Label.new()
-	title.text = "Interface & sound"
-	title.add_theme_font_override("font",%ReachTitle.get_theme_font("font"))
+	title.text = "Display & sound"
+	Hall.heading(title)
 	title.add_theme_font_size_override("font_size",28)
 	title.add_theme_color_override("font_color",Color("ffda99"))
 	choices.add_child(title)
@@ -302,15 +378,27 @@ func _add_preferences() -> void:
 	high.button_pressed = Display.contrast
 	still.text = "Reduced motion"
 	still.button_pressed = Display.reduced
+	light_fx.text = "Bloom & colour grading"
+	light_fx.button_pressed = Display.bloom
 	music_toggle.text = "Menu music"
 	music_toggle.button_pressed = Display.music
 	sound_toggle.text = "Sound effects"
 	sound_toggle.button_pressed = Display.sound
 	save.text = "Apply settings"
 	save.theme_type_variation = &"AccentButton"
-	for item in [scale_picker,high,still,music_toggle,sound_toggle,save]:
-		item.custom_minimum_size = Vector2(300,52)
-		item.size_flags_horizontal = SIZE_SHRINK_BEGIN
+	var hints := ["Adjust the size of text and controls to suit your screen.",
+		"Use a darker backdrop and brighter outlines for menus and controls.",
+		"Pause decorative motion and skip extra spell effects.",
+		"Soften bright lights and deepen shadows. Turn this off to reduce the graphics load.",
+		"Play the theme in the command hall.","Hear menu feedback, hits and ability cues.",
+		"Save these preferences and return to the command hall."]
+	settings_guide.text = hints[0]
+	for item in [scale_picker,high,still,light_fx,music_toggle,sound_toggle,save]:
+		var tip: String = hints[choices.get_child_count()-1]
+		item.mouse_entered.connect(func(): settings_guide.text = tip)
+		item.focus_entered.connect(func(): settings_guide.text = tip)
+		item.custom_minimum_size = Vector2(286,51)
+		item.size_flags_horizontal = SIZE_FILL
 		Display.style_button(item)
 		choices.add_child(item)
 	save.pressed.connect(_apply_preferences)
@@ -319,6 +407,7 @@ func _apply_preferences() -> void:
 	Display.scale_factor = scale_picker.get_selected_id() / 100.0
 	Display.contrast = high.button_pressed
 	Display.reduced = still.button_pressed
+	Display.bloom = light_fx.button_pressed
 	Display.music = music_toggle.button_pressed
 	Display.sound = sound_toggle.button_pressed
 	if get_node("/root/ReachDisplay").save_preferences() == OK:

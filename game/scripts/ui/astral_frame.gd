@@ -1,10 +1,19 @@
 extends Control
 ## Non-interactive orbit and illuminated corner details behind the selected model.
 const Display := preload("res://scripts/ui/reach_display.gd")
+var aura := GradientTexture2D.new()
 var phase := 0.0
 var centered := false
 
 func _ready() -> void:
+	aura.gradient = Gradient.new()
+	aura.gradient.colors = PackedColorArray([Color("dd9effb0"),Color("8a31ec77"),Color("6719a000")])
+	aura.gradient.offsets = PackedFloat32Array([0.,.51,1.])
+	aura.fill = GradientTexture2D.FILL_RADIAL
+	aura.fill_from = Vector2(.5,.5)
+	aura.fill_to = Vector2(1.,.5)
+	aura.width = 256
+	aura.height = 256
 	mouse_filter = MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	resized.connect(queue_redraw)
@@ -19,8 +28,17 @@ func _draw() -> void:
 	var middle := size * Vector2(0.5 if centered else 0.71,0.5 if centered else 0.43)
 	var radius := minf(size.y*0.44,size.x*0.42)
 	var gold := Color("ffda98a5")
-	for i in 9:
-		draw_circle(middle, radius*(1.26-i*0.103),Color(0.64,0.13,1.0,0.045),true,-1,true)
+	var span := Vector2.ONE*radius*1.39
+	draw_texture_rect(aura,Rect2(middle-span,span*2.),false)
+	for i in 8:
+		var theta := i*PI/4. - phase
+		var start := Vector2.from_angle(theta-.28)
+		var end := Vector2.from_angle(theta+.28)
+		var peak := Vector2.from_angle(theta)
+		var stroke := PackedVector2Array([start*.84,peak*.92,end*.84])
+		for v in stroke.size():
+			stroke[v] = middle+stroke[v]*radius
+		draw_polyline(stroke,Color("f8bdff85"),1.,true)
 	for rad in [0.84,0.97,1.00]:
 		draw_arc(middle,radius*rad,0,TAU,100,Color("ce8cfd71"),1.0,true)
 	for k in 16:

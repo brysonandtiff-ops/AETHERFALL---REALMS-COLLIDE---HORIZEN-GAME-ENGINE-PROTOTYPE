@@ -45,6 +45,7 @@ func surface_material(tint: Color, kind: Surface) -> ShaderMaterial:
 		var surface := ShaderMaterial.new()
 		surface.shader = SURFACE_SHADER
 		surface.set_shader_parameter("stone", tint)
+		surface.set_shader_parameter("footings",preload("res://assets/textures/Reach/footings.png"))
 		surface.set_shader_parameter("surface_kind", kind)
 		for channel in ["color", "normal", "orm"]:
 			var file := "res://assets/textures/Reach/%s_%s.png" % [FINISHES[kind],channel]
@@ -203,7 +204,20 @@ func island(p: Vector3, radius: float, depth: float, top: Color, kind := Surface
 
 func make_world() -> void:
 	scenery.seed = 775103
-	island(Vector3.ZERO,15,25,Color("77788e"),Surface.MARBLE)
+	# Standalone trials share this entry point. The embedded ones use the range layer.
+	if preload("res://scripts/ui/reach_display.gd").bloom:
+		var finish := CanvasLayer.new()
+		finish.name = "WorldLight"
+		finish.layer = -1
+		add_child(finish)
+		var screen := ColorRect.new()
+		screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var grade := ShaderMaterial.new()
+		grade.shader = preload("reach_grade.gdshader")
+		screen.material = grade
+		finish.add_child(screen)
+		screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	island(Vector3.ZERO,15,25,Color("635b77"),Surface.MARBLE)
 	ring(Vector3(0,0.045,0),4.7,0.038,Color("af492a"))
 	ring(Vector3(0,0.045,0),14.4,0.05,Color("996737"))
 	for i in range(8):

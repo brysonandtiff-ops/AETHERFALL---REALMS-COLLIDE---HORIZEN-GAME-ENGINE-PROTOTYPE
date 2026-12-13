@@ -1,9 +1,11 @@
 extends Node
 ## One scale policy across menus, drills and both cameras.
+const Hall := preload("res://scripts/ui/hall_style.gd")
 const FILE := "user://reach_display.cfg"
 static var scale_factor := 1.0
 static var contrast := false
 static var reduced := false
+static var bloom := true
 static var inset := Vector4.ZERO
 
 func _ready() -> void:
@@ -17,6 +19,7 @@ func _ready() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(FILE) == OK:
 		scale_factor = clampf(float(cfg.get_value("ui", "scale", 1.0)), 0.85, 1.25)
+		bloom = bool(cfg.get_value("video","bloom",true))
 		contrast = bool(cfg.get_value("ui", "contrast", false))
 		reduced = bool(cfg.get_value("ui", "reduced", false))
 		music = bool(cfg.get_value("audio","music",true))
@@ -49,6 +52,7 @@ func save_preferences() -> Error:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio","music",music)
 	cfg.set_value("audio","sound",sound)
+	cfg.set_value("video","bloom",bloom)
 	cfg.set_value("ui", "scale", scale_factor)
 	cfg.set_value("ui", "contrast", contrast)
 	cfg.set_value("ui", "reduced", reduced)
@@ -65,19 +69,8 @@ static func plate(edge := Color("765391"), fill := Color("151025f5"), margin := 
 	return box
 
 static func style_button(button: Button, glyph: Texture2D = null, icon_size := 24) -> void:
-	button.add_theme_stylebox_override("normal",plate(Color("75568c"),Color("1d1133ef"),6))
-	var selected := plate(Color("ffe197"), Color("68204e"), 6)
-	selected.bg_color = Color("4f164b") if contrast else Color("711657")
-	selected.shadow_color = Color("e53afa69")
-	selected.shadow_size = 5
-	button.add_theme_stylebox_override("pressed",selected)
-	button.add_theme_stylebox_override("hover_pressed",selected)
-	if button.toggle_mode and not reduced:
-		var flash := button.create_tween().set_loops()
-		flash.tween_property(selected,"shadow_color",Color("ea46ffbc"),1.2)
-		flash.tween_property(selected,"shadow_color",Color("c010fd57"),1.2)
-	button.add_theme_stylebox_override("hover",plate(Color("e3aeff"),Color("432359"),6))
-	var focus := plate(Color("ffdd8a"))
+	Hall.enamel(button,contrast,button.theme_type_variation == &"AccentButton")
+	var focus := plate(Color("ffdb8a"))
 	focus.draw_center = false
 	focus.set_border_width_all(3 if contrast else 2)
 	if contrast:

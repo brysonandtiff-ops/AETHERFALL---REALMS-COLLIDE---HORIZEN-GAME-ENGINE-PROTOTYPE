@@ -13,6 +13,7 @@ var ink := ShaderMaterial.new()
 var elapsed := 0.0
 var duration := 0.51
 var flavor := "Pulse"
+var glow: OmniLight3D
 
 func release(trial: Node3D, action: int) -> void:
 	var key: String = trial.action_labels[action]
@@ -45,6 +46,14 @@ func release(trial: Node3D, action: int) -> void:
 			duration = .72
 		_:
 			duration = .36
+	if Display.bloom:
+		glow = OmniLight3D.new()
+		glow.position = Vector3.UP*.78
+		glow.light_color = palette
+		glow.light_energy = 1.75
+		glow.omni_range = 2.2+radius
+		glow.omni_attenuation = 1.4
+		add_child(glow)
 	ink.shader = SIGIL
 	ink.set_shader_parameter("pigment",palette)
 	ink.set_shader_parameter("points",float(4+action))
@@ -102,5 +111,7 @@ func _physics_process(delta: float) -> void:
 	if elapsed >= duration or get_parent().finished:
 		queue_free()
 		return
+	if glow:
+		glow.light_energy = 1.75*pow(1.-elapsed/duration,2.)
 	ink.set_shader_parameter("progress",elapsed/duration)
 	_update_sparks(elapsed/duration)
