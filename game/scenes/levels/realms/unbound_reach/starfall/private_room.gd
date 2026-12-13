@@ -20,6 +20,7 @@ var game
 var round_id := 0
 var seq := 0
 var received := -1
+var action_received := -1
 var elapsed := 0.
 var idle := 0.
 var move := Vector3.ZERO
@@ -156,6 +157,7 @@ func begin() -> void:
 	peer.refuse_new_connections = true
 	ready = false
 	received = -1
+	action_received = -1
 	seq = 0
 	reset_intent()
 	last_guest_killer = ""
@@ -231,11 +233,14 @@ func _set_pick(id, team) -> void:
 	ready = false
 	refresh()
 
-func reset_intent() -> void:
+func reset_movement() -> void:
 	move = Vector3.ZERO
 	held = false
 	running = false
 	focus = false
+
+func reset_intent() -> void:
+	reset_movement()
 	action = -1
 	jump = false
 
@@ -247,24 +252,34 @@ func input(walk: Vector3, aim: Vector3, sprint: bool, zoom: bool, fire: bool, sl
 	_send(["intent",round_id,seq,walk,aim,sprint,zoom,fire,slot,up],slot>=0 or up)
 
 func _intent(m: Array) -> void:
-	if not m[2] is int or m[2]<=received: return
+	if not m[2] is int or m[2]<0: return
 	if not m[3] is Vector3 or not m[3].is_finite() or not m[4] is Vector3 or not m[4].is_finite(): return
 	if not m[5] is bool or not m[6] is bool or not m[7] is bool or not m[9] is bool: return
 	if not m[8] is int or m[8]<-1 or m[8]>4 or not is_equal_approx(m[4].length(),1.): return
-	received = m[2]
-	idle = 0.
+	# Reliable actions can arrive after a newer unreliable movement update.
+	# Deduplicate that ordered action stream without rewinding current movement.
+	var fresh_move: bool = m[2]>received
+	var fresh_action: bool = (m[8]>=0 or m[9]) and m[2]>action_received
+	if not fresh_move and not fresh_action: return
+	if fresh_move:
+		received = m[2]
+		idle = 0.
+	if fresh_action: action_received = m[2]
 	if remote.hp<=0.: return
-	move = Vector3(m[3].x,0.,m[3].z).limit_length()
-	facing = m[4]
-	focus = m[6]
-	held = m[7]
-	running = m[5] and not held and not focus
-	if m[8]>=0: action = m[8]
-	jump = jump or m[9]
+	if fresh_move:
+		move = Vector3(m[3].x,0.,m[3].z).limit_length()
+		facing = m[4]
+		focus = m[6]
+		held = m[7]
+		running = m[5] and not held and not focus
+	if fresh_action:
+		if m[8]>=0: action = m[8]
+		jump = jump or m[9]
 
 func drive(delta: float) -> void:
 	idle += delta
-	if idle>.28: reset_intent()
+	# Movement expires independently of a newly arrived reliable action.
+	if idle>.28: reset_movement()
 	remote.rotation.y = atan2(-facing.x,-facing.z)
 	if jump: remote.jump_buffer = .15
 	if action>=0 or held:

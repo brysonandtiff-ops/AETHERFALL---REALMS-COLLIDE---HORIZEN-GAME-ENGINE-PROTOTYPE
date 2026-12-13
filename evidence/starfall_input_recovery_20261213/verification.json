@@ -1,0 +1,933 @@
+{
+  "schema": "aetherfall-local-native-verification-v1",
+  "recorded_at_utc": "2026-12-13T12:51:11.219228+00:00",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "repository": "brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+  "baseline_branch": "codex/aetherfall-unbound-evidence",
+  "baseline_commit": "045b544fa435be370dea2582ddf661f9549c1ba2",
+  "baseline_tree": "38d2aa788e69a4c5041f373a5f0f7a0dfcf6beeb",
+  "execution_source": "Baseline plus uncommitted isolated repair; final tested runtime bytes are identified below. This is not a pass on unchanged baseline or a hosted CI result.",
+  "runtime_files_sha256": {
+    "game/scenes/levels/realms/unbound_reach/starfall/private_room.gd": "5ce0323ab852918334c49115b1e59b38fe97b77c37d85641d18379f9497ce5d0",
+    "game/scenes/levels/realms/unbound_reach/starfall/match.gd": "37c02aa651a05488e1694023240d5c23652d6ed78d0f0d257f7c2e81496ea42e",
+    "game/tests/starfall_input_recovery_test.gd": "5610ca24c8807970e497d1323ede1fc6941d81adf9e4ea64fcd2ada5594bee50",
+    "game/tests/starfall_routes_test.gd": "a69d3e1d4a70bdbe98ca228a9fad835907361bcac59b65c21cc6df266bf2d9e2",
+    "tools/unbound_reach_evidence.sh": "5eaedad4e1f46bbde2cdad9fc5dffa8b10eeac387aa4d9868166b344e208e485"
+  },
+  "baseline_runtime_files_sha256": {
+    "game/scenes/levels/realms/unbound_reach/starfall/private_room.gd": "2ff0691358042d2153aa41d853292860f10b248388ddf84f2ebf94e617bfcd55",
+    "game/scenes/levels/realms/unbound_reach/starfall/match.gd": "e75fc4c5cd94cfaea26d7363ecc0f493504f13356701e53a2a52090982915984"
+  },
+  "intermediate_runtime_files_sha256": {
+    "game/scenes/levels/realms/unbound_reach/starfall/private_room.gd": "0240be6ab0fc2ad2ecd07071f766f84952b7f67301e14cb094f4e1da92b84a69",
+    "game/scenes/levels/realms/unbound_reach/starfall/match.gd": "37c02aa651a05488e1694023240d5c23652d6ed78d0f0d257f7c2e81496ea42e",
+    "game/tests/starfall_input_recovery_test.gd": "743911e93153773c940ace29d1bcab80e5b0588c7a398225339f8c99f62d5972",
+    "game/tests/starfall_routes_test.gd": "a69d3e1d4a70bdbe98ca228a9fad835907361bcac59b65c21cc6df266bf2d9e2",
+    "tools/unbound_reach_evidence.sh": "5eaedad4e1f46bbde2cdad9fc5dffa8b10eeac387aa4d9868166b344e208e485"
+  },
+  "engine": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "platform": "Linux x86-64",
+    "mode": "headless",
+    "binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+  },
+  "scope": {
+    "runtime_native": true,
+    "controller_signal_injection": true,
+    "physical_controller_test": false,
+    "two_process_loopback_udp": true,
+    "two_machine_wifi": false,
+    "new_graphical_media": false,
+    "same_device_together_mode_implemented": false,
+    "hosted_ci_executed": false,
+    "release_or_merge": false
+  },
+  "summary": {
+    "baseline_regression_assertions": 45,
+    "baseline_regression_failures": 15,
+    "final_regression_assertions": 45,
+    "final_regression_failures": 0,
+    "existing_starfall_suites_passed": 8,
+    "new_regression_suites_passed": 1,
+    "starfall_routes_passed": 24,
+    "vesper_routes_passed": 36,
+    "python_tests_passed": 173,
+    "loopback_scenarios_passed": 2
+  },
+  "native_suite_summary": [
+    {
+      "suite": "starfall_match",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 11.871,
+      "result_lines": [
+        "STARFALL_MATCH_PASS: 12 heroes, 60 match actions, charge, cover, pause, input, respawn, overtime, results and rematch"
+      ]
+    },
+    {
+      "suite": "starfall_alpha",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 2.492,
+      "result_lines": [
+        "STARFALL_ALPHA_PASS"
+      ]
+    },
+    {
+      "suite": "starfall_kit",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 4.817,
+      "result_lines": [
+        "STARFALL_KIT_PASS"
+      ]
+    },
+    {
+      "suite": "starfall_team",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 2.82,
+      "result_lines": [
+        "STARFALL_TEAM_PASS"
+      ]
+    },
+    {
+      "suite": "starfall_feel",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 2.911,
+      "result_lines": [
+        "STARFALL_FEEL_PASS"
+      ]
+    },
+    {
+      "suite": "starfall_arrival",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 2.618,
+      "result_lines": [
+        "STARFALL_ARRIVAL_PASS"
+      ]
+    },
+    {
+      "suite": "starfall_light",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 3.91,
+      "result_lines": [
+        "STARFALL_LIGHT_PASS: capture, contest, pause, bounded pools, GLBs, rematch, reduced motion and all three presets"
+      ]
+    },
+    {
+      "suite": "starfall_routes",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 6.411,
+      "result_lines": [
+        "TRAVERSALS res://scenes/levels/realms/unbound_reach/starfall/starfall.tscn 24/24",
+        "TRAVERSALS res://scenes/levels/realms/unbound_reach/starfall/vesper.tscn 36/36",
+        "STARFALL_ROUTES_PASS: 24 Starfall and 36 Vesper traversals"
+      ]
+    },
+    {
+      "suite": "starfall_input_recovery",
+      "exit_code": 0,
+      "pass_marker": true,
+      "engine_errors": false,
+      "elapsed_seconds": 3.824,
+      "result_lines": [
+        "STARFALL_INPUT_RECOVERY_RESULT assertions=45 failures=0",
+        "STARFALL_INPUT_RECOVERY_PASS: assertions=45"
+      ]
+    }
+  ],
+  "baseline_failure": {
+    "classification": "unchanged baseline production files with final 45-assertion regression added",
+    "receipt": {
+      "name": "baseline_input_recovery_v2",
+      "command": [
+        "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "game",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "res://tests/starfall_input_recovery_test.gd"
+      ],
+      "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+      "started_at_utc": "2026-12-13T12:47:45.858787+00:00",
+      "elapsed_seconds": 3.672,
+      "exit_code": 1,
+      "isolated_xdg": {
+        "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/baseline_input_recovery_v2/data",
+        "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/baseline_input_recovery_v2/config",
+        "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/baseline_input_recovery_v2/cache"
+      },
+      "output_sha256": "3ed0323e25961bbcb2a30acb4d14ce88a690bd91b2e325c49d1a2b42f30d3dc1"
+    },
+    "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nERROR: Reliable skill and jump survive newer movement arriving first\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:27)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Recovered action reaches actual host combat code\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:29)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Recovered jump reaches actual character movement\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:30)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: A later action survives another reordered movement update\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:37)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Second recovered action reaches host combat\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:39)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Late action is queued without rewinding movement before expiry\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:57)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Queued late action survives the movement expiry boundary\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:61)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: A delayed action does not restore expired movement\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:65)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: A valid delayed action survives the movement timeout\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:68)\n       [3] run (res://tests/starfall_input_recovery_test.gd:125)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Disconnect releases active controller ownership\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] disconnect_input (res://tests/starfall_input_recovery_test.gd:103)\n       [3] run (res://tests/starfall_input_recovery_test.gd:127)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Disconnect clears cached sticks and held buttons\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] disconnect_input (res://tests/starfall_input_recovery_test.gd:104)\n       [3] run (res://tests/starfall_input_recovery_test.gd:127)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Disconnect cancels queued one-shot actions\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] disconnect_input (res://tests/starfall_input_recovery_test.gd:105)\n       [3] run (res://tests/starfall_input_recovery_test.gd:127)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Replacement controller can claim input without restarting\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] disconnect_input (res://tests/starfall_input_recovery_test.gd:109)\n       [3] run (res://tests/starfall_input_recovery_test.gd:127)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Late old-device signal cannot clear the replacement\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] disconnect_input (res://tests/starfall_input_recovery_test.gd:111)\n       [3] run (res://tests/starfall_input_recovery_test.gd:127)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nERROR: Disconnect cleanup survives pause and resume\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] disconnect_input (res://tests/starfall_input_recovery_test.gd:116)\n       [3] run (res://tests/starfall_input_recovery_test.gd:127)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nSTARFALL_INPUT_RECOVERY_RESULT assertions=45 failures=15\n"
+  },
+  "final_runs": [
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_match",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_match_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:16.131846+00:00",
+        "elapsed_seconds": 11.871,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_match/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_match/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_match/cache"
+        },
+        "output_sha256": "004746a3d8328757965794e282ff6add11a6502b259bbc5768f8c142a9fca2a6"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_MATCH_PASS: 12 heroes, 60 match actions, charge, cover, pause, input, respawn, overtime, results and rematch\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_alpha",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_alpha_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:28.047251+00:00",
+        "elapsed_seconds": 2.492,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_alpha/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_alpha/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_alpha/cache"
+        },
+        "output_sha256": "06d33e63f1f09872ff25eda8518cfb8648a641a741c42ec978e440a391e45fd1"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_ALPHA_PASS\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_kit",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_kit_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:30.598975+00:00",
+        "elapsed_seconds": 4.817,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_kit/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_kit/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_kit/cache"
+        },
+        "output_sha256": "bf4c8b12b1f4ba0cbd925b0d9d25bf56025aca093715a78d9cf6cec0f7dc2c98"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_KIT_PASS\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_team",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_team_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:35.479806+00:00",
+        "elapsed_seconds": 2.82,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_team/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_team/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_team/cache"
+        },
+        "output_sha256": "5a16c900e247ad4e0c305216c66990d63323a07a89c4abca2574f6b7a600902b"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_TEAM_PASS\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_feel",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_feel_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:38.336252+00:00",
+        "elapsed_seconds": 2.911,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_feel/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_feel/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_feel/cache"
+        },
+        "output_sha256": "865e7ccab8d5651a51c3220af4621e0cbded3c028432a478286efc107b72609b"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_FEEL_PASS\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_arrival",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_arrival_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:41.289178+00:00",
+        "elapsed_seconds": 2.618,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_arrival/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_arrival/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_arrival/cache"
+        },
+        "output_sha256": "efd28678e5290aa0ab7ef494e0b1eff80962cc085b34dbbdacdd47dd5813dfed"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_ARRIVAL_PASS\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_light",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_light_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:43.942854+00:00",
+        "elapsed_seconds": 3.91,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_light/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_light/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_light/cache"
+        },
+        "output_sha256": "d0031e3cf82e9677c067c280310e5cbb140e10df29597b69330dfe77e7741a22"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_LIGHT_PASS: capture, contest, pause, bounded pools, GLBs, rematch, reduced motion and all three presets\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_routes",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_routes_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:47.924777+00:00",
+        "elapsed_seconds": 6.411,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_routes/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_routes/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_routes/cache"
+        },
+        "output_sha256": "3d9b84d9a5f3ba42e701294535ba73675c8a29ffa2ea9988d847425e6d3904dd"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nTRAVERSALS res://scenes/levels/realms/unbound_reach/starfall/starfall.tscn 24/24\nTRAVERSALS res://scenes/levels/realms/unbound_reach/starfall/vesper.tscn 36/36\nSTARFALL_ROUTES_PASS: 24 Starfall and 36 Vesper traversals\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_starfall_input_recovery",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_input_recovery_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:54.405862+00:00",
+        "elapsed_seconds": 3.824,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_input_recovery/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_input_recovery/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_starfall_input_recovery/cache"
+        },
+        "output_sha256": "553fd84dfbfb71541f5bb1cfd9292a6ab4f13a43135ee7fec0c3488b91695f47"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_INPUT_RECOVERY_RESULT assertions=45 failures=0\nSTARFALL_INPUT_RECOVERY_PASS: assertions=45\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_lan_starfall",
+        "started_at_utc": "2026-12-13T12:48:16.095623+00:00",
+        "elapsed_seconds": 9.805,
+        "source_baseline": "045b544fa435be370dea2582ddf661f9549c1ba2 plus isolated patch",
+        "scenario": [],
+        "transport": "Two native Godot processes using loopback UDP",
+        "timed_out": false,
+        "passed": true,
+        "results": {
+          "host": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--max-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "host"
+            ],
+            "exit_code": 0,
+            "pass_marker": true,
+            "logged_error": false,
+            "output_sha256": "fb6e3b0d14d4b85ac6a0015583fc9e96815c75d7a7c1fb21f4712923b1bac967",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN true Hosting  ·  127.0.0.1  ·  Waiting for guest\nLIVE [0, 3, 4, 1, 2, 5] 0 0\nGUEST (0.0, 0.000113, 16.21022) [0.0, 0.0, 2.58333333333334, 0.0, 0.0]\nPACKET 1012\nPRIVATE_LAN_PASS true 0\n"
+          },
+          "guest": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--max-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "guest"
+            ],
+            "exit_code": 0,
+            "pass_marker": true,
+            "logged_error": false,
+            "output_sha256": "d09ae4ec4c8401c05c2851ce312e4251e4978cc307b65e1598a3f5031aadd573",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN false Joining 127.0.0.1…\nLIVE [0, 3, 4, 1, 2, 5] 3 0\nGUEST (0.0, -0.000517, 16.21164) [0.0, 0.0, 2.58333325386047, 0.0, 0.0]\nPACKET 112\nPRIVATE_LAN_PASS false 0\n"
+          }
+        }
+      }
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_lan_vesper",
+        "started_at_utc": "2026-12-13T12:48:52.279428+00:00",
+        "elapsed_seconds": 11.715,
+        "source_baseline": "045b544fa435be370dea2582ddf661f9549c1ba2 plus isolated patch",
+        "scenario": [
+          "crown",
+          "opponents"
+        ],
+        "transport": "Two native Godot processes using loopback UDP",
+        "timed_out": false,
+        "passed": true,
+        "results": {
+          "host": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--max-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "host",
+              "crown",
+              "opponents"
+            ],
+            "exit_code": 0,
+            "pass_marker": true,
+            "logged_error": false,
+            "output_sha256": "84a6d89d8b1de389ef23e8a9df787ac3da34f3a6fd25eab3a9911d1ec91aa699",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN true Hosting  ·  127.0.0.1  ·  Waiting for guest\nLIVE [0, 8, 10, 6, 3, 11] 0 0\nGUEST (0.000001, 0.000933, -22.42833) [0.0, 0.0, 2.58333333333334, 0.0, 0.0]\nPACKET 1012\nPRIVATE_LAN_PASS true 1\n"
+          },
+          "guest": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--max-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "guest",
+              "crown",
+              "opponents"
+            ],
+            "exit_code": 0,
+            "pass_marker": true,
+            "logged_error": false,
+            "output_sha256": "2063fcb0ea635502cf55027c276f230b77bebead1231b5eca3c6ba4ebf56fbd2",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN false Joining 127.0.0.1…\nLIVE [0, 8, 10, 6, 3, 11] 3 1\nGUEST (0.000001, 0.000934, -22.11693) [0.0, 0.0, 2.53333330154419, 0.0, 0.0]\nPACKET 112\nPRIVATE_LAN_PASS false 1\n"
+          }
+        }
+      }
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_python",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:50:16.766737+00:00",
+        "elapsed_seconds": 5.892,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_python/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_python/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_python/cache"
+        },
+        "output_sha256": "034599a64864aa15c41bffb22edd6166ab695f7d9dd01a80783b9b2fa32516fa"
+      },
+      "raw_output": ".............................................................................................................................................................................\n----------------------------------------------------------------------\nRan 173 tests in 5.718s\n\nOK\n{\n  \"check\": \"AETHERFALL_SPEC_OR_INTEGRITY_ONLY\",\n  \"errors\": [\n    \"native engine + independent LAW-108 signature + real owner-phone evidence required; offline validator cannot certify\"\n  ],\n  \"gameplay_certified\": false,\n  \"native_certified\": false,\n  \"release_certified\": false,\n  \"result\": \"BLOCKED\"\n}\nBLOCKED: missing/unreadable source screenshot: 40174.jpg; missing/unreadable source screenshot: 40166.jpg; missing/unreadable source screenshot: 40168.jpg; missing/unreadable source screenshot: 40170.jpg; missing/unreadable source screenshot: 40149.jpg; missing/unreadable source screenshot: 40151.jpg; missing/unreadable source screenshot: 40136.jpg; missing/unreadable source screenshot: 40132.jpg\nMETADATA_VALIDATED_ONLY — no raw 3D or gameplay proof\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_structure",
+        "command": [
+          "python3",
+          "tools/validate_structure.py"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:50:16.765671+00:00",
+        "elapsed_seconds": 0.438,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_structure/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_structure/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_structure/cache"
+        },
+        "output_sha256": "3117ca272e1fe41f241ab0b5a9b807990439daf2848a9e35363e792bf429c5a2"
+      },
+      "raw_output": "PASS: structure, infographic policy, character/canon gates, Blender handoff claims, Godot refs and migration safety (STATIC ONLY; NO NATIVE ART OR GAMEPLAY PROOF)\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_import",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--editor",
+          "--import",
+          "--quit"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:49:31.166760+00:00",
+        "elapsed_seconds": 9.177,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_import/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_import/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_import/cache"
+        },
+        "output_sha256": "bd175cdf7c9db6376ff16d7e39ebc7f084e899ed5358467e834bf6e8bdbe9165"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Registering global classes... (3 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  25% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "verified_startup",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--quit-after",
+          "5"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:50:16.764252+00:00",
+        "elapsed_seconds": 2.657,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_startup/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_startup/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/verified_startup/cache"
+        },
+        "output_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n"
+    },
+    {
+      "classification": "final repaired source",
+      "receipt": {
+        "name": "final_runner_syntax",
+        "command": [
+          "bash",
+          "-n",
+          "tools/unbound_reach_evidence.sh"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:45:07.689992+00:00",
+        "elapsed_seconds": 0.009,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/final_runner_syntax/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/final_runner_syntax/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/final_runner_syntax/cache"
+        },
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_output": ""
+    }
+  ],
+  "independent_reviewer_runs": [
+    {
+      "classification": "independent reviewer execution on final repaired source",
+      "receipt": {
+        "name": "independent_final_regression",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_input_recovery_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:29.045974+00:00",
+        "elapsed_seconds": 3.285,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_final_regression/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_final_regression/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_final_regression/cache"
+        },
+        "output_sha256": "553fd84dfbfb71541f5bb1cfd9292a6ab4f13a43135ee7fec0c3488b91695f47"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_INPUT_RECOVERY_RESULT assertions=45 failures=0\nSTARFALL_INPUT_RECOVERY_PASS: assertions=45\n"
+    },
+    {
+      "classification": "independent reviewer execution on final repaired source",
+      "receipt": {
+        "name": "independent_timeout_probe_final",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/independent_timeout_probe.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:48:29.055293+00:00",
+        "elapsed_seconds": 3.065,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_timeout_probe_final/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_timeout_probe_final/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_timeout_probe_final/cache"
+        },
+        "output_sha256": "e2eda41e16527121d34151c6e53436c6df4eeb6657ef6d791c9e78af969b48a3"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREVIEW_TIMEOUT_BEFORE_ACTION age=0.27 move=(1.0, 0.0, 0.0)\nREVIEW_TIMEOUT_AFTER_ACTION age=0.27 move=(1.0, 0.0, 0.0) action=2\nREVIEW_TIMEOUT_AFTER_DRIVE age=0.29 move=(0.0, 0.0, 0.0) cooldown=7.0\nINDEPENDENT_TIMEOUT_PROBE_PASS\n"
+    }
+  ],
+  "independent_timeout_probe": {
+    "source_sha256": "7d1c98ff4ca0b5e3c758d25fce94642cf4d3b1e323454f0a205f4bd4cf112ec9",
+    "source": "extends \"res://tests/starfall_match_test.gd\"\n## Independent review probe: a delayed one-shot must not extend stale movement.\nconst Room := preload(\"res://scenes/levels/realms/unbound_reach/starfall/private_room.gd\")\n\nfunc packet(sequence: int, walk: Vector3, slot := -1) -> Array:\n\treturn [\"intent\",7,sequence,walk,Vector3.FORWARD,false,false,false,slot,false]\n\nfunc run() -> void:\n\tvar game = await launch(0)\n\tgame.set_physics_process(false)\n\tgame.phase = game.Phase.LIVE\n\tgame.fly_in = false\n\tawait ticks(2)\n\tvar room := Room.new()\n\troom.game = game\n\troom.remote = game.player\n\troom.host = true\n\troom.in_game = true\n\troom.round_id = 7\n\tgame.player.cooldown.fill(0.)\n\troom.receive(packet(11,Vector3.RIGHT))\n\troom.drive(.27)\n\tprint(\"REVIEW_TIMEOUT_BEFORE_ACTION age=\",room.idle,\" move=\",room.move)\n\troom.receive(packet(10,Vector3.LEFT,2))\n\tprint(\"REVIEW_TIMEOUT_AFTER_ACTION age=\",room.idle,\" move=\",room.move,\" action=\",room.action)\n\troom.drive(.02)\n\tprint(\"REVIEW_TIMEOUT_AFTER_DRIVE age=\",room.idle,\" move=\",room.move,\" cooldown=\",game.player.cooldown[2])\n\tcheck(room.move==Vector3.ZERO,\"Delayed older one-shot must not prolong movement beyond its .28-second freshness window\")\n\tcheck(game.player.cooldown[2]>0.,\"Delayed older one-shot still executes when continuous movement expires\")\n\troom.close()\n\tcurrent_scene.queue_free()\n\tawait ticks(4)\n\tif not failures: print(\"INDEPENDENT_TIMEOUT_PROBE_PASS\")\n\tquit(int(failures>0))\n"
+  },
+  "superseded_or_failed_attempts": [
+    {
+      "classification": "superseded fixture: jump attempted before legal floor/coyote grace; exit 1 retained",
+      "receipt": {
+        "name": "network_repair_regression",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_input_recovery_test.gd",
+          "--",
+          "network-only"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:30:56.562522+00:00",
+        "elapsed_seconds": 2.035,
+        "exit_code": 1,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/network_repair_regression/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/network_repair_regression/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/network_repair_regression/cache"
+        },
+        "output_sha256": "f5937495289fbbdfd64c55de06a6db40e2638e0044270c65433e0aae1be5116f"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nERROR: Recovered jump reaches actual character movement\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] check (res://tests/starfall_input_recovery_test.gd:8)\n       [2] receive_order (res://tests/starfall_input_recovery_test.gd:28)\n       [3] run (res://tests/starfall_input_recovery_test.gd:107)\n       [4] ticks (res://tests/reach_hero_playtest_test.gd:22)\nSTARFALL_INPUT_RECOVERY_RESULT assertions=29 failures=1\n"
+    },
+    {
+      "classification": "failed accelerated fixed-fps harness; not a pass",
+      "receipt": {
+        "name": "repaired_lan_starfall_teammates",
+        "started_at_utc": "2026-12-13T12:34:26.836420+00:00",
+        "elapsed_seconds": 4.425,
+        "source_baseline": "045b544fa435be370dea2582ddf661f9549c1ba2 plus isolated patch",
+        "scenario": [],
+        "transport": "Two native Godot processes using loopback UDP",
+        "timed_out": false,
+        "passed": false,
+        "results": {
+          "host": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--fixed-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "host"
+            ],
+            "exit_code": 1,
+            "pass_marker": false,
+            "logged_error": true,
+            "output_sha256": "9b06cdbf20a13f24db097332d75e9135c2149ab1deab38df79eb5edfb7b90baf",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN true Hosting  ·  127.0.0.1  ·  Waiting for guest\nERROR: Lobby failed Hosting  ·  127.0.0.1  ·  Waiting for guest\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] run (res://tests/starfall_lan.gd:24)\n"
+          },
+          "guest": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--fixed-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "guest"
+            ],
+            "exit_code": 1,
+            "pass_marker": false,
+            "logged_error": true,
+            "output_sha256": "3c9ea80680dea698f993be3672cfc82500d26b6cc2c3ddfdb01d7cda41af891e",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN false Joining 127.0.0.1…\nERROR: Lobby failed Joining 127.0.0.1…\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] run (res://tests/starfall_lan.gd:24)\n"
+          }
+        }
+      }
+    },
+    {
+      "classification": "failed accelerated fixed-fps harness; not a pass",
+      "receipt": {
+        "name": "repaired_lan_vesper_opponents",
+        "started_at_utc": "2026-12-13T12:35:51.403843+00:00",
+        "elapsed_seconds": 3.338,
+        "source_baseline": "045b544fa435be370dea2582ddf661f9549c1ba2 plus isolated patch",
+        "scenario": [
+          "crown",
+          "opponents"
+        ],
+        "transport": "Two native Godot processes using loopback UDP",
+        "timed_out": false,
+        "passed": false,
+        "results": {
+          "host": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--fixed-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "host",
+              "crown",
+              "opponents"
+            ],
+            "exit_code": 1,
+            "pass_marker": false,
+            "logged_error": true,
+            "output_sha256": "9b06cdbf20a13f24db097332d75e9135c2149ab1deab38df79eb5edfb7b90baf",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN true Hosting  ·  127.0.0.1  ·  Waiting for guest\nERROR: Lobby failed Hosting  ·  127.0.0.1  ·  Waiting for guest\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] run (res://tests/starfall_lan.gd:24)\n"
+          },
+          "guest": {
+            "command": [
+              "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+              "--headless",
+              "--path",
+              "game",
+              "--fixed-fps",
+              "60",
+              "--script",
+              "res://tests/starfall_lan.gd",
+              "--",
+              "guest",
+              "crown",
+              "opponents"
+            ],
+            "exit_code": 1,
+            "pass_marker": false,
+            "logged_error": true,
+            "output_sha256": "3c9ea80680dea698f993be3672cfc82500d26b6cc2c3ddfdb01d7cda41af891e",
+            "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nOPEN false Joining 127.0.0.1…\nERROR: Lobby failed Joining 127.0.0.1…\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] run (res://tests/starfall_lan.gd:24)\n"
+          }
+        }
+      }
+    },
+    {
+      "classification": "intermediate 42-assertion candidate; passed but superseded by independent timeout finding",
+      "receipt": {
+        "name": "final_starfall_input_recovery",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "res://tests/starfall_input_recovery_test.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:39:31.089305+00:00",
+        "elapsed_seconds": 1.983,
+        "exit_code": 0,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/final_starfall_input_recovery/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/final_starfall_input_recovery/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/final_starfall_input_recovery/cache"
+        },
+        "output_sha256": "afdc26bf5dbf0bd42826f49b84389b2b7abaec27e06dec539194cc81f6fe27ab"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTARFALL_INPUT_RECOVERY_RESULT assertions=42 failures=0\nSTARFALL_INPUT_RECOVERY_PASS: assertions=42\n"
+    },
+    {
+      "classification": "independent review failure of intermediate candidate; exit 1 retained",
+      "receipt": {
+        "name": "independent_timeout_probe_initial",
+        "command": [
+          "/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "game",
+          "--fixed-fps",
+          "60",
+          "--script",
+          "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/independent_timeout_probe.gd"
+        ],
+        "cwd": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/source",
+        "started_at_utc": "2026-12-13T12:45:25.220798+00:00",
+        "elapsed_seconds": 3.827,
+        "exit_code": 1,
+        "isolated_xdg": {
+          "XDG_DATA_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_timeout_probe_initial/data",
+          "XDG_CONFIG_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_timeout_probe_initial/config",
+          "XDG_CACHE_HOME": "/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/execution/independent_timeout_probe_initial/cache"
+        },
+        "output_sha256": "37ecaf270bb0409bc1ea2ce0b12d9316221dc9d8907aaf6f3ccf485eb306b364"
+      },
+      "raw_output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nREVIEW_TIMEOUT_BEFORE_ACTION age=0.27 move=(1.0, 0.0, 0.0)\nREVIEW_TIMEOUT_AFTER_ACTION age=0.0 move=(1.0, 0.0, 0.0) action=2\nREVIEW_TIMEOUT_AFTER_DRIVE age=0.02 move=(1.0, 0.0, 0.0) cooldown=7.0\nERROR: Delayed older one-shot must not prolong movement beyond its .28-second freshness window\n   at: push_error (core/variant/variant_utility.cpp:1023)\n   GDScript backtrace (most recent call first):\n       [0] check (res://tests/reach_hero_playtest_test.gd:18)\n       [1] run (/workspace/scratch/23e52b4d13d7/deep_followup/aetherfall/independent_timeout_probe.gd:28)\n       [2] ticks (res://tests/reach_hero_playtest_test.gd:22)\n"
+    }
+  ],
+  "evidence_interpretation": [
+    "Baseline failures demonstrate two defects and downstream assertions; 15 failures are not 15 distinct bugs.",
+    "The original 42-assertion candidate was superseded after independent review found that delayed actions extended movement age. Final expiry clears only continuous input and does not discard newly queued actions.",
+    "Fresh movement alone refreshes the 0.28-second timeout. The independent boundary probe changed from exit 1 to exit 0.",
+    "Two accelerated LAN attempts failed their frame-count lobby deadline; real-time pacing corrected the harness without weakening game assertions. Both final scenarios were rerun after the timeout repair.",
+    "Native controller checks inject events and signals; they do not establish physical hardware behavior.",
+    "Python negative-fixture BLOCKED output is retained; unittest summary is 173 tests and OK.",
+    "All eight existing Starfall suites plus the regression were run directly and wired into the existing runner. The full workflow archives HEAD and has graphical steps; it was not executed against this uncommitted patch.",
+    "The initial full import and other intermediate runs remain in the parent handoff raw logs; this committed record preserves the authoritative final comparison and material failed attempts."
+  ],
+  "open_gates": [
+    "Physical controller unplug/reconnect",
+    "Two-machine Wi-Fi under loss/latency",
+    "Genuine graphical capture and GPU performance",
+    "Mobile touch/device acceptance",
+    "Export/install and release acceptance",
+    "Same-device Together Mode architecture and implementation",
+    "Hosted CI and final publication checks"
+  ]
+}

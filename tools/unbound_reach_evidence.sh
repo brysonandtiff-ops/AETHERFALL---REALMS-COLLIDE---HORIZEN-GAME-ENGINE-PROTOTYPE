@@ -75,6 +75,11 @@ for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest com
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
+for suite in starfall_match starfall_alpha starfall_kit starfall_team starfall_feel starfall_arrival starfall_light starfall_routes starfall_input_recovery; do
+  timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
+  grep -Eq "^${suite^^}_PASS([ :]|$)" "$OUT/$suite.log"
+  if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
+done
 export LIBGL_ALWAYS_SOFTWARE=1
 mkdir "$OUT/frames/damage" "$OUT/damage-views"
 AF_DAMAGE_CAPTURE_DIR="$OUT/damage-views" AF_DAMAGE_FRAME_DIR="$OUT/frames/damage" \

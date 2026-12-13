@@ -83,6 +83,7 @@ func _ready() -> void:
 		next_choice = -1
 	pad.load_profile()
 	configure_pad()
+	Input.joy_connection_changed.connect(_pad_connection)
 	rng.randomize()
 	build_crossing()
 	add_child(preload("procession.gd").new())
@@ -115,6 +116,14 @@ func _reset_input() -> void:
 	keys.clear()
 	touch_move = Vector2.ZERO
 	pad.reset_device()
+	if player: player.jump_buffer = 0.
+
+func _pad_connection(id: int, connected: bool) -> void:
+	if connected or id!=pad.device: return
+	pad.reset_device()
+	pad_hints = false
+	skill = -1
+	buffer = 0.
 	if player: player.jump_buffer = 0.
 
 func deploy() -> void:
