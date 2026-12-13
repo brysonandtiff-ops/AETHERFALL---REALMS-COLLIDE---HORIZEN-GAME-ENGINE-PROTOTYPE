@@ -4,6 +4,7 @@ const Fighter := preload("fighter.gd")
 const Burst := preload("res://scripts/abilities/contact_burst.gd")
 const ControlClock := preload("control.gd")
 const MINT := Color("6dffc8")
+var room := preload("private_room.gd").new()
 var fighters: Array[Fighter] = []
 var player: Fighter
 var clock := ControlClock.new()
@@ -61,8 +62,8 @@ func spawn(f: Fighter) -> void:
 		flank = 1 if f.team == 0 else -1
 	var lane := -1 if f.role=="Tank" else 1
 	var column := Fighter.Kits.ROLES.find(f.role)-1
-	if f.human: column = -1
-	elif player.human and f.team==player.team and column<Fighter.Kits.ROLES.find(player.role)-1:
+	if f.human and not room.peer: column = -1
+	elif not room.peer and player.human and f.team==player.team and column<Fighter.Kits.ROLES.find(player.role)-1:
 		column += 1
 	f.respawn(home(f.team)+Vector3(2.1*column,0,0),route(f.team,flank,lane))
 
@@ -72,7 +73,7 @@ func build_teams(selection: int) -> void:
 	if picks.is_empty(): picks = Fighter.Kits.lineup(selection)
 	for i in picks.size():
 		var f := Fighter.new()
-		f.setup(picks[i],int(i/3),picks[i]==selection)
+		f.setup(picks[i],int(i/3),picks[i]==selection,int(picks.find(selection)/3))
 		add_child(f)
 		fighters.append(f)
 		if f.human: player = f
@@ -143,6 +144,9 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 	else:
 		feed = Fighter.NAMES[f.slot]+" fell from the crossing"
 	feed_time = 2.7
+	if f==room.remote:
+		room.last_guest_killer = "Eliminated by "+Fighter.NAMES[source.slot] if source else "Fell from the crossing"
+		room.last_recap = recap_for(f,source)
 	if f.human:
 		recap = recap_for(f,source)
 		killer = "Eliminated by "+Fighter.NAMES[source.slot] if source else "Fell from the crossing"
@@ -172,6 +176,7 @@ func harm(f: Fighter, target: Fighter, amount: float, critical := false) -> void
 	target.flash = .14
 	target.burst.trigger(Burst.Kind.SHIELD if absorbed else Burst.Kind.HIT,amount,f.position)
 	target.burst.position = Vector3.UP*1.25
+	room.hit_event(f,target,amount,false,critical)
 	if f.human: mark_hit(amount,false,critical)
 	if target.human:
 		damage_dir = f.position-target.position
@@ -188,6 +193,7 @@ func restore(f: Fighter, ally: Fighter, power: float) -> void:
 	if ally != f: f.charge_by(recovered*.15)
 	ally.burst.trigger(Burst.Kind.HEAL,power,f.position)
 	ally.burst.position = Vector3.UP*1.15
+	if recovered>0.: room.hit_event(f,ally,recovered,true)
 	if f.human and recovered>0.: mark_hit(recovered,true)
 
 func shield(caster: Fighter, ally: Fighter, power: float) -> void:
@@ -289,7 +295,8 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	if i == 4: f.charge = 0.
 	f.cast_motion(i)
 	if i == 0:
-		attack(f,aim_target(f,aim,Fighter.REACH[id],f.role=="Support"),aim)
+		enemy = aim_target(f,aim,Fighter.REACH[id],f.role=="Support")
+		attack(f,enemy,aim)
 	elif f.kit in ["CHR_Murkfin","CHR_Tidebreaker","CHR_Lockjaw"]:
 		current_skill(f,i,aim,move,enemy)
 	elif (i==1 and id in [0,2]) or (i==2 and id==3):
@@ -349,6 +356,7 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 	if i==4:
 		nearby(f,"Ward",.68+.065*float(f.slot))
 		fx.pulse(f.position,3.2+f.slot*.26,SpellLight.HUES[id],id,true)
+	room.cast_event(f,i,aim,enemy.chest() if enemy else f.eye()+aim*Fighter.REACH[id])
 	if not f.human and f.position.distance_to(player.position)<16.:
 		nearby(f,"Nova" if i==4 else ("Rush" if i>0 else "Pulse"),.84 if f.team else 1.2)
 	if f.human:

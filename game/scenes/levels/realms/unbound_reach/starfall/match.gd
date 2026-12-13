@@ -33,6 +33,7 @@ func switch_camera() -> void:
 	view.clear_motion()
 
 enum Phase { LOBBY, READY, LIVE, PAUSE, RESULT }
+var local_menu := false
 var fly_in := false
 var outro := 0.
 var phase := Phase.LOBBY
@@ -78,6 +79,7 @@ func _ready() -> void:
 	overlay.layer = 4
 	menu = Front.new()
 	overlay.add_child(menu)
+	room.game = self
 	menu.setup(self)
 	_preview(0.)
 
@@ -144,7 +146,7 @@ func begin() -> void:
 		f.damage = 0.
 		f.objective = 0.
 		spawn(f)
-	yaw = 0.
+	yaw = PI if player.team else 0.
 	pitch = 0.
 	step = 0.
 	kick = 0.
@@ -159,6 +161,7 @@ func begin() -> void:
 	_take_focus()
 	_update_camera(0.)
 	update_ward(clock,0.)
+	room.begin()
 	sound("Ward")
 
 func _take_focus() -> void:
@@ -168,6 +171,13 @@ func _take_focus() -> void:
 
 func pause_play() -> void:
 	if phase not in [Phase.READY,Phase.LIVE]: return
+	if room.in_game:
+		local_menu = true
+		_reset_input()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		hud.hide()
+		menu.summary(false)
+		return
 	previous = phase
 	phase = Phase.PAUSE
 	_reset_input()
@@ -182,6 +192,12 @@ func pause_play() -> void:
 	menu.summary(false)
 
 func resume_play() -> void:
+	if local_menu:
+		local_menu = false
+		menu.hide()
+		hud.show()
+		_take_focus()
+		return
 	if phase!=Phase.PAUSE: return
 	phase = previous
 	menu.hide()
@@ -194,6 +210,7 @@ func resume_play() -> void:
 	_take_focus()
 
 func _finish() -> void:
+	local_menu = false
 	phase = Phase.RESULT
 	fx.reset()
 	for f in fighters: f.burst.clear()
@@ -202,7 +219,7 @@ func _finish() -> void:
 	hud.hide()
 	view.hide()
 	player.body.show()
-	sound("Victory" if clock.winner==0 else "Defeat")
+	sound("Victory" if clock.winner==player.team else "Defeat")
 	outro = 0.
 	_fanfare(0.)
 	menu.summary(true)
@@ -212,6 +229,7 @@ func _notification(what: int) -> void:
 		pause_play()
 
 func _exit_tree() -> void:
+	room.close()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func request(i: int) -> void:
@@ -229,12 +247,12 @@ func turn(v: Vector2) -> void:
 func _input(event: InputEvent) -> void:
 	var cancel := event.is_action_pressed("ui_cancel")
 	var start: bool = event is InputEventJoypadButton and event.button_index==JOY_BUTTON_START and event.pressed
-	if phase in [Phase.LOBBY,Phase.RESULT,Phase.PAUSE]:
+	if local_menu or phase in [Phase.LOBBY,Phase.RESULT,Phase.PAUSE]:
 		if cancel or start:
 			get_viewport().set_input_as_handled()
-			if phase==Phase.PAUSE: resume_play()
+			if phase==Phase.PAUSE or local_menu: resume_play()
 			elif cancel: menu.home()
-			elif phase==Phase.LOBBY: deploy()
+			elif phase==Phase.LOBBY: room.confirm()
 		return
 	if phase==Phase.READY and fly_in and (event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed and not hud.pause_rect.has_point(event.position))):
 		fly_in = false
@@ -342,7 +360,11 @@ func _pilot(delta: float) -> void:
 	var slot := skill if skill>=0 else (0 if holding else -1)
 	var focus: bool = zoom or pad.aiming()
 	var running: bool = (sprint or pad.running() or touch_move.length()>.91) and not focus and not holding
-	if slot>=0:
+	if room.guest():
+		if not first_person: _update_camera(0.)
+		room.input(walking,aim_ray(),running,focus,holding,skill,player.jump_buffer>0. and player.grace>0.)
+		skill = -1
+	elif slot>=0:
 		if not first_person: _update_camera(0.)
 		var ray := aim_ray()
 		if cast(player,slot,ray,walking):
@@ -413,19 +435,29 @@ func _arrival() -> void:
 
 func _fanfare(delta: float) -> void:
 	if not Display.reduced: outro += delta
-	var a := (1. if clock.winner==0 else -1.)*(.65+.16*sin(outro*.43))
+	var a := (1. if clock.winner==player.team else -1.)*(.65+.16*sin(outro*.43))
 	camera.position = Vector3(sin(a)*16.,7.7+1.7*exp(-outro),cos(a)*16.)
 	camera.look_at(Vector3(-4.,1.2,2.))
 	camera.fov = 52.
 
 func _physics_process(delta: float) -> void:
+	room.pump()
+	if not is_inside_tree(): return
 	if phase==Phase.RESULT:
 		_fanfare(delta)
 		return
 	if phase==Phase.LOBBY:
 		_preview(delta)
 		return
-	if phase==Phase.READY:
+	if room.guest() and room.in_game:
+		if phase==Phase.LIVE and player.hp>0.: _pilot(delta)
+		room.interpolate(delta)
+		fx.advance(delta)
+		hit_time -= delta
+		damage_time -= delta
+		heal_time -= delta
+		message_time -= delta
+	elif phase==Phase.READY:
 		countdown = maxf(0.,countdown-delta)
 		if countdown<=0.:
 			phase = Phase.LIVE
@@ -435,15 +467,17 @@ func _physics_process(delta: float) -> void:
 		var dead := player.hp<=0.
 		simulate(delta,_pilot)
 		if dead and player.hp>0.:
-			yaw = 0.
+			yaw = PI if player.team else 0.
 			pitch = 0.
 			_reset_input()
 			notify("Back in play")
 		if finished:
 			update_ward(clock,delta)
+			room.broadcast(true)
 			_finish()
 			return
 	else: return
+	room.broadcast()
 	_update_camera(delta)
 	if phase==Phase.READY and fly_in: _arrival()
 	update_ward(clock,delta)

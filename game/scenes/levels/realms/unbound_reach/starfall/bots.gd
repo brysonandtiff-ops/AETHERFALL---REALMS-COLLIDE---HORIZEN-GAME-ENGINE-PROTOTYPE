@@ -119,7 +119,7 @@ func _decide(f: Fighter) -> void:
 	var was := f.focus_id
 	f.focus_id = enemy.get_instance_id() if enemy else 0
 	# Higher difficulty shortens hesitation and tightens aim without changing HP or damage.
-	var level := 1 if f.team==0 else difficulty
+	var level := 1 if f.team==0 and not room.peer else difficulty
 	if was != f.focus_id:
 		f.reaction = [.58,.32,.17][level]
 	var aim := (enemy.chest()-f.eye()).normalized() if enemy else f.steering
@@ -198,6 +198,7 @@ func simulate(delta: float, pilot: Callable) -> void:
 			continue
 		f.tick(delta)
 		if f.human: pilot.call(delta)
+		elif f==room.remote: room.drive(delta)
 		else: bot_turn(f,delta)
 		contact(f,delta)
 		if f.position.y < -4.:

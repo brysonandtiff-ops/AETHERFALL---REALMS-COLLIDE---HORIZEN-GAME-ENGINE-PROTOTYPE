@@ -88,7 +88,7 @@ static func view_model(id: int) -> PackedScene:
 	if id == 3: file = "Damage_FirstPerson.glb"
 	return load(Catalog.MODELS.path_join(IDS[id]).path_join(file))
 
-func setup(id: int, side: int, local: bool) -> void:
+func setup(id: int, side: int, local: bool, local_side := 0) -> void:
 	slot = id
 	role = ROLES[id]
 	kit = IDS[id]
@@ -110,7 +110,7 @@ func setup(id: int, side: int, local: bool) -> void:
 	body = load(Catalog.model_path(entry(slot))).instantiate()
 	add_child(body)
 	Finish.apply(body)
-	if team==0 and not human: _fade_near_camera()
+	if team==local_side and not human: _fade_near_camera()
 	var bounds := Bounds.of(body,body.transform.affine_inverse())
 	var factor := (2.48 if role=="Tank" else 2.1)/maxf(bounds.size.y,.1)
 	body.rotation.y = PI

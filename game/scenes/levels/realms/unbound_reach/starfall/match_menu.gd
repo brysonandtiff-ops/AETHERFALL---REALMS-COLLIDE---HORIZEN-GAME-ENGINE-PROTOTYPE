@@ -23,6 +23,12 @@ var confirm: Button
 var margin := 0.
 var width := 0.
 var dock: HBoxContainer
+var room_info: Label
+var address := LineEdit.new()
+var host_button: Button
+var join_button: Button
+var side_button: Button
+var lan_row: HBoxContainer
 
 func setup(world) -> void:
 	game = world
@@ -59,7 +65,7 @@ func _draw() -> void:
 	var wash := Color("0a0617")
 	draw_rect(Rect2(Vector2.ZERO,size),Color(wash,.16))
 	draw_rect(Rect2(0,0,side,size.y),Color(wash,.98 if Display.contrast else .89))
-	var edge := GOLD if game.phase!=game.Phase.RESULT else (BLUE if game.clock.winner==0 else ROSE)
+	var edge := GOLD if game.phase!=game.Phase.RESULT else (BLUE if game.clock.winner==game.player.team else ROSE)
 	if not Display.contrast:
 		var corners := PackedVector2Array([Vector2.ZERO,Vector2(side,0),Vector2(side,size.y),Vector2(0,size.y)])
 		draw_polygon(corners,PackedColorArray([Color("460d5140"),Color("19398c19"),Color("71205324"),Color("130d3300")]))
@@ -147,17 +153,59 @@ func _lobby() -> void:
 		button.toggle_mode = true
 		levels.append(button)
 	tip = _label(column,"",16)
+	room_info = _label(column,"Private room  ·  Two computers on one trusted LAN",15,BLUE)
+	lan_row = _row()
+	host_button = _button(lan_row,"Host Match",_host)
+	address.placeholder_text = "Host IPv4"
+	address.size_flags_horizontal = SIZE_EXPAND_FILL
+	address.size_flags_stretch_ratio = 1.15
+	address.custom_minimum_size.x = 95.
+	address.max_length = 15
+	address.add_theme_font_size_override("font_size",16)
+	lan_row.add_child(address)
+	join_button = _button(lan_row,"Join Match",_join)
+	side_button = _button(lan_row,"Teammate",_side)
+	side_button.hide()
 	row = _dock()
 	_button(row,"Home",home)
-	confirm = _button(row,"Start match",game.deploy,true)
+	confirm = _button(row,"Start match",game.room.confirm,true)
 	confirm.size_flags_stretch_ratio = 1.95
 	choose(game.selection)
 	level(game.difficulty)
 	_layout()
 	faces[game.selection].grab_focus()
 
+func _host() -> void:
+	if game.room.peer:
+		game.room.close()
+		room_state()
+	else: game.room.open(game,true)
+
+func _join() -> void:
+	game.room.open(game,false,address.text.strip_edges())
+
+func _side() -> void:
+	game.room.side = 1-game.room.side
+	game.room.choose()
+
+func room_state() -> void:
+	var r = game.room
+	var offline: bool = r.peer==null
+	for b in levels: b.disabled = r.guest()
+	host_button.text = "Host Match" if offline else "Leave LAN"
+	address.visible = offline
+	join_button.visible = offline
+	side_button.visible = r.guest()
+	side_button.text = "Teammate" if r.side==0 else "Opponent"
+	room_info.text = r.status if r.status else "Private room  ·  Two computers on one trusted LAN"
+	subtitle.text = "3v3    /    CONTROL    /    "+("OFFLINE BOT MATCH" if offline else "PRIVATE LAN")
+	confirm.text = ("Cancel ready" if r.ready else "Ready") if r.guest() else "Start match"
+	confirm.disabled = not offline and (r.conflict() or (r.host and not r.ready))
+	if not offline: scroll.ensure_control_visible(lan_row)
+
 func choose(id: int) -> void:
 	game.selection = id
+	if game.room.peer: game.room.choose()
 	for i in faces.size():
 		faces[i].set_pressed_no_signal(id==i)
 		faces[i].self_modulate = Color.WHITE if i==id or Display.contrast else Color(.83,.82,.92)
@@ -190,7 +238,7 @@ func summary(results: bool) -> void:
 	_clear()
 	show()
 	var win: int = game.clock.winner
-	_title("STARFALL CROSSING     /     CONTROL",("Victory" if win==0 else "Defeat") if results else "Paused")
+	_title("STARFALL CROSSING     /     CONTROL",("Victory" if win==game.player.team else "Defeat") if results else ("Match continues" if game.room.in_game else "Paused"))
 	_label(column,"AZURE   %d     /     %d   ROSE        ·        %d:%02d played" % [
 			game.clock.points[0],game.clock.points[1],int(game.match_time/60.),int(game.match_time)%60],20,GOLD)
 	for team in 2:
@@ -218,7 +266,10 @@ func summary(results: bool) -> void:
 	var row := _dock()
 	_button(row,"Home",home)
 	_button(row,"Heroes",func(): get_tree().reload_current_scene())
-	confirm = _button(row,"Rematch" if results else "Resume",game.begin if results else game.resume_play,true)
+	confirm = _button(row,"Rematch" if results else "Resume",game.room.rematch if results else game.resume_play,true)
+	if results and game.room.in_game and game.room.host:
+		confirm.text = "Wait for guest"
+		confirm.disabled = not game.room.ready
 	confirm.size_flags_stretch_ratio = 1.45
 	_layout()
 	confirm.grab_focus()

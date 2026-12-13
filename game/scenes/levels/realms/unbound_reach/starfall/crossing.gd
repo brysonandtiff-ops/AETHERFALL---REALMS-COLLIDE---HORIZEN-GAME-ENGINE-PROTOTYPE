@@ -9,6 +9,7 @@ const COURT := 11.5
 const BASE := 8.5
 const GARDEN := 6.
 const GALLERY := 7.
+var arena := 0
 var stops := {}
 var city := City.new()
 var detail := Detail.new()

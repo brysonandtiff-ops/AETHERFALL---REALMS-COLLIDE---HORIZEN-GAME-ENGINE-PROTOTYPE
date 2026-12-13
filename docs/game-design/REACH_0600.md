@@ -17,3 +17,14 @@ Murkfin pulls targets into his current and attacks with a lunge and a pulsing un
 
 ## 0.5.28 • Procession
 A flyover runs during the existing three-second countdown. Enter, the controller accept button, a click or tap skips the shot. Reduced motion starts at the player's eye. Look for wind in the garden blossoms, gold-stitched banners at the sanctuary and a rosette above each court column. Lower detail settings omit the extra flowers. Vesper and March are original, synchronised music layers. The percussion rises during combat and overtime. The music switch controls both.
+
+## 0.5.29 • Play with a partner
+
+Use matching versions on two x86-64 desktops on the same trusted local network. Each player selects Bot Match from Home. Scroll the lobby down to the private room controls. A single player can still choose Start match without opening a connection.
+
+1. The host selects K.R.A.I.T.O.R and Host Match. Share the displayed local IPv4 address with the guest. If there are several, use the address on the network you share.
+2. The guest selects Syphra, enters that address and selects Join Match. Choose Teammate or Opponent. Team members must use different roles. A hero can only appear once.
+3. The guest selects Ready. The host chooses the difficulty for all four bots and starts. Escape opens the local menu while the game continues. The guest requests a rematch before the host confirms it.
+4. If the guest leaves, a bot takes over. If the host leaves, the guest returns to Home.
+
+This is an experimental two-peer ENet session on UDP 25460. Use a trusted private network only. It has no authentication, internet relay, host migration or public server browser. The host resolves abilities, movement, health, scoring and bot decisions. The guest predicts local movement and interpolates remote poses. Expect corrections under packet loss and latency.

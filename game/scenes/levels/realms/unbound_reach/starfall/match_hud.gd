@@ -125,7 +125,7 @@ func _score() -> void:
 		title = "CONTESTED"
 		color = CREAM
 	elif c.challenger!=2 and c.progress>0.:
-		title = "SECURING" if c.challenger==0 else "LOSING WARD"
+		title = "SECURING" if c.challenger==hero.team else "LOSING WARD"
 		color = TEAM[c.challenger]
 	elif c.owner!=2: title = "AZURE HOLDS" if c.owner==0 else "ROSE HOLDS"
 	_text(Vector2(mid.x,box.position.y+49+(0 if tight else 5)),title,15 if tight else 18,color)
@@ -172,7 +172,7 @@ func _map() -> void:
 	draw_circle(origin,game.WARD_RADIUS*factor,Color(tone,.36))
 	draw_arc(origin,game.WARD_RADIUS*factor,0,TAU,28,tone,1.8,true)
 	for f in game.fighters:
-		if f.hp<=0 or (f.team==1 and not f in sight): continue
+		if f.hp<=0 or (f.team!=hero.team and not f in sight): continue
 		var at := origin+Vector2(f.position.x,f.position.z)*factor
 		if f==hero:
 			var dir := Vector2.UP.rotated(-game.yaw)
@@ -200,7 +200,7 @@ func _actors() -> void:
 		pos.y = plate.position.y+24.
 		var ink: Color = Color.WHITE if other.flash>0. else TEAM[other.team]
 		var w := 72. if tight else 91.
-		var prefix := "+ " if other.team==0 else ""
+		var prefix := "+ " if other.team==hero.team else ""
 		var focus := marked==other
 		var tag: String = prefix+Fighter.NAMES[other.slot]
 		if focus: tag += "  %d" % ceili(other.hp)
@@ -221,7 +221,7 @@ func _actors() -> void:
 
 func _reticle() -> void:
 	var tone := CREAM
-	if marked: tone = HEALTH if marked.team==0 else ROSE
+	if marked: tone = HEALTH if marked.team==hero.team else TEAM[marked.team]
 	var gap: float = 6. if Display.reduced else 6.+game.kick*240.
 	var confirm := HEALTH if game.hit_value.begins_with("+") else GOLD
 	var travel := 0. if Display.reduced else clampf(1.-game.hit_time/.32,0.,1.)
