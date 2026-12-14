@@ -51,7 +51,10 @@ unzip -q "$source_zip" -d "$source_dir"
 project="$source_dir/game"
 export XDG_DATA_HOME="$source_dir/user-data"
 
-"$GODOT" --headless --path "$project" --editor --import --quit 2>&1 | tee "$OUT/import.log"
+export XDG_CONFIG_HOME="$source_dir/editor-config"
+mkdir -p "$XDG_CONFIG_HOME/godot"
+printf '%s\n' '[gd_resource type="EditorSettings" format=3]' '[resource]' 'filesystem/import/use_multiple_threads = false' > "$XDG_CONFIG_HOME/godot/editor_settings-4.7.tres"
+"$GODOT" --headless --path "$project" --import 2>&1 | tee "$OUT/import.log"
 timeout 75 "$GODOT" --headless --path "$project" --script res://tests/xbox_range_test.gd 2>&1 | tee "$OUT/xbox.log"
 grep -q '^XBOX_RANGE_NATIVE_PASS:' "$OUT/xbox.log"
 timeout 75 "$GODOT" --headless --path "$project" --script res://tests/unified_startup_test.gd 2>&1 | tee "$OUT/startup.log"
@@ -82,6 +85,7 @@ done
 timeout 75 "$GODOT" --headless --audio-driver Dummy --path "$project" --fixed-fps 60 --script res://tests/capture_audio_shutdown_test.gd 2>&1 | tee "$OUT/capture_audio_shutdown.log"
 grep -q '^CAPTURE_AUDIO_SHUTDOWN_PASS:' "$OUT/capture_audio_shutdown.log"
 if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/capture_audio_shutdown.log"; then exit 1; fi
+python3 tools/verify_private_lan.py --project "$project" --output-dir "$OUT/private-lan" 2>&1 | tee "$OUT/private_lan.log"
 if [[ "$MODE" == prepare ]]; then
   python3 tools/unbound_reach_evidence_shards.py seal-prepared "$OUT"
   exit 0

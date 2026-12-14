@@ -43,7 +43,7 @@ jobs:
         GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
         "$GODOT" --version | tee /tmp/aetherfall-version.log
         grep -q '^4\.7\.2\.stable' /tmp/aetherfall-version.log
-        "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee /tmp/aetherfall-import.log
+        "$GODOT" --headless --path game --import 2>&1 | tee /tmp/aetherfall-import.log
         "$GODOT" --headless --path game --quit-after 5 2>&1 | tee /tmp/aetherfall-boot.log
         if grep -Eiq '(^|[[:space:]])(ERROR|FATAL):' /tmp/aetherfall-import.log /tmp/aetherfall-boot.log; then
           echo 'Godot logged an error during real headless launch' >&2
@@ -57,10 +57,6 @@ jobs:
         EXPECTED_TESTED_SHA: ${{ github.sha }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       run: bash tools/unbound_reach_evidence.sh "$RUNNER_TEMP/aetherfall-source"
-    - name: Verify native two-process LAN
-      env:
-        GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
-      run: python3 tools/verify_private_lan.py --output-dir "$RUNNER_TEMP/aetherfall-source/private-lan"
     - name: Keep the shared source and native logs once
       id: source
       if: always()

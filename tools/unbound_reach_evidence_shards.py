@@ -37,7 +37,8 @@ HEADLESS = {
        'kraitor_trial', 'nyxara_trial', 'tank_reach_views', 'damage_reach_views')},
     **{x: x.upper() + '_PASS' for x in ('starfall_match', 'starfall_alpha', 'starfall_kit',
        'starfall_team', 'starfall_feel', 'starfall_arrival', 'starfall_light', 'starfall_routes',
-       'starfall_input_recovery')},
+       'starfall_input_recovery', 'starfall_intent_order', 'reach_controller_ownership')},
+    'private_lan': 'PRIVATE_LAN_TWO_PROCESS_PASS',
 }
 
 class EvidenceError(RuntimeError):
@@ -399,7 +400,10 @@ def capture(source: Path, out: Path, target_id: str) -> None:
         for file,key in [('tested-commit.txt','tested_commit'),('source-head.txt','source_head')]: (out/file).write_text(prepared[key]+'\n')
         with tempfile.TemporaryDirectory(prefix='aetherfall-capture-') as tmp:
             project=extract_game(source/SOURCE_ZIP,Path(tmp));env['XDG_DATA_HOME']=str(Path(tmp)/'user-data')
-            run_logged([godot,'--headless','--path',str(project),'--editor','--import','--quit'],out/'import.log',env)
+            config=Path(tmp)/'editor-config'; (config/'godot').mkdir(parents=True)
+            (config/'godot/editor_settings-4.7.tres').write_text('[gd_resource type="EditorSettings" format=3]\n[resource]\nfilesystem/import/use_multiple_threads = false\n')
+            env['XDG_CONFIG_HOME']=str(config)
+            run_logged([godot,'--headless','--path',str(project),'--import'],out/'import.log',env)
             validate_log(out/'import.log',[])
             for op in target['operations']:
                 call_env=env.copy();call_env.update(op['values'])

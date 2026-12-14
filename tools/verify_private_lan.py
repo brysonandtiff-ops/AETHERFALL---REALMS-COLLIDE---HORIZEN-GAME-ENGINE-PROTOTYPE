@@ -29,10 +29,10 @@ def stop(process):
             process.wait(timeout=3)
 
 
-def run_case(engine, output, arguments):
+def run_case(engine, output, arguments, project):
     output.mkdir(parents=True, exist_ok=False)
     command = [engine, "--headless", "--audio-driver", "Dummy", "--path",
-               str(ROOT / "game"), "--max-fps", "60", "--script",
+               str(project), "--max-fps", "60", "--script",
                "res://tests/starfall_lan.gd", "--"]
     processes = []
     handles = []
@@ -87,6 +87,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--project", type=Path, default=ROOT / "game")
     args = parser.parse_args()
     version = subprocess.check_output([args.godot, "--version"], text=True, timeout=10).strip()
     if version != ENGINE_VERSION:
@@ -97,7 +98,7 @@ def main():
     output.mkdir(parents=True)
     cases = []
     for name, flags in (("crossing-allies", []), ("crown-opponents", ["crown", "opponents"])):
-        result = run_case(args.godot, output / name, flags)
+        result = run_case(args.godot, output / name, flags, args.project.resolve())
         cases.append({"name": name, **result})
         print(name + ": " + ("PASS" if result["passed"] else "FAIL"), flush=True)
         if not result["passed"]:
