@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-UI-017",
+  "asset_type": "ui",
+  "display_name": "The field display",
+  "version": "018-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 110c1e4 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png",
+    "image_sha256": "ef2b068d6a5a5a614df0a4eaf8d0539e528f980966e5514be166599ae5141f4f",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-017/proposals/Art_018.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Use engraved status cues and small hero crests. Show primary readiness, hit confirmation and shield protection clearly at phone size. Let the play area fill the centre."
+}

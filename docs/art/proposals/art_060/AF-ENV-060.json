@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-ENV-060",
+  "asset_type": "environment",
+  "display_name": "Vesper Crown",
+  "version": "060-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 40db132 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png",
+    "image_sha256": "e57d84d00f149fe2d0dd5c7b86a5eb3c6b225859df5322048f7f178700cc69fd",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png"
+      },
+      {
+        "id": "layout_and_landmarks",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png"
+      },
+      {
+        "id": "navigation_and_interactions",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png"
+      },
+      {
+        "id": "readability_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-ENV-060/proposals/Art_060.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Raise a second citadel above the clouds. Turn a processional causeway and two elevated cloisters into three routes to the seal. Reuse existing Gothic GLB structures. Mirror the approaches. Stage amber and violet spires behind a crown of light above the central court. Use side screens to protect the approach. Leave a clear line into the two gallery lanes. Offer a choice between high ground and the faster lower path. Connect both sides to the central ward. Frame the objective with tall gilded spires. Preserve space for sightlines, readable capture progress and team colours."
+}

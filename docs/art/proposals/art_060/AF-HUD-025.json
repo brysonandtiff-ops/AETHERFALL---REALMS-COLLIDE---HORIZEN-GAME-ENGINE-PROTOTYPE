@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-HUD-025",
+  "asset_type": "ui",
+  "display_name": "The duellist’s eye",
+  "version": "060-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 40db132 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png",
+    "image_sha256": "6876e213d1e748ac619c62616da4d1e76ed18fb8a6057c2b4f0ebe25e7d64565",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-HUD-025/proposals/Art_060.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Keep the target and the floor around their feet visible through a team fight. Shift cast notices beneath the score. Allow generous space along the aim line for large characters and multiple allies. Use the lower field for a short death recap. Pair damage with the source and a countdown. Use one projected target for the reticle and cast. Give hits crisp confirmation. Fade nearby teammates and keep enemy silhouettes clear. Quick stops, weighted landings, slight banking and a responsive chase camera. Keep the point of aim steady and offer a still mode. Retain the gold, Azure and Rose colour language. Reinforce each state in writing. Fit the recap and scoreboard to narrow views."
+}

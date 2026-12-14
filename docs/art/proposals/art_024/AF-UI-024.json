@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-UI-024",
+  "asset_type": "ui",
+  "display_name": "Gilded starlight",
+  "version": "024-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest aa1b6cd and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png",
+    "image_sha256": "a8485190617e0ddb1d38d6e0dcbc34913534e1ce8fa506ea122dd9295745eb7b",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-024/proposals/Art_024.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Carry the halo behind the hero through the hall, the roster and match overlays. Keep the current navigation and dark space behind Cinzel headings and Barlow controls. Use a layered star field, warm points and cool filaments. Add subtle edge light to clearly mark key transitions. Keep team labels, cooldowns and health unobstructed. Distinguish healing, damage direction, release and a charged ultimate. Preserve a clear aim point and reinforce cues with the existing words, icons and timers. Use safe area bounds on phone and folded screens. Avoid input capture by decorative layers. Keep pointer, controller and touch bindings unchanged. Keep feedback readable without movement. Use quiet surfaces in contrast mode. No new loading step or dependency. Show a clear static fallback on low."
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-UI-019",
+  "asset_type": "ui",
+  "display_name": "Hero mastery",
+  "version": "019-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 2c927cc and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png",
+    "image_sha256": "4a9bb11d7ad38d5997ed5b050048161ab720f91fc8cc8c94d773560270f3c1b5",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-019/proposals/Art_019.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Learn each action across attempts. Defeat the sentry. Win with sentry fire enabled throughout. Show the three seals, the next unused action and the quickest full-pressure win. Keep the alternate Bloodshield kit separate."
+}

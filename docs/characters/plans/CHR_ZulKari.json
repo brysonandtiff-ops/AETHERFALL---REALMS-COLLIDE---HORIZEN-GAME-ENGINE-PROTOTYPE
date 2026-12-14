@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_ZulKari",
+  "display_name": "Zul’Kari",
+  "epithet": "The Abyssal Warden",
+  "registry_role": "tank_chitin_sustain",
+  "registry_concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "Regenerating chitin anchor",
+    "one_of_one_hook": "A plated abyssal creature digs in, surges from the anchor and recovers behind its carapace.",
+    "silhouette_read": "Layered indigo chitin with inward-curving limb blades and bright teal slits.",
+    "gameplay_promise": "Use Carapace Lock to contest a choke and regenerate when pressure falls.",
+    "counterplay": "Draw out the lock, then attack from a new angle."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Layered indigo chitin with inward-curving limb blades and bright teal slits.",
+    "signature_prop": "Serrated chitin limbs",
+    "palette": [
+      "rift blue",
+      "teal",
+      "violet"
+    ],
+    "materials": [
+      "chitin plates",
+      "luminescent seams"
+    ],
+    "accessibility_notes": "Action names, cooldowns and combat outcomes appear in the Reach HUD.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_ZulKari/Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The dossier viewer reference is archived separately."
+  },
+  "viewer_reference": {
+    "repo_path": "game/assets/ui/roster/CHR_ZulKari.webp",
+    "format": "WEBP",
+    "sha256": "5833f03f7752c621b0f9183158063e4219b3c9e78c383acb9c6ec69e52cf9d2f",
+    "origin": "Official ten-tank roster dossier viewer archive"
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner visual and kit review, production deformation review and physical-device testing."
+  ],
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_ZulKari/Reach_Tank.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_ZulKari/Reach_World.glb",
+    "first_person_model": "game/assets/characters/heroes/CHR_ZulKari/Reach_FirstPerson.glb",
+    "evidence": "docs/game-design/TANK_REACH_PLAYTEST.md"
+  }
+}

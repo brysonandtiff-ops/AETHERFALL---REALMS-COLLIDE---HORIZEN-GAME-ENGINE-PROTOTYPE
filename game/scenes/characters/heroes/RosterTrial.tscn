@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/heroes/HeroTrialStage.tscn" id="1_stage"]
+[ext_resource type="Script" path="res://scripts/abilities/roster_trial.gd" id="2_trial"]
+
+[node name="RosterTrial" instance=ExtResource("1_stage")]
+script = ExtResource("2_trial")
+return_scene = "res://scenes/ui/HeroRoster.tscn"

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Maximus",
+  "display_name": "Maximus",
+  "epithet": "The speedy companion",
+  "registry_role": "support_companion",
+  "registry_concept_status": "aetherfall_design_brief",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "support",
+    "archetype": "The speedy companion",
+    "one_of_one_hook": "A pug and spaniel companion with oversized folded ears, round dark eyes, four paws, a turquoise harness and curled tail.",
+    "silhouette_read": "A pug and spaniel companion with oversized folded ears, round dark eyes, four paws, a turquoise harness and curled tail.",
+    "gameplay_promise": "Golden treat stick",
+    "counterplay": "Visible casts, finite cooldowns and zone boundaries"
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "A pug and spaniel companion with oversized folded ears, round dark eyes, four paws, a turquoise harness and curled tail.",
+    "signature_prop": "Golden treat stick",
+    "palette": [
+      "47262a",
+      "c98447",
+      "266568",
+      "ffd69c",
+      "58f6b8"
+    ],
+    "materials": [
+      "fur",
+      "leather",
+      "brass"
+    ],
+    "accessibility_notes": "Check contrast, gameplay-distance silhouette, VFX obstruction, color-blind readability, sound alternatives and safe flashes in real tests.",
+    "kit_status": "pending",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Maximus/MASTER_CONCEPT_PENDING.png",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "Reach trial record. Preserve owner sources and the existing role assignment. No new approvals."
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Archive the original rights-cleared master sheet and verify its SHA-256.",
+    "Complete the full distinctive character-sheet package and owner approval.",
+    "Do not claim Blender/Godot/gameplay/device evidence without genuine captures."
+  ],
+  "provenance_note": "Concept or proposed design, NOT a model, rig, playable character or native runtime evidence."
+}

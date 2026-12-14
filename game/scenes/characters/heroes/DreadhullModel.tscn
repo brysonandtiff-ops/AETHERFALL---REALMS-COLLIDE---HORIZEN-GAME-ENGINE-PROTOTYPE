@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/heroes/CHR_Dreadhull/Dreadhull_Trial.glb" id="1_mesh"]
+
+[node name="DreadhullModel" type="Node3D"]
+
+[node name="OssuaryDredgeSculpt" parent="." instance=ExtResource("1_mesh")]
+position = Vector3(0, 1.373, 0)
+scale = Vector3(1.44, 1.44, 1.44)

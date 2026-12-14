@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-REACH-TARGET-016",
+  "asset_type": "object",
+  "display_name": "Trial sentry",
+  "version": "016-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 75e0f38 and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png",
+    "image_sha256": "456b7009ad62e379a7776f65ba5fd5aff99095c8c7a0b387135e9866fa3fa5f7",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      },
+      {
+        "id": "multi_angle_views",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      },
+      {
+        "id": "scale_and_silhouette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      },
+      {
+        "id": "materials_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      },
+      {
+        "id": "interaction_states",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      },
+      {
+        "id": "placement_and_collision",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-REACH-TARGET-016/proposals/Art_016.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Double-faced training construct with a caged red jewel, ribbed shell and a bright circular aiming point. Reuse the existing collision shapes."
+}

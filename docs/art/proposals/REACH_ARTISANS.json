@@ -1,0 +1,262 @@
+{
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "heroes": {
+    "Temporis": {
+      "title": "The Chronowarden",
+      "identity": "A floating zodiac clock frames swept silver hair, layered robes and a luminous hourglass.",
+      "focus": "Chronal dial",
+      "palette": [
+        "221635",
+        "6742a4",
+        "c69451",
+        "fce69f",
+        "7af6ff"
+      ],
+      "actions": [
+        "Chrono Beam",
+        "Time Anchor",
+        "Phase Rewind",
+        "Time Dilation Field",
+        "Reset Protocol"
+      ]
+    },
+    "Symbion": {
+      "title": "The Living Bond",
+      "identity": "A slender biotic guardian with living hair, ivory chitin, a flowering crown and long curved tendrils.",
+      "focus": "Living spore blossom",
+      "palette": [
+        "210f26",
+        "7f193e",
+        "eed9bc",
+        "ff9461",
+        "ff227b"
+      ],
+      "actions": [
+        "Symbiotic Lash",
+        "Shared Vitality",
+        "Adaptive Spore",
+        "Bio-Forge",
+        "Ascendant Fusion"
+      ]
+    },
+    "Orion": {
+      "title": "Arcane engineer",
+      "identity": "A heavy constellation surveyor in a midnight coat with a suspended planetary mechanism and a single brass eyepiece.",
+      "focus": "Orbiting ward array",
+      "palette": [
+        "132637",
+        "14687a",
+        "bc7139",
+        "eecd84",
+        "70edff"
+      ],
+      "actions": [
+        "Arc Pulse",
+        "Ward Conduit",
+        "Repair Arc",
+        "Conduit Array"
+      ]
+    },
+    "Noxis": {
+      "title": "Blood alchemist",
+      "identity": "An alchemist in a plum mantle and long beaked mask with twin distillation coils and a belt of glowing glass vials.",
+      "focus": "Ruby alembic",
+      "palette": [
+        "27162d",
+        "671e3c",
+        "b98c59",
+        "e0c58f",
+        "fc4966"
+      ],
+      "actions": [
+        "Healing Tonic",
+        "Corrosive Flask",
+        "Fortifying Mix",
+        "Twin Brew"
+      ]
+    },
+    "Pixi": {
+      "title": "Mobile tech sprite",
+      "identity": "A compact hovering sprite with four split lattice wings, swept antennae, a round visor and radiant signal beads.",
+      "focus": "Wing relays",
+      "palette": [
+        "161733",
+        "3148a1",
+        "54c4ac",
+        "fce278",
+        "aefa82"
+      ],
+      "actions": [
+        "Data Ping",
+        "Sprite Zip",
+        "Patch Beacon",
+        "Rapid Relay"
+      ]
+    },
+    "Maximus": {
+      "title": "The speedy companion",
+      "identity": "A pug and spaniel companion with oversized folded ears, round dark eyes, four paws, a turquoise harness and curled tail.",
+      "focus": "Golden treat stick",
+      "palette": [
+        "47262a",
+        "c98447",
+        "266568",
+        "ffd69c",
+        "58f6b8"
+      ],
+      "actions": [
+        "Treat Stick",
+        "Zoomies",
+        "Fetch Rescue",
+        "Pack Rally"
+      ]
+    },
+    "Morrigan": {
+      "title": "Gothic area control",
+      "identity": "A midnight oracle wrapped in a trailing feather mantle with a lunar headdress, a dark veil and a choir of spectral quills.",
+      "focus": "Hush crescent",
+      "palette": [
+        "151327",
+        "472a66",
+        "979dc6",
+        "ecddff",
+        "e690ff"
+      ],
+      "actions": [
+        "Shade Bolt",
+        "Hollow Step",
+        "Hush Circle",
+        "Midnight Echo"
+      ]
+    },
+    "Rookbite": {
+      "title": "Heavy sniper",
+      "identity": "Broad shoulder plate with a notched rook visor, split rear coat and a long anchor rifle.",
+      "focus": "Brass-and-iron anchor rifle with cyan aperture",
+      "palette": [
+        "1f303e",
+        "435769",
+        "bb9060",
+        "ffca83",
+        "64dcd6"
+      ],
+      "actions": [
+        "Anchor Round",
+        "Brace Stock",
+        "Pinning Shot",
+        "Long Watch"
+      ]
+    },
+    "Bombuckle": {
+      "title": "Goblin artillery",
+      "identity": "A squat broad-armed goblin with pointed ears and twin fuse drums on a back harness.",
+      "focus": "Caged brass bomb and glowing fuse",
+      "palette": [
+        "342535",
+        "61734c",
+        "aa624a",
+        "dcb373",
+        "fc9941"
+      ],
+      "actions": [
+        "Spark Lob",
+        "Fuse Mine",
+        "Powder Hop",
+        "Fuse Barrage"
+      ]
+    },
+    "Hexmire": {
+      "title": "Swamp curse caster",
+      "identity": "A long reed-green coat, tall bent cap, potion sash and a forked staff around a violet fen pearl.",
+      "focus": "Forked fen staff with suspended pearl",
+      "palette": [
+        "24283a",
+        "40584f",
+        "75617a",
+        "b3ba72",
+        "d794ff"
+      ],
+      "actions": [
+        "Fen Needle",
+        "Swamp Hex",
+        "Mire Patch",
+        "Witch’s Debt"
+      ]
+    },
+    "Solsera": {
+      "title": "Solar archer",
+      "identity": "A narrow crescent crest, saffron back pennant and tall recurved bow create an archer’s vertical silhouette.",
+      "focus": "Gold recurved bow and pale cyan string",
+      "palette": [
+        "172a42",
+        "315578",
+        "cd8650",
+        "ffcf7b",
+        "83f0ee"
+      ],
+      "actions": [
+        "Sunthread",
+        "Dawnstep",
+        "Prism Volley",
+        "Sunmark",
+        "Daybreak"
+      ]
+    },
+    "Vandalisk": {
+      "title": "Crystal ricochet specialist",
+      "identity": "Faceted blue-gray armor, an offset three-crystal shoulder array and a forked reflector gauntlet.",
+      "focus": "Forked prism emitter with a suspended aqua crystal",
+      "palette": [
+        "252840",
+        "4b52a1",
+        "8966c6",
+        "d0bbf0",
+        "70f6f3"
+      ],
+      "actions": [
+        "Prism Fang",
+        "Temporary Reflector",
+        "Facet Shift",
+        "Refraction",
+        "Shatterstorm"
+      ]
+    },
+    "Emberlyn": {
+      "title": "Fire dancer",
+      "identity": "A high split collar and sweeping ember sash frame two hooked flame blades.",
+      "focus": "Paired curved flame cutters",
+      "palette": [
+        "351f2e",
+        "793447",
+        "d05a4b",
+        "ffb067",
+        "ffd583"
+      ],
+      "actions": [
+        "Ember Arc",
+        "Cinder Step",
+        "Heatweave",
+        "Backdraft",
+        "Phoenix Waltz"
+      ]
+    },
+    "Korvex": {
+      "title": "The Hollow Titan",
+      "identity": "Walking mausoleum with a cage of blackened ribs, violet furnace, slit visor and twin hanging reliquaries. Preserve the Archive practice kit.",
+      "focus": "Grave Maul",
+      "palette": [
+        "160f22",
+        "423b54",
+        "997452",
+        "e7d7bc",
+        "de55ff"
+      ],
+      "actions": [
+        "Attrition Rune",
+        "Withering Domain",
+        "Essence Drain",
+        "Grave Oath"
+      ]
+    }
+  }
+}

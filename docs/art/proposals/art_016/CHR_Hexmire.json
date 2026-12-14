@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "CHR_Hexmire",
+  "asset_type": "character",
+  "display_name": "Hexmire",
+  "version": "016-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 75e0f38 and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png",
+    "image_sha256": "1c3911e9a093f0609354246d2b1e745f5e7a5c952e1111c46cf53ccf718845bd",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "four_view_turnaround",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "silhouette_studies",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "expressions_or_helmet",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "materials_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "unique_equipment",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "gameplay_identity",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "abilities_and_movement",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Hexmire/proposals/Art_016.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "A long reed-green coat, tall bent cap, potion sash and a forked staff around a violet fen pearl."
+}

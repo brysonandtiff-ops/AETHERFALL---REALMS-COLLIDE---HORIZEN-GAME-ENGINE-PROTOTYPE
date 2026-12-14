@@ -1,0 +1,268 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/hero_roster.gd" id="1_roster"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(0.066, 0.049, 0.105, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.17, 0.34, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+
+[sub_resource type="Environment" id="PreviewEnvironment"]
+background_mode = 1
+background_color = Color(0.079, 0.068, 0.133, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.83, 0.82, 1, 1)
+ambient_light_energy = 0.56
+
+[sub_resource type="StyleBoxFlat" id="Active"]
+bg_color = Color(0.21, 0.139, 0.32, 1)
+content_margin_left = 10.0
+content_margin_right = 10.0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+bg_color = Color(0.116, 0.086, 0.183, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="Theme" id="RosterTheme"]
+default_font_size = 18
+Label/colors/font_color = Color(0.91, 0.88, 0.98, 1)
+Button/colors/font_color = Color(0.91, 0.88, 0.98, 1)
+Button/styles/normal = SubResource("Button")
+Button/styles/pressed = SubResource("Active")
+Button/styles/hover = SubResource("Active")
+ItemList/colors/guide_color = Color(0.25, 0.19, 0.35, 0.5)
+ItemList/styles/selected = SubResource("Active")
+ItemList/styles/selected_focus = SubResource("Active")
+ItemList/colors/font_color = Color(0.91, 0.88, 0.98, 1)
+ItemList/constants/v_separation = 14
+VBoxContainer/constants/separation = 10
+HBoxContainer/constants/separation = 12
+
+[node name="HeroRoster" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("RosterTheme")
+script = ExtResource("1_roster")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.035, 0.024, 0.067, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 22.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Layout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+text = "Hero Roster"
+
+[node name="Title" type="Button" parent="Layout/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 44)
+layout_mode = 2
+text = "Title"
+
+[node name="Roles" type="HBoxContainer" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Index" type="PanelContainer" parent="Layout/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Heroes" type="ItemList" parent="Layout/Columns/Index"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_selected_color = Color(1, 0.97, 1, 1)
+
+[node name="Details" type="PanelContainer" parent="Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Profile" type="VBoxContainer" parent="Layout/Columns/Details"]
+layout_mode = 2
+
+[node name="HeroName" type="Label" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="HeroTitle" type="Label" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.63, 0.87, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Partner" type="Button" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Body" type="BoxContainer" parent="Layout/Columns/Details/Profile/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Artwork" type="VBoxContainer" parent="Layout/Columns/Details/Profile/Scroll/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+
+[node name="ModelPreview" type="SubViewportContainer" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Preview" type="SubViewport" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview"]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(310, 360)
+render_target_update_mode = 0
+
+[node name="Environment" type="WorldEnvironment" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
+environment = SubResource("PreviewEnvironment")
+
+[node name="Key" type="DirectionalLight3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
+rotation = Vector3(-0.62, 0.56, 0.0)
+light_color = Color(1, 0.91, 0.83, 1)
+light_energy = 1.12
+
+[node name="Rim" type="DirectionalLight3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
+rotation = Vector3(-0.54, 3.6, 0.0)
+light_color = Color(0.46, 0.71, 1, 1)
+light_energy = 1.34
+
+[node name="PreviewCamera" type="Camera3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
+unique_name_in_owner = true
+projection = 1
+size = 3.6
+current = true
+
+[node name="ModelPivot" type="Node3D" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork/ModelPreview/Preview"]
+unique_name_in_owner = true
+
+[node name="Reference" type="TextureRect" parent="Layout/Columns/Details/Profile/Scroll/Body/Artwork"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Information" type="VBoxContainer" parent="Layout/Columns/Details/Profile/Scroll/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="ModelStatus" type="Label" parent="Layout/Columns/Details/Profile/Scroll/Body/Information"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.81, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Hook" type="Label" parent="Layout/Columns/Details/Profile/Scroll/Body/Information"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="KitStatus" type="Label" parent="Layout/Columns/Details/Profile/Scroll/Body/Information"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.73, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Abilities" type="VBoxContainer" parent="Layout/Columns/Details/Profile/Scroll/Body/Information"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Note" type="Label" parent="Layout/Columns/Details/Profile/Scroll/Body/Information"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.65, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="Play" type="Button" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Play trial"
+
+[node name="BloodshieldTrial" type="Button" parent="Layout/Columns/Details/Profile"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Bloodshield Tank trial"

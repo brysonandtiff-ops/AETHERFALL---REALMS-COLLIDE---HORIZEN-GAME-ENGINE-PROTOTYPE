@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Nyxara",
+  "display_name": "Nyxara",
+  "epithet": "The Void Sentinel",
+  "registry_role": "tank_space_control",
+  "registry_concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "Eclipse warder and space-control tank",
+    "one_of_one_hook": "A silver-haired sentinel who places an eclipse ward, then draws a visible enemy out of cover with a void pull.",
+    "silhouette_read": "Tall silver hair, dark violet armor, ragged floor-length mantle and a tall eclipse shield.",
+    "gameplay_promise": "Hold a shot lane, ward allies and displace an exposed enemy.",
+    "counterplay": "Break line of sight against the pull, pressure the projected shield or contest another lane."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Pale silver hair, dark violet plate, a long torn mantle and a tall shield with a violet eclipse corona, as seen in the archived viewer screenshot.",
+    "signature_prop": "Nyxara’s tall eclipse shield",
+    "palette": [
+      "Silver",
+      "Graphite",
+      "Amethyst"
+    ],
+    "materials": [
+      "Sculpted plate",
+      "Violet mantle",
+      "Eclipse energy"
+    ],
+    "accessibility_notes": "Pair ward color with a visible edge and explicit combat text. Keep the central eclipse dim enough to see the lane behind it.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [
+      {
+        "slot": "R",
+        "name": "Eclipse Crescent",
+        "summary": "Strike a visible target down the lane."
+      },
+      {
+        "slot": "Q",
+        "name": "Umbra Screen",
+        "summary": "Project a temporary shot-blocking ward."
+      },
+      {
+        "slot": "E",
+        "name": "Moonward",
+        "summary": "Shield a nearby ally."
+      },
+      {
+        "slot": "F",
+        "name": "Total Eclipse",
+        "summary": "Ward allies and delay visible sentry fire in a zone."
+      },
+      {
+        "slot": "G",
+        "name": "Void Grasp",
+        "summary": "Pull an exposed enemy toward Nyxara and delay its next shot."
+      }
+    ],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Nyxara/Nyxara_Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The exact viewer screenshot is archived separately and shows the source design. The original full-resolution concept image remains separate."
+  },
+  "viewer_reference": {
+    "repo_path": "evidence/characters/CHR_Nyxara/originals/41863.webp",
+    "format": "WEBP",
+    "sha256": "835dee7f68ee16f268cdc8ecbdaab2e494319475ca1726f9abdefb5ebda06535",
+    "origin": "Official tank dossier and AF_Tank_Canon_Refs_02.zip"
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Compare Nyxara V4 with the original concept and owner-approved look.",
+    "Review the provisional Reach kit and test performance on a physical device."
+  ],
+  "provenance_note": "Owner roster appearance and archived Meshy viewer source. Reach V4 repairs the armor topology of the rig built from the verified optimized export.",
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_Nyxara/Nyxara_V4.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_Nyxara/Nyxara_V4.glb",
+    "evidence": "evidence/characters/CHR_Nyxara/V4_REVIEW.md"
+  }
+}

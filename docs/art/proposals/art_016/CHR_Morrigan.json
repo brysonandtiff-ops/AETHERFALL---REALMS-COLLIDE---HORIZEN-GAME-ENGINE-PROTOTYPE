@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "CHR_Morrigan",
+  "asset_type": "character",
+  "display_name": "Morrigan",
+  "version": "016-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 75e0f38 and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png",
+    "image_sha256": "32e5d0ee4aa3d28acad31a368cd7e2d476166aa4090edd4d56b8a9832104bd88",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "four_view_turnaround",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "silhouette_studies",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "expressions_or_helmet",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "materials_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "unique_equipment",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "gameplay_identity",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "abilities_and_movement",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/characters/CHR_Morrigan/proposals/Art_016.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "A midnight oracle wrapped in a trailing feather mantle with a lunar headdress, a dark veil and a choir of spectral quills."
+}

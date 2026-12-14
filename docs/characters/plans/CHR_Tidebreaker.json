@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "character_id": "CHR_Tidebreaker",
+  "display_name": "Tidebreaker",
+  "epithet": "The Tidal Bulwark",
+  "registry_role": "tank_reef_displacement",
+  "registry_concept_status": "legacy_owner_approved_candidate_for_aetherfall",
+  "standard": "VELLARIS_V1_PLUS",
+  "identity": {
+    "role_class": "tank",
+    "archetype": "Heavy reef siege tank",
+    "one_of_one_hook": "A coral-covered shell combines giant pincers with pull and wave displacement.",
+    "silhouette_read": "Wide crustacean stance, orange pincers and corals over a blue shell.",
+    "gameplay_promise": "Use the shell to approach and send enemies out of the lane.",
+    "counterplay": "Spread out from Harbor Crash and avoid the close claw arc."
+  },
+  "design": {
+    "owner_status": "legacy_candidate_pending_aetherfall_approval",
+    "visual_identity": "Wide crustacean stance, orange pincers and corals over a blue shell.",
+    "signature_prop": "Orange reef pincers",
+    "palette": [
+      "coral orange",
+      "sea blue",
+      "gold"
+    ],
+    "materials": [
+      "coral branches",
+      "chitin",
+      "shell"
+    ],
+    "accessibility_notes": "Action names, cooldowns and combat outcomes appear in the Reach HUD.",
+    "kit_status": "pending",
+    "runtime_kit_status": "provisional_reach",
+    "active_abilities": [],
+    "passive": null
+  },
+  "concept_reference": {
+    "repo_path": "art/concepts/characters/CHR_Tidebreaker/Concept.webp",
+    "archive_status": "pending_source_upload",
+    "sha256": null,
+    "origin_note": "The dossier viewer reference is archived separately."
+  },
+  "viewer_reference": {
+    "repo_path": "game/assets/ui/roster/CHR_Tidebreaker.webp",
+    "format": "WEBP",
+    "sha256": "db05604c5f28273ce65151237a5fe6794a76f0916619363d9da2b73fea8e0849",
+    "origin": "Official ten-tank roster dossier viewer archive"
+  },
+  "sheet_sections": {
+    "hero_portrait": "pending",
+    "turnaround_front": "pending",
+    "turnaround_side": "pending",
+    "turnaround_back": "pending",
+    "turnaround_three_quarter": "pending",
+    "silhouette_exploration": "pending",
+    "face_expressions": "pending",
+    "palette_swatches": "pending",
+    "materials_callouts": "pending",
+    "weapon_or_focus": "pending",
+    "gameplay_identity": "pending",
+    "ability_kit": "pending",
+    "vfx_motion": "pending",
+    "audio_voice": "pending",
+    "technical_handoff": "pending",
+    "accessibility_readability": "pending"
+  },
+  "section_waivers": {},
+  "gates": {
+    "identity_owner_approved": false,
+    "source_archived": false,
+    "concept_package_reviewed": false,
+    "blockout_approved": false,
+    "model_verified": false,
+    "rig_animation_verified": false,
+    "godot_import_verified": false,
+    "gameplay_verified": false,
+    "release_verified": false
+  },
+  "stage_evidence": {},
+  "blockers": [
+    "Owner visual and kit review, production deformation review and physical-device testing."
+  ],
+  "model_proposal": {
+    "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+    "editable_source": "art/blender/characters/CHR_Tidebreaker/Reach_Tank.blend",
+    "runtime_model": "game/assets/characters/heroes/CHR_Tidebreaker/Reach_World.glb",
+    "first_person_model": "game/assets/characters/heroes/CHR_Tidebreaker/Reach_FirstPerson.glb",
+    "evidence": "docs/game-design/TANK_REACH_PLAYTEST.md"
+  }
+}

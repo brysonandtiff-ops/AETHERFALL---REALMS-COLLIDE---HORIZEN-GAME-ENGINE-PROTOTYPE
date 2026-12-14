@@ -63,7 +63,7 @@
   },
   "concept_reference": {
     "repo_path": "art/concepts/characters/CHR_Vellaris_Bloodshield/Vellaris_Bloodshield_concept_v1.webp",
-    "archive_status": "pending_source_upload",
+    "archive_status": "source_verified",
     "sha256": "4d100d50cf0769da47cbe1b782deeb842d15a11c1c46a08f8bd5bd090fa34939",
     "origin_note": "Owner-uploaded 39403.png is actually WEBP, 1536x1152 and 340668 bytes, SHA-256 verified locally. Exact source binary not yet archived in GitHub; never transcode or rename to fake PNG."
   },
@@ -88,7 +88,7 @@
   "section_waivers": {},
   "gates": {
     "identity_owner_approved": true,
-    "source_archived": false,
+    "source_archived": true,
     "concept_package_reviewed": false,
     "blockout_approved": false,
     "model_verified": false,

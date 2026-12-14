@@ -1,58 +1,170 @@
 name: AETHERFALL Source Safety and Native Godot
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   static-source-security:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout read-only source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Validate source and migration boundary
-        run: python3 tools/validate_structure.py
-      - name: Run adversarial standard-library tests
-        run: python3 -m unittest discover -s tests -v
-
-  native-godot-4-7-2-smoke:
+    - name: Checkout read-only source
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Validate source and migration boundary
+      run: python3 tools/validate_structure.py
+    - name: Run adversarial standard-library tests
+      run: python3 -m unittest discover -s tests -v
+  native-source-preparation:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
-      - name: Checkout read-only source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Download and SHA256-verify official native Godot 4.7.2
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \
-            -o /tmp/aetherfall-godot.zip \
-            'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
-          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/aetherfall-godot.zip' | sha256sum --check
-          mkdir -p /tmp/aetherfall-godot
-          unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot
-          chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
-      - name: Genuine headless import and five-frame project boot (not visual/gameplay proof)
-        shell: bash
-        run: |
-          set -euo pipefail
-          GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
-          "$GODOT" --version | tee /tmp/aetherfall-version.log
-          grep -q '^4\.7\.2\.stable' /tmp/aetherfall-version.log
-          "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee /tmp/aetherfall-import.log
-          "$GODOT" --headless --path game --quit-after 5 2>&1 | tee /tmp/aetherfall-boot.log
-          if grep -Eiq '(^|[[:space:]])(ERROR|FATAL):' /tmp/aetherfall-import.log /tmp/aetherfall-boot.log; then
-            echo 'Godot logged an error during real headless launch' >&2
-            exit 1
-          fi
-          echo 'PASS: exact-version native Godot import/boot; no graphic, animation, device or gameplay proof'
+    - name: Checkout read-only source
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - name: Declare complete capture coverage
+      id: matrix
+      run: echo "matrix=$(python3 tools/unbound_reach_evidence_shards.py matrix)" >> "$GITHUB_OUTPUT"
+    - name: Download and SHA256-verify official native Godot 4.7.2
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \
+          -o /tmp/aetherfall-godot.zip \
+          'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
+        echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/aetherfall-godot.zip' | sha256sum --check
+        mkdir -p /tmp/aetherfall-godot
+        unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot
+        chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+    - name: Exercise all native suites and prepare one immutable source archive
+      env:
+        GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        AF_EVIDENCE_MODE: prepare
+        EXPECTED_TESTED_SHA: ${{ github.sha }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      run: bash tools/unbound_reach_evidence.sh "$RUNNER_TEMP/aetherfall-source"
+    - name: Keep the shared source and native logs once
+      id: source
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: aetherfall-source-${{ github.sha }}
+        path: ${{ runner.temp }}/aetherfall-source
+        if-no-files-found: warn
+        retention-days: 1
+    needs: static-source-security
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      source_artifact_id: ${{ steps.source.outputs.artifact-id }}
+  native-capture-groups:
+    name: native-capture-groups (${{ matrix.target }})
+    needs: native-source-preparation
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.job_timeout }}
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.native-source-preparation.outputs.matrix) }}
+    steps:
+    - name: Checkout evidence tooling read-only
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+        sparse-checkout: |
+          tools
+          game/tests/reach_capture_cases.json
+        sparse-checkout-cone-mode: false
+    - name: Read the same immutable source archive
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: aetherfall-source-${{ github.sha }}
+        path: ${{ runner.temp }}/aetherfall-source
+    - name: Prepare exact engine and media tools on this disposable runner
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \
+          -o /tmp/aetherfall-godot.zip \
+          'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
+        echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/aetherfall-godot.zip' | sha256sum --check
+        mkdir -p /tmp/aetherfall-godot
+        unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot
+        chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        python3 tools/ensure_native_media_tools.py
+    - name: Capture this bounded group with all native assertions
+      env:
+        GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        EXPECTED_TESTED_SHA: ${{ github.sha }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        CAPTURE_TARGET: ${{ matrix.target }}
+      run: python3 tools/unbound_reach_evidence_shards.py capture "$RUNNER_TEMP/aetherfall-source" "$RUNNER_TEMP/capture-output"
+        "$CAPTURE_TARGET"
+    - name: Preserve group evidence including partial frames after failure
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: aetherfall-capture-${{ github.sha }}-${{ matrix.target }}
+        path: ${{ runner.temp }}/capture-output
+        if-no-files-found: warn
+        retention-days: 1
+  native-godot-4-7-2-smoke:
+    if: always()
+    needs:
+    - static-source-security
+    - native-source-preparation
+    - native-capture-groups
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+    - name: Require every source and capture job to succeed
+      env:
+        STATIC_RESULT: ${{ needs.static-source-security.result }}
+        SOURCE_RESULT: ${{ needs.native-source-preparation.result }}
+        CAPTURE_RESULT: ${{ needs.native-capture-groups.result }}
+      run: |
+        test "$STATIC_RESULT" = success
+        test "$SOURCE_RESULT" = success
+        test "$CAPTURE_RESULT" = success
+    - name: Checkout evidence tooling read-only
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+        sparse-checkout: |
+          tools
+          game/tests/reach_capture_cases.json
+        sparse-checkout-cone-mode: false
+    - name: Read the same immutable source archive
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: aetherfall-source-${{ github.sha }}
+        path: ${{ runner.temp }}/aetherfall-source
+    - name: Read every separate capture package
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        pattern: aetherfall-capture-${{ github.sha }}-*
+        path: ${{ runner.temp }}/capture-groups
+        merge-multiple: false
+    - name: Prepare media verification tools on this disposable runner
+      run: |
+        python3 tools/ensure_native_media_tools.py
+    - name: Verify all coverage and assemble genuine captured clips
+      env:
+        EXPECTED_TESTED_SHA: ${{ github.sha }}
+        PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        SOURCE_ARTIFACT_ID: ${{ needs.native-source-preparation.outputs.source_artifact_id }}
+      run: python3 tools/unbound_reach_evidence_shards.py collect "$RUNNER_TEMP/aetherfall-source" "$RUNNER_TEMP/capture-groups"
+        "$RUNNER_TEMP/complete-evidence"
+    - name: Keep verified media and coverage without duplicating source ZIP
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: unbound-reach-${{ github.sha }}
+        path: ${{ runner.temp }}/complete-evidence
+        if-no-files-found: warn
+        retention-days: 1
+'on':
+  push:
+    branches:
+    - main
+  pull_request: null
+  workflow_dispatch: null

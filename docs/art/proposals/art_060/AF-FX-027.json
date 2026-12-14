@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-FX-027",
+  "asset_type": "vfx",
+  "display_name": "Signature magic",
+  "version": "060-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 40db132 and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png",
+    "image_sha256": "a56f9dd32b6e2f9d4933942d20ce6d0c48b4856191ada538eaf7a615ea29126b",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_visual",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png"
+      },
+      {
+        "id": "time_based_sequence",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png"
+      },
+      {
+        "id": "materials_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png"
+      },
+      {
+        "id": "triggers_and_telegraph",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png"
+      },
+      {
+        "id": "accessibility_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-FX-027/proposals/Art_060.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Make a cast recognisable in both camera views. Preserve each existing model and the original practice skill. Time the first-person release with the world gesture. Reuse the existing Syphra spell poses and GLB effects. Distinguish the match roster by colour, rhythm and pitch. Keep gestures clear during motion. Blend back into the run after recovery. Preserve original models. Use restrained glows at the feet and travelling ribbons to describe the effect. Keep impact cues in Performance. Let the ultimate announce itself through a characteristic interval. Honour audio preferences and suppress secondary motion when requested."
+}

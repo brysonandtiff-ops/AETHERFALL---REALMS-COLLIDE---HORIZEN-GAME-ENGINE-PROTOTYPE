@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-RANGE-002",
+  "asset_type": "level",
+  "display_name": "The Unbound Reach",
+  "version": "017-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 9fc0c7b and character briefs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png",
+    "image_sha256": "31b69cde381950b7da2f2f1a3bf98f3a45197f18f11c5c44103a467de73accb4",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_environment_art",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      },
+      {
+        "id": "top_down_map",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      },
+      {
+        "id": "elevations_and_vistas",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      },
+      {
+        "id": "routes_cover_and_sightlines",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      },
+      {
+        "id": "spawns_objectives_and_exits",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      },
+      {
+        "id": "lighting_and_materials",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      },
+      {
+        "id": "traversal_and_performance",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-RANGE-002/proposals/Art_017.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Replace the training blocks with sculpted cover, vaulted overhangs and engraved marble. Protect the original stations, ramp crests, axial lanes and exits. Batch imported parts."
+}

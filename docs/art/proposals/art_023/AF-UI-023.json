@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "AF-UI-023",
+  "asset_type": "ui",
+  "display_name": "Control match",
+  "version": "023-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Playtest 3ad0ece and the existing presentation designs. Schematic studies only."
+  },
+  "infographic": {
+    "image_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png",
+    "image_sha256": "fde52844eb4e758386d619bee4aca60b74df9318edeba9f392d9c5842cafc989",
+    "format": "PNG",
+    "archive_status": "proposal",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png"
+      },
+      {
+        "id": "component_variants",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "proposed",
+        "evidence_path": "art/concepts/worlds/AF-UI-023/proposals/Art_023.png"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Show the contest, both team scores, health and skills without obscuring the player’s aim. Offer a full match, hero choice, difficulty and rematch from the command hall. Use an ivory Cinzel heading, Barlow for timers and large painted portraits. Team marks and text supplement colour. Keep controls in the safe area on phones and folded screens. Choose a hero and bot difficulty. Start at base. Show the opening countdown, contest, overtime, respawn and score. Offer a rematch and a way home. Separate touch movement from view control. Keep the primary attack available on hold. Provide pointer capture, controller focus and pause controls. Scale down on narrow windows. Respect reduced motion. Include ally and enemy labels and a visible objective cue. Keep the match local with no queue or connection state."
+}
