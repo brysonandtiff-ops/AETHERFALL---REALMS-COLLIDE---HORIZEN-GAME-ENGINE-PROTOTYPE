@@ -49,12 +49,17 @@ git archive --format=zip --output="$source_zip" "$tested_commit" \
   art/concepts/characters/CHR_Kumbralo art/blender/characters/CHR_Kumbralo tools/build_kumbralo_trial.py
 unzip -q "$source_zip" -d "$source_dir"
 project="$source_dir/game"
+# Import the immutable archive once with fresh, engine-generated settings.
 export XDG_DATA_HOME="$source_dir/user-data"
-
 export XDG_CONFIG_HOME="$source_dir/editor-config"
-mkdir -p "$XDG_CONFIG_HOME/godot"
-printf '%s\n' '[gd_resource type="EditorSettings" format=3]' '[resource]' 'filesystem/import/use_multiple_threads = false' > "$XDG_CONFIG_HOME/godot/editor_settings-4.7.tres"
+export XDG_CACHE_HOME="$source_dir/editor-cache"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
 "$GODOT" --headless --path "$project" --import 2>&1 | tee "$OUT/import.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/import.log"; then exit 1; fi
+# Retain the five-frame boot on the same imported project.
+"$GODOT" --headless --path "$project" --quit-after 5 2>&1 | tee "$OUT/boot.log"
+if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/boot.log"; then exit 1; fi
+printf '%s\n' 'AETHERFALL_IMPORT_BOOT_PASS' | tee -a "$OUT/boot.log"
 timeout 75 "$GODOT" --headless --path "$project" --script res://tests/xbox_range_test.gd 2>&1 | tee "$OUT/xbox.log"
 grep -q '^XBOX_RANGE_NATIVE_PASS:' "$OUT/xbox.log"
 timeout 75 "$GODOT" --headless --path "$project" --script res://tests/unified_startup_test.gd 2>&1 | tee "$OUT/startup.log"

@@ -26,6 +26,7 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         for stem, marker in groups.HEADLESS.items():
             (folder / (stem + '.log')).write_text(marker + '\n')
         (folder / 'import.log').write_text('Fixture import log\n')
+        (folder / 'boot.log').write_text(groups.BOOT_MARKER+'\n')
         (folder / 'engine.txt').write_text('4.7.2.stable.official.ed1daf0bf\n')
         with zipfile.ZipFile(folder / groups.SOURCE_ZIP, 'w') as z:
             z.comment = b'a' * 40
@@ -70,7 +71,36 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         self.assertIn('reach_controller_ownership', groups.HEADLESS)
         script = (ROOT / 'tools/unbound_reach_evidence.sh').read_text()
         self.assertLess(script.index('tools/verify_private_lan.py --project'), script.index('seal-prepared'))
-        self.assertIn('filesystem/import/use_multiple_threads = false', script)
+        workflow=(ROOT/'.github/workflows/foundation-check.yml').read_text()
+        self.assertNotIn('--import',workflow)
+        self.assertNotIn('--quit-after 5',workflow)
+        self.assertEqual(script.count('--import 2>&1'),1)
+        self.assertLess(script.index('unzip -q "$source_zip"'),script.index('--import 2>&1'))
+        self.assertLess(script.index('--import 2>&1'),script.index('--quit-after 5'))
+        self.assertLess(script.index('--quit-after 5'),script.index('res://tests/xbox_range_test.gd'))
+        self.assertLess(script.index('AETHERFALL_IMPORT_BOOT_PASS'),script.index('seal-prepared'))
+        self.assertIn('"$OUT/boot.log"; then exit 1; fi',script)
+        shard=(ROOT/'tools/unbound_reach_evidence_shards.py').read_text()
+        for source in (script,shard):
+            self.assertNotIn('filesystem/import/use_multiple_threads',source)
+            self.assertNotIn('editor_settings-4.7.tres',source)
+            for key in ('XDG_DATA_HOME','XDG_CONFIG_HOME','XDG_CACHE_HOME'):
+                self.assertIn(key,source)
+        self.assertIn("run_logged([godot,'--headless','--path',str(project),'--import']",shard)
+
+    def test_prepared_boot_receipt_is_mandatory_even_if_resealed(self):
+        folder,data=self.prepared()
+        groups.read_prepared(folder)
+        boot=folder/'boot.log'
+        for contents in (None,'No successful boot\n',groups.BOOT_MARKER+'\nERROR: bad boot\n'):
+            with self.subTest(contents=contents):
+                if contents is None:
+                    boot.unlink(missing_ok=True)
+                else:
+                    boot.write_text(contents)
+                data['native_artifacts']=[f for f in groups.file_manifest(folder,exclude=('prepared-source.json',)) if f['path']!=groups.SOURCE_ZIP]
+                groups.write_json(folder/'prepared-source.json',data)
+                self.assertRaises(groups.EvidenceError,groups.read_prepared,folder)
 
     def test_audio_shutdown_regression_is_required_by_preparation(self):
         self.assertEqual(groups.HEADLESS['capture_audio_shutdown'],'CAPTURE_AUDIO_SHUTDOWN_PASS:')

@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'game/tests/reach_capture_cases.json'
 SCHEMA = 'aetherfall.capture-groups.v1'
 SOURCE_ZIP = 'Unbound-Reach-Godot-Project.zip'
+BOOT_MARKER = 'AETHERFALL_IMPORT_BOOT_PASS'
 ERROR = re.compile(r'(SCRIPT ERROR|ERROR|FATAL):')
 SCOPE = 'Native Godot 4.7.2 Linux software-rendered scripted capture; not physical-device, human-input, production-FPS or release acceptance.'
 HEADLESS = {
@@ -350,12 +351,14 @@ def read_prepared(folder: Path, verify_zip=True) -> tuple[dict,str]:
         p=safe_child(folder,f['path']);require(p.stat().st_size==f['bytes'] and digest(p.read_bytes())==f['sha256'],'Native preparation file changed')
     for stem,marker in HEADLESS.items():validate_log(folder/(stem+'.log'),[marker])
     validate_log(folder/'import.log',[])
+    validate_log(folder/'boot.log',[BOOT_MARKER])
     require((folder/'engine.txt').read_text().startswith('4.7.2.stable.'),'Wrong prepared engine')
     return data,digest(raw)
 
 def seal_prepared(folder: Path) -> None:
     for stem,marker in HEADLESS.items():validate_log(folder/(stem+'.log'),[marker])
     validate_log(folder/'import.log',[])
+    validate_log(folder/'boot.log',[BOOT_MARKER])
     tested=(folder/'tested-commit.txt').read_text().strip(); head=(folder/'source-head.txt').read_text().strip()
     tree=subprocess.check_output(['git','rev-parse',tested+'^{tree}'],text=True).strip()
     require(subprocess.run(['git','diff','--quiet','HEAD','--','tools','game/tests','.github/workflows']).returncode==0,'Evidence tooling has uncommitted changes')
@@ -399,10 +402,13 @@ def capture(source: Path, out: Path, target_id: str) -> None:
         (out/'engine.txt').write_text(version+'\n');(out/'scope.txt').write_text(SCOPE+'\n')
         for file,key in [('tested-commit.txt','tested_commit'),('source-head.txt','source_head')]: (out/file).write_text(prepared[key]+'\n')
         with tempfile.TemporaryDirectory(prefix='aetherfall-capture-') as tmp:
-            project=extract_game(source/SOURCE_ZIP,Path(tmp));env['XDG_DATA_HOME']=str(Path(tmp)/'user-data')
-            config=Path(tmp)/'editor-config'; (config/'godot').mkdir(parents=True)
-            (config/'godot/editor_settings-4.7.tres').write_text('[gd_resource type="EditorSettings" format=3]\n[resource]\nfilesystem/import/use_multiple_threads = false\n')
-            env['XDG_CONFIG_HOME']=str(config)
+            project=extract_game(source/SOURCE_ZIP,Path(tmp))
+            # Match preparation: fresh state with no seeded editor settings.
+            for key, child in (('XDG_DATA_HOME','user-data'),
+                               ('XDG_CONFIG_HOME','editor-config'),
+                               ('XDG_CACHE_HOME','editor-cache')):
+                directory=Path(tmp)/child; directory.mkdir()
+                env[key]=str(directory)
             run_logged([godot,'--headless','--path',str(project),'--import'],out/'import.log',env)
             validate_log(out/'import.log',[])
             for op in target['operations']:

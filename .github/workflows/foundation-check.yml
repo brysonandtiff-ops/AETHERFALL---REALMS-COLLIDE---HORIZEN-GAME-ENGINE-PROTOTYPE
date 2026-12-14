@@ -36,20 +36,6 @@ jobs:
         mkdir -p /tmp/aetherfall-godot
         unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot
         chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
-    - name: Genuine headless import and five-frame project boot (not visual/gameplay proof)
-      shell: bash
-      run: |
-        set -euo pipefail
-        GODOT=/tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
-        "$GODOT" --version | tee /tmp/aetherfall-version.log
-        grep -q '^4\.7\.2\.stable' /tmp/aetherfall-version.log
-        "$GODOT" --headless --path game --import 2>&1 | tee /tmp/aetherfall-import.log
-        "$GODOT" --headless --path game --quit-after 5 2>&1 | tee /tmp/aetherfall-boot.log
-        if grep -Eiq '(^|[[:space:]])(ERROR|FATAL):' /tmp/aetherfall-import.log /tmp/aetherfall-boot.log; then
-          echo 'Godot logged an error during real headless launch' >&2
-          exit 1
-        fi
-        echo 'PASS: exact-version native Godot import/boot; no graphic, animation, device or gameplay proof'
     - name: Exercise all native suites and prepare one immutable source archive
       env:
         GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
