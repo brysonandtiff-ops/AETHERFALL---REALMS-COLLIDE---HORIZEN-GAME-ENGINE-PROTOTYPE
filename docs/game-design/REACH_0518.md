@@ -1,6 +1,6 @@
 # The Unbound Reach 0.5.18
 
-Open `game/project.godot` in Godot 4.6.3, allow the first import to finish and press F5. Select **Heroes** to inspect the roster or **Practice Lab** to start a specific drill. **Enter Hero Hub** opens the starting platform. Press **F2** to choose a hero in the Reach. **V** switches camera on supported rigs.
+Open `game/project.godot` in Godot 4.7.2, allow the first import to finish and press F5. Select **Heroes** to inspect the roster or **Practice Lab** to start a specific drill. **Enter Hero Hub** opens the starting platform. Press **F2** to choose a hero in the Reach. **V** switches camera on supported rigs.
 
 ## Art direction
 

@@ -22,7 +22,7 @@ Reduced motion keeps a static dial, sky lighting, crystal and floor etching. The
 
 ## Verification
 
-Use a temporary copy of the project for the first import. Run from the game directory with Godot 4.6.3.
+Use a temporary copy of the project for the first import. Run from the game directory with Godot 4.7.2.
 
 ```sh
 godot --headless --editor --import --quit

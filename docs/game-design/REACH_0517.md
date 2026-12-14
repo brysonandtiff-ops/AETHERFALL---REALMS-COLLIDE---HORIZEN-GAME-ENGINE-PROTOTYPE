@@ -1,6 +1,6 @@
 # The Unbound Reach 0.5.17
 
-Open `game/project.godot` in Godot 4.6.3, wait for the initial import, and press F5. Choose **Enter Hero Hub** to walk the range. **Hero Trials** or **F2** opens the roster. In a trial, use **V** to change camera when the hero has a first-person rig. The action bar shows each binding and its cooldown.
+Open `game/project.godot` in Godot 4.7.2, wait for the initial import, and press F5. Choose **Enter Hero Hub** to walk the range. **Hero Trials** or **F2** opens the roster. In a trial, use **V** to change camera when the hero has a first-person rig. The action bar shows each binding and its cooldown.
 
 ## World
 
