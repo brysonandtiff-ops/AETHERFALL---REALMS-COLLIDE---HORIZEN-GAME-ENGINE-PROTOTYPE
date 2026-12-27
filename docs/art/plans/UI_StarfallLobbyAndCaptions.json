@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "UI_StarfallLobbyAndCaptions",
+  "asset_type": "ui",
+  "display_name": "Starfall lobby, captions and falls",
+  "version": "v0.1-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Owner asked on 2026-12-27 for the listed gaps to be closed. The board was made after the code."
+  },
+  "infographic": {
+    "image_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png",
+    "image_sha256": "1fdd0948c2755f5a7140c0e3fa6cf47f962bed27ec5431cf58658acf9ffc7d04",
+    "format": "PNG 1536x1152",
+    "archive_status": "proposal_archived",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "hero_screen",
+        "status": "drafted",
+        "evidence_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png (KEY SCREEN)"
+      },
+      {
+        "id": "responsive_layouts",
+        "status": "drafted",
+        "evidence_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png (TOUCH LAYOUT and HERO SHOWCASE)"
+      },
+      {
+        "id": "component_variants",
+        "status": "drafted",
+        "evidence_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png (SETTINGS)"
+      },
+      {
+        "id": "interaction_and_state_flows",
+        "status": "drafted",
+        "evidence_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png (DEFEAT)"
+      },
+      {
+        "id": "typography_and_palette",
+        "status": "drafted",
+        "evidence_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png (TYPE, STATES AND HANDOFF)"
+      },
+      {
+        "id": "accessibility_and_platform_handoff",
+        "status": "drafted",
+        "evidence_path": "art/concepts/ui/UI_StarfallLobbyAndCaptions/proposals/UI_StarfallLobbyAndCaptions_board_v0.1.png (TYPE, STATES AND HANDOFF)"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Staged Godot 4.8 stills with software rendering, code commit 745221a. Layout reference, not gameplay, device or performance proof. Pending owner approval."
+}
