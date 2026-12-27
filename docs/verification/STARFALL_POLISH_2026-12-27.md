@@ -32,5 +32,5 @@
 ## Open
 
 - Vesper Crown on Veteran is still one-sided too often.
-- No infographic boards were made for these HUD and effect changes. SIRE-ART-INFO-001 asks for them, so the owner needs to waive or request them.
+- SIRE-ART-INFO-001: two boards and plans now exist for the HUD and effects (`docs/art/plans/`). They were made after the code, and both await owner approval.
 - Not run: human playtest, GPU frame rate, phones, controllers, two-machine LAN and the graphical CI capture groups.

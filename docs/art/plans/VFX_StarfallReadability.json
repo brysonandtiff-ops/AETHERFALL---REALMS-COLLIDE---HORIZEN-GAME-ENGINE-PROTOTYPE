@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "law_id": "SIRE-ART-INFO-001",
+  "project": "AETHERFALL: REALMS COLLIDE",
+  "asset_id": "VFX_StarfallReadability",
+  "asset_type": "vfx",
+  "display_name": "Combat readability effects",
+  "version": "v0.1-proposal",
+  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "identity_reference": {
+    "canonical_ref_path": null,
+    "canonical_sha256": null,
+    "source_notes": "Owner asked for the combat polish pass on 2026-12-27. Built before this board existed, so the board documents work already on the branch."
+  },
+  "infographic": {
+    "image_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png",
+    "image_sha256": "38829a8256c698ab4617e0b10fd9dcddbe2d9ce544c56969091281ccfc94dda9",
+    "format": "PNG 1536x1152",
+    "archive_status": "proposal_archived",
+    "reference_master": "CHR_Vellaris_Bloodshield",
+    "required_panels": [
+      {
+        "id": "key_visual",
+        "status": "drafted",
+        "evidence_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png (KEY VISUAL)"
+      },
+      {
+        "id": "time_based_sequence",
+        "status": "drafted",
+        "evidence_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png (SEQUENCE panels)"
+      },
+      {
+        "id": "materials_and_palette",
+        "status": "drafted",
+        "evidence_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png (PALETTE and BEFORE AND AFTER)"
+      },
+      {
+        "id": "triggers_and_telegraph",
+        "status": "drafted",
+        "evidence_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png (TRIGGERS and SOUND CUES)"
+      },
+      {
+        "id": "accessibility_and_performance",
+        "status": "drafted",
+        "evidence_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png (TRIGGERS, ACCESSIBILITY AND HANDOFF)"
+      },
+      {
+        "id": "technical_handoff",
+        "status": "drafted",
+        "evidence_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png (TRIGGERS, ACCESSIBILITY AND HANDOFF)"
+      }
+    ],
+    "waivers": []
+  },
+  "owner_review": {
+    "decision": "pending",
+    "reviewer": null,
+    "evidence_path": null
+  },
+  "runtime_evidence": {
+    "status": "NOT_VERIFIED",
+    "engine": null,
+    "commit_sha": null,
+    "source_asset_path": null,
+    "real_screenshot_path": null,
+    "real_video_path": null
+  },
+  "notes": "Stills are staged by game/tests/starfall_board_capture.gd in Godot 4.8 with software rendering, code commit 403d848. They are layout references, not gameplay, device or performance proof."
+}
