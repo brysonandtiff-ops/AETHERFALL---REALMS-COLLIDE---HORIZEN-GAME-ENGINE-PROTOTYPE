@@ -21,7 +21,7 @@ mkdir "$OUT/frames"
 python3 tools/ensure_native_media_tools.py
 
 "$GODOT" --version | tee "$OUT/engine.txt"
-grep -q '^4\.7\.2\.stable' "$OUT/engine.txt"
+grep -q '^4\.8\.stable' "$OUT/engine.txt"
 printf '%s\n' "$tested_commit" > "$OUT/tested-commit.txt"
 printf '%s\n' "${PR_HEAD_SHA:-$tested_commit}" > "$OUT/source-head.txt"
 printf '%s\n' 'Graphical Linux native software-rendered scripted test; NOT Android, human input or production FPS.' > "$OUT/scope.txt"
@@ -82,7 +82,7 @@ for suite in hero_roster dreadhull_drill roster_practice reach_hero_playtest com
   grep -q "^${suite^^}_PASS:" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi
 done
-for suite in starfall_match starfall_alpha starfall_kit starfall_team starfall_feel starfall_arrival starfall_light starfall_routes starfall_input_recovery starfall_intent_order reach_controller_ownership; do
+for suite in starfall_match starfall_alpha starfall_kit starfall_team starfall_feel starfall_arrival starfall_light starfall_routes starfall_input_recovery starfall_intent_order reach_controller_ownership starfall_feedback; do
   timeout 75 "$GODOT" --headless --path "$project" --fixed-fps 60 --script "res://tests/${suite}_test.gd" 2>&1 | tee "$OUT/$suite.log"
   grep -Eq "^${suite^^}_PASS([ :]|$)" "$OUT/$suite.log"
   if grep -Eiq '(SCRIPT ERROR|ERROR|FATAL):' "$OUT/$suite.log"; then exit 1; fi

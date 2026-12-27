@@ -59,6 +59,14 @@ def main():
         wavelet=wind*np.sin(math.pi*t/length)**2
         save('sfx/'+name,note(pitch,length,.021,3.5,glide)+wavelet*(.31 if name=='Restore' else 1.22)
              +note(pitch+7,length,.042,3.85,glide)*.41)
+    # Match confirmations. Short and bright so they cut through the court mix.
+    save('sfx/Crit',note(88,.15,.002,7.)+.55*note(95,.15,.002,9.))
+    elim=np.zeros_like(clock(.46))
+    for start,pitch,gain in ((0.,57,1.),(.055,76,.8),(.115,83,.95)):
+        i=round(start*RATE);voice=note(pitch,.33,.003,5.5)*gain
+        elim[i:i+len(voice)]+=voice
+    save('sfx/Elim',elim)
+    save('sfx/Alert',phrase([50,57,56],.1)+.5*phrase([38,45,44],.1))
 
 
 if __name__=='__main__':main()

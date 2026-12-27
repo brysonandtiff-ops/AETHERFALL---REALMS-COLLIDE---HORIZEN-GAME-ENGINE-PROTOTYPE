@@ -129,7 +129,7 @@ static func animate_preview(model: Node3D) -> void:
 		animator.play(&"Idle")
 
 # Limit overlapping short sounds even when rapidly navigating with the gamepad.
-const CUES := ["Select","Focus","Victory","Defeat","Hit","Pulse","Rush","Restore","Ward","Nova"]
+const CUES := ["Select","Focus","Victory","Defeat","Hit","Pulse","Rush","Restore","Ward","Nova","Crit","Elim","Alert"]
 var clips := {}
 var voices: Array[AudioStreamPlayer] = []
 var voice_index := 0

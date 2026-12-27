@@ -76,6 +76,8 @@ var burst := Burst.new()
 var blocked := 0.
 var evasive := 0.
 var flash := 0.
+const Outline := preload("foe_outline.gdshader")
+var rim: ShaderMaterial
 
 static func entry(id: int) -> Dictionary:
 	for hero in Catalog.GROUPS[ROLES[id]]:
@@ -111,6 +113,7 @@ func setup(id: int, side: int, local: bool, local_side := 0) -> void:
 	add_child(body)
 	Finish.apply(body)
 	if team==local_side and not human: _fade_near_camera()
+	elif team!=local_side: _outline()
 	var bounds := Bounds.of(body,body.transform.affine_inverse())
 	var factor := (2.48 if role=="Tank" else 2.1)/maxf(bounds.size.y,.1)
 	body.rotation.y = PI
@@ -139,6 +142,14 @@ func _fade_near_camera() -> void:
 				fade.distance_fade_max_distance = 3.35
 				variants[source] = fade
 			part.set_surface_override_material(i,variants[source])
+
+# Opponents carry a thin rim so they separate from a busy violet court.
+func _outline() -> void:
+	if DisplayServer.get_name()=="headless": return
+	rim = ShaderMaterial.new()
+	rim.shader = Outline
+	for part: MeshInstance3D in body.find_children("*","MeshInstance3D",true,false):
+		if part.mesh: part.material_overlay = rim
 
 func respawn(at: Vector3, path: Array[Vector3]) -> void:
 	collision_layer = 2

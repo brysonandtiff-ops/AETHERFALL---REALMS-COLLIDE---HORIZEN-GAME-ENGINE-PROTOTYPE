@@ -26,7 +26,7 @@ body:
       label: Tested environment
       options:
         - Source-only GitHub CI
-        - Real Godot 4.7.2 headless
+        - Real Godot 4.8 headless
         - Actual Godot graphical game
         - Blender
         - Physical Android/device

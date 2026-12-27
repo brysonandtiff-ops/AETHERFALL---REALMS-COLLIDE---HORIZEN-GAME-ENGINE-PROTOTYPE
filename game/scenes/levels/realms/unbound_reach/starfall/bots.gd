@@ -194,6 +194,7 @@ func simulate(delta: float, pilot: Callable) -> void:
 	heal_time -= delta
 	feed_time -= delta
 	message_time -= delta
+	age_feedback(delta)
 	var counts := [0,0]
 	# Rotate update priority so a simultaneous trade favours neither spawn.
 	var first := Engine.get_physics_frames()%fighters.size()

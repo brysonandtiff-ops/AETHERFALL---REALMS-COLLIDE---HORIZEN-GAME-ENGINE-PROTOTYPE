@@ -7,11 +7,11 @@ AETHERFALL is a 3D game built in Godot with editable source art in Blender. S.I.
 ## Open the game project
 
 1. Clone this repository.
-2. In the approved Godot **4.7.2**, import `game/project.godot` and wait for the assets to load.
+2. In the approved Godot **4.8**, import `game/project.godot` and wait for the assets to load.
 3. Press **F5** and choose **Bot Match**. For an offline match, pick a hero and select **Start match**.
 4. Run the offline structure check with `python3 tools/validate_structure.py` from the repository root.
 
-Use Godot **4.7.2.stable.official.ed1daf0bf**, matching the version and archive checksum pinned in `.github/workflows/foundation-check.yml`. Earlier 4.6.3 recordings remain historical evidence for their recorded source; they do not certify the current source. Native test results, graphical capture and physical-device acceptance are separate gates.
+Use Godot **4.8.stable.official.6b1d9928d**, matching the version and archive checksum pinned in `.github/workflows/foundation-check.yml`. Earlier 4.6.3 recordings remain historical evidence for their recorded source; they do not certify the current source. Native test results, graphical capture and physical-device acceptance are separate gates.
 
 ## Historical foundation evidence
 
@@ -39,7 +39,7 @@ Blender source belongs in `art/blender/`. Exported `.glb` assets and supporting 
 ## Completion truth
 
 - **Current source:** a v0.6.0 private desktop playtest with a Home-to-Hero-Hub route, hero trials, two bot-match arenas, local progression and experimental two-peer LAN. See the current playtest guide for the implemented scope.
-- **Approved engine:** Godot 4.7.2. Native import, source checks and focused input regressions are recorded in the [13 December integration work order](docs/development/AF_V060_INTEGRATION_2026-12-13.md).
+- **Approved engine:** Godot 4.8 (owner decision, 27 December 2026). See the [4.8 migration record](docs/verification/GODOT_4_8_MIGRATION_2026-12-27.md). The [13 December integration work order](docs/development/AF_V060_INTEGRATION_2026-12-13.md) records the earlier 4.7.2 results.
 - **Evidence boundaries:** native headless checks and synthetic input tests establish only the behavior they exercise. Two loopback processes do not establish two-device LAN, physical controllers or same-device Together Mode.
 - **Current graphical evidence:** a fresh capture of this repair candidate remains pending; older captures belong to their recorded versions.
 - **Physical-device and release acceptance:** outstanding. This branch is a review candidate, not a release certificate.
@@ -50,7 +50,7 @@ No builds, deployments, merges, subscriptions or paid API calls are needed to us
 
 Historical Shadowspire design notes and 10 owner-selected concept characters are documented at `docs/legacy/README.md` and `docs/characters/LEGACY_ROSTER.md`. The original Godot/Unreal source is **not connected or migrated**, and no Shadowspire repository has been deleted. Two AETHERFALL-approved character IDs are preserved; eight further characters are reserved as *legacy candidates*, not models.
 
-Run `python3 tools/validate_structure.py` and `python3 -m unittest discover -s tests -v` for fail-closed static protection and adversarial tests. GitHub's hardened workflow also verifies official, SHA-256-pinned Godot **4.7.2** and launches the starter scene **headlessly**. Only a successful actual workflow run provides that native-engine evidence, and it does **not** prove visuals, character models, actual combat or physical devices.
+Run `python3 tools/validate_structure.py` and `python3 -m unittest discover -s tests -v` for fail-closed static protection and adversarial tests. GitHub's hardened workflow also verifies official, SHA-256-pinned Godot **4.8** and launches the starter scene **headlessly**. Only a successful actual workflow run provides that native-engine evidence, and it does **not** prove visuals, character models, actual combat or physical devices.
 
 ## Mandatory character production blueprint (proposed policy)
 

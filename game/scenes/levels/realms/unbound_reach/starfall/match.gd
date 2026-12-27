@@ -142,6 +142,7 @@ func deploy() -> void:
 func begin() -> void:
 	_reset_input()
 	fx.reset()
+	clear_feedback()
 	recap = ""
 	killer = ""
 	landing = 0.
@@ -483,6 +484,7 @@ func _physics_process(delta: float) -> void:
 		damage_time -= delta
 		heal_time -= delta
 		message_time -= delta
+		age_feedback(delta)
 	elif phase==Phase.READY:
 		countdown = maxf(0.,countdown-delta)
 		if countdown<=0.:

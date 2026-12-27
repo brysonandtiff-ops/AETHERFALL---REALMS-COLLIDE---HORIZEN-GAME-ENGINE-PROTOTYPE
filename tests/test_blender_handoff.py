@@ -101,7 +101,7 @@ class BlenderHandoffTests(unittest.TestCase):
         first, firsthash = self.file(f'game/assets/characters/heroes/{self.asset}/hero_1p.glb', glb(b'{"asset":{"version":"2.0"},"scene":1}'))
         self.doc['export'].update(third_person_glb_path=third, third_person_glb_sha256=thirdhash,
                                   first_person_glb_path=first, first_person_glb_sha256=firsthash,
-                                  animation_clips=['Idle', 'Run'], sockets=['Hand_R_Weapon'], godot_version='4.7.2')
+                                  animation_clips=['Idle', 'Run'], sockets=['Hand_R_Weapon'], godot_version='4.8')
         self.doc['source_commit'] = SHA
         for stage in gate.STAGE_NAMES:
             kind = gate.STAGE_CAPTURE[stage]

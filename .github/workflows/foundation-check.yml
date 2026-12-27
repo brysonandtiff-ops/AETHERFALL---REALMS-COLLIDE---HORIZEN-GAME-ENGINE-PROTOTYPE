@@ -25,20 +25,20 @@ jobs:
     - name: Declare complete capture coverage
       id: matrix
       run: echo "matrix=$(python3 tools/unbound_reach_evidence_shards.py matrix)" >> "$GITHUB_OUTPUT"
-    - name: Download and SHA256-verify official native Godot 4.7.2
+    - name: Download and SHA256-verify official native Godot 4.8
       shell: bash
       run: |
         set -euo pipefail
         curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \
           -o /tmp/aetherfall-godot.zip \
-          'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
-        echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/aetherfall-godot.zip' | sha256sum --check
+          'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip'
+        echo 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  /tmp/aetherfall-godot.zip' | sha256sum --check
         mkdir -p /tmp/aetherfall-godot
         unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot
-        chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        chmod +x /tmp/aetherfall-godot/Godot_v4.8-stable_linux.x86_64
     - name: Exercise all native suites and prepare one immutable source archive
       env:
-        GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        GODOT: /tmp/aetherfall-godot/Godot_v4.8-stable_linux.x86_64
         AF_EVIDENCE_MODE: prepare
         EXPECTED_TESTED_SHA: ${{ github.sha }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -85,15 +85,15 @@ jobs:
         set -euo pipefail
         curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 \
           -o /tmp/aetherfall-godot.zip \
-          'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip'
-        echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/aetherfall-godot.zip' | sha256sum --check
+          'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip'
+        echo 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  /tmp/aetherfall-godot.zip' | sha256sum --check
         mkdir -p /tmp/aetherfall-godot
         unzip -q /tmp/aetherfall-godot.zip -d /tmp/aetherfall-godot
-        chmod +x /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        chmod +x /tmp/aetherfall-godot/Godot_v4.8-stable_linux.x86_64
         python3 tools/ensure_native_media_tools.py
     - name: Capture this bounded group with all native assertions
       env:
-        GODOT: /tmp/aetherfall-godot/Godot_v4.7.2-stable_linux.x86_64
+        GODOT: /tmp/aetherfall-godot/Godot_v4.8-stable_linux.x86_64
         EXPECTED_TESTED_SHA: ${{ github.sha }}
         PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         CAPTURE_TARGET: ${{ matrix.target }}

@@ -329,6 +329,7 @@ func _apply(m: Array) -> void:
 	game.countdown = m[4]
 	for i in CLOCK.size(): game.clock.set(CLOCK[i],m[5][i])
 	game.paint_ward(game.clock.owner)
+	if m[7] is String and m[7] and (m[7]!=game.feed or m[8]>game.feed_time): game.feed_from(m[7])
 	game.feed = m[7]
 	game.feed_time = m[8]
 	game.killer = m[9]
@@ -383,6 +384,7 @@ func _perform(m: Array) -> void:
 	if not m[2] is int or m[2]<0 or m[2]>=6 or not m[3] is int or m[3]<0 or m[3]>4: return
 	var f = game.fighters[m[2]]
 	f.cast_motion(m[3])
+	if m[3]==4: game.announce(f)
 	var hue: Color = Kits.ALL[f.slot].hue
 	if f.human:
 		game.view.kick(m[3]==0,hue)
