@@ -33,28 +33,35 @@ var streak_until := 0.
 const STREAKS := ["ELIMINATED","DOUBLE ELIMINATION","TRIPLE ELIMINATION"]
 # A focus call lasts a few seconds. Allied bots weigh it, they are not forced.
 const ORDER_SECONDS := 6.
-var order_target: Fighter
-var order_left := 0.
+# One order per side, so LAN opponents each direct their own bots.
+var order_target: Array[Fighter] = [null,null]
+var order_left := [0.,0.]
 var stage := preload("soundstage.gd").new()
 
 func call_focus(aim: Vector3) -> bool:
-	if room.peer:
-		notify("Focus calls work in bot matches",1.1)
-		return false
 	var target := aim_target(player,aim,40.)
 	if not target:
 		notify("Aim at a visible enemy",.7)
 		return false
-	order_target = target
-	order_left = ORDER_SECONDS
-	alert_team = player.team
+	if room.guest(): room.call_target(target)
+	else: order(player.team,target)
+	return true
+
+func order(team: int, target: Fighter) -> void:
+	order_target[team] = target
+	order_left[team] = ORDER_SECONDS
+	room.order_event(team,target)
+	if team!=player.team: return
+	alert_team = team
 	alert_text = "FOCUS   ·   "+Fighter.NAMES[target.slot]
 	alert_time = 1.4
 	sound("Ward",1.75)
-	return true
+
+func ordered(team: int, f: Fighter) -> bool:
+	return order_left[team]>0. and order_target[team]==f and f.hp>0.
 
 func focused(f: Fighter) -> bool:
-	return order_left>0. and order_target==f and f.hp>0.
+	return ordered(player.team,f)
 
 # Every hero has its own attack and ultimate voice. Other skills keep the
 # shared movement cue, so the sound still says what kind of action it was.
@@ -75,14 +82,14 @@ func clear_feedback() -> void:
 	hit_critical = false
 	streak = 0
 	streak_until = 0.
-	order_target = null
-	order_left = 0.
+	order_target.fill(null)
+	order_left.fill(0.)
 	stage.reset()
 
 func age_feedback(delta: float) -> void:
 	elim_time -= delta
 	alert_time -= delta
-	order_left -= delta
+	for team in 2: order_left[team] -= delta
 	stage.advance(delta)
 	for i in range(feed_log.size()-1,-1,-1):
 		feed_log[i].left -= delta
@@ -91,6 +98,7 @@ func age_feedback(delta: float) -> void:
 func push_feed(source: Fighter, target: Fighter) -> void:
 	feed_log.append({"source":source,"target":target,"left":FEED_SECONDS})
 	if feed_log.size()>4: feed_log.pop_front()
+	if source: stage.speak(source,"kill")
 	if source and source.human:
 		streak = streak+1 if match_time<streak_until else 1
 		streak_until = match_time+4.5
@@ -112,6 +120,7 @@ func feed_from(line: String) -> void:
 
 func announce(f: Fighter) -> void:
 	if player.hp>0. and f.position.distance_to(player.position)<13.: stage.jolt(.42)
+	stage.speak(f,"ult")
 	if f.human: return
 	alert_team = f.team
 	alert_text = ("" if f.team==player.team else "ENEMY  ")+Fighter.NAMES[f.slot]+"   ·   "+Fighter.SPELLS[f.slot][4]
@@ -142,6 +151,7 @@ func nearby(f: Fighter, clip: String, pitch: float) -> void:
 	cue.position = f.chest()
 	cue.stream = bank.clips[clip]
 	cue.pitch_scale = pitch
+	cue.volume_db = -19.+Display.gain("effects")
 	cue.play()
 
 const SpellLight := preload("spell_light.gd")
@@ -237,7 +247,7 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 		if ally != f and ally.team==f.team and ally.life >= 3.:
 			f.life = minf(f.life,ally.life)
 	f.deaths += 1
-	f.defeat_left = .34
+	f.defeat_left = f.defeat_seconds()
 	f.drop(0.,Display.reduced)
 	f.burst.clear()
 	if source:

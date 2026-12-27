@@ -38,6 +38,9 @@ var settings_preview := TextureRect.new()
 var save := Button.new()
 var music_toggle := CheckButton.new()
 var sound_toggle := CheckButton.new()
+var level_pickers := {"effects":OptionButton.new(),"music":OptionButton.new(),"voices":OptionButton.new()}
+var captions := CheckButton.new()
+var foe_picker := OptionButton.new()
 var elapsed := 0.0
 var city := preload("res://scenes/levels/realms/unbound_reach/reach_citadel.gd").new()
 var transition: Tween
@@ -51,7 +54,7 @@ func _ready() -> void:
 	if Display.music and DisplayServer.get_name() != "headless":
 		score = AudioStreamPlayer.new()
 		score.stream = preload("res://audio/music/Hall.wav")
-		score.volume_db = -19.0
+		score.volume_db = -19.0+Display.gain("music")
 		add_child(score)
 		score.finished.connect(score.play)
 		score.play()
@@ -417,6 +420,13 @@ func _add_preferences() -> void:
 	music_toggle.button_pressed = Display.music
 	sound_toggle.text = "Sound effects"
 	sound_toggle.button_pressed = Display.sound
+	for group in level_pickers:
+		for value in Display.LEVELS: level_pickers[group].add_item("%s volume   ·   %d%%" % [group.capitalize(),value],value)
+		level_pickers[group].select(Display.LEVELS.find(Display.volume[group]))
+	captions.text = "Hero captions"
+	captions.button_pressed = Display.captions
+	for tone in Display.FOE_TINTS: foe_picker.add_item("Enemy outline   ·   "+tone)
+	foe_picker.select(Display.foe_tint)
 	save.text = "Apply settings"
 	save.theme_type_variation = &"AccentButton"
 	var hints := ["Adjust the size of text and controls to suit your screen.",
@@ -426,9 +436,11 @@ func _add_preferences() -> void:
 		"Pause decorative motion and skip extra spell effects.",
 		"Soften bright lights and deepen shadows. Turn this off to reduce the graphics load.",
 		"Play the theme in the command hall and the Reach tour.","Hear menu feedback, hits and ability cues.",
+		"Set the level of hits, footsteps and abilities.","Set the level of menu and match music.","Set the level of hero lines.",
+		"Show what heroes say as text during a match.","Pick the enemy outline that is easiest for you to see.",
 		"Save these preferences and return to the command hall."]
 	settings_guide.text = hints[0]
-	for item in [scale_picker,graphics_picker,aim_picker,high,still,light_fx,music_toggle,sound_toggle,save]:
+	for item in [scale_picker,graphics_picker,aim_picker,high,still,light_fx,music_toggle,sound_toggle,level_pickers.effects,level_pickers.music,level_pickers.voices,captions,foe_picker,save]:
 		var tip: String = hints[choices.get_child_count()-1]
 		item.mouse_entered.connect(func(): settings_guide.text = tip)
 		item.focus_entered.connect(func(): settings_guide.text = tip)
@@ -447,6 +459,9 @@ func _apply_preferences() -> void:
 	Display.bloom = light_fx.button_pressed
 	Display.music = music_toggle.button_pressed
 	Display.sound = sound_toggle.button_pressed
+	for group in level_pickers: Display.volume[group] = level_pickers[group].get_selected_id()
+	Display.captions = captions.button_pressed
+	Display.foe_tint = foe_picker.selected
 	if get_node("/root/ReachDisplay").save_preferences() == OK:
 		get_tree().reload_current_scene()
 	else:

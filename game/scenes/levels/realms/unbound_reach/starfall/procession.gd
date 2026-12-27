@@ -27,5 +27,5 @@ func _process(delta: float) -> void:
 	var tempo := 1.06 if game.phase==game.Phase.LIVE and (game.clock.overtime or game.clock.remaining<20.) else 1.
 	base.pitch_scale = tempo
 	drums.pitch_scale = tempo
-	base.volume_db = move_toward(base.volume_db,-54. if stopped else -20.,delta*24.)
-	drums.volume_db = move_toward(drums.volume_db,-15. if fight and not stopped else -48.,delta*(26. if fight else 10.))
+	base.volume_db = move_toward(base.volume_db,-54. if stopped else -20.+Display.gain("music"),delta*24.)
+	drums.volume_db = move_toward(drums.volume_db,-15.+Display.gain("music") if fight and not stopped else -48.,delta*(26. if fight else 10.))

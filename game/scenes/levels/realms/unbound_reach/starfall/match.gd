@@ -99,12 +99,50 @@ func _ready() -> void:
 	menu.setup(self)
 	_preview(0.)
 
+# The chosen hero stands in front of the lobby camera, lit in the arena itself.
+var showcase: Node3D
+var showcase_id := -1
+
+func _showcase(delta: float) -> void:
+	var view_size := get_viewport().get_visible_rect().size
+	if DisplayServer.get_name()=="headless" or view_size.x<900.:
+		if showcase: showcase.hide()
+		return
+	if not showcase:
+		showcase = Node3D.new()
+		camera.add_child(showcase)
+		var glow := OmniLight3D.new()
+		glow.position = Vector3(-1.4,2.6,2.4)
+		glow.light_color = Color("ffe9d2")
+		glow.light_energy = 2.6
+		glow.omni_range = 7.
+		showcase.add_child(glow)
+	showcase.show()
+	showcase.position = Vector3(2.35*minf(view_size.aspect()/1.778,1.2),-1.5,-5.2)
+	if showcase_id!=selection:
+		showcase_id = selection
+		if showcase.has_node("Model"): showcase.get_node("Model").free()
+		var model: Node3D = load(Fighter.Catalog.model_path(Fighter.entry(selection))).instantiate()
+		var holder := Node3D.new()
+		holder.name = "Model"
+		showcase.add_child(holder)
+		holder.add_child(model)
+		Fighter.Finish.apply(model)
+		var bounds := Fighter.Bounds.of(model,model.transform.affine_inverse())
+		model.scale = Vector3.ONE*(2.75/maxf(maxf(bounds.size.y,bounds.size.x*.72),.1))
+		var mid := bounds.get_center()
+		model.position = -(model.basis*Vector3(mid.x,bounds.position.y,mid.z))
+		holder.rotation.y = -.38
+		Display.animate_preview(model)
+	if not Display.reduced: showcase.get_node("Model").rotation.y = -.38+sin(intro*.55)*.22
+
 func _preview(delta: float) -> void:
 	if not Display.reduced: intro += delta
 	camera.position = Vector3(-11.+sin(intro*.17)*3.2,29. if arena else 24.,42. if arena else 33.)
 	var aside := 1. if get_viewport().get_visible_rect().size.x>690. else 0.
 	camera.look_at(Vector3(-16.*aside,2.,-3.))
 	camera.fov = 62.
+	_showcase(delta)
 
 func _reset_input() -> void:
 	skill = -1
@@ -129,6 +167,9 @@ func _pad_connection(id: int, connected: bool) -> void:
 func deploy() -> void:
 	if phase != Phase.LOBBY: return
 	menu.hide()
+	if showcase:
+		showcase.queue_free()
+		showcase = null
 	build_teams(selection)
 	view = View.instantiate()
 	overlay.add_child(view)
@@ -240,7 +281,9 @@ func _finish() -> void:
 	phase = Phase.RESULT
 	records.result(player,clock.winner==player.team)
 	fx.reset()
-	for f in fighters: f.burst.clear()
+	for f in fighters:
+		f.burst.clear()
+		if f.team==clock.winner and f.hp>0.: f.celebrate()
 	_reset_input()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.hide()
@@ -345,6 +388,9 @@ func _touch_input(event: InputEvent) -> void:
 			return
 		if hud.view_rect.has_point(p):
 			switch_camera()
+			return
+		if hud.call_rect.has_point(p):
+			_call()
 			return
 		if hud.jump_rect.has_point(p):
 			player.jump_buffer = .15

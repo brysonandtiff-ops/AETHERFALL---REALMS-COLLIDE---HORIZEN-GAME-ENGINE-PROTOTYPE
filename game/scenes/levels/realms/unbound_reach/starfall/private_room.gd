@@ -3,7 +3,7 @@ extends RefCounted
 ## movement intent and actions, never hit reports, health, positions or scores.
 const Kits := preload("kits.gd")
 const PORT := 25460
-const VERSION := 600
+const VERSION := 601
 const MAX_PENDING_ACTIONS := 64 # At most one pump's packet budget.
 const STATS := ["hp","barrier","life","charge","immunity","silence","slow","marks","boost","regen","haste","kills","deaths","assists","damage","healing","objective","mitigated","captures","flash"]
 const CLOCK := ["remaining","points","owner","challenger","progress","contested","overtime","winner"]
@@ -220,6 +220,8 @@ func receive(m: Array) -> void:
 			game.menu.confirm.text = "Rematch"
 		elif m[0]=="intent" and in_game and m.size()==10 and m[1]==round_id and game.phase==game.Phase.LIVE:
 			_intent(m)
+		elif m[0]=="call" and in_game and m.size()==3 and m[1]==round_id and game.phase==game.Phase.LIVE:
+			_call(m[2])
 	elif m[0]=="start" and m.size()==5 and m[1] is int and m[1]>round_id and m[4]==game.arena:
 		if partner<0 or conflict() or m[2]!=Kits.lineup(partner,game.selection,side,2*game.arena): return
 		round_id = m[1]
@@ -231,6 +233,21 @@ func receive(m: Array) -> void:
 		if m[0]=="frame" and m.size()==11: _apply(m)
 		elif m[0]=="cast" and m.size()==6: _perform(m)
 		elif m[0]=="hit" and m.size()==7: _hit(m)
+		elif m[0]=="order" and m.size()==3 and m[2] is int and m[2]>=0 and m[2]<6: game.order(game.player.team,game.fighters[m[2]])
+
+# The guest asks, the host decides. Reach, sight and team are checked again here.
+func call_target(target) -> void:
+	_send(["call",round_id,game.fighters.find(target)])
+
+func _call(index) -> void:
+	if not index is int or index<0 or index>=6 or not remote or remote.hp<=0.: return
+	var target = game.fighters[index]
+	if target.team==remote.team or game.order_left[remote.team]>game.ORDER_SECONDS-.4: return
+	if game.available(remote,target,40.): game.order(remote.team,target)
+
+# Opponents are never told about each other's calls.
+func order_event(team: int, target) -> void:
+	if in_game and host and remote and remote.team==team: _send(["order",round_id,game.fighters.find(target)])
 
 func _set_pick(id, team) -> void:
 	if not id is int or id<0 or id>=Kits.ALL.size() or not team is int or team not in [0,1]: return
@@ -344,7 +361,8 @@ func _apply(m: Array) -> void:
 			else: f.set(STATS[j],data[j+12])
 		for j in 5: f.cooldown[j] = data[7+j]
 		f.collision_layer = 2 if f.hp>0. else 0
-		f.visible = f.hp>0.
+		if f.hp>0.: f.show()
+		elif not was_dead: f.defeat_left = f.defeat_seconds()
 		if was_dead or f.position.distance_to(pos)>2.:
 			f.position = pos
 			if f.human:
@@ -373,7 +391,8 @@ func interpolate(delta: float) -> void:
 		var state: Array = target_positions[i]
 		f.position = f.position.lerp(state[0],alpha)
 		f.rotation.y = lerp_angle(f.rotation.y,state[1],alpha)
-		f.movement(f.velocity.length())
+		if f.hp<=0.: f.drop(delta,f.Display.reduced)
+		else: f.movement(f.velocity.length())
 	game.player.position += correction*alpha
 	correction *= 1.-alpha
 

@@ -20,7 +20,7 @@ func run() -> void:
 	var aim: Vector3 = (far.chest()-hero.eye()).normalized()
 	check(w.call_focus(aim) and w.focused(far),"Call marks the aimed opponent")
 	check(w._pick_enemy(ally)==far,"Allied bot follows the call")
-	check(w._pick_enemy(near)!=null and w._pick_enemy(near).team==0,"Opponents ignore the call")
+	check(not w.ordered(1,near) and w._pick_enemy(near)!=null and w._pick_enemy(near).team==0,"Opponents ignore the call")
 	check(not w.call_focus(Vector3.UP),"Empty aim is refused")
 	w.age_feedback(6.5)
 	check(not w.focused(far) and w._pick_enemy(ally)==near,"Call expires")

@@ -5,6 +5,7 @@ const Bounds := preload("res://scripts/characters/model_bounds.gd")
 const Finish := preload("res://scripts/characters/hero_finish.gd")
 const Burst := preload("res://scripts/abilities/contact_burst.gd")
 const Kits := preload("kits.gd")
+const Display := preload("res://scripts/ui/reach_display.gd")
 static var IDS := Kits.column("id")
 static var NAMES := Kits.column("name")
 static var ROLES := Kits.column("role")
@@ -148,6 +149,7 @@ func _outline() -> void:
 	if DisplayServer.get_name()=="headless": return
 	rim = ShaderMaterial.new()
 	rim.shader = Outline
+	rim.set_shader_parameter("tint",Display.FOE_TINTS.values()[Display.foe_tint])
 	for part: MeshInstance3D in body.find_children("*","MeshInstance3D",true,false):
 		if part.mesh: part.material_overlay = rim
 
@@ -233,15 +235,34 @@ func cast_motion(index: int) -> void:
 		anim.play(clip,.075 if index>0 else .035)
 		anim.seek(0.,true)
 
+# Everyone gives way, falls back from the hit and settles. Five match heroes
+# also play their authored slump on the way down.
+const FALL_SECONDS := .95
+
+func defeat_seconds() -> float:
+	return FALL_SECONDS
+
+func flinch() -> void:
+	if motion.has_animation("Flinch") and motion.current_animation=="Idle": motion.play("Flinch",.05)
+
+func celebrate() -> void:
+	if motion.has_animation("Victory"): motion.play("Victory",.2)
+
 func drop(delta: float, reduced: bool) -> void:
 	if reduced or defeat_left<=0.:
 		hide()
 		return
 	defeat_left = maxf(0.,defeat_left-delta)
-	var t := 1.-defeat_left/.34
-	body.transform = rest_transform
-	body.rotate_z(.44*t*t)
-	body.position.y -= .78*t*t
+	if motion.has_animation("Defeat") and motion.assigned_animation!="Defeat":
+		motion.play("Defeat",.06,1.9)
+	var t := 1.-defeat_left/FALL_SECONDS
+	var topple := smoothstep(.06,.62,t)
+	topple *= topple
+	var bounce := sin(clampf((t-.6)/.2,0.,1.)*PI)*.05
+	var angle := topple*1.42-bounce
+	var side := .16 if slot%2 else -.16
+	var fallen := Basis.from_euler(Vector3(angle,0.,side*topple))
+	body.transform = Transform3D(fallen,Vector3.UP*(.16*topple-.5*smoothstep(.82,1.,t)))*rest_transform
 	if defeat_left==0.: hide()
 
 func tick(delta: float) -> void:

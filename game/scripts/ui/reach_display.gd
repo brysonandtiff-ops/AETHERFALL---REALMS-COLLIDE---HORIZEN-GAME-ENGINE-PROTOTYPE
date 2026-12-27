@@ -1,5 +1,6 @@
 extends Node
 ## One scale policy across menus, drills and both cameras.
+const Lines := preload("res://scenes/levels/realms/unbound_reach/starfall/voice_lines.gd")
 const Hall := preload("res://scripts/ui/hall_style.gd")
 var journal := preload("res://scripts/characters/trial_journal.gd").new()
 const FILE := "user://reach_display.cfg"
@@ -12,6 +13,14 @@ const SENSITIVITIES := [50, 75, 100, 125, 150, 175, 200]
 static var graphics := Graphics.BALANCED if OS.has_feature("mobile") else Graphics.QUALITY
 static var sensitivity := 100
 static var inset := Vector4.ZERO
+const LEVELS := [100,75,50,25,0]
+static var volume := {"effects":100,"music":100,"voices":100}
+static var captions := true
+const FOE_TINTS := {"Red":Color("ff3354"),"Yellow":Color("ffe14a"),"White":Color("ffffff")}
+static var foe_tint := 0
+
+static func gain(group: String) -> float:
+	return linear_to_db(maxf(.0005,volume[group]*.01))
 
 func _ready() -> void:
 	# Custom SceneTree test runners must never grant progress in a player's profile.
@@ -32,6 +41,11 @@ func _ready() -> void:
 		reduced = bool(cfg.get_value("ui", "reduced", false))
 		music = bool(cfg.get_value("audio","music",true))
 		sound = bool(cfg.get_value("audio","sound",true))
+		captions = bool(cfg.get_value("audio","captions",true))
+		foe_tint = clampi(int(cfg.get_value("ui","foe_tint",0)),0,FOE_TINTS.size()-1)
+		for group in volume:
+			var level := int(cfg.get_value("audio",group+"_level",100))
+			if level in LEVELS: volume[group] = level
 		var preset := int(cfg.get_value("video","graphics",graphics))
 		if preset in Graphics.values():
 			graphics = preset
@@ -86,6 +100,9 @@ func save_preferences() -> Error:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio","music",music)
 	cfg.set_value("audio","sound",sound)
+	cfg.set_value("audio","captions",captions)
+	cfg.set_value("ui","foe_tint",foe_tint)
+	for group in volume: cfg.set_value("audio",group+"_level",volume[group])
 	cfg.set_value("video","bloom",bloom)
 	cfg.set_value("video","graphics",graphics)
 	cfg.set_value("input","sensitivity",sensitivity)
@@ -157,12 +174,25 @@ func _wire_audio(node: Node) -> void:
 		node.mouse_entered.connect(cue.bind("Focus",-29.0,1.0))
 		node.pressed.connect(cue.bind("Select",-21.0,1.0))
 
+# Hero lines use one dedicated player, so they never cut off hit sounds.
+var speaker: AudioStreamPlayer
+func say(hero: String, event: String) -> void:
+	if not sound or voices.is_empty() or volume.voices==0: return
+	var file: String = Lines.path(hero,event)
+	if not ResourceLoader.exists(file): return
+	if not speaker:
+		speaker = AudioStreamPlayer.new()
+		add_child(speaker)
+	speaker.stream = load(file)
+	speaker.volume_db = -9.+gain("voices")
+	speaker.play()
+
 func cue(id: String, level := -15.0, pitch := 1.0) -> void:
 	if not sound or voices.is_empty():
 		return
 	var player := voices[voice_index]
 	voice_index = (voice_index+1)%voices.size()
 	player.stream = clips[id]
-	player.volume_db = level
+	player.volume_db = level+gain("effects")
 	player.pitch_scale = pitch
 	player.play()

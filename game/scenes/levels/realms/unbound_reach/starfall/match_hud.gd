@@ -29,6 +29,7 @@ var mobile := false
 var center := Vector2.ZERO
 const DANGER := Color("ff3d5c")
 var faces := {}
+var call_rect := Rect2()
 var trail := {}
 var charged := false
 
@@ -73,6 +74,7 @@ func _layout() -> void:
 	pause_rect = Rect2(right-48.,top,48,46)
 	view_rect = Rect2(inset.x+12.,top,48,46)
 	jump_rect = Rect2(right-65.,bottom-height-61.,61,52)
+	call_rect = Rect2(right-132.,bottom-height-61.,61,52)
 
 func refresh() -> void:
 	if mobile != game.touch: _layout()
@@ -371,9 +373,11 @@ func _draw() -> void:
 	_score()
 	_roster()
 	_feed()
+	if game.stage.caption_left>0. and Display.captions:
+		_text(Vector2(vitals.get_center().x+18.,vitals.position.y-15.) if tight else Vector2(center.x,vitals.position.y-26.),game.stage.caption,15 if tight else 18,Color(CREAM,clampf(game.stage.caption_left/.3,0.,1.)))
 	_callouts()
 	if mobile:
-		for pair in [[pause_rect,"II"],[view_rect,"VIEW"],[jump_rect,"JUMP"]]:
+		for pair in [[pause_rect,"II"],[view_rect,"VIEW"],[jump_rect,"JUMP"],[call_rect,"CALL"]]:
 			_strip(pair[0])
 			_text(pair[0].get_center(),pair[1],15)
 		if game.fingers.values().has("move"):

@@ -66,7 +66,7 @@ func _pick_enemy(f: Fighter) -> Fighter:
 			for ally in fighters:
 				if ally.team==f.team and ally.role=="Support" and ally.hp>0. and other.position.distance_squared_to(ally.position)<25.: cost -= 4.
 		if f.role=="Damage" and other.health_ratio()<.33: cost -= 4.
-		if f.team==player.team and focused(other): cost -= 14.
+		if ordered(f.team,other): cost -= 14.
 		if cost < score:
 			best = other
 			score = cost

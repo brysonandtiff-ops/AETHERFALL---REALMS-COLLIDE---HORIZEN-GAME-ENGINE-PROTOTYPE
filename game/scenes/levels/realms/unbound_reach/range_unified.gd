@@ -600,6 +600,7 @@ func _physics_process(delta: float) -> void:
 	if shots > prior:
 		release_kick = 0.065
 		get_node("/root/ReachDisplay").cue("Pulse",-21.0)
+	if not menu_open: _footfall(delta)
 	if not Display.reduced:
 		var speed := minf(1., Vector2(player.velocity.x,player.velocity.z).length()*.2)
 		stride_phase += delta*(1.46+speed*8.1)
@@ -629,6 +630,19 @@ func _physics_process(delta: float) -> void:
 	else: revive_progress = 0.0
 	if not menu_open:
 		_update_drill_prompts(pod_id)
+
+var stride_left := 2.2
+var airborne := false
+func _footfall(delta: float) -> void:
+	var bank := get_node("/root/ReachDisplay")
+	var grounded := player.is_on_floor()
+	if grounded and airborne: bank.cue("StepHeavyA",-25.)
+	airborne = not grounded
+	if not grounded: return
+	stride_left -= Vector2(player.velocity.x,player.velocity.z).length()*delta
+	if stride_left<=0.:
+		stride_left = 2.2
+		bank.cue("StepLightA" if randf()<.5 else "StepLightB",-28.,randf_range(.94,1.06))
 
 func _update_drill_prompts(pod_id: int) -> void:
 	var touch := touch_ui.visible
