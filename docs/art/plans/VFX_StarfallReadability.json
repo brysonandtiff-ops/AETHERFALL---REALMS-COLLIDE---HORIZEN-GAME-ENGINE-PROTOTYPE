@@ -6,7 +6,7 @@
   "asset_type": "vfx",
   "display_name": "Combat readability effects",
   "version": "v0.1-proposal",
-  "status": "PROPOSAL_PENDING_OWNER_REVIEW",
+  "status": "OWNER_APPROVED_CONCEPT",
   "identity_reference": {
     "canonical_ref_path": null,
     "canonical_sha256": null,
@@ -16,7 +16,7 @@
     "image_path": "art/concepts/vfx/VFX_StarfallReadability/proposals/VFX_StarfallReadability_board_v0.1.png",
     "image_sha256": "38829a8256c698ab4617e0b10fd9dcddbe2d9ce544c56969091281ccfc94dda9",
     "format": "PNG 1536x1152",
-    "archive_status": "proposal_archived",
+    "archive_status": "approved_original_archived",
     "reference_master": "CHR_Vellaris_Bloodshield",
     "required_panels": [
       {
@@ -53,9 +53,9 @@
     "waivers": []
   },
   "owner_review": {
-    "decision": "pending",
-    "reviewer": null,
-    "evidence_path": null
+    "decision": "approved",
+    "reviewer": "Repository owner",
+    "evidence_path": "docs/verification/STARFALL_POLISH_2026-12-27.md"
   },
   "runtime_evidence": {
     "status": "NOT_VERIFIED",
@@ -65,5 +65,5 @@
     "real_screenshot_path": null,
     "real_video_path": null
   },
-  "notes": "Stills are staged by game/tests/starfall_board_capture.gd in Godot 4.8 with software rendering, code commit 403d848. They are layout references, not gameplay, device or performance proof."
+  "notes": "Stills are staged by game/tests/starfall_board_capture.gd in Godot 4.8 with software rendering, code commit 403d848. They are layout references, not gameplay, device or performance proof. The owner approved this exact image on 2026-12-27. Its printed status still reads pending because the approved bytes are kept unaltered. Approval covers the concept board only."
 }
