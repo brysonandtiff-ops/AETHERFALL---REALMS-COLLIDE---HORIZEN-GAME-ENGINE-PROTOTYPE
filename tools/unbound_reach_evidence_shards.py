@@ -38,7 +38,8 @@ HEADLESS = {
        'kraitor_trial', 'nyxara_trial', 'tank_reach_views', 'damage_reach_views')},
     **{x: x.upper() + '_PASS' for x in ('starfall_match', 'starfall_alpha', 'starfall_kit',
        'starfall_team', 'starfall_feel', 'starfall_arrival', 'starfall_light', 'starfall_routes',
-       'starfall_input_recovery', 'starfall_intent_order', 'reach_controller_ownership')},
+       'starfall_input_recovery', 'starfall_intent_order', 'reach_controller_ownership',
+       'starfall_feedback')},
     'private_lan': 'PRIVATE_LAN_TWO_PROCESS_PASS',
 }
 

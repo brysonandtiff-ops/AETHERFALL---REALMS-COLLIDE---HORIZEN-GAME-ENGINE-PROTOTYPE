@@ -18,6 +18,7 @@ class Trace extends MeshInstance3D:
 	var start := Vector3.ZERO
 	var radius := 0.
 	var volume := false
+	var strength := 1.
 
 	func span(a: Vector3, b: Vector3, width: float) -> void:
 		position = (a+b)*.5
@@ -112,6 +113,8 @@ func pulse(at: Vector3, radius: float, color: Color, slot: int, charged: bool) -
 	trace.scale = Vector3(radius,1.,radius)
 	trace.ink.set_shader_parameter("seed",float(slot))
 	trace.ink.set_shader_parameter("charged",charged)
+	trace.strength = .55 if charged else .85
+	_clarity(trace)
 	if Display.reduced:
 		trace.life = .21
 		trace.ink.set_shader_parameter("phase",.58)
@@ -119,7 +122,7 @@ func pulse(at: Vector3, radius: float, color: Color, slot: int, charged: bool) -
 		flash.position = at+Vector3.UP*1.6
 		flash.light_color = color
 		light_left = .52
-		flash.light_energy = 2.45
+		flash.light_energy = 1.5
 		flash.show()
 
 func shell(actor: Fighter, color: Color, form: int, radius: float) -> void:
@@ -131,11 +134,13 @@ func shell(actor: Fighter, color: Color, form: int, radius: float) -> void:
 	trace.scale = Vector3(radius,3.65 if form==5 else 2.54,radius)
 	trace.ink.set_shader_parameter("form",form)
 	trace.update()
+	trace.strength = .62 if form==5 else .85
+	_clarity(trace)
 
 func advance(delta: float) -> void:
 	if light_left>0.:
 		light_left = maxf(0.,light_left-delta)
-		flash.light_energy = 2.45*pow(light_left/.52,2.)
+		flash.light_energy = 1.5*pow(light_left/.52,2.)
 		flash.visible = light_left>0.
 	for index in range(running.size()-1,-1,-1):
 		var effect := running[index]
@@ -146,6 +151,17 @@ func advance(delta: float) -> void:
 			running.remove_at(index)
 		elif not Display.reduced:
 			effect.update()
+			if effect.volume: _clarity(effect)
+
+# Ultimates must never hide the fight. A volume thins out when the camera
+# stands inside it and keeps its full shape for everyone watching from outside.
+func _clarity(effect: Trace) -> void:
+	var presence := effect.strength
+	var camera := get_viewport().get_camera_3d()
+	if effect.volume and camera:
+		var gap := Vector2(camera.global_position.x-effect.position.x,camera.global_position.z-effect.position.z).length()
+		presence *= lerpf(.16,1.,smoothstep(effect.radius*.8,effect.radius*1.7,gap))
+	effect.ink.set_shader_parameter("presence",presence)
 
 func reset() -> void:
 	for effect in running:

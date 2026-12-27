@@ -63,7 +63,7 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
         self.assertEqual((len(cases['Tank']),sum(cases['Tank'].values())),(11,52))
         self.assertEqual(sum(len(o['images']) for t in plan for o in t['operations']),89)
         self.assertEqual(sum(bool(o['video']) for t in plan if not t.get('role') for o in t['operations'])+2,8)
-        self.assertEqual(len(groups.HEADLESS),31)
+        self.assertEqual(len(groups.HEADLESS),32)
 
     def test_integration_regressions_are_sealed_before_capture(self):
         self.assertEqual(groups.HEADLESS['private_lan'], 'PRIVATE_LAN_TWO_PROCESS_PASS')

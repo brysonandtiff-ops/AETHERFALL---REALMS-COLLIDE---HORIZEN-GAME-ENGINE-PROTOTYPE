@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, fog_disabled;
+uniform float presence = 1.0;
 uniform vec4 pigment : source_color;
 uniform float progress = 0.;
 uniform int form = 0;
@@ -73,5 +74,5 @@ void fragment() {
 	float strength = clamp(edge+mist,0.,1.) * (1.-smoothstep(.34,1.,t));
 	strength *= smoothstep(.3,.77,length(VERTEX));
 	ALBEDO = mix(pigment.rgb,vec3(1.,.94,.79),.32*min(1.,edge));
-	ALPHA = strength * (form == 5 ? .51 : .71);
+	ALPHA = (strength * (form == 5 ? .51 : .71)) * presence;
 }

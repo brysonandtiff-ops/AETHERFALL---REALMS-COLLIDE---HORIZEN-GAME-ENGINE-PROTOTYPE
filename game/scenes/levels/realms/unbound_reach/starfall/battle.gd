@@ -22,6 +22,60 @@ var message_time := 0.
 var feed := ""
 var feed_time := 0.
 var killer := ""
+# Presentation only. The HUD reads these. None of them feeds back into a rule.
+const FEED_SECONDS := 5.
+var feed_log: Array[Dictionary] = []
+var elim_text := ""
+var elim_time := 0.
+var hit_critical := false
+var alert_text := ""
+var alert_team := 0
+var alert_time := 0.
+
+func clear_feedback() -> void:
+	feed_log.clear()
+	elim_time = 0.
+	alert_time = 0.
+	hit_critical = false
+
+func age_feedback(delta: float) -> void:
+	elim_time -= delta
+	alert_time -= delta
+	for i in range(feed_log.size()-1,-1,-1):
+		feed_log[i].left -= delta
+		if feed_log[i].left<=0.: feed_log.remove_at(i)
+
+func push_feed(source: Fighter, target: Fighter) -> void:
+	feed_log.append({"source":source,"target":target,"left":FEED_SECONDS})
+	if feed_log.size()>4: feed_log.pop_front()
+	if source and source.human:
+		elim_text = "ELIMINATED   "+Fighter.NAMES[target.slot]
+		elim_time = 1.6
+		sound("Elim")
+
+# A guest receives the existing feed line, so the match protocol is unchanged.
+func feed_from(line: String) -> void:
+	var names := line.split("   ›   ")
+	var source: Fighter
+	var target: Fighter
+	for f in fighters:
+		var label: String = Fighter.NAMES[f.slot]
+		if names.size()==2 and names[0]==label: source = f
+		if (names.size()==2 and names[1]==label) or line==label+" fell from the crossing": target = f
+	if target: push_feed(source,target)
+
+func announce(f: Fighter) -> void:
+	if f.human: return
+	alert_team = f.team
+	alert_text = ("" if f.team==player.team else "ENEMY  ")+Fighter.NAMES[f.slot]+"   ·   "+Fighter.SPELLS[f.slot][4]
+	alert_time = 2.1
+	sound("Alert",1. if f.team!=player.team else 1.5)
+
+# Respawns favour whoever has to retake the ward, and shorten as a deficit
+# grows. Health, damage and scoring stay identical for both sides.
+func respawn_time(f: Fighter) -> float:
+	var wait := 3.6 if clock.owner==1-f.team else 5.
+	return wait-clampf((clock.points[1-f.team]-clock.points[f.team])/100.,-1.,1.)*1.6
 var recap := ""
 var spatial_voices: Array[AudioStreamPlayer3D] = []
 var voice := 0
@@ -114,16 +168,17 @@ func aid_target(f: Fighter, include_self := true) -> Fighter:
 	return best
 
 func mark_hit(value: float, heal: bool, critical := false) -> void:
-	hit_value = ("+" if heal else "") + str(roundi(value)) + ("  CRIT" if critical else "")
+	hit_value = ("+" if heal else "") + str(maxi(1,roundi(value))) + ("  CRIT" if critical else "")
 	hit_time = .32
-	sound("Restore" if heal else "Hit",1.17 if critical else 1.)
+	hit_critical = critical
+	sound("Restore" if heal else ("Crit" if critical else "Hit"))
 
 func fall(f: Fighter, source: Fighter = null) -> void:
 	if f.life > 0.: return
 	f.hp = 0.
-	# Regroup teammates who fell together. Each still spends at least three
-	# seconds out of play. This avoids a string of isolated respawns.
-	f.life = 5.
+	# Regroup teammates who fell together, which avoids a string of isolated
+	# respawns. A teammate about to return never shortens a fresh defeat.
+	f.life = respawn_time(f)
 	f.collision_layer = 0
 	for ally in fighters:
 		if ally != f and ally.team==f.team and ally.life >= 3.:
@@ -137,13 +192,14 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 		for ally in fighters:
 			if ally.team==source.team and ally!=source and f.assist_until.get(ally.slot,-1.)>=match_time:
 				ally.assists += 1
+				if ally.human:
+					elim_text = "ASSIST   "+Fighter.NAMES[f.slot]
+					elim_time = 1.1
 		feed = Fighter.NAMES[source.slot]+"   ›   "+Fighter.NAMES[f.slot]
-		if source.human:
-			notify("Eliminated "+Fighter.NAMES[f.slot],1.3)
-			sound("Select",1.48)
 	else:
 		feed = Fighter.NAMES[f.slot]+" fell from the crossing"
 	feed_time = 2.7
+	push_feed(source,f)
 	if f==room.remote:
 		room.last_guest_killer = "Eliminated by "+Fighter.NAMES[source.slot] if source else "Fell from the crossing"
 		room.last_recap = recap_for(f,source)
@@ -364,6 +420,7 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 		fx.shell(ally,color,4 if heal else 3,1.42)
 		fx.pulse(ally.position,1.7,color,id,false)
 	if i==4:
+		announce(f)
 		nearby(f,"Ward",.68+.065*float(f.slot))
 		fx.pulse(f.position,3.2+f.slot*.26,SpellLight.HUES[id],id,true)
 	room.cast_event(f,i,aim,enemy.chest() if enemy else f.eye()+aim*Fighter.REACH[id])

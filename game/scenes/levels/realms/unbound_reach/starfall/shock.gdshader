@@ -4,6 +4,7 @@ uniform vec4 pigment : source_color;
 uniform float phase;
 uniform float seed;
 uniform bool charged;
+uniform float presence = 1.0;
 varying vec2 point;
 void vertex() {
 	point = VERTEX.xz;
@@ -26,5 +27,5 @@ void fragment() {
 	float strength = leading + .66*inner + foam + .48*lace;
 	if (charged) strength += .62*spokes + exp(-abs(r-.41*outer)*81.)*.68;
 	ALBEDO = mix(pigment.rgb,vec3(1.,.95,.72),leading*.42+.07*inner);
-	ALPHA = min(strength,.93)*(1.-smoothstep(.49,1.,t))*(charged ? .72 : .66);
+	ALPHA = min(strength,.93)*(1.-smoothstep(.49,1.,t))*(charged ? .72 : .66)*presence;
 }

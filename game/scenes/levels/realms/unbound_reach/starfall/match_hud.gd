@@ -27,6 +27,10 @@ var sight: Array[Fighter] = []
 var tight := false
 var mobile := false
 var center := Vector2.ZERO
+const DANGER := Color("ff3d5c")
+var faces := {}
+var trail := {}
+var charged := false
 
 func setup(world) -> void:
 	game = world
@@ -84,6 +88,18 @@ func refresh() -> void:
 		skills[i].refresh(Fighter.SPELLS[id][i],hint,hero.cooldown[i])
 		skills[i].modulate = Color(.67,.62,.78) if (i==4 and hero.charge<100.) or (i>0 and hero.silence>0.) else Color.WHITE
 		skills[i].visible = hero.hp>0. and not game.fly_in
+	if hero.charge>=100. and not charged and hero.hp>0.:
+		game.notify(Fighter.SPELLS[id][4]+"  READY",1.6)
+		game.sound("Ward",1.5)
+	charged = hero.charge>=100.
+	var delta := get_physics_process_delta_time()
+	for f in game.fighters:
+		var ratio: float = f.health_ratio()
+		var last: float = trail.get(f,ratio)
+		trail[f] = ratio if ratio>=last or f.hp<=0. else (last if f.flash>0. else maxf(ratio,last-delta*.75))
+		if f.rim:
+			f.rim.set_shader_parameter("flash",clampf(f.flash/.14,0.,1.) if f.hp>0. else 0.)
+			f.rim.set_shader_parameter("width",2.2 if f.hp>0. else 0.)
 	sight.clear()
 	for other in game.fighters:
 		if other==hero or other.hp<=0.: continue
@@ -95,7 +111,7 @@ func _text(p: Vector2, text: String, px: int, color := CREAM, face := false) -> 
 	var font: Font = Hall.title() if face else Hall.body()
 	var x := p.x-font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x*.5
 	var at := Vector2(x,p.y+px*.34).round()
-	draw_string_outline(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,4,INK)
+	draw_string_outline(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,4,Color(INK,color.a))
 	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
 
 func _strip(rect: Rect2, tone := "glass") -> void:
@@ -131,6 +147,72 @@ func _score() -> void:
 	_text(Vector2(mid.x,box.position.y+49+(0 if tight else 5)),title,15 if tight else 18,color)
 	if c.progress>0.:
 		draw_rect(Rect2(mid.x-(half-18.)*c.progress,box.end.y-6,(box.size.x-36.)*c.progress,3),TEAM[c.challenger])
+
+# Who is alive, at a glance. Ultimate readiness is shown for allies only.
+func _roster() -> void:
+	var cell := 34. if tight else 39.
+	if size.x<compass.size.x+cell*6.+190.: return
+	for i in game.fighters.size():
+		var f: Fighter = game.fighters[i]
+		if not faces.has(f): faces[f] = Runes.portrait(f.kit,f.role)
+		var column: int = i%3
+		var x: float = compass.position.x-10.-cell*(3-column) if f.team==0 else compass.end.x+14.+cell*column
+		var box := Rect2(x,compass.position.y+3.,cell-4.,cell-4.)
+		var down := f.hp<=0.
+		var tint: Color = TEAM[f.team]
+		draw_rect(box.grow(1.5),Color(INK,.86))
+		draw_texture_rect(faces[f],box,false,Color(.32,.29,.4) if down else Color.WHITE)
+		var ready := f.team==hero.team and f.charge>=100. and not down
+		draw_rect(box,GOLD if ready else Color(tint,.35 if down else .95),false,2.5 if ready else 1.5)
+		var bar := Rect2(box.position.x,box.end.y+3.,box.size.x,4.)
+		draw_rect(bar,INK)
+		if down: _text(box.get_center(),str(ceili(f.life)),18,CREAM)
+		else: draw_rect(Rect2(bar.position,Vector2(bar.size.x*f.health_ratio(),4.)),tint)
+
+func _feed() -> void:
+	var font: Font = Hall.body()
+	var px := 14 if tight else 16
+	var row := 24. if tight else 28.
+	var y := compass.end.y+12.
+	for entry in game.feed_log:
+		var source: Fighter = entry.source
+		var target: Fighter = entry.target
+		var a: String = Fighter.NAMES[source.slot] if source else "FELL"
+		var b: String = Fighter.NAMES[target.slot]
+		var wa := font.get_string_size(a,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+		var wb := font.get_string_size(b,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+		var alpha := clampf(entry.left/.35,0.,1.)
+		var box := Rect2(size.x-Display.inset.z-12.-(wa+wb+52.),y,wa+wb+52.,row-3.)
+		var mine: bool = target==hero or source==hero
+		draw_rect(box,Color(INK,.8*alpha))
+		if mine: draw_rect(box,Color(GOLD if source==hero else DANGER,alpha),false,1.5)
+		var base := box.position.y+box.size.y*.5+px*.34
+		draw_string(font,Vector2(box.position.x+10.,base),a,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color(TEAM[source.team] if source else CREAM,alpha))
+		var mid := Vector2(box.position.x+wa+26.,box.get_center().y)
+		draw_colored_polygon([mid+Vector2(-5,-5),mid+Vector2(5,0),mid+Vector2(-5,5)],Color(CREAM,alpha))
+		draw_string(font,Vector2(box.position.x+wa+42.,base),b,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color(TEAM[target.team],alpha))
+		y += row
+
+func _callouts() -> void:
+	if game.alert_time>0.:
+		var tone: Color = TEAM[game.alert_team]
+		var at := Vector2(center.x,compass.end.y+(44. if tight else 50.))
+		var px := 18 if tight else 23
+		var w := Hall.body().get_string_size(game.alert_text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x+44.
+		var alpha := clampf(game.alert_time/.3,0.,1.)
+		draw_rect(Rect2(at-Vector2(w*.5,px*.8),Vector2(w,px*1.6)),Color(INK,.76*alpha))
+		for side in [-1.,1.]:
+			draw_rect(Rect2(at+Vector2(side*w*.5-1.5,-px*.8),Vector2(3.,px*1.6)),Color(tone,alpha))
+		_text(at,game.alert_text,px,Color(tone,alpha))
+	if game.elim_time>0.:
+		var kill: bool = game.elim_text.begins_with("ELIM")
+		var px := (18 if kill else 15)+(0 if tight else 4)
+		var at := center+Vector2(0,92 if tight else 116)
+		var alpha := clampf(game.elim_time/.3,0.,1.)
+		var w := Hall.body().get_string_size(game.elim_text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x+30.
+		draw_rect(Rect2(at-Vector2(w*.5,px*.75),Vector2(w,px*1.5)),Color(INK,.74*alpha))
+		draw_rect(Rect2(at+Vector2(-w*.5,px*.75-2.),Vector2(w,2.)),Color(DANGER if kill else GOLD,alpha))
+		_text(at,game.elim_text,px,Color(CREAM,alpha))
 
 func _status() -> void:
 	var at := vitals.position
@@ -195,7 +277,7 @@ func _actors() -> void:
 			for region in used:
 				if region.intersects(plate): plate.position.y = region.position.y-plate.size.y
 			if prev==plate.position.y: break
-		if plate.position.y < compass.end.y: continue
+		if plate.position.y < compass.end.y+(72. if game.alert_time>0. else 0.): continue
 		used.append(plate)
 		pos.y = plate.position.y+24.
 		var ink: Color = Color.WHITE if other.flash>0. else TEAM[other.team]
@@ -204,9 +286,18 @@ func _actors() -> void:
 		var focus := marked==other
 		var tag: String = prefix+Fighter.NAMES[other.slot]
 		if focus: tag += "  %d" % ceili(other.hp)
-		_text(pos-Vector2(0,12),tag,14 if tight else 16,ink)
+		# Distant opponents keep only a bar, so names never bury the fight.
+		if focus or other.team==hero.team or other.position.distance_to(hero.position)<13.:
+			_text(pos-Vector2(0,12),tag,14 if tight else 16,ink)
 		draw_rect(Rect2(pos.x-w*.5-2,pos.y-2,w+4,10),INK)
+		draw_rect(Rect2(pos.x-w*.5,pos.y,w*trail.get(other,0.),6),Color("fff3d6"))
 		draw_rect(Rect2(pos.x-w*.5,pos.y,w*other.health_ratio(),6),ink)
+		# One notch per 25 health makes remaining hits countable.
+		var notch: float = w*25./Fighter.HEALTH[other.slot]
+		var tick: float = notch
+		while tick<w-1.:
+			draw_rect(Rect2(pos.x-w*.5+tick,pos.y,1.,6),Color(INK,.8))
+			tick += notch
 		if other.barrier: draw_rect(Rect2(pos.x-w*.5,pos.y+6,w*other.barrier/100.,3),GOLD)
 	var distance := hero.position.length()
 	if distance>6.:
@@ -223,7 +314,12 @@ func _reticle() -> void:
 	var tone := CREAM
 	if marked: tone = HEALTH if marked.team==hero.team else TEAM[marked.team]
 	var gap: float = 6. if Display.reduced else 6.+game.kick*240.
-	var confirm := HEALTH if game.hit_value.begins_with("+") else GOLD
+	var killed: bool = game.elim_time>1.25 and game.elim_text.begins_with("ELIM")
+	var confirm := HEALTH if game.hit_value.begins_with("+") else (DANGER if killed else (GOLD if game.hit_critical else CREAM))
+	var weight := 1.5 if killed or game.hit_critical else 1.
+	if killed:
+		var grow: float = 0. if Display.reduced else (1.6-game.elim_time)/.35
+		draw_arc(center,19.+grow*9.,0,TAU,32,Color(DANGER,1.-grow*.8),2.4,true)
 	var travel := 0. if Display.reduced else clampf(1.-game.hit_time/.32,0.,1.)
 	for i in 4:
 		var axis := Vector2.RIGHT.rotated(i*PI/2.)
@@ -232,9 +328,9 @@ func _reticle() -> void:
 		if game.hit_time>0.:
 			axis = axis.rotated(PI/4.)
 			var start := center+axis*(7.+travel*5.)
-			var end := start+axis*9.
-			draw_line(start,end,INK,4.2,true)
-			draw_line(start,end,confirm,2.4,true)
+			var end := start+axis*9.*weight
+			draw_line(start,end,INK,4.2*weight,true)
+			draw_line(start,end,confirm,2.4*weight,true)
 	draw_circle(center,2.3,tone)
 	if game.hit_time>0.: _text(center+Vector2(0,32+travel*9.),game.hit_value,18,confirm)
 	if game.damage_time>0.:
@@ -273,6 +369,9 @@ func _draw() -> void:
 	_edge_light()
 	_actors()
 	_score()
+	_roster()
+	_feed()
+	_callouts()
 	if mobile:
 		for pair in [[pause_rect,"II"],[view_rect,"VIEW"],[jump_rect,"JUMP"]]:
 			_strip(pair[0])
@@ -304,5 +403,3 @@ func _draw() -> void:
 			elif game.pad_hints: tip = "Move LS    ·    Look RS    ·    A jump    ·    RT attack    ·    LT focus"
 			_text(center+Vector2(0,70),tip,18)
 	elif game.message_time>0.: _text(Vector2(center.x,compass.end.y+17.),game.message,17,GOLD)
-	if game.feed_time>0. and not tight:
-		_text(Vector2(size.x-146,64),game.feed,16)
