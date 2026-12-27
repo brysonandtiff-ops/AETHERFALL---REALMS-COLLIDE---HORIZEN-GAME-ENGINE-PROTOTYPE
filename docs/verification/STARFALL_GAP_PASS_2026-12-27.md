@@ -21,7 +21,7 @@
 | Python unit tests | 238 OK |
 | All 40 native suites, before the fall was added | 40 of 40 |
 | Windows package run through its `.pck` on Linux | menu loads and a match runs for 22 s |
-| Hero lines read back by a speech recogniser | 32 of 33 spoken lines have the right words, two of them with repeats |
+| Hero lines read back by a speech recogniser | 32 of 33 spoken lines have the right words, one of them repeated |
 
 ## Open
 
