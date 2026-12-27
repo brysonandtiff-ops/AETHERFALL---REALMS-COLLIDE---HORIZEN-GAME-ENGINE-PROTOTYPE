@@ -39,7 +39,7 @@ HEADLESS = {
     **{x: x.upper() + '_PASS' for x in ('starfall_match', 'starfall_alpha', 'starfall_kit',
        'starfall_team', 'starfall_feel', 'starfall_arrival', 'starfall_light', 'starfall_routes',
        'starfall_input_recovery', 'starfall_intent_order', 'reach_controller_ownership',
-       'starfall_feedback')},
+       'starfall_feedback', 'starfall_teamplay')},
     'private_lan': 'PRIVATE_LAN_TWO_PROCESS_PASS',
 }
 

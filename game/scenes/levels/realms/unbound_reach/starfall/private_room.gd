@@ -388,8 +388,8 @@ func _perform(m: Array) -> void:
 	var hue: Color = Kits.ALL[f.slot].hue
 	if f.human:
 		game.view.kick(m[3]==0,hue)
-		game.sound("Nova" if m[3]==4 else ("Pulse" if m[3]==0 else "Rush"))
-	else: game.nearby(f,"Nova" if m[3]==4 else "Pulse",1.)
+		game.sound(game.voice_of(f,m[3]))
+	else: game.nearby(f,game.voice_of(f,m[3]),1.)
 	if m[3]==0 and f.REACH[f.slot]>6.: game.fx.ray(f.eye(),m[5],hue,.043,f.slot)
 	else: game.fx.pulse(f.position,6. if m[3]==4 else 1.65,hue,f.slot,m[3]==4)
 

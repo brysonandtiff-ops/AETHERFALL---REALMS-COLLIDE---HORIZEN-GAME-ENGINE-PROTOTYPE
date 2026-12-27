@@ -23,5 +23,9 @@ func _process(delta: float) -> void:
 	var game = get_parent()
 	var stopped: bool = game.phase==game.Phase.PAUSE or not Display.music
 	var fight: bool = game.phase==game.Phase.LIVE and (game.clock.contested or game.clock.overtime or game.damage_time>0. or game.hit_time>0.)
+	# The last push runs slightly faster. Both stems share the rate and stay in step.
+	var tempo := 1.06 if game.phase==game.Phase.LIVE and (game.clock.overtime or game.clock.remaining<20.) else 1.
+	base.pitch_scale = tempo
+	drums.pitch_scale = tempo
 	base.volume_db = move_toward(base.volume_db,-54. if stopped else -20.,delta*24.)
 	drums.volume_db = move_toward(drums.volume_db,-15. if fight and not stopped else -48.,delta*(26. if fight else 10.))

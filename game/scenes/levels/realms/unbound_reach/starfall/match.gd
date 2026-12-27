@@ -5,7 +5,7 @@ const HUD := preload("match_hud.gd")
 const View := preload("res://scenes/characters/heroes/TrialViewmodel.tscn")
 const Pad := preload("../range_pad.gd")
 const KEYS := {KEY_R:0,KEY_Q:1,KEY_E:2,KEY_F:3,KEY_G:4}
-const ACTIONS := ["Fire","Skill1","Skill2","Skill3","Ultimate","Jump","Aim","Sprint","View"]
+const ACTIONS := ["Fire","Skill1","Skill2","Skill3","Ultimate","Jump","Aim","Sprint","View","Call"]
 var controls := {}
 var landing := 0.
 var shoulder_distance := 1.
@@ -14,7 +14,7 @@ var lean := 0.
 # Keep shared actions on the user's bindings. A skill displaced by a saved
 # binding takes the vacated button, including Bumper Jumper's LB/A swap.
 func configure_pad() -> void:
-	controls = {"Fire":"RT","Skill1":"LB","Skill2":"RB","Skill3":"B","Ultimate":"D-up","Jump":"A","Aim":"LT","Sprint":"LS","View":"RS"}
+	controls = {"Fire":"RT","Skill1":"LB","Skill2":"RB","Skill3":"B","Ultimate":"D-up","Jump":"A","Aim":"LT","Sprint":"LS","View":"RS","Call":"X"}
 	for action in ["Jump","Aim","Sprint","Fire"]:
 		var button: String = pad.glyph(action)
 		var prior = controls.find_key(button)
@@ -264,6 +264,9 @@ func request(i: int) -> void:
 		skill = i
 		buffer = .145
 
+func _call() -> void:
+	if phase==Phase.LIVE and player.hp>0.: call_focus(aim_ray())
+
 func turn(v: Vector2) -> void:
 	if player.hp<=0.: return
 	var change := v*(.57 if zoom else 1.)
@@ -302,6 +305,7 @@ func _input(event: InputEvent) -> void:
 			var action = controls.find_key(button)
 			if action=="Jump": player.jump_buffer = .15
 			elif action=="View": switch_camera()
+			elif action=="Call": _call()
 			elif action != null and ACTIONS.find(action)<5: request(ACTIONS.find(action))
 	elif event is InputEventKey and not event.echo:
 		pad_hints = false
@@ -310,6 +314,7 @@ func _input(event: InputEvent) -> void:
 			if KEYS.has(key): request(KEYS[key])
 			elif key==KEY_SPACE: player.jump_buffer = .15
 			elif key==KEY_V: switch_camera()
+			elif key==KEY_C: _call()
 		if key in [KEY_W,KEY_S,KEY_A,KEY_D,KEY_R]: keys[key] = event.pressed
 		if key==KEY_SHIFT: sprint = event.pressed
 	elif event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
@@ -323,6 +328,7 @@ func _input(event: InputEvent) -> void:
 				fire = event.pressed
 				if fire: request(0)
 		if event.button_index == MOUSE_BUTTON_RIGHT: zoom = event.pressed
+		if event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed: _call()
 	else: return
 	get_viewport().set_input_as_handled()
 
@@ -430,7 +436,8 @@ func _update_camera(delta: float) -> void:
 	camera.rotation = Vector3(pitch,yaw,0.)
 	if first_person:
 		if not Display.reduced:
-			camera.rotation.z = -lean
+			camera.rotation += stage.offset()
+			camera.rotation.z -= lean
 			camera.position.y -= landing
 			if player.is_on_floor(): camera.position.y += cos(step)*.023*view.local_motion.length()
 	else:

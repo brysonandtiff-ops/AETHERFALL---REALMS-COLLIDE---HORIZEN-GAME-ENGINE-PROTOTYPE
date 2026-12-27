@@ -99,7 +99,7 @@ func refresh() -> void:
 		trail[f] = ratio if ratio>=last or f.hp<=0. else (last if f.flash>0. else maxf(ratio,last-delta*.75))
 		if f.rim:
 			f.rim.set_shader_parameter("flash",clampf(f.flash/.14,0.,1.) if f.hp>0. else 0.)
-			f.rim.set_shader_parameter("width",2.2 if f.hp>0. else 0.)
+			f.rim.set_shader_parameter("width",(4. if game.focused(f) else 2.2) if f.hp>0. else 0.)
 	sight.clear()
 	for other in game.fighters:
 		if other==hero or other.hp<=0.: continue
@@ -205,7 +205,7 @@ func _callouts() -> void:
 			draw_rect(Rect2(at+Vector2(side*w*.5-1.5,-px*.8),Vector2(3.,px*1.6)),Color(tone,alpha))
 		_text(at,game.alert_text,px,Color(tone,alpha))
 	if game.elim_time>0.:
-		var kill: bool = game.elim_text.begins_with("ELIM")
+		var kill: bool = game.elim_kill
 		var px := (18 if kill else 15)+(0 if tight else 4)
 		var at := center+Vector2(0,92 if tight else 116)
 		var alpha := clampf(game.elim_time/.3,0.,1.)
@@ -314,7 +314,7 @@ func _reticle() -> void:
 	var tone := CREAM
 	if marked: tone = HEALTH if marked.team==hero.team else TEAM[marked.team]
 	var gap: float = 6. if Display.reduced else 6.+game.kick*240.
-	var killed: bool = game.elim_time>1.25 and game.elim_text.begins_with("ELIM")
+	var killed: bool = game.elim_time>1.25 and game.elim_kill
 	var confirm := HEALTH if game.hit_value.begins_with("+") else (DANGER if killed else (GOLD if game.hit_critical else CREAM))
 	var weight := 1.5 if killed or game.hit_critical else 1.
 	if killed:
@@ -398,8 +398,8 @@ func _draw() -> void:
 	if game.countdown>0.:
 		_text(center-Vector2(0,51),"DEPLOY   %d" % ceili(game.countdown),27,GOLD,true)
 		if not tight:
-			var tip := "WASD move    ·    Shift sprint    ·    Space jump    ·    Hold LMB to attack    ·    RMB focus"
+			var tip := "WASD move    ·    Shift sprint    ·    Space jump    ·    Hold LMB to attack    ·    MMB or C call target"
 			if mobile: tip = "Drag left to move    ·    Drag right to look    ·    Hold your first skill to attack"
-			elif game.pad_hints: tip = "Move LS    ·    Look RS    ·    A jump    ·    RT attack    ·    LT focus"
+			elif game.pad_hints: tip = "Move LS    ·    Look RS    ·    A jump    ·    RT attack    ·    X call target"
 			_text(center+Vector2(0,70),tip,18)
 	elif game.message_time>0.: _text(Vector2(center.x,compass.end.y+17.),game.message,17,GOLD)

@@ -27,6 +27,42 @@ const FEED_SECONDS := 5.
 var feed_log: Array[Dictionary] = []
 var elim_text := ""
 var elim_time := 0.
+var elim_kill := false
+var streak := 0
+var streak_until := 0.
+const STREAKS := ["ELIMINATED","DOUBLE ELIMINATION","TRIPLE ELIMINATION"]
+# A focus call lasts a few seconds. Allied bots weigh it, they are not forced.
+const ORDER_SECONDS := 6.
+var order_target: Fighter
+var order_left := 0.
+var stage := preload("soundstage.gd").new()
+
+func call_focus(aim: Vector3) -> bool:
+	if room.peer:
+		notify("Focus calls work in bot matches",1.1)
+		return false
+	var target := aim_target(player,aim,40.)
+	if not target:
+		notify("Aim at a visible enemy",.7)
+		return false
+	order_target = target
+	order_left = ORDER_SECONDS
+	alert_team = player.team
+	alert_text = "FOCUS   ·   "+Fighter.NAMES[target.slot]
+	alert_time = 1.4
+	sound("Ward",1.75)
+	return true
+
+func focused(f: Fighter) -> bool:
+	return order_left>0. and order_target==f and f.hp>0.
+
+# Every hero has its own attack and ultimate voice. Other skills keep the
+# shared movement cue, so the sound still says what kind of action it was.
+func voice_of(f: Fighter, action: int) -> String:
+	if action in [0,4]:
+		var own := ("Hero_" if action==0 else "Ult_")+f.kit.trim_prefix("CHR_")
+		if get_node("/root/ReachDisplay").clips.has(own): return own
+	return "Nova" if action==4 else ("Rush" if action>0 else "Pulse")
 var hit_critical := false
 var alert_text := ""
 var alert_team := 0
@@ -37,10 +73,17 @@ func clear_feedback() -> void:
 	elim_time = 0.
 	alert_time = 0.
 	hit_critical = false
+	streak = 0
+	streak_until = 0.
+	order_target = null
+	order_left = 0.
+	stage.reset()
 
 func age_feedback(delta: float) -> void:
 	elim_time -= delta
 	alert_time -= delta
+	order_left -= delta
+	stage.advance(delta)
 	for i in range(feed_log.size()-1,-1,-1):
 		feed_log[i].left -= delta
 		if feed_log[i].left<=0.: feed_log.remove_at(i)
@@ -49,9 +92,12 @@ func push_feed(source: Fighter, target: Fighter) -> void:
 	feed_log.append({"source":source,"target":target,"left":FEED_SECONDS})
 	if feed_log.size()>4: feed_log.pop_front()
 	if source and source.human:
-		elim_text = "ELIMINATED   "+Fighter.NAMES[target.slot]
+		streak = streak+1 if match_time<streak_until else 1
+		streak_until = match_time+4.5
+		elim_kill = true
+		elim_text = STREAKS[mini(streak,3)-1]+"   "+Fighter.NAMES[target.slot]
 		elim_time = 1.6
-		sound("Elim")
+		sound("Elim",[1.,1.12,1.26][mini(streak,3)-1])
 
 # A guest receives the existing feed line, so the match protocol is unchanged.
 func feed_from(line: String) -> void:
@@ -65,6 +111,7 @@ func feed_from(line: String) -> void:
 	if target: push_feed(source,target)
 
 func announce(f: Fighter) -> void:
+	if player.hp>0. and f.position.distance_to(player.position)<13.: stage.jolt(.42)
 	if f.human: return
 	alert_team = f.team
 	alert_text = ("" if f.team==player.team else "ENEMY  ")+Fighter.NAMES[f.slot]+"   ·   "+Fighter.SPELLS[f.slot][4]
@@ -110,6 +157,8 @@ func sound(clip: String, pitch := 1.) -> void:
 var fields: Array[Dictionary] = []
 var picks: Array[int] = []
 
+const RUSH := [2.6,5.2]
+
 func spawn(f: Fighter) -> void:
 	var flank := 0
 	if f.role=="Damage" and f.deaths%3==0 and not clock.overtime:
@@ -120,10 +169,14 @@ func spawn(f: Fighter) -> void:
 	elif not room.peer and player.human and f.team==player.team and column<Fighter.Kits.ROLES.find(player.role)-1:
 		column += 1
 	f.respawn(home(f.team)+Vector3(2.1*column,0,0),route(f.team,flank,lane))
+	# Get back to the fight quickly. Vesper's approach is longer, so is its rush.
+	if f.deaths>0: f.haste = RUSH[arena]
 
 func build_teams(selection: int) -> void:
 	fx = SpellLight.new()
 	add_child(fx)
+	stage.game = self
+	add_child(stage)
 	if picks.is_empty(): picks = Fighter.Kits.lineup(selection,-1,0,2*arena)
 	for i in picks.size():
 		var f := Fighter.new()
@@ -193,6 +246,7 @@ func fall(f: Fighter, source: Fighter = null) -> void:
 			if ally.team==source.team and ally!=source and f.assist_until.get(ally.slot,-1.)>=match_time:
 				ally.assists += 1
 				if ally.human:
+					elim_kill = false
 					elim_text = "ASSIST   "+Fighter.NAMES[f.slot]
 					elim_time = 1.1
 		feed = Fighter.NAMES[source.slot]+"   ›   "+Fighter.NAMES[f.slot]
@@ -425,9 +479,9 @@ func cast(f: Fighter, i: int, aim: Vector3, move := Vector3.ZERO) -> bool:
 		fx.pulse(f.position,3.2+f.slot*.26,SpellLight.HUES[id],id,true)
 	room.cast_event(f,i,aim,enemy.chest() if enemy else f.eye()+aim*Fighter.REACH[id])
 	if not f.human and f.position.distance_to(player.position)<16.:
-		nearby(f,"Nova" if i==4 else ("Rush" if i>0 else "Pulse"),.84 if f.team else 1.2)
+		nearby(f,voice_of(f,i),1. if i in [0,4] else (.84 if f.team else 1.2))
 	if f.human:
-		sound("Nova" if i==4 else ("Pulse" if i==0 else "Rush"),.81+.044*id if i==4 else 1.)
+		sound(voice_of(f,i))
 		if i: notify(Fighter.SPELLS[id][i],.65)
 	return true
 

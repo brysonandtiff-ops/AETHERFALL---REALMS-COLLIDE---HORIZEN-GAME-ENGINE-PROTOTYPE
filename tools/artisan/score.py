@@ -68,5 +68,57 @@ def main():
     save('sfx/Elim',elim)
     save('sfx/Alert',phrase([50,57,56],.1)+.5*phrase([38,45,44],.1))
 
+    heroes()
+
+
+def noise(length,low,high,seed):
+    """Band-limited noise, shaped in the frequency domain."""
+    count=len(clock(length));local=np.random.default_rng(seed)
+    bins=np.fft.rfft(local.normal(size=count));freq=np.fft.rfftfreq(count,1/RATE)
+    bins*=1/(1+(low/np.maximum(freq,1.))**4)/(1+(freq/high)**4)
+    data=np.fft.irfft(bins,count);return data/np.max(np.abs(data))
+
+
+# hero: attack note, glide, seconds, noise band, noise gain, attack speed, ultimate motif
+HEROES={'KRAIT':(33,-.45,.30,(90,900),1.5,.003,(50,57,62,69)),
+    'Nyxara':(57,-.22,.34,(500,2600),.55,.018,(57,56,52,45)),
+    'Solsera':(81,-.46,.22,(2600,8000),.30,.002,(62,69,74,81)),
+    'Syphra':(52,.55,.21,(2600,7000),2.6,.030,(66,72,71,78)),
+    'Symbion':(52,.30,.30,(250,1500),.70,.022,(52,59,64,68)),
+    'Temporis':(76,.06,.32,(3000,7000),.10,.004,(76,72,69,76)),
+    'Murkfin':(40,.24,.28,(160,1100),1.2,.014,(52,53,52,46)),
+    'Tidebreaker':(36,-.30,.40,(120,900),1.7,.003,(45,52,57,52)),
+    'Lockjaw':(47,-.62,.17,(700,3600),1.6,.002,(47,53,47,59)),
+    'Voltex':(71,-.15,.24,(3400,9500),1.0,.001,(59,71,65,77)),
+    'Orion':(64,.30,.30,(1200,4200),.22,.008,(67,71,74,79)),
+    'Noxis':(61,-.52,.27,(350,2100),.62,.006,(61,58,64,55))}
+
+
+def heroes():
+    (BASE/'sfx/heroes').mkdir(exist_ok=True)
+    for index,(name,(pitch,glide,length,band,gain,attack,motif)) in enumerate(HEROES.items()):
+        t=clock(length);air=noise(length,*band,900+index)*np.minimum(1.,t/attack)*np.exp(-t*5.2/length)
+        tone=note(pitch,length,attack,4.6,glide)
+        if name=='Voltex':tone*=.55+.45*np.sign(np.sin(math.tau*63*t))
+        # Blades and bites are mostly air, not a sung note.
+        if name in ('Syphra','Lockjaw'):tone*=.3
+        save('sfx/heroes/Hero_'+name,tone+gain*air)
+        ult=np.zeros_like(clock(1.25))
+        for j,key in enumerate(motif):
+            i=round(j*.115*RATE)
+            for shift,level in ((0,1.),(-12,.6)):
+                voice=note(key+shift,.86-j*.03,.006,3.3)*level;ult[i:i+len(voice)]+=voice
+        sweep=noise(1.25,*band,950+index);ult+=sweep*np.exp(-clock(1.25)*3.4)*min(gain,1.)*1.1
+        save('sfx/heroes/Ult_'+name,ult*np.minimum(1.,(1.25-clock(1.25))*9))
+    beat=np.zeros_like(clock(.5))
+    for start,level in ((0.,1.),(.17,.7)):
+        voice=note(43,.24,.006,6.,-.3)*level;i=round(start*RATE);beat[i:i+len(voice)]+=voice
+    save('sfx/Heart',beat)
+    for kind,pitch,length,band in (('Light',38,.13,(300,2400)),('Heavy',26,.21,(80,900))):
+        for j,label in enumerate('AB'):
+            t=clock(length)
+            save(f'sfx/Step{kind}{label}',.7*note(pitch+j*2,length,.002,7.,-.3)
+                 +noise(length,*band,980+j+(5 if kind=='Heavy' else 0))*np.exp(-t*(34 if kind=='Light' else 20)))
+
 
 if __name__=='__main__':main()

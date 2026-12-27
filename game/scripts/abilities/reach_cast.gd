@@ -47,7 +47,10 @@ func release(trial: Node3D, action: int) -> void:
 	flavor = signature(key,steps,action == trial.hud.ultimate_slot)
 	var color := Color(kit.get("color",Runes.COLORS[action%Runes.COLORS.size()]))
 	palette = color.lerp(Color(Runes.COLORS[action%Runes.COLORS.size()]),.24)
-	get_node("/root/ReachDisplay").cue("Rush" if flavor == "Sweep" else flavor,-16.0,.90+.047*action+.01*(absi(id.hash())%7))
+	var bank := get_node("/root/ReachDisplay")
+	var own := ("Ult_" if action == trial.hud.ultimate_slot else "Hero_")+id.trim_prefix("CHR_")
+	if (action == 0 or action == trial.hud.ultimate_slot) and bank.clips.has(own): bank.cue(own,-16.0)
+	else: bank.cue("Rush" if flavor == "Sweep" else flavor,-16.0,.90+.047*action+.01*(absi(id.hash())%7))
 	if Display.reduced:
 		queue_free()
 		return

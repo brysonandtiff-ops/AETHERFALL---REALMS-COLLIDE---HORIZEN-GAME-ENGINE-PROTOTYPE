@@ -129,7 +129,8 @@ static func animate_preview(model: Node3D) -> void:
 		animator.play(&"Idle")
 
 # Limit overlapping short sounds even when rapidly navigating with the gamepad.
-const CUES := ["Select","Focus","Victory","Defeat","Hit","Pulse","Rush","Restore","Ward","Nova","Crit","Elim","Alert"]
+const CUES := ["Select","Focus","Victory","Defeat","Hit","Pulse","Rush","Restore","Ward","Nova","Crit","Elim","Alert","Heart","StepLightA","StepLightB","StepHeavyA","StepHeavyB"]
+const VOICES := ["KRAIT","Nyxara","Solsera","Syphra","Symbion","Temporis","Murkfin","Tidebreaker","Lockjaw","Voltex","Orion","Noxis"]
 var clips := {}
 var voices: Array[AudioStreamPlayer] = []
 var voice_index := 0
@@ -141,7 +142,10 @@ func _prepare_audio() -> void:
 		return
 	for id in CUES:
 		clips[id] = load("res://audio/sfx/"+id+".wav")
-	for i in 6:
+	for hero in VOICES:
+		for kind in ["Hero_","Ult_"]:
+			clips[kind+hero] = load("res://audio/sfx/heroes/"+kind+hero+".wav")
+	for i in 10:
 		var voice := AudioStreamPlayer.new()
 		add_child(voice)
 		voices.append(voice)
