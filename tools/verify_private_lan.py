@@ -15,7 +15,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE_VERSION = "4.7.2.stable.official.ed1daf0bf"
+ENGINE_VERSION = "4.8.stable.official.6b1d9928d"
 ERROR = re.compile(r"(?m)^\s*(?:SCRIPT ERROR|ERROR|FATAL):")
 
 

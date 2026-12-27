@@ -21,7 +21,7 @@ mkdir "$OUT/frames"
 python3 tools/ensure_native_media_tools.py
 
 "$GODOT" --version | tee "$OUT/engine.txt"
-grep -q '^4\.7\.2\.stable' "$OUT/engine.txt"
+grep -q '^4\.8\.stable' "$OUT/engine.txt"
 printf '%s\n' "$tested_commit" > "$OUT/tested-commit.txt"
 printf '%s\n' "${PR_HEAD_SHA:-$tested_commit}" > "$OUT/source-head.txt"
 printf '%s\n' 'Graphical Linux native software-rendered scripted test; NOT Android, human input or production FPS.' > "$OUT/scope.txt"

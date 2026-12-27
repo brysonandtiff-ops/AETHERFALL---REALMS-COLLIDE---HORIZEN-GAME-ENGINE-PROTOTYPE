@@ -27,7 +27,7 @@ SCHEMA = 'aetherfall.capture-groups.v1'
 SOURCE_ZIP = 'Unbound-Reach-Godot-Project.zip'
 BOOT_MARKER = 'AETHERFALL_IMPORT_BOOT_PASS'
 ERROR = re.compile(r'(SCRIPT ERROR|ERROR|FATAL):')
-SCOPE = 'Native Godot 4.7.2 Linux software-rendered scripted capture; not physical-device, human-input, production-FPS or release acceptance.'
+SCOPE = 'Native Godot 4.8 Linux software-rendered scripted capture; not physical-device, human-input, production-FPS or release acceptance.'
 HEADLESS = {
     'capture_audio_shutdown': 'CAPTURE_AUDIO_SHUTDOWN_PASS:',
     'xbox': 'XBOX_RANGE_NATIVE_PASS:', 'startup': 'AETHERFALL_UNIFIED_STARTUP_PASS:',
@@ -352,7 +352,7 @@ def read_prepared(folder: Path, verify_zip=True) -> tuple[dict,str]:
     for stem,marker in HEADLESS.items():validate_log(folder/(stem+'.log'),[marker])
     validate_log(folder/'import.log',[])
     validate_log(folder/'boot.log',[BOOT_MARKER])
-    require((folder/'engine.txt').read_text().startswith('4.7.2.stable.'),'Wrong prepared engine')
+    require((folder/'engine.txt').read_text().startswith('4.8.stable.'),'Wrong prepared engine')
     return data,digest(raw)
 
 def seal_prepared(folder: Path) -> None:
@@ -398,7 +398,7 @@ def capture(source: Path, out: Path, target_id: str) -> None:
         for key in list(env):
             if key.startswith('AF_') and (key.endswith('_DIR') or key in ['AF_REACH_CAPTURE_HERO','AF_FORCE_TOUCH_UI','AF_SECONDARY_CAPTURE_PHASE']):env.pop(key)
         env['LIBGL_ALWAYS_SOFTWARE']='1'
-        version=subprocess.check_output([godot,'--version'],text=True).strip();require(version==prepared['engine'] and version.startswith('4.7.2.stable.'),'Wrong native engine')
+        version=subprocess.check_output([godot,'--version'],text=True).strip();require(version==prepared['engine'] and version.startswith('4.8.stable.'),'Wrong native engine')
         (out/'engine.txt').write_text(version+'\n');(out/'scope.txt').write_text(SCOPE+'\n')
         for file,key in [('tested-commit.txt','tested_commit'),('source-head.txt','source_head')]: (out/file).write_text(prepared[key]+'\n')
         with tempfile.TemporaryDirectory(prefix='aetherfall-capture-') as tmp:

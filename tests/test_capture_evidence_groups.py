@@ -27,7 +27,7 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
             (folder / (stem + '.log')).write_text(marker + '\n')
         (folder / 'import.log').write_text('Fixture import log\n')
         (folder / 'boot.log').write_text(groups.BOOT_MARKER+'\n')
-        (folder / 'engine.txt').write_text('4.7.2.stable.official.ed1daf0bf\n')
+        (folder / 'engine.txt').write_text('4.8.stable.official.6b1d9928d\n')
         with zipfile.ZipFile(folder / groups.SOURCE_ZIP, 'w') as z:
             z.comment = b'a' * 40
             z.writestr('game/project.godot', '; unit fixture, never run\n')
@@ -35,7 +35,7 @@ class CaptureEvidenceGroupsTests(unittest.TestCase):
             tested_commit='a'*40, source_head='b'*40, tree='c'*40,
             source_zip_sha256=groups.digest((folder / groups.SOURCE_ZIP).read_bytes()),
             plan_sha256=groups.digest(groups.canonical(groups.plan())),
-            engine='4.7.2.stable.official.ed1daf0bf', source_artifact_name='fixture-source',
+            engine='4.8.stable.official.6b1d9928d', source_artifact_name='fixture-source',
             native_artifacts=[f for f in groups.file_manifest(folder) if f['path'] != groups.SOURCE_ZIP])
         groups.write_json(folder/'prepared-source.json',data)
         return folder, data

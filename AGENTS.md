@@ -8,7 +8,7 @@
 **Project:** AETHERFALL: REALMS COLLIDE
 **Goal:** Build the game in this repository without changing approved visual canon or making false completion claims.
 **Authorised executor:** The owner and specifically authorised S.I.R.E. / GENESIS AI / HORIZON development tools with verified repository and runner access. This file does not grant a new agent or connection.
-**Current status:** The 0.6.0 branch implements a private desktop playtest. The [13 December input reliability record](docs/verification/STARFALL_INPUT_RELIABILITY_2026-12-13.md) records fresh Godot 4.7.2 headless suites, input-signal regressions and two-process loopback LAN checks against identified source. Physical-device, graphical, art-production and release acceptance remain separate gates; same-device Together Mode is not implemented by that repair.
+**Current status:** The 0.6.0 branch implements a private desktop playtest. The [13 December input reliability record](docs/verification/STARFALL_INPUT_RELIABILITY_2026-12-13.md) records fresh Godot 4.7.2 headless suites, input-signal regressions and two-process loopback LAN checks against identified source. The engine target is now Godot 4.8; see the [migration record](docs/verification/GODOT_4_8_MIGRATION_2026-12-27.md). Physical-device, graphical, art-production and release acceptance remain separate gates; same-device Together Mode is not implemented by that repair.
 **Original foundation acceptance:** Versioned folder layout; Godot 4 project and startup scene; accurate asset registry; offline validator; linkable commit. Later native/gameplay claims require their own source-bound evidence; the original foundation checklist alone does not establish them.
 
 ## UNIVERSAL INFOGRAPHIC-FIRST DESIGN LOCK — ALL VISUAL ASSETS
